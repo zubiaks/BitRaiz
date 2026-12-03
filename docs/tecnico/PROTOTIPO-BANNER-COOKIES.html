@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banner de consentimento — Camada Zero</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --cz-bg: #07111f;
+      --cz-surface: #0f1d2e;
+      --cz-surface-2: #14263a;
+      --cz-text: #f2f7fc;
+      --cz-muted: #b7c5d5;
+      --cz-blue: #2596ff;
+      --cz-cyan: #20d9d2;
+      --cz-border: #42617d;
+      --cz-focus: #ffd166;
+      --cz-danger: #ff8585;
+      --cz-shadow: 0 18px 48px rgba(0, 0, 0, .35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      background: #eaf1f8;
+      color: #172436;
+    }
+    main { max-width: 62rem; margin: auto; padding: 3rem 1rem 12rem; }
+    a { color: inherit; }
+    button, summary { font: inherit; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid var(--cz-focus);
+      outline-offset: 3px;
+    }
+
+    .cookie-banner[hidden], .cookie-dialog[hidden] { display: none; }
+    .cookie-banner {
+      position: fixed;
+      z-index: 1000;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      max-width: 64rem;
+      margin-inline: auto;
+      padding: 1.25rem;
+      border: 1px solid var(--cz-border);
+      border-radius: 1rem;
+      background: var(--cz-bg);
+      color: var(--cz-text);
+      box-shadow: var(--cz-shadow);
+    }
+    .cookie-banner__layout { display: grid; gap: 1rem; }
+    .cookie-banner__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0 0 .35rem;
+      color: var(--cz-cyan);
+      font-size: .86rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .cookie-banner h2, .cookie-dialog h2 { margin: 0 0 .5rem; line-height: 1.2; }
+    .cookie-banner p { margin: 0; color: var(--cz-muted); }
+    .cookie-banner a { color: #8edfff; font-weight: 650; }
+    .cookie-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+    .cookie-btn {
+      min-height: 2.75rem;
+      padding: .65rem 1rem;
+      border: 2px solid transparent;
+      border-radius: .7rem;
+      cursor: pointer;
+      font-weight: 750;
+    }
+    .cookie-btn--primary { background: var(--cz-blue); color: #06121e; }
+    .cookie-btn--secondary { background: transparent; color: var(--cz-text); border-color: #8aa6bd; }
+    .cookie-btn--quiet { background: var(--cz-surface-2); color: var(--cz-text); border-color: var(--cz-border); }
+    .cookie-btn:hover { filter: brightness(1.08); }
+
+    .cookie-dialog {
+      position: fixed;
+      z-index: 1100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(1, 7, 14, .74);
+    }
+    .cookie-dialog__panel {
+      width: min(100%, 42rem);
+      max-height: min(86vh, 48rem);
+      overflow: auto;
+      padding: 1.25rem;
+      border: 1px solid var(--cz-border);
+      border-radius: 1rem;
+      background: var(--cz-bg);
+      color: var(--cz-text);
+      box-shadow: var(--cz-shadow);
+    }
+    .cookie-dialog__intro { margin: 0 0 1rem; color: var(--cz-muted); }
+    .cookie-category {
+      margin-block: .75rem;
+      padding: 1rem;
+      border: 1px solid var(--cz-border);
+      border-radius: .75rem;
+      background: var(--cz-surface);
+    }
+    .cookie-category__head {
+      display: flex;
+      gap: .8rem;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .cookie-category h3 { margin: 0 0 .25rem; font-size: 1rem; }
+    .cookie-category p { margin: 0; color: var(--cz-muted); font-size: .94rem; }
+    .cookie-status { color: var(--cz-cyan); font-weight: 750; white-space: nowrap; }
+    .switch { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; }
+    .switch input { width: 1.35rem; height: 1.35rem; accent-color: var(--cz-blue); }
+    .cookie-dialog__actions {
+      position: sticky;
+      bottom: -1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin: 1rem -1.25rem -1.25rem;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--cz-border);
+      background: var(--cz-bg);
+    }
+    .cookie-feedback { min-height: 1.5rem; margin: .75rem 0 0; color: var(--cz-cyan); font-weight: 700; }
+    .cookie-settings-link {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 900;
+    }
+
+    @media (min-width: 52rem) {
+      .cookie-banner__layout { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+      .cookie-actions { justify-content: flex-end; max-width: 31rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+    @media (forced-colors: active) {
+      .cookie-banner, .cookie-dialog__panel, .cookie-category { border: 2px solid CanvasText; }
+      .cookie-btn { border: 2px solid ButtonText; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Camada Zero</h1>
+    <p>Protótipo funcional do banner de consentimento. O conteúdo da página continua disponível sem aceitar cookies opcionais.</p>
+  </main>
+
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-description" hidden>
+    <div class="cookie-banner__layout">
+      <div>
+        <p class="cookie-banner__eyebrow">Privacidade no Camada Zero</p>
+        <h2 id="cookie-title">Escolhe como utilizamos cookies</h2>
+        <p id="cookie-description">
+          Usamos cookies necessários para a sessão, segurança e preferências essenciais. Os opcionais só serão ativados com a tua autorização.
+          <a href="POLITICA-DE-COOKIES.md">Ler a Política de Cookies</a>.
+        </p>
+      </div>
+      <div class="cookie-actions" aria-label="Opções de consentimento">
+        <button id="reject-optional" class="cookie-btn cookie-btn--secondary" type="button">Recusar opcionais</button>
+        <button id="customize-cookies" class="cookie-btn cookie-btn--quiet" type="button">Personalizar</button>
+        <button id="accept-optional" class="cookie-btn cookie-btn--primary" type="button">Aceitar opcionais</button>
+      </div>
+    </div>
+    <p id="cookie-feedback" class="cookie-feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <div id="cookie-dialog" class="cookie-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description" hidden>
+    <div class="cookie-dialog__panel" tabindex="-1">
+      <h2 id="dialog-title">Definições de cookies</h2>
+      <p id="dialog-description" class="cookie-dialog__intro">
+        Podes alterar esta escolha a qualquer momento. Recusar cookies opcionais não limita as funções essenciais.
+      </p>
+
+      <section class="cookie-category" aria-labelledby="necessary-title">
+        <div class="cookie-category__head">
+          <div>
+            <h3 id="necessary-title">Estritamente necessários</h3>
+            <p>Mantêm a sessão, protegem formulários e guardam a tua escolha. Não podem ser desligados na Plataforma.</p>
+          </div>
+          <span class="cookie-status">Sempre ativos</span>
+        </div>
+      </section>
+
+      <section class="cookie-category" aria-labelledby="preferences-title">
+        <div class="cookie-category__head">
+          <div>
+            <h3 id="preferences-title">Preferências</h3>
+            <p>Podem recordar opções como tema, contraste, idioma ou redução de movimento.</p>
+          </div>
+          <label class="switch">
+            <input id="consent-preferences" type="checkbox">
+            <span>Permitir</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="cookie-category" aria-labelledby="analytics-title">
+        <div class="cookie-category__head">
+          <div>
+            <h3 id="analytics-title">Medição e análise</h3>
+            <p>A primeira versão do Camada Zero não utiliza cookies opcionais de análise. Esta opção está desativada.</p>
+          </div>
+          <label class="switch">
+            <input id="consent-analytics" type="checkbox" disabled>
+            <span>Indisponível</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="cookie-dialog__actions">
+        <button id="save-settings" class="cookie-btn cookie-btn--primary" type="button">Guardar escolhas</button>
+        <button id="reject-dialog" class="cookie-btn cookie-btn--secondary" type="button">Recusar opcionais</button>
+        <button id="close-dialog" class="cookie-btn cookie-btn--quiet" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="open-cookie-settings" class="cookie-btn cookie-btn--quiet cookie-settings-link" type="button" hidden>
+    Definições de cookies
+  </button>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'camada-zero-cookie-consent-v1';
+      const CONSENT_VERSION = '1.0';
+      const banner = document.querySelector('#cookie-banner');
+      const dialog = document.querySelector('#cookie-dialog');
+      const panel = dialog.querySelector('.cookie-dialog__panel');
+      const feedback = document.querySelector('#cookie-feedback');
+      const settingsButton = document.querySelector('#open-cookie-settings');
+      const preferencesCheckbox = document.querySelector('#consent-preferences');
+      let previousFocus = null;
+
+      const readConsent = () => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          return parsed && parsed.version === CONSENT_VERSION ? parsed : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const writeConsent = (preferences) => {
+        const consent = {
+          version: CONSENT_VERSION,
+          necessary: true,
+          preferences: Boolean(preferences),
+          analytics: false,
+          decidedAt: new Date().toISOString()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+        applyConsent(consent);
+        banner.hidden = true;
+        settingsButton.hidden = false;
+        announce('As tuas escolhas de cookies foram guardadas.');
+      };
+
+      const applyConsent = (consent) => {
+        document.documentElement.dataset.cookiePreferences = consent.preferences ? 'allowed' : 'denied';
+        // Ativar aqui apenas funcionalidades opcionais autorizadas.
+        // A primeira versão não carrega scripts de análise.
+      };
+
+      const announce = (message) => {
+        feedback.textContent = message;
+      };
+
+      const openDialog = () => {
+        previousFocus = document.activeElement;
+        const current = readConsent();
+        preferencesCheckbox.checked = Boolean(current && current.preferences);
+        dialog.hidden = false;
+        panel.focus();
+      };
+
+      const closeDialog = () => {
+        dialog.hidden = true;
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+      };
+
+      const saveAndClose = (preferences) => {
+        writeConsent(preferences);
+        closeDialog();
+      };
+
+      document.querySelector('#accept-optional').addEventListener('click', () => writeConsent(true));
+      document.querySelector('#reject-optional').addEventListener('click', () => writeConsent(false));
+      document.querySelector('#customize-cookies').addEventListener('click', openDialog);
+      settingsButton.addEventListener('click', openDialog);
+      document.querySelector('#save-settings').addEventListener('click', () => saveAndClose(preferencesCheckbox.checked));
+      document.querySelector('#reject-dialog').addEventListener('click', () => saveAndClose(false));
+      document.querySelector('#close-dialog').addEventListener('click', closeDialog);
+
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeDialog();
+        if (event.key !== 'Tab') return;
+        const focusable = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      const consent = readConsent();
+      if (consent) {
+        applyConsent(consent);
+        settingsButton.hidden = false;
+      } else {
+        banner.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+# Código de Conduta da Comunidade Camada Zero
+
+**Versão:** 1.0  
+**Entrada em vigor:** 01/12/2026  
+**Responsável:** Zubiaks
+
+> O Camada Zero é um espaço para aprender, experimentar e partilhar conhecimento sobre informática. Todas as pessoas devem poder participar com segurança, respeito e autonomia, independentemente da experiência, capacidade ou forma de comunicar.
+> Este tópico deve permanecer fixo e bloqueado. As questões e denúncias devem ser enviadas por mensagem privada.
+
+---
+
+## Índice
+
+1. Finalidade
+2. Âmbito de aplicação
+3. Comportamento esperado
+4. Comunicação respeitosa e acessível
+5. Perguntas, respostas e correções
+6. Conteúdos e partilhas
+7. Mensagens privadas
+8. Comportamentos não permitidos
+9. Conflitos e denúncias
+10. Atuação da moderação
+11. Consequências do incumprimento
+12. Responsabilidade da equipa
+13. Alterações ao Código
+14. Resumo rápido
+15. Registo de versões
+
+---
+
+## 1. Finalidade
+
+O presente Código de Conduta define as regras de convivência da comunidade **Camada Zero**.
+
+Pretende garantir um ambiente:
+
+- Respeitador e acolhedor;
+- Seguro e inclusivo;
+- Adequado a diferentes níveis de conhecimento;
+- Favorável à aprendizagem e à colaboração;
+- Acessível a pessoas com diferentes necessidades;
+- Livre de assédio, intimidação e discriminação.
+
+Este Código complementa o Regulamento da Comunidade e não o substitui.
+
+
+---
+
+## 2. Âmbito de aplicação
+
+Este Código aplica-se a todas as áreas e formas de participação no Camada Zero, incluindo:
+
+- Base de conhecimento;
+- Fórum, perguntas e respostas;
+- Comentários e reações;
+- Laboratórios e projetos;
+- Perfis públicos;
+- Mensagens privadas;
+- Espaços privados;
+- Eventos e atividades associados à Plataforma;
+- Comunicações realizadas em nome do Camada Zero.
+
+As regras aplicam-se a membros, colaboradores, responsáveis de espaços, moderadores e administradores.
+
+
+---
+
+## 3. Comportamento esperado
+
+Espera-se que todas as pessoas:
+
+1. Tratem os restantes membros com respeito;
+2. Sejam pacientes com quem está a começar;
+3. Critiquem ideias e conteúdos, não pessoas;
+4. Expliquem correções de forma clara e construtiva;
+5. Admitam e corrijam erros quando necessário;
+6. Respeitem opiniões e experiências diferentes;
+7. Partilhem apenas informação relevante e autorizada;
+8. Protejam dados pessoais e informações confidenciais;
+9. Respeitem as decisões de moderação, sem prejuízo do direito de recurso;
+10. Contribuam para um ambiente útil, seguro e colaborativo.
+
+A experiência técnica, o nível, os distintivos ou as funções não tornam ninguém superior aos restantes membros.
+
+
+---
+
+## 4. Comunicação respeitosa e acessível
+
+A comunicação deve ser clara, direta e adequada ao contexto.
+
+Sempre que possível, os membros devem:
+
+- Utilizar títulos descritivos;
+- Escrever frases simples e organizadas;
+- Explicar siglas e termos técnicos na primeira utilização;
+- Dividir textos longos em secções, listas ou passos;
+- Adicionar texto alternativo ou uma descrição útil às imagens relevantes;
+- Fornecer legendas, transcrições ou resumos para conteúdos audiovisuais;
+- Evitar escrever blocos extensos apenas em maiúsculas;
+- Não depender exclusivamente de cor, som, imagem ou movimento para transmitir informação;
+- Respeitar pedidos razoáveis de adaptação da comunicação;
+- Evitar linguagem desnecessariamente complexa ou humilhante.
+
+Os nomes temáticos da Plataforma devem ser acompanhados por descrições claras quando a função não for evidente.
+
+Exemplo:
+
+> **Núcleo — Base de conhecimento**
+
+Não é permitido ridicularizar erros de escrita, dificuldades de comunicação, limitações técnicas ou necessidades de acessibilidade.
+
+
+---
+
+## 5. Perguntas, respostas e correções
+
+### Ao fazer uma pergunta
+
+O membro deve, sempre que possível:
+
+- Utilizar um título específico;
+- Explicar o objetivo ou problema;
+- Indicar o sistema, aplicação ou equipamento relevante;
+- Referir as versões utilizadas;
+- Descrever o que já tentou;
+- Incluir mensagens de erro relevantes;
+- Remover credenciais e dados pessoais;
+- Evitar publicar o mesmo pedido em várias áreas.
+
+Perguntas introdutórias são bem-vindas. Ninguém deve ser tratado com desrespeito por ainda não conhecer um assunto.
+
+### Ao responder
+
+O membro deve:
+
+- Responder ao problema apresentado;
+- Explicar os passos de forma compreensível;
+- Distinguir factos, hipóteses e experiências pessoais;
+- Avisar sobre riscos, perda de dados ou alterações sensíveis;
+- Indicar fontes quando forem relevantes;
+- Evitar respostas que apenas ridicularizem, repreendam ou mandem pesquisar;
+- Reconhecer quando não tem certeza.
+
+### Ao corrigir
+
+Uma correção deve explicar:
+
+1. O que está incorreto ou incompleto;
+2. Por que motivo deve ser alterado;
+3. Qual a solução ou formulação recomendada;
+4. Quais as fontes, quando aplicável.
+
+Corrigir não significa atacar a pessoa que publicou.
+
+
+---
+
+## 6. Conteúdos e partilhas
+
+Os membros devem:
+
+- Respeitar direitos de autor e licenças;
+- Identificar autores e fontes;
+- Declarar utilização significativa de inteligência artificial;
+- Rever conteúdos gerados com inteligência artificial antes da publicação;
+- Assinalar conteúdos não testados ou ainda em revisão;
+- Utilizar sistemas e redes apenas com autorização;
+- Advertir sobre comandos ou procedimentos com risco;
+- Evitar partilhar dados pessoais, credenciais ou informação confidencial;
+- Respeitar a invisibilidade e confidencialidade dos espaços privados.
+
+A autopromoção só é aceitável quando for relevante, transparente e útil para a discussão. Publicidade repetitiva, ligações enganosas e campanhas não autorizadas são consideradas spam.
+
+
+---
+
+## 7. Mensagens privadas
+
+As mensagens privadas, ou **PM**, destinam-se a comunicação legítima entre membros e com a equipa.
+
+Não é permitido utilizar PM para:
+
+- Assediar, ameaçar ou pressionar outra pessoa;
+- Enviar publicidade ou convites repetidos sem autorização;
+- Pedir palavras-passe, códigos ou credenciais;
+- Contornar bloqueios ou decisões de moderação;
+- Divulgar conteúdos privados sem consentimento;
+- Manipular avaliações, recompensas ou decisões;
+- Continuar uma interação depois de ter sido pedido que cesse.
+
+Os membros podem bloquear ou denunciar mensagens abusivas. O bloqueio não impede comunicações oficiais indispensáveis da Plataforma.
+
+As PM dirigidas à equipa devem incluir um assunto claro e apenas a informação necessária para analisar o pedido.
+
+
+---
+
+## 8. Comportamentos não permitidos
+
+Não são permitidos:
+
+1. Assédio, intimidação, perseguição ou ameaça;
+2. Insultos, humilhação ou ataques pessoais;
+3. Discriminação ou promoção de ódio;
+4. Divulgação de dados pessoais sem autorização;
+5. Conteúdo sexualmente explícito ou exploratório;
+6. Spam, publicidade abusiva ou publicações repetitivas;
+7. Fraude, falsificação de identidade ou manipulação;
+8. Distribuição de malware ou ligações maliciosas;
+9. Pedidos ou instruções destinados a acesso não autorizado;
+10. Software pirateado, chaves ilícitas ou evasão de licenciamento;
+11. Manipulação de XP, distintivos, avaliações ou reações;
+12. Criação de contas adicionais para contornar restrições;
+13. Publicação de trabalhos ou conteúdos de terceiros como próprios;
+14. Divulgação da existência, identidade, membros ou conteúdos de espaços privados;
+15. Retaliação contra quem apresente uma denúncia de boa-fé;
+16. Incentivo deliberado à violação do Regulamento ou deste Código.
+
+A crítica fundamentada a ideias, decisões e conteúdos é permitida. Ataques pessoais não são.
+
+
+---
+
+## 9. Conflitos e denúncias
+
+Sempre que possível, um desacordo simples deve ser resolvido com clareza e respeito.
+
+Quando a situação não puder ser resolvida diretamente, ou quando exista risco, o membro deve:
+
+1. Interromper a interação;
+2. Guardar as ligações ou elementos necessários à análise;
+3. Utilizar a ferramenta de denúncia disponível;
+4. Enviar PM a **Zubiaks** ou à conta oficial da equipa;
+5. Evitar discussões públicas sobre dados confidenciais ou processos em curso.
+
+Uma denúncia deve indicar, quando possível:
+
+- O conteúdo ou comportamento em causa;
+- A localização ou ligação;
+- A data aproximada;
+- Uma descrição objetiva;
+- Elementos relevantes para a análise.
+
+Não devem ser enviadas palavras-passe, códigos de autenticação ou outros segredos.
+
+As denúncias de boa-fé são protegidas. Denúncias deliberadamente falsas ou utilizadas para perseguir terceiros podem dar origem a medidas de moderação.
+
+
+---
+
+## 10. Atuação da moderação
+
+A equipa analisa as situações de forma proporcional, considerando:
+
+- Gravidade;
+- Intenção aparente;
+- Impacto;
+- Risco para pessoas ou sistemas;
+- Histórico relevante;
+- Cooperação na resolução;
+- Necessidades de acessibilidade ou comunicação.
+
+A moderação pode:
+
+- Pedir esclarecimentos;
+- Corrigir formatação ou remover dados pessoais;
+- Mover, ocultar ou eliminar conteúdos;
+- Encerrar discussões;
+- Limitar temporariamente funcionalidades;
+- Colocar publicações em revisão obrigatória;
+- Remover recompensas obtidas indevidamente;
+- Revogar acesso a espaços privados;
+- Suspender ou excluir contas.
+
+Sempre que possível, as decisões relevantes devem indicar o motivo e a regra aplicável.
+
+A confidencialidade das pessoas envolvidas deve ser protegida. A equipa não é obrigada a divulgar publicamente detalhes de denúncias, sanções ou informações pessoais.
+
+
+---
+
+## 11. Consequências do incumprimento
+
+As medidas podem incluir:
+
+1. Orientação informal;
+2. Aviso;
+3. Edição ou remoção de conteúdo;
+4. Revisão obrigatória de novas publicações;
+5. Limitação temporária de funcionalidades;
+6. Remoção de XP, distintivos ou recompensas indevidas;
+7. Suspensão temporária;
+8. Revogação de acesso a espaços privados;
+9. Exclusão permanente.
+
+Não é obrigatório aplicar as medidas por esta ordem. Situações graves, como ameaças, exposição intencional de dados, distribuição de malware ou tentativa de roubo de credenciais, podem justificar intervenção imediata.
+
+O membro pode pedir a revisão da decisão através de PM, nos termos do Regulamento.
+
+
+---
+
+## 12. Responsabilidade da equipa
+
+A equipa do Camada Zero deve:
+
+- Aplicar as regras de forma coerente e proporcional;
+- Proteger a confidencialidade das denúncias;
+- Reduzir conflitos de interesses;
+- Registar decisões relevantes quando necessário;
+- Explicar decisões sempre que seja possível;
+- Tratar pedidos de acessibilidade com prioridade adequada;
+- Corrigir barreiras de acesso identificadas;
+- Não utilizar funções administrativas para benefício pessoal;
+- Manter separadas as funções de moderação, recompensas e gestão de espaços sempre que a dimensão da equipa o permita.
+
+Quando seja possível e adequado, um recurso deve ser analisado por pessoa diferente daquela que tomou a decisão inicial.
+
+
+---
+
+## 13. Alterações ao Código
+
+1. Este Código pode ser atualizado devido à evolução da Plataforma, da comunidade, das necessidades de acessibilidade ou dos requisitos de segurança.
+2. Cada alteração deve indicar a versão e a data de entrada em vigor.
+3. As alterações relevantes devem ser comunicadas de forma clara e acessível.
+4. Os espaços privados podem adotar regras adicionais, desde que não contrariem este Código nem o Regulamento.
+
+
+---
+
+## Resumo rápido
+
+> **Aprende com curiosidade. Explica com clareza. Corrige com respeito.**
+
+- Todas as perguntas honestas são bem-vindas;
+- Critica ideias, não pessoas;
+- Não ridicularizes dificuldades ou falta de experiência;
+- Protege dados pessoais e conteúdos privados;
+- Indica fontes e reconhece o trabalho dos outros;
+- Avisa antes de sugerir operações com risco;
+- Não uses PM para assediar, pressionar ou fazer spam;
+- Respeita a acessibilidade e as diferentes formas de participação;
+- Denuncia problemas de boa-fé;
+- Coopera com a moderação.
+
+> Este resumo facilita a consulta, mas não substitui o Código de Conduta completo nem o Regulamento.
+
+
+---
+
+## Registo de versões
+
+- **Versão:** 1.0
+- **Data:** 01/12/2026
+- **Alteração:** Primeira versão pública do Código de Conduta
+
+---
+
+**Código de Conduta da Comunidade Camada Zero · Versão 1.0**  
+**Entrada em vigor:** 01/12/2026  
+**Responsável:** Zubiaks  
+**Comunicações:** através de mensagens privadas na Plataforma.
+
+
+<!--
+NOTA DE PUBLICAÇÃO PARA A EQUIPA
+- Publicar como tópico fixo e bloqueado.
+- Desativar respostas, se o fórum permitir.
+- Manter a versão e a data no início e no fim.
+- Questões, denúncias e recursos devem seguir por PM.
+- Atualizações futuras devem indicar a nova versão e a data de entrada em vigor.
+-->
