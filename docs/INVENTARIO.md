@@ -1,14 +1,14 @@
 # Inventário
 
-## Regras globais
+## Módulos ativos
+- Wiki
+- Recursos
+- Cookies e Analytics
+- Documentação legal
 
-- UTF-8
-- Português Europeu
-- Frontmatter obrigatório
-- Um artigo por ficheiro
-- Documentação sincronizada com o código
-
-## Licenças
-
-Código: MIT
-Conteúdo: CC BY-NC-SA 4.0
+## Convenções
+- UTF-8, português europeu.
+- Frontmatter obrigatório em conteúdo.
+- CSS Modules por componente/página.
+- `globals.css` sem classes de módulos.
+- `npm run check` antes de commit.

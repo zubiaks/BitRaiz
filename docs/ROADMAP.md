@@ -2,11 +2,16 @@
 
 ## Concluído
 - Wiki
-- Pesquisa
+- Pesquisa Wiki
 - Recursos
-- Licenciamento do projeto
+- Pesquisa Recursos
+- CSS Modules e homepage v0.3.1
 
-## Próximo
-- Refatoração CSS Modules
-- Laboratórios
+## Seguinte
+- Laboratórios v0.4.0
+
+## Futuro
 - Projetos
+- Autenticação
+- Espaços privados
+- Comunidade

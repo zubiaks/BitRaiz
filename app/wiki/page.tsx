@@ -1,32 +1,4 @@
-import type { Metadata } from 'next';
-import WikiSearch, { type WikiSearchArticle } from '@/components/wiki/WikiSearch';
-import { getWikiArticles } from '@/lib/wiki';
-
-export const metadata: Metadata = {
-  title: 'Núcleo — Wiki pública',
-  description: 'Pesquisa e explora a base pública de conhecimento informático do Camada Zero.',
-};
-
-export default async function WikiPage() {
-  const articles = await getWikiArticles();
-  const searchableArticles: WikiSearchArticle[] = articles.map((article) => ({
-    title: article.title,
-    description: article.description,
-    category: article.category,
-    difficulty: article.difficulty,
-    tags: article.tags,
-    updatedAt: article.updatedAt,
-    href: `/wiki/${article.slug.join('/')}`,
-  }));
-
-  return (
-    <div className="container wiki-page">
-      <header className="wiki-hero">
-        <p className="eyebrow">Núcleo — Wiki pública</p>
-        <h1>Aprender informática por camadas</h1>
-        <p className="lead">Pesquisa guias claros e organizados por áreas. Cada artigo pode crescer sem ficar preso à interface do site.</p>
-      </header>
-      <WikiSearch articles={searchableArticles} />
-    </div>
-  );
-}
+/** Página de entrada da Wiki pública. */
+import type {Metadata} from 'next'; import WikiSearch,{type WikiSearchArticle} from '@/components/wiki/WikiSearch'; import {getWikiArticles} from '@/lib/wiki'; import styles from './WikiPage.module.css';
+export const metadata:Metadata={title:'Núcleo — Wiki pública',description:'Pesquisa e explora a base pública de conhecimento informático do Camada Zero.'};
+export default async function WikiPage(){const articles=await getWikiArticles();const searchable:WikiSearchArticle[]=articles.map(a=>({title:a.title,description:a.description,category:a.category,difficulty:a.difficulty,tags:a.tags,updatedAt:a.updatedAt,href:`/wiki/${a.slug.join('/')}`}));return <div className={`container ${styles.page}`}><header className={styles.hero}><p className="eyebrow">Núcleo — Wiki pública</p><h1>Aprender informática por camadas</h1><p className="lead">Pesquisa guias claros e organizados por áreas, escritos para técnicos e não técnicos.</p></header><WikiSearch articles={searchable}/></div>}

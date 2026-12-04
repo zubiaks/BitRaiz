@@ -1,15 +1,12 @@
-# Refatoração CSS Modules v0.3.1
+# Refatoração CSS Modules
 
-## Objetivo
-Remover estilos da Wiki e Recursos do app/globals.css.
+Estado: **Concluído na v0.3.1**.
 
-## Ações
-- Criar CSS Modules por módulo.
-- Manter globals.css apenas para layout global.
-- Atualizar documentação quando novos módulos forem criados.
-
-## Ficheiros a adaptar no projeto atual
-- components/wiki/WikiSearch.tsx
-- components/wiki/MarkdownContent.tsx
-- components/resources/ResourceSearch.tsx
-- app/globals.css
+- [x] ResourceSearch
+- [x] WikiSearch
+- [x] MarkdownContent
+- [x] Páginas Wiki
+- [x] Páginas Recursos
+- [x] Cabeçalho e rodapé
+- [x] Homepage
+- [x] globals.css reduzido ao essencial

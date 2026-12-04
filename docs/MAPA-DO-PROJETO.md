@@ -1,13 +1,21 @@
-# Mapa do Projeto
+# Mapa do projeto
 
-## Documentação Mestre
+## app
+- `page.tsx` + `page.module.css`: homepage.
+- `wiki/`: listagem e artigos.
+- `recursos/`: catálogo e detalhes.
 
-- PROJETO-CAMADA-ZERO.md
-- ROADMAP.md
-- INVENTARIO.md
-- BOAS-PRATICAS-DE-CODIGO.md
+## components
+- `layout/`: cabeçalho e rodapé globais com CSS Modules.
+- `wiki/`: pesquisa e Markdown com CSS Modules.
+- `resources/`: pesquisa e cartões com CSS Modules.
+- `cookies/`: consentimento.
+- `analytics/`: GA4 condicionado ao consentimento.
 
-## Licenças
+## content
+- `wiki/`: artigos.
+- `recursos/`: catálogo.
+- `laboratorios/`: reservado para v0.4.0.
 
-- LICENSE-CODE.md
-- LICENSE-CONTENT.md
+## lib
+- `wiki.ts`, `resources.ts`, `cookieConsent.ts`.

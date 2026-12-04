@@ -1,0 +1,4 @@
+.footer { padding: 2rem 0 6rem; border-top: 1px solid var(--border); color: var(--muted); }
+.layout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+.layout p { margin: .35rem 0 0; }
+.layout nav { display: flex; flex-wrap: wrap; gap: .8rem; }
