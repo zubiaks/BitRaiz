@@ -1,17 +1,13 @@
 # Roadmap
 
 ## Concluído
-- Wiki
-- Pesquisa Wiki
-- Recursos
-- Pesquisa Recursos
-- CSS Modules e homepage v0.3.1
+- Wiki e pesquisa
+- Recursos e pesquisa
+- CSS Modules
 
-## Seguinte
-- Laboratórios v0.4.0
+## 0.4.0
+- Componentes UI
+- Laboratórios e Projetos preparados
 
-## Futuro
-- Projetos
-- Autenticação
-- Espaços privados
-- Comunidade
+## Próximo
+- Primeiro laboratório completo e testado

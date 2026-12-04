@@ -1,17 +1,7 @@
-# Estado atual
+# Estado Atual
 
-**Versão estrutural:** 0.3.1
+**Versão estrutural:** 0.4.0
 
-## Ativo
-- Wiki pública e pesquisa
-- Recursos e pesquisa
-- Consentimento de cookies
-- Documentação legal
+Operacional: homepage, Wiki, Recursos, políticas e cookies.
 
-## Concluído nesta versão
-- CSS Modules por responsabilidade
-- Homepage renovada
-- Header e footer isolados
-
-## Próximo
-- Módulo Laboratórios v0.4.0
+Preparado: Laboratórios e Projetos.

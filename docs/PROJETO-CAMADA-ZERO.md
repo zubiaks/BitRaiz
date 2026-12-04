@@ -1,12 +1,18 @@
 # Projeto Camada Zero
 
-## Licenciamento
+**Versão estrutural:** 0.4.0  
+**Responsável:** Zubiaks
 
-### Código
-MIT License
+## Módulos
 
-### Conteúdo
-CC BY-NC-SA 4.0
+- Wiki: ativo.
+- Recursos: ativo.
+- Laboratórios: estrutura preparada.
+- Projetos: estrutura preparada.
 
-## Regra de manutenção
-Qualquer funcionalidade nova deve atualizar os documentos mestre antes de ser considerada concluída.
+## Regras
+
+- Conteúdo separado da interface.
+- CSS Modules por módulo.
+- Documentação atualizada com cada alteração.
+- `npm run check` antes de commit.

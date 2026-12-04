@@ -1,9 +1,8 @@
-# Decisões técnicas
+# Decisões Técnicas
 
-- Next.js App Router e TypeScript estrito.
-- Conteúdo editorial em Markdown validado por frontmatter.
-- CSS Modules em todos os módulos; `globals.css` apenas para tokens, resets e utilitários globais.
-- Português europeu em interface, documentação e commits.
-- Documentação mestre atualizada com cada alteração relevante.
-- Analytics apenas após consentimento.
-- Espaços privados invisíveis por defeito.
+1. Next.js App Router e TypeScript estrito.
+2. Markdown como fonte editorial.
+3. CSS Modules por página/componente.
+4. `globals.css` apenas para estilos universais.
+5. Funcionalidades incompletas são identificadas, não simuladas.
+6. Documentação mestre acompanha o código.

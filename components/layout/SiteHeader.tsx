@@ -1,6 +1,6 @@
 /**
  * Camada Zero — Cabeçalho global.
- * Responsabilidade: apresentar a identidade e a navegação principal.
+ * Responsabilidade: apresentar identidade e navegação principal.
  * Estilos: SiteHeader.module.css.
  */
 import Link from 'next/link';
@@ -15,8 +15,10 @@ export default function SiteHeader() {
           <span>Camada Zero</span>
         </Link>
         <ul className={styles.list}>
-          <li><Link href="/wiki">Núcleo — Wiki</Link></li>
-          <li><Link href="/recursos">Arquivo — Recursos</Link></li>
+          <li><Link href="/wiki">Wiki</Link></li>
+          <li><Link href="/recursos">Recursos</Link></li>
+          <li><Link href="/laboratorios">Laboratórios</Link></li>
+          <li><Link href="/projetos">Projetos</Link></li>
           <li><Link href="/regulamento">Regulamento</Link></li>
           <li><Link href="/politica-de-privacidade">Privacidade</Link></li>
         </ul>
