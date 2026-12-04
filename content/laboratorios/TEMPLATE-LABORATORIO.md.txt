@@ -1,0 +1,217 @@
+---
+id: lab-linux-001
+
+title: Nome do Laboratório
+
+description: Resumo curto do objetivo do laboratório.
+
+category: Linux
+
+difficulty: Iniciação
+
+estimatedTime: 60
+
+status: Publicado
+
+tags:
+  - linux
+  - virtualizacao
+
+relatedArticles:
+  - artigo-1
+  - artigo-2
+
+relatedResources:
+  - recurso-1
+  - recurso-2
+
+prerequisites:
+  - requisito-1
+
+publishedAt: 2026-12-04
+
+updatedAt: 2026-12-04
+---
+
+# Nome do Laboratório
+
+## Objetivo
+
+Descrever claramente o que o formando deverá conseguir fazer no final.
+
+### Exemplo
+
+- Instalar uma máquina virtual Linux.
+- Executar comandos básicos.
+- Identificar componentes do sistema.
+
+---
+
+## Cenário
+
+Apresentar uma situação prática e realista.
+
+### Exemplo
+
+Uma empresa pretende criar um ambiente de testes sem alterar os computadores dos utilizadores.
+
+---
+
+## Dificuldade
+
+🟢 Iniciação
+
+ou
+
+🟡 Intermédio
+
+ou
+
+🔴 Avançado
+
+---
+
+## Tempo estimado
+
+60 minutos
+
+---
+
+## Pré-requisitos
+
+Antes de começar, o utilizador deverá:
+
+- Ler os artigos relacionados;
+- Ter acesso ao software necessário;
+- Possuir permissões adequadas no equipamento.
+
+---
+
+## Recursos necessários
+
+### Software
+
+| Nome | Ligação |
+|--------|--------|
+| VirtualBox | Recurso relacionado |
+| Ubuntu | Recurso relacionado |
+
+### Hardware
+
+- 8 GB RAM
+- 25 GB livres em disco
+
+---
+
+## Passos
+
+### Passo 1
+
+Descrição.
+
+#### Verificação
+
+O resultado esperado é:
+
+```text
+resultado
+```
+
+---
+
+### Passo 2
+
+Descrição.
+
+#### Verificação
+
+O resultado esperado é:
+
+```text
+resultado
+```
+
+---
+
+### Passo 3
+
+Descrição.
+
+#### Verificação
+
+O resultado esperado é:
+
+```text
+resultado
+```
+
+---
+
+## Validação Final
+
+O laboratório considera-se concluído quando:
+
+- [ ] Critério 1
+- [ ] Critério 2
+- [ ] Critério 3
+
+---
+
+## Problemas Comuns
+
+### Problema
+
+Descrição.
+
+#### Sintomas
+
+- Sintoma 1
+- Sintoma 2
+
+#### Solução
+
+Passos para resolver.
+
+---
+
+## Boas Práticas
+
+- Atualizar software.
+- Fazer cópias de segurança.
+- Documentar alterações.
+- Confirmar a origem dos ficheiros.
+
+---
+
+## O Que Aprendeste
+
+- Conceito 1
+- Conceito 2
+- Conceito 3
+
+---
+
+## Artigos Relacionados
+
+- Introdução ao Linux
+- Comandos Essenciais Linux
+
+---
+
+## Recursos Relacionados
+
+- VirtualBox
+- Ubuntu
+
+---
+
+## Próximo Laboratório Recomendado
+
+Lab Linux 002 — Administração Básica
+
+---
+
+## Fontes
+
+- Fonte oficial 1
+- Fonte oficial 2
