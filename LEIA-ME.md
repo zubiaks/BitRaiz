@@ -1,28 +1,5 @@
-# Wiki PRO v3 — versão publicável
+Esta entrega prepara a migração para CSS Modules.
 
-Esta atualização substitui os 12 artigos existentes e acrescenta suporte real a tabelas e imagens.
+Como os componentes atuais divergiram da versão original, a refatoração final deve ser feita sobre os ficheiros atuais do repositório.
 
-## Substituir integralmente
-
-- `components/wiki/MarkdownContent.tsx`
-- `app/globals.css`
-- Todos os 12 ficheiros em `content/wiki/`
-
-## Adicionar
-
-- `public/wiki/computador-componentes.png`
-- `public/wiki/rede-pequeno-escritorio.png`
-- `public/wiki/dns-resolucao.png`
-
-## Aplicar
-
-Copiar as pastas para a raiz do projeto e aceitar a substituição dos ficheiros indicados.
-
-## Validar
-
-```powershell
-npm run check
-npm run dev
-```
-
-Verificar artigos, tabelas em telemóvel, imagens, links externos e blocos de código.
+Inclui a estrutura recomendada e documentação de migração.
