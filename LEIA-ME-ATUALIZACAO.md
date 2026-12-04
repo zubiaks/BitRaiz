@@ -1,28 +1,27 @@
-# Pesquisa e portal da Wiki — v0.2.1
+# Camada Zero — Recursos v0.3.0
 
-## Novo
+## Novos
 
-- `components/wiki/WikiSearch.tsx`
+- `app/recursos/page.tsx`
+- `app/recursos/[...slug]/page.tsx`
+- `components/resources/ResourceSearch.tsx`
+- `lib/resources.ts`
+- 20 ficheiros em `content/recursos/`
 
 ## Substituir integralmente
 
-- `app/wiki/page.tsx`
+- `components/layout/SiteHeader.tsx`
 - `app/globals.css`
 
-Não juntar fragmentos de CSS. Substituir o ficheiro atual pelo `app/globals.css` completo incluído nesta atualização.
+## Requisito
 
-## Validar
+O módulo reutiliza `components/wiki/MarkdownContent.tsx`, já presente no projeto.
+
+## Validação
 
 ```powershell
 npm run check
 npm run dev
 ```
 
-Testar `/wiki` em computador e telemóvel:
-
-- Pesquisa por `git` e `redes`;
-- Filtro por categoria;
-- Clique nas etiquetas;
-- Botão para limpar filtros;
-- Estado sem resultados;
-- Navegação apenas por teclado.
+Testar `/recursos`, filtros e páginas individuais. Não guardar `LEIA-ME-ATUALIZACAO.md` dentro de `content/recursos`, porque qualquer `.md` nessa árvore é tratado como recurso.

@@ -1,51 +1,85 @@
 ---
 title: Fundamentos de redes informáticas
-description: Descobre como os dispositivos comunicam e aprende os conceitos essenciais antes de configurar uma rede.
+description: Introdução prática a redes, equipamentos, comunicação e diagnóstico para utilizadores técnicos e não técnicos.
 category: Redes
 difficulty: Iniciação
-tags: redes, tcp/ip, equipamentos
+tags: redes, lan, router, switch, wifi
 publishedAt: 2026-12-03
 updatedAt: 2026-12-03
 ---
-## O que é uma rede informática?
 
-Uma rede informática é um conjunto de dispositivos que comunicam para partilhar dados, serviços e recursos. Computadores, telemóveis, impressoras, pontos de acesso e servidores podem fazer parte da mesma rede.
+![Diagrama de uma rede de pequeno escritório](/wiki/rede-pequeno-escritorio.png)
 
-## Componentes comuns
+## O que é uma rede?
 
-- **Placa de rede:** liga o dispositivo à rede por cabo ou Wi-Fi.
-- **Switch:** interliga dispositivos dentro de uma rede local.
-- **Router:** encaminha tráfego entre redes diferentes.
-- **Ponto de acesso:** disponibiliza ligação sem fios.
-- **Servidor:** presta serviços a outros dispositivos.
+Uma rede informática liga dispositivos para partilhar dados e serviços. A rede de casa pode incluir o router, telemóveis, computadores, televisão e impressora. Numa organização podem existir switches, servidores, pontos de acesso e firewalls separados.
 
-## Rede local e Internet
+## Equipamentos essenciais
 
-Uma **LAN** liga dispositivos numa área limitada, como uma casa, escola ou empresa. A Internet liga muitas redes através de operadores e sistemas de encaminhamento.
+| Equipamento | Função principal | Confusão comum |
+|---|---|---|
+| Modem/ONT | Liga ao serviço do operador | Não gere necessariamente toda a rede |
+| Router | Encaminha tráfego entre redes | Pode integrar switch, Wi-Fi e firewall |
+| Switch | Liga equipamentos na rede local | Não substitui normalmente um router |
+| Ponto de acesso | Disponibiliza Wi-Fi | Não é obrigatoriamente o router |
+| Firewall | Aplica regras de segurança | Não elimina a necessidade de atualizações |
+| Servidor | Presta serviços a clientes | Pode ser físico, virtual ou cloud |
 
-## Identificação dos dispositivos
+## LAN, WAN e Internet
 
-Cada interface pode ter:
+- **LAN:** rede local, como uma casa ou escritório;
+- **WAN:** liga locais geograficamente separados;
+- **Internet:** conjunto mundial de redes interligadas;
+- **WLAN:** rede local sem fios.
 
-- Um endereço MAC associado à comunicação local.
-- Um endereço IP usado para comunicação numa rede IP.
-- Uma máscara ou prefixo que identifica a parte da rede.
-- Um gateway predefinido para alcançar outras redes.
-- Servidores DNS para converter nomes em endereços IP.
+## Como circulam os dados?
 
-## Primeira verificação no Windows
+Quando um portátil abre um site, o pedido pode seguir este percurso:
+
+1. Portátil para ponto de acesso por Wi-Fi;
+2. Ponto de acesso para switch;
+3. Switch para router/firewall;
+4. Router para o operador;
+5. Internet até ao servidor;
+6. Resposta pelo percurso inverso.
+
+Os protocolos dividem responsabilidades. Ethernet e Wi-Fi tratam a ligação local, IP identifica e encaminha, TCP ou UDP transporta dados, e aplicações usam protocolos como HTTPS e DNS.
+
+## Comandos de diagnóstico
 
 ```powershell
 ipconfig /all
 ping 127.0.0.1
+ping 192.168.1.1
 ping 1.1.1.1
 nslookup example.com
+tracert example.com
 ```
 
-O primeiro comando apresenta a configuração. Os restantes ajudam a testar a pilha local, a conectividade IP e a resolução DNS.
+| Teste | O que ajuda a verificar |
+|---|---|
+| `ping 127.0.0.1` | Pilha TCP/IP local |
+| `ping gateway` | Comunicação com a rede local |
+| `ping 1.1.1.1` | Conectividade IP externa |
+| `nslookup` | Resolução DNS |
+| `tracert` | Caminho aproximado dos pacotes |
 
-> Não alteres endereços, DNS ou gateway antes de registar a configuração atual e compreender o efeito da mudança.
+> Um equipamento bloquear `ping` não significa necessariamente que esteja indisponível.
 
-## Próximos temas
+## Segurança básica
 
-Depois destes fundamentos, avança para IPv4, máscaras de rede, DHCP, DNS, switching e routing.
+- Alterar credenciais predefinidas;
+- Aplicar atualizações ao router e pontos de acesso;
+- Usar WPA2 ou WPA3;
+- Separar convidados e equipamentos IoT quando possível;
+- Não expor administração à Internet sem necessidade;
+- Manter inventário de equipamentos e cópias da configuração.
+
+## Mini exercício
+
+Desenha a tua rede. Inclui modem/ONT, router, dispositivos por cabo, Wi-Fi e impressoras. Depois identifica qual equipamento atribui os endereços IP.
+
+## Fontes
+
+- [IANA — IPv4 Address Space](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)
+- Documentação do router, switch ou ponto de acesso instalado.
