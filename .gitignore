@@ -28,7 +28,7 @@ desktop.ini
 !.vscode/extensions.json
 .idea/
 
-# Artefactos de verificação (não versionar)
+# Artefactos de verificação
 estrutura.txt
 SHA256SUMS.txt
 docs/SHA256SUMS.txt
@@ -37,3 +37,7 @@ docs/SHA256SUMS.txt
 .cache/
 .turbo/
 *.tsbuildinfo
+
+# ZIPs gerados
+camada-zero-docs.zip
+camada-zero-*.zip

@@ -11,14 +11,13 @@
 
 ```text
 Camada-Zero/
-│
-├── app/
-├── components/
-├── content/
-├── docs/
-├── lib/
-├── public/
-├── types/
+├── app/                  # Rotas Next.js (App Router)
+├── components/           # Componentes React
+├── content/              # Conteúdo editorial (Markdown + frontmatter)
+├── docs/                 # Documentação interna
+├── lib/                  # Lógica de negócio
+├── public/               # Assets públicos
+├── types/                # Tipos TypeScript
 │
 ├── .env.example
 ├── .gitignore
@@ -42,27 +41,25 @@ Camada-Zero/
 └── SECURITY.md
 ```
 
-**Estado por módulo (v0.4.1):**
+### Estado por módulo (v0.4.1)
 
 | Módulo | Estado |
 |---|---|
 | Homepage | ✅ Operacional |
-| Wiki | ✅ Operacional (pesquisa + CSS Modules + `[...slug]`) |
-| Recursos | ✅ Operacional (pesquisa + CSS Modules + `[...slug]`) |
+| Wiki | ✅ Operacional (13 artigos SSG) |
+| Recursos | ✅ Operacional (20 recursos SSG) |
+| Laboratórios | ✅ Operacional (5 laboratórios SSG) |
 | Políticas legais | ✅ Operacional |
 | Cookies / Analytics | ✅ Operacional |
 | CSS Modules | ✅ Concluído (v0.3.1) |
 | Componentes UI | ✅ v0.4.0 |
-| Laboratórios | 🟡 Estrutura preparada |
 | Projetos | 🟡 Estrutura preparada |
 | Espaços privados | ⬜ Previsto |
-| Comunidade/Fórum | ⬜ Previsto |
+| Comunidade / Fórum | ⬜ Previsto |
 
 ---
 
 ## 2. `app/` — Rotas da Aplicação
-
-**Responsabilidade:** Rotas públicas Next.js (App Router).
 
 **Estado atual:**
 
@@ -77,22 +74,20 @@ app/
 ├── politica-de-privacidade/page.tsx
 ├── regulamento/page.tsx
 │
+├── laboratorios/
+│   ├── page.tsx
+│   └── [...slug]/page.tsx      (SSG)
+│
+├── projetos/page.tsx
+│
 ├── recursos/
 │   ├── page.tsx
-│   └── [...slug]/page.tsx
+│   └── [...slug]/page.tsx      (SSG)
 │
 └── wiki/
     ├── page.tsx
-    └── [...slug]/page.tsx
+    └── [...slug]/page.tsx      (SSG)
 ```
-
-**Rotas dinâmicas já implementadas:**
-- `/wiki/[...slug]` → artigo individual
-- `/recursos/[...slug]` → recurso individual
-
-**Previsto:**
-- `/laboratorios/` e `/laboratorios/[...slug]`
-- `/projetos/` e `/projetos/[...slug]`
 
 **Regras**
 
@@ -105,8 +100,6 @@ app/
 ---
 
 ## 3. `components/` — Componentes Reutilizáveis
-
-**Estado atual:**
 
 ```text
 components/
@@ -133,65 +126,45 @@ components/
     └── WikiSearch.tsx
 ```
 
-**Previsto:** `components/ui/` (v0.4.0) e `components/labs/`.
-
-**Regras por pasta**
-
-| Pasta | Conhece o domínio? | CSS |
-|---|---|---|
-| `analytics/` | ❌ | — |
-| `cookies/` | ❌ | Module |
-| `layout/` | ❌ | Module (futuro) |
-| `resources/` | ✅ Recursos | Module |
-| `wiki/` | ✅ Wiki | Module |
-| `ui/` (previsto) | ❌ | Evitar CSS local |
-| `labs/` (previsto) | ✅ Laboratórios | Module |
+**Previsto:** `components/ui/` e `components/labs/`.
 
 ---
 
 ## 4. `content/` — Conteúdo Editorial
 
-**Estado atual:**
-
 ```text
 content/
 ├── README.md
-├── laboratorios/README.md
+├── laboratorios/
+│   ├── README.md
+│   ├── git/
+│   ├── linux/
+│   └── redes/
+│
 ├── projetos/README.md
 │
 ├── recursos/
-│   ├── README.md
-│   ├── desenvolvimento/        (git, github-desktop, node-js, postman, visual-studio-code)
-│   ├── redes/                  (putty, rustdesk, winscp, wireshark)
-│   ├── sistemas-operativos/    (debian, fedora-workstation, linux-mint, ubuntu)
-│   ├── utilitarios/            (7-zip, everything, notepad-plus-plus, ventoy)
-│   └── virtualizacao/          (docker-desktop, hyper-v, virtualbox)
+│   ├── desenvolvimento/
+│   ├── redes/
+│   ├── sistemas-operativos/
+│   ├── utilitarios/
+│   └── virtualizacao/
 │
 └── wiki/
-    ├── README.md
-    ├── git/                    (branches, conflitos, github-desktop, introducao)
-    ├── hardware/               (como-funciona-um-computador)
-    ├── linux/                  (comandos-essenciais, distribuicoes, introducao)
-    └── redes/                  (dhcp, dns-explicado, fundamentos, ipv4-explicado)
+    ├── git/
+    ├── hardware/
+    ├── linux/
+    └── redes/
 ```
 
 **Categorias ativas:**
-
 - Wiki: `git`, `hardware`, `linux`, `redes`.
-- Recursos: `desenvolvimento`, `redes`, **`sistemas-operativos`** (nova categoria oficial), `utilitarios`, `virtualizacao`.
-
-**Categorias previstas (ainda vazias):**
-
-- Wiki: `programacao`, `seguranca`, `virtualizacao`.
-- Recursos: `linux`, `seguranca`.
-
-**Regra fundamental:** alterar conteúdo **não** deve exigir mudanças no código da aplicação.
+- Recursos: `desenvolvimento`, `redes`, `sistemas-operativos`, `utilitarios`, `virtualizacao`.
+- Laboratórios: `git`, `linux`, `redes`.
 
 ---
 
 ## 5. `docs/` — Documentação Interna
-
-**Estado atual:**
 
 ```text
 docs/
@@ -215,73 +188,31 @@ docs/
 │   └── REFATORACAO-CSS-MODULES.md
 │
 ├── forum/
-│   ├── CODIGO-DE-CONDUTA-FORUM.md
-│   └── REGULAMENTO-FORUM.md
-│
 ├── legal/
-│   ├── CODIGO-DE-CONDUTA.md
-│   ├── POLITICA-DE-COOKIES.md
-│   ├── POLITICA-DE-PRIVACIDADE.md
-│   └── REGULAMENTO.md
-│
 ├── planeamento/
-│   └── CHECKLIST-DE-LANCAMENTO.md
-│
 └── tecnico/
-    ├── ANALYTICS-SETUP.md
-    ├── CookieConsentBanner-USAGE.md
-    ├── PROTOTIPO-BANNER-COOKIES.html
-    └── VERSOES-TECNICAS.md
 ```
-
-### Documentos mestre
-
-| Documento | Função |
-|---|---|
-| `PROJETO-CAMADA-ZERO.md` | Visão geral, módulos, regras |
-| `MAPA-DO-PROJETO.md` | Mapa técnico resumido |
-| `ROADMAP.md` | Planeamento por versão |
-| `INVENTARIO.md` | Ativos e preparados |
-| `ESTADO-ATUAL.md` | Situação atual |
-| `DECISOES-TECNICAS.md` | Decisões arquiteturais |
-| `ARQUITETURA.md` | Módulos e regras |
-| `BOAS-PRATICAS.md` | Boas práticas gerais |
-| `BOAS-PRATICAS-DE-CODIGO.md` | Convenções de código |
-| `ESTRUTURA-DE-FICHEIROS.md` | Estrutura atual |
-| `GUIA-ESTRUTURA-DE-PASTAS.md` | Este documento |
-| `GUIA-IMAGENS-E-DIAGRAMAS.md` | Gestão de imagens |
-| `MANIFESTO-DE-FICHEIROS.txt` | Lista gerada |
 
 ---
 
 ## 6. `lib/` — Lógica de Negócio
 
-**Estado atual:**
-
 ```text
 lib/
 ├── README.md
 ├── cookieConsent.ts
+├── labs.ts
 ├── resources.ts
 └── wiki.ts
 ```
 
-**Previsto:**
-
-```text
-lib/
-├── labs.ts
-├── projects.ts
-├── relationships.ts
-└── images.ts
-```
+**Previsto:** `projects.ts`, `relationships.ts`, `images.ts`.
 
 | ✅ Permitido | ❌ Proibido |
 |---|---|
 | Carregar conteúdo | JSX |
 | Validar frontmatter | Componentes visuais |
-| Resolver relações por ID | Estilos |
-| Gerar metadados | Dependência de `components/` |
+| Resolver relações por ID | Dependências de `components/` |
 
 ---
 
@@ -296,12 +227,6 @@ public/
 └── projetos/
 ```
 
-**Regras**
-
-- Servidos a partir de `/`.
-- Referência em Markdown **sem** `public/`.
-- ❌ Nunca dados privados.
-
 ---
 
 ## 8. `types/` — Tipos TypeScript Partilhados
@@ -314,8 +239,6 @@ types/
 ├── projects.ts
 └── relationships.ts
 ```
-
-**Regra:** apenas definições. Sem lógica. Sem imports de runtime.
 
 ---
 
@@ -337,22 +260,18 @@ updatedAt:
 ```
 
 ### 9.2 Codificação
-
 UTF-8 · LF · Sem BOM.
 
 ### 9.3 Idioma
-
 Português Europeu (pt-PT).
 
 ### 9.4 CSS
-
 ```text
-globals.css        → apenas estilos universais
+globals.css        → estilos universais
 Nome.module.css    → estilos por componente/módulo
 ```
 
 ### 9.5 Cabeçalho Obrigatório
-
 ```ts
 /**
  * Camada Zero
@@ -364,7 +283,6 @@ Nome.module.css    → estilos por componente/módulo
 ```
 
 ### 9.6 Nunca no Git
-
 ```text
 node_modules/
 .next/
@@ -375,10 +293,7 @@ estrutura.txt
 SHA256SUMS.txt
 ```
 
-> `package-lock.json` **deve** entrar no Git.
-
 ### 9.7 Antes de Commit
-
 ```bash
 npm run check
 ```
@@ -387,7 +302,7 @@ npm run check
 
 ## 10. Regra de Evolução
 
-Sempre que for criado um **novo módulo**, **nova rota** ou **nova funcionalidade**, atualizar **obrigatoriamente**:
+Sempre que for criado um **novo módulo**, **nova rota** ou **nova funcionalidade**:
 
 ```text
 docs/PROJETO-CAMADA-ZERO.md
@@ -422,30 +337,9 @@ Conteúdo (content/)  ──referencia──▶  Imagem (public/)
 | Projetos | `content/projetos/` | `public/projetos/` | `types/projects.ts` | `lib/projects.ts` | — |
 
 **Legenda:**
-
-| Símbolo | Significado |
-|---|---|
-| ✅ | Existe e operacional |
-| 🟡 | Estrutura preparada / a criar |
-| ⚠️ | A confirmar / inconsistente |
-| ⬜ | Previsto no roadmap |
-
----
-
-## 12. Checklist de Manutenção Documental
-
-Antes de qualquer commit que altere estrutura:
-
-- [ ] `GUIA-ESTRUTURA-DE-PASTAS.md` reflete a árvore real
-- [ ] `MANIFESTO-DE-FICHEIROS.txt` regenerado
-- [ ] `ESTRUTURA-DE-FICHEIROS.md` atualizado
-- [ ] `ESTADO-ATUAL.md` reflete a versão
-- [ ] `DECISOES-TECNICAS.md` atualizado
-- [ ] `ROADMAP.md` marca o concluído
-- [ ] `INVENTARIO.md` atualizado
-- [ ] `PROJETO-CAMADA-ZERO.md` com a versão estrutural correta
-- [ ] `docs/atualizacoes/<versao>.md` criado
-- [ ] `npm run check` passa
+- ✅ Existe e operacional
+- 🟡 Estrutura preparada / a criar
+- ⬜ Previsto no roadmap
 
 ---
 

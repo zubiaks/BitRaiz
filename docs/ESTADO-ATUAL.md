@@ -9,8 +9,9 @@
 ## Operacional
 
 - Homepage
-- Wiki (pesquisa + CSS Modules + `[...slug]`)
-- Recursos (pesquisa + CSS Modules + `[...slug]`)
+- Wiki (13 artigos SSG + pesquisa)
+- Recursos (20 recursos SSG + pesquisa)
+- Laboratórios (5 laboratórios SSG)
 - Páginas legais (regulamento, código de conduta, política de cookies, política de privacidade)
 - Banner de cookies + Google Analytics 4 com consentimento
 - CSS Modules (concluído em v0.3.1)
@@ -18,29 +19,22 @@
 
 ## Estrutura preparada
 
-- Laboratórios (v0.4.1 — parser + páginas + primeiro laboratório em curso)
-- Projetos
+- Projetos (`/projetos` com página de listagem)
 
 ## Previsto
 
 - Espaços privados
 - Comunidade / Fórum
-- Sistema de recompensas (XP, níveis, distintivos)
+- Sistema de recompensas
 - Autenticação e contas
 - Mensagens privadas
-
-## Estrutura do repositório
-
-- `content/recursos/sistemas-operativos/` é categoria oficial (adicionada pós-v0.4.0).
-- `public/` e `types/` a confirmar/criar.
-- `docs/atualizacoes/` centraliza notas de versão.
 
 ## Estado da documentação
 
 - Documentos mestre: completos.
-- `ESTADO-ATUAL.md` e `DECISOES-TECNICAS.md`: recriados nesta versão.
+- `ESTADO-ATUAL.md` e `DECISOES-TECNICAS.md`: criados.
 - `GUIA-ESTRUTURA-DE-PASTAS.md` e `GUIA-IMAGENS-E-DIAGRAMAS.md`: criados.
 
 ---
 
-**Próximo passo:** primeiro laboratório completo e testado (ver `ROADMAP.md`).
+**Próximo passo:** primeiro projeto completo e testado (ver `ROADMAP.md`).
