@@ -1,13 +1,9 @@
 # Mapa do Projeto
 
-## Documentação Mestre
-
-- PROJETO-CAMADA-ZERO.md
-- ROADMAP.md
-- INVENTARIO.md
-- BOAS-PRATICAS-DE-CODIGO.md
-
-## Licenças
-
-- LICENSE-CODE.md
-- LICENSE-CONTENT.md
+- `app/`: rotas.
+- `components/layout/`: navegação global.
+- `components/wiki/`: Wiki.
+- `components/resources/`: Recursos.
+- `components/ui/`: peças sem lógica de domínio.
+- `content/`: Markdown.
+- `lib/`: carregamento e validação.

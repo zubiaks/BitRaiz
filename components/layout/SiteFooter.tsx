@@ -1,2 +1,14 @@
+/** Camada Zero — Rodapé global e atalhos legais. */
 import Link from 'next/link';
-export default function SiteFooter() { return <footer className="site-footer"><div className="container"><p><strong>Camada Zero</strong> · Versão 0.1.3 · Responsável: Zubiaks</p><p><Link href="/politica-de-cookies">Cookies</Link> · <Link href="/politica-de-privacidade">Privacidade</Link> · <Link href="/regulamento">Regulamento</Link></p></div></footer>; }
+import styles from './SiteFooter.module.css';
+
+export default function SiteFooter() {
+  return (
+    <footer className={styles.footer}>
+      <div className={`container ${styles.layout}`}>
+        <div><strong>Camada Zero</strong><p>Conhecimento técnico, ferramentas e prática organizada.</p></div>
+        <nav aria-label="Ligações de rodapé"><Link href="/regulamento">Regulamento</Link><Link href="/codigo-de-conduta">Código de Conduta</Link><Link href="/politica-de-cookies">Cookies</Link><Link href="/politica-de-privacidade">Privacidade</Link></nav>
+      </div>
+    </footer>
+  );
+}

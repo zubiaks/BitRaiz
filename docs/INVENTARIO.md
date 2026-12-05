@@ -1,14 +1,7 @@
 # Inventário
 
-## Regras globais
+Ativos: Wiki, Recursos, Cookies, Legal.
 
-- UTF-8
-- Português Europeu
-- Frontmatter obrigatório
-- Um artigo por ficheiro
-- Documentação sincronizada com o código
+Preparados: Laboratórios, Projetos e componentes UI.
 
-## Licenças
-
-Código: MIT
-Conteúdo: CC BY-NC-SA 4.0
+Convenções: UTF-8, pt-PT, frontmatter obrigatório, CSS Modules e `npm run check`.

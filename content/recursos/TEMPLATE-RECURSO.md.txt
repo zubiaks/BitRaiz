@@ -1,0 +1,79 @@
+---
+title: Nome do Recurso
+
+description: Resumo curto.
+
+category: Desenvolvimento
+
+license: Open Source
+
+platforms:
+  - Windows
+  - Linux
+
+website: https://site.com
+
+difficulty: Iniciação
+
+tags:
+  - tag
+
+featured: false
+
+publishedAt: 2026-12-04
+
+updatedAt: 2026-12-04
+---
+
+# Nome do Recurso
+
+## O que é?
+
+Explicação simples.
+
+---
+
+## Principais Funcionalidades
+
+- Função
+- Função
+
+---
+
+## Casos de Utilização
+
+- Caso 1
+- Caso 2
+
+---
+
+## Vantagens
+
+- Vantagem
+
+---
+
+## Limitações
+
+- Limitação
+
+---
+
+## Instalação Segura
+
+1. Descarregar da fonte oficial.
+2. Verificar integridade.
+3. Instalar.
+
+---
+
+## Alternativas
+
+- Alternativa A
+- Alternativa B
+
+---
+
+## Website Oficial
+
+https://site.com
