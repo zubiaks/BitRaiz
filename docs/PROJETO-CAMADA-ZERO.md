@@ -1,6 +1,6 @@
 # Projeto Camada Zero
 
-**Versão estrutural:** 0.4.0  
+**Versão estrutural:** 0.4.1  
 **Responsável:** Zubiaks
 
 ## Módulos
