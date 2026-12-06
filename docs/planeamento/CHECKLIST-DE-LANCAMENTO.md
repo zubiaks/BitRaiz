@@ -22,7 +22,7 @@
 
 ## 1. Âmbito da primeira versão
 
-- [ ] Funcionalidades incluídas na versão `0.1.3` documentadas.
+- [ ] Funcionalidades incluídas na versão `0.4.1` documentadas.
 - [ ] Funcionalidades adiadas identificadas no roteiro.
 - [ ] Não existem páginas ou botões que prometam funções indisponíveis.
 - [ ] Conteúdo de demonstração removido ou claramente identificado.

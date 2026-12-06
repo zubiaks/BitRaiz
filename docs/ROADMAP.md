@@ -1,12 +1,13 @@
 # Roadmap
 
 ## Concluído
-- Wiki
-- Pesquisa
-- Recursos
-- Licenciamento do projeto
+- Wiki e pesquisa
+- Recursos e pesquisa
+- CSS Modules
+
+## 0.4.0
+- Componentes UI
+- Laboratórios e Projetos preparados
 
 ## Próximo
-- Refatoração CSS Modules
-- Laboratórios
-- Projetos
+- Primeiro laboratório completo e testado

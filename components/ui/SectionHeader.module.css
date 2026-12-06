@@ -1,0 +1,1 @@
+.header{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1rem}.header h2{margin:0}@media(max-width:40rem){.header{align-items:flex-start;flex-direction:column}}
