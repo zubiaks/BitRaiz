@@ -1,3 +1,12 @@
-# Pasta content/laboratorios
+# Laboratórios
 
-Esta pasta está reservada para o módulo **content/laboratorios**. Manter apenas ficheiros relacionados com esta responsabilidade. Não incluir credenciais, dados pessoais, materiais privados ou ficheiros sem licença/autorização.
+Esta pasta contém atividades práticas do Camada Zero.
+
+## Regras
+
+- Um laboratório por ficheiro Markdown;
+- Frontmatter YAML obrigatório;
+- UTF-8 e português europeu;
+- Comandos acompanhados de contexto, risco e validação;
+- Sem credenciais, dados pessoais ou operações destrutivas sem reversão;
+- `TEMPLATE-LABORATORIO.md` e este README são ignorados pelo parser.

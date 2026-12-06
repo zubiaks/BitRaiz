@@ -1,227 +1,115 @@
 ---
 id: lab-linux-002
-
 title: Primeiros comandos Linux
-
-description: Aprender a navegar no sistema de ficheiros e executar comandos essenciais.
-
+description: Navegar no sistema de ficheiros e criar, consultar, copiar e remover ficheiros numa área segura.
 category: Linux
-
 difficulty: Iniciação
-
 estimatedTime: 45
-
 status: Publicado
-
+featured: false
 tags:
   - linux
   - terminal
   - bash
-
 relatedArticles:
-  - article-linux-introducao
-  - article-linux-comandos
-
+  - comandos-essenciais-linux
+  - introducao-ao-linux
 relatedResources:
-  - resource-ubuntu
-
+  - ubuntu
 prerequisites:
   - lab-linux-001
-
-publishedAt: 2026-12-04
-
-updatedAt: 2026-12-04
+nextLab:
+  - lab-linux-003
+publishedAt: 2026-12-06
+updatedAt: 2026-12-06
 ---
 
 # Primeiros comandos Linux
 
 ## Objetivo
 
-Aprender a utilizar o terminal Linux para:
-
-- Identificar utilizadores;
-- Navegar pelo sistema;
-- Criar ficheiros e diretórios;
-- Consultar informação do sistema.
-
----
+Usar o terminal para navegar, criar conteúdo e eliminar apenas uma pasta de laboratório controlada.
 
 ## Cenário
 
-Depois de instalar uma máquina virtual Linux, é necessário aprender a trabalhar através do terminal.
+Precisas de trabalhar por SSH ou numa máquina sem interface gráfica. Vais praticar numa pasta dedicada para reduzir o risco.
 
----
+## Passos
 
-## Pré-requisitos
-
-- Laboratório Linux 001 concluído;
-- Ubuntu instalado;
-- Acesso ao terminal.
-
----
-
-## Recursos necessários
-
-### Sistema
-
-- Ubuntu Desktop
-
----
-
-## Passo 1
-
-Descobrir o utilizador atual.
+### 1. Identificar contexto
 
 ```bash
 whoami
-```
-
-### Resultado esperado
-
-```text
-nome-utilizador
-```
-
----
-
-## Passo 2
-
-Descobrir a pasta atual.
-
-```bash
 pwd
-```
-
-### Resultado esperado
-
-```text
-/home/utilizador
-```
-
----
-
-## Passo 3
-
-Listar ficheiros.
-
-```bash
-ls
-```
-
-Depois:
-
-```bash
 ls -la
 ```
 
----
-
-## Passo 4
-
-Criar uma pasta.
+### 2. Criar a área de trabalho
 
 ```bash
-mkdir laboratorio2
+mkdir -p ~/camada-zero/lab-linux-002
+cd ~/camada-zero/lab-linux-002
 ```
 
-Verificar:
+### 3. Criar e consultar um ficheiro
 
 ```bash
-ls
+echo "Camada Zero" > notas.txt
+cat notas.txt
+file notas.txt
 ```
 
----
-
-## Passo 5
-
-Entrar na pasta.
+### 4. Copiar e mudar o nome
 
 ```bash
-cd laboratorio2
+cp notas.txt copia.txt
+mv copia.txt arquivo.txt
+ls -la
 ```
 
-Verificar:
+### 5. Criar subdiretório
+
+```bash
+mkdir documentos
+mv arquivo.txt documentos/
+find . -maxdepth 2 -type f
+```
+
+### 6. Limpar apenas a área criada
+
+Primeiro confirma a localização:
 
 ```bash
 pwd
 ```
 
----
-
-## Passo 6
-
-Criar um ficheiro.
+Depois regressa à pasta pessoal e elimina o laboratório:
 
 ```bash
-touch notas.txt
+cd ~
+rm -r ~/camada-zero/lab-linux-002
 ```
 
-Verificar:
+## Quadro de comandos
 
-```bash
-ls
-```
+| Comando | Função |
+|---|---|
+| `pwd` | Diretório atual |
+| `ls -la` | Lista detalhada |
+| `cp` | Copia |
+| `mv` | Move ou muda nome |
+| `find` | Procura ficheiros |
+| `rm -r` | Remove uma árvore, com cuidado |
 
----
+## Validação
 
-## Passo 7
+- [ ] Criaste `notas.txt`;
+- [ ] Copiaste e mudaste o nome;
+- [ ] `find` encontrou o ficheiro;
+- [ ] Eliminaste apenas a pasta do laboratório.
 
-Escrever conteúdo.
+## Problemas comuns
 
-```bash
-echo "Camada Zero" > notas.txt
-```
+### Caminho errado
 
-Ler:
-
-```bash
-cat notas.txt
-```
-
----
-
-## Validação Final
-
-- [ ] Comando `whoami` executado
-- [ ] Comando `pwd` executado
-- [ ] Pasta `laboratorio2` criada
-- [ ] Ficheiro `notas.txt` criado
-- [ ] Conteúdo apresentado através de `cat`
-
----
-
-## Problemas Comuns
-
-### Comando não encontrado
-
-Verificar escrita correta do comando.
-
-### Diretório inexistente
-
-Confirmar o nome da pasta com:
-
-```bash
-ls
-```
-
----
-
-## O Que Aprendeste
-
-- Navegação em Linux;
-- Gestão básica de ficheiros;
-- Utilização do terminal;
-- Estrutura de diretórios.
-
----
-
-## Artigos Relacionados
-
-- Introdução ao Linux
-- Comandos Essenciais Linux
-
----
-
-## Próximo Laboratório
-
-Lab Linux 003 — Permissões e Utilizadores
+Para imediatamente e executa `pwd`. Nunca uses `rm -r` sem confirmar o caminho.
