@@ -1,1 +1,15 @@
-.page{padding-bottom:5rem}.hero{padding:4rem 0 2rem}
+.page { padding-bottom: clamp(5rem, 10vw, 8rem); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr);
+  gap: 3rem;
+  align-items: end;
+  padding-block: clamp(4rem, 9vw, 7rem) 2.5rem;
+}
+.hero h1 { max-width: 13ch; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem; margin: 0; }
+.stats div { display: grid; gap: .15rem; padding: 1rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--surface); }
+.stats dt { color: var(--muted); font-size: .72rem; font-weight: 750; text-transform: uppercase; }
+.stats dd { margin: 0; color: var(--labs); font-family: var(--font-heading); font-size: 1.7rem; font-weight: 850; }
+@media (max-width: 58rem) { .hero { grid-template-columns: 1fr; gap: 1.5rem; } }
+@media (max-width: 34rem) { .stats { grid-template-columns: 1fr; } }

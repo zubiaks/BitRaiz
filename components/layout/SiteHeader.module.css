@@ -1,1 +1,439 @@
-.header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);background:rgb(7 17 31 / 94%);backdrop-filter:blur(12px)}.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}.brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--text);font-weight:850;text-decoration:none}.brandMark{display:grid;width:2.25rem;height:2.25rem;place-items:center;border:1px solid #4892c5;border-radius:.65rem;background:#153657;color:var(--cyan);font-size:.78rem}.list{display:flex;flex-wrap:wrap;gap:.3rem;margin:0;padding:0;list-style:none}.list a{display:block;padding:.45rem .65rem;border-radius:.55rem;color:var(--muted);text-decoration:none}.list a:hover{background:var(--surface);color:var(--text)}@media(max-width:48rem){.nav{align-items:flex-start}.list{width:100%}}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  border-bottom: 1px solid
+    rgb(53 83 109 / 75%);
+
+  background:
+    rgb(4 10 18 / 88%);
+
+  box-shadow:
+    0 0.6rem 2rem
+    rgb(0 0 0 / 14%);
+
+  backdrop-filter:
+    blur(18px)
+    saturate(135%);
+
+  -webkit-backdrop-filter:
+    blur(18px)
+    saturate(135%);
+}
+
+.nav {
+  display: flex;
+
+  min-height: 4.7rem;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5rem;
+
+  padding-block: 0.65rem;
+}
+
+
+/* =====================
+   MARCA
+===================== */
+
+.brand {
+  display: inline-flex;
+
+  flex: 0 0 auto;
+
+  align-items: center;
+
+  gap: 0.75rem;
+
+  color: var(--text);
+
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+.brandMark {
+  position: relative;
+
+  display: grid;
+
+  width: 2.8rem;
+  height: 2.8rem;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  place-items: center;
+
+  overflow: hidden;
+
+  border: 1px solid
+    rgb(39 211 255 / 55%);
+
+  border-radius: 0.8rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      #153657,
+      #0d2236
+    );
+
+  box-shadow:
+    0 0 1.6rem
+    rgb(39 211 255 / 12%);
+
+  color: var(--brand);
+
+  font-family: var(--font-mono);
+
+  font-size: 0.72rem;
+
+  font-weight: 900;
+
+  letter-spacing: -0.08em;
+}
+
+.brandMark::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      transparent 48%,
+      rgb(39 211 255 / 22%) 49%,
+      rgb(39 211 255 / 22%) 51%,
+      transparent 52%
+    );
+}
+
+.brandMark span {
+  position: relative;
+  z-index: 1;
+}
+
+.brandText {
+  display: grid;
+
+  line-height: 1;
+}
+
+.brandText strong {
+  font-family:
+    var(--font-heading);
+
+  font-size: 1rem;
+
+  letter-spacing: -0.025em;
+}
+
+.brandText small {
+  margin-top: 0.22rem;
+
+  color: var(--brand);
+
+  font-family:
+    var(--font-mono);
+
+  font-size: 0.68rem;
+
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+}
+
+
+/* =====================
+   NAVEGAÇÃO
+===================== */
+
+.list {
+  display: flex;
+
+  align-items: stretch;
+
+  gap: 0.25rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+}
+
+.navigationLink {
+  --navigation-color:
+    var(--brand);
+
+  position: relative;
+
+  display: flex;
+
+  min-width: 7rem;
+
+  align-items: center;
+
+  gap: 0.6rem;
+
+  padding:
+    0.55rem 0.7rem;
+
+  overflow: hidden;
+
+  border: 1px solid transparent;
+
+  border-radius: 0.7rem;
+
+  color: var(--muted);
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navigationLink:hover {
+  border-color:
+    color-mix(
+      in srgb,
+      var(--navigation-color) 35%,
+      transparent
+    );
+
+  background:
+    color-mix(
+      in srgb,
+      var(--navigation-color) 7%,
+      transparent
+    );
+
+  color: var(--text);
+
+  transform:
+    translateY(-1px);
+}
+
+.navigationLink::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0.75rem;
+  bottom: 0;
+
+  left: 0.75rem;
+
+  height: 2px;
+
+  border-radius: 999px;
+
+  background:
+    var(--navigation-color);
+
+  opacity: 0;
+
+  transform:
+    scaleX(0.35);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navigationLink:hover::after,
+.navigationLink.active::after {
+  opacity: 1;
+
+  transform:
+    scaleX(1);
+}
+
+.active {
+  border-color:
+    color-mix(
+      in srgb,
+      var(--navigation-color) 45%,
+      transparent
+    );
+
+  background:
+    color-mix(
+      in srgb,
+      var(--navigation-color) 9%,
+      transparent
+    );
+
+  color: var(--text);
+}
+
+.linkSignal {
+  width: 0.48rem;
+  height: 0.48rem;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background:
+    var(--navigation-color);
+
+  box-shadow:
+    0 0 0.8rem
+    color-mix(
+      in srgb,
+      var(--navigation-color) 60%,
+      transparent
+    );
+}
+
+.linkText {
+  display: grid;
+
+  line-height: 1.12;
+}
+
+.linkText small {
+  color: var(--subtle);
+
+  font-size: 0.62rem;
+
+  font-weight: 750;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.linkText strong {
+  font-size: 0.82rem;
+
+  font-weight: 750;
+}
+
+.pending {
+  position: absolute;
+
+  top: 0.22rem;
+  right: 0.3rem;
+
+  color:
+    var(--navigation-color);
+
+  font-size: 0.48rem;
+
+  font-weight: 850;
+
+  letter-spacing: 0.04em;
+
+  text-transform: uppercase;
+}
+
+
+/* =====================
+   CORES DOS MÓDULOS
+===================== */
+
+.wiki {
+  --navigation-color:
+    var(--wiki);
+}
+
+.resources {
+  --navigation-color:
+    var(--resources);
+}
+
+.labs {
+  --navigation-color:
+    var(--labs);
+}
+
+.projects {
+  --navigation-color:
+    var(--projects);
+}
+
+
+/* =====================
+   RESPONSIVO
+===================== */
+
+@media (max-width: 64rem) {
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 0.65rem;
+
+    padding-block: 0.7rem;
+  }
+
+  .list {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding-bottom: 0.25rem;
+
+    scrollbar-width: thin;
+  }
+
+  .navigationLink {
+    min-width: max-content;
+  }
+}
+
+@media (max-width: 38rem) {
+  .brandMark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .navigationLink {
+    min-width: auto;
+
+    padding:
+      0.5rem 0.65rem;
+  }
+
+  .linkText small,
+  .pending {
+    display: none;
+  }
+
+  .linkText strong {
+    font-size: 0.8rem;
+  }
+}
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+  .navigationLink,
+  .navigationLink::after {
+    transition: none;
+  }
+
+  .navigationLink:hover {
+    transform: none;
+  }
+}

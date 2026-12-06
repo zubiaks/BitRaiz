@@ -1,26 +1,135 @@
+'use client';
+
 /**
  * Camada Zero — Cabeçalho global.
- * Responsabilidade: apresentar identidade e navegação principal.
- * Estilos: SiteHeader.module.css.
+ *
+ * Responsabilidade:
+ * - Apresentar a identidade da plataforma;
+ * - Disponibilizar a navegação principal;
+ * - Indicar visualmente a rota ativa;
+ * - Adaptar a navegação a ecrãs pequenos.
+ *
+ * Estilos:
+ * - SiteHeader.module.css
  */
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './SiteHeader.module.css';
 
+type NavigationItem = {
+  href: string;
+  label: string;
+  shortLabel: string;
+  tone: 'wiki' | 'resources' | 'labs' | 'projects';
+  pending?: boolean;
+};
+
+const navigationItems: NavigationItem[] = [
+  {
+    href: '/wiki',
+    label: 'Wiki',
+    shortLabel: 'Núcleo',
+    tone: 'wiki',
+  },
+  {
+    href: '/recursos',
+    label: 'Recursos',
+    shortLabel: 'Arquivo',
+    tone: 'resources',
+  },
+  {
+    href: '/laboratorios',
+    label: 'Laboratórios',
+    shortLabel: 'Lab Zero',
+    tone: 'labs',
+  },
+  {
+    href: '/projetos',
+    label: 'Projetos',
+    shortLabel: 'Oficina',
+    tone: 'projects',
+    pending: true,
+  },
+];
+
+function isActiveRoute(
+  pathname: string,
+  href: string,
+): boolean {
+  return (
+    pathname === href
+    || pathname.startsWith(`${href}/`)
+  );
+}
+
 export default function SiteHeader() {
+  const pathname = usePathname();
+
   return (
     <header className={styles.header}>
-      <nav className={`container ${styles.nav}`} aria-label="Navegação principal">
-        <Link className={styles.brand} href="/">
-          <span className={styles.brandMark} aria-hidden="true">CZ</span>
-          <span>Camada Zero</span>
+      <nav
+        className={`container ${styles.nav}`}
+        aria-label="Navegação principal"
+      >
+        <Link
+          className={styles.brand}
+          href="/"
+          aria-label="Camada Zero — Página inicial"
+        >
+          <span
+            className={styles.brandMark}
+            aria-hidden="true"
+          >
+            <span>C</span>
+            <span>Z</span>
+          </span>
+
+          <span className={styles.brandText}>
+            <strong>Camada</strong>
+            <small>Zero</small>
+          </span>
         </Link>
+
         <ul className={styles.list}>
-          <li><Link href="/wiki">Wiki</Link></li>
-          <li><Link href="/recursos">Recursos</Link></li>
-          <li><Link href="/laboratorios">Laboratórios</Link></li>
-          <li><Link href="/projetos">Projetos</Link></li>
-          <li><Link href="/regulamento">Regulamento</Link></li>
-          <li><Link href="/politica-de-privacidade">Privacidade</Link></li>
+          {navigationItems.map((item) => {
+            const active = isActiveRoute(
+              pathname,
+              item.href,
+            );
+
+            return (
+              <li key={item.href}>
+                <Link
+                  className={`
+                    ${styles.navigationLink}
+                    ${styles[item.tone]}
+                    ${active ? styles.active : ''}
+                  `}
+                  href={item.href}
+                  aria-current={
+                    active ? 'page' : undefined
+                  }
+                >
+                  <span
+                    className={styles.linkSignal}
+                    aria-hidden="true"
+                  />
+
+                  <span className={styles.linkText}>
+                    <small>{item.shortLabel}</small>
+                    <strong>{item.label}</strong>
+                  </span>
+
+                  {item.pending && (
+                    <span className={styles.pending}>
+                      Brevemente
+                    </span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

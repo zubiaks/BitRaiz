@@ -1,4 +1,508 @@
-.footer { padding: 2rem 0 6rem; border-top: 1px solid var(--border); color: var(--muted); }
-.layout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
-.layout p { margin: .35rem 0 0; }
-.layout nav { display: flex; flex-wrap: wrap; gap: .8rem; }
+.footer {
+  position: relative;
+
+  overflow: hidden;
+
+  border-top:
+    1px solid var(--border);
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--bg) 0%,
+      var(--bg-deep) 36%
+    );
+
+  color: var(--muted);
+}
+
+.footer::before {
+  content: "";
+
+  position: absolute;
+
+  top: -18rem;
+  left: 50%;
+
+  width: 42rem;
+  height: 24rem;
+
+  border-radius: 50%;
+
+  background:
+    rgb(39 211 255 / 5%);
+
+  filter: blur(6rem);
+
+  transform:
+    translateX(-50%);
+
+  pointer-events: none;
+}
+
+.footerInner {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(17rem, 0.75fr)
+    minmax(0, 1.25fr);
+
+  gap:
+    clamp(3rem, 8vw, 7rem);
+
+  padding-block:
+    clamp(4rem, 8vw, 6rem);
+}
+
+
+/* =====================
+   IDENTIDADE
+===================== */
+
+.brandSection {
+  max-width: 26rem;
+}
+
+.brand {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 0.8rem;
+
+  color: var(--text);
+
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+.brandMark {
+  position: relative;
+
+  display: grid;
+
+  width: 3rem;
+  height: 3rem;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  place-items: center;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgb(39 211 255 / 55%);
+
+  border-radius: 0.85rem;
+
+  background:
+    linear-gradient(
+      145deg,
+      #153657,
+      #0d2236
+    );
+
+  box-shadow:
+    0 0 1.8rem
+    rgb(39 211 255 / 11%);
+
+  color: var(--brand);
+
+  font-family:
+    var(--font-mono);
+
+  font-size: 0.76rem;
+
+  font-weight: 900;
+
+  letter-spacing: -0.08em;
+}
+
+.brandMark::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      transparent 48%,
+      rgb(39 211 255 / 22%) 49%,
+      rgb(39 211 255 / 22%) 51%,
+      transparent 52%
+    );
+}
+
+.brandMark span {
+  position: relative;
+  z-index: 1;
+}
+
+.brandText {
+  display: grid;
+
+  line-height: 1.1;
+}
+
+.brandText strong {
+  font-family:
+    var(--font-heading);
+
+  font-size: 1.15rem;
+
+  letter-spacing: -0.03em;
+}
+
+.brandText small {
+  margin-top: 0.25rem;
+
+  color: var(--brand);
+
+  font-family:
+    var(--font-mono);
+
+  font-size: 0.65rem;
+
+  font-weight: 750;
+
+  letter-spacing: 0.04em;
+}
+
+.brandSection > p {
+  margin:
+    1.25rem 0 0;
+
+  color: var(--muted);
+}
+
+.projectStatus {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 0.55rem;
+
+  margin-top: 1.4rem;
+
+  padding:
+    0.4rem 0.7rem;
+
+  border:
+    1px solid
+    rgb(34 197 94 / 28%);
+
+  border-radius: 999px;
+
+  background:
+    rgb(34 197 94 / 6%);
+
+  color: var(--success);
+
+  font-size: 0.75rem;
+
+  font-weight: 750;
+}
+
+.statusIndicator {
+  width: 0.5rem;
+  height: 0.5rem;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow:
+    0 0 0 0.25rem
+    rgb(34 197 94 / 12%);
+}
+
+
+/* =====================
+   COLUNAS
+===================== */
+
+.linkColumns {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 2rem;
+}
+
+.linkColumn h2 {
+  margin:
+    0 0 1rem;
+
+  color: var(--text);
+
+  font-family:
+    var(--font-heading);
+
+  font-size: 0.78rem;
+
+  font-weight: 850;
+
+  letter-spacing: 0.09em;
+
+  text-transform: uppercase;
+}
+
+.linkColumn ul {
+  display: grid;
+
+  gap: 0.65rem;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.linkColumn a {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 0.55rem;
+
+  color: var(--muted);
+
+  font-size: 0.88rem;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.linkColumn a:hover {
+  color: var(--text);
+
+  transform:
+    translateX(0.2rem);
+}
+
+.linkColumn a > span {
+  width: 0.42rem;
+  height: 0.42rem;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background:
+    currentColor;
+}
+
+.wikiLink {
+  color:
+    color-mix(
+      in srgb,
+      var(--wiki) 78%,
+      var(--muted)
+    ) !important;
+}
+
+.resourcesLink {
+  color:
+    color-mix(
+      in srgb,
+      var(--resources) 78%,
+      var(--muted)
+    ) !important;
+}
+
+.labsLink {
+  color:
+    color-mix(
+      in srgb,
+      var(--labs) 78%,
+      var(--muted)
+    ) !important;
+}
+
+.projectsLink {
+  color:
+    color-mix(
+      in srgb,
+      var(--projects) 78%,
+      var(--muted)
+    ) !important;
+}
+
+.wikiLink:hover,
+.resourcesLink:hover,
+.labsLink:hover,
+.projectsLink:hover {
+  color: var(--text) !important;
+}
+
+
+/* =====================
+   FUNÇÕES FUTURAS
+===================== */
+
+.pendingLink {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 0.5rem;
+
+  color: var(--subtle);
+
+  font-size: 0.88rem;
+}
+
+.pendingLink small {
+  padding:
+    0.1rem 0.35rem;
+
+  border:
+    1px solid
+    var(--border-soft);
+
+  border-radius: 999px;
+
+  color: var(--subtle);
+
+  font-size: 0.52rem;
+
+  font-weight: 850;
+
+  letter-spacing: 0.05em;
+
+  text-transform: uppercase;
+}
+
+
+/* =====================
+   BARRA INFERIOR
+===================== */
+
+.bottomBar {
+  position: relative;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 1.5rem;
+
+  padding-block:
+    1.4rem 3rem;
+
+  border-top:
+    1px solid
+    var(--border-soft);
+
+  font-size: 0.78rem;
+}
+
+.bottomBar p {
+  margin: 0;
+}
+
+.licenseList {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: flex-end;
+
+  gap: 0.6rem;
+}
+
+.licenseList span {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 0.4rem;
+
+  padding:
+    0.25rem 0.5rem;
+
+  border:
+    1px solid
+    var(--border-soft);
+
+  border-radius: 999px;
+
+  color: var(--subtle);
+}
+
+.licenseList strong {
+  color: var(--muted);
+
+  font-size: 0.7rem;
+}
+
+
+/* =====================
+   RESPONSIVO
+===================== */
+
+@media (max-width: 64rem) {
+  .footerInner {
+    grid-template-columns: 1fr;
+
+    gap: 3rem;
+  }
+
+  .brandSection {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  .linkColumns {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .bottomBar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .licenseList {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 30rem) {
+  .linkColumns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+  .linkColumn a {
+    transition: none;
+  }
+
+  .linkColumn a:hover {
+    transform: none;
+  }
+}
