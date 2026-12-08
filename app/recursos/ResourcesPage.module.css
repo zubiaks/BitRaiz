@@ -1,1 +1,90 @@
-.page{padding-bottom:5rem}.hero{padding:4rem 0 2rem}
+.page {
+  padding-bottom: 5rem;
+}
+
+.hero {
+  padding: 4rem 0 2rem;
+}
+
+/* ··· Breadcrumb — consistent with the wiki index and laboratórios. */
+.breadcrumb {
+  margin-bottom: 1.5rem;
+  font-size: .85rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.breadcrumb li + li::before {
+  content: '/';
+  margin-right: .35rem;
+  color: var(--border);
+}
+
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.breadcrumb li[aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ··· Catalog summary — one row on desktop, stacked on very narrow screens. */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.stats li {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+}
+
+.stats strong {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stats span {
+  text-transform: lowercase;
+}
+
+/* ··· Empty-state fallback when no resources exist yet. */
+.emptyState {
+  margin: 2rem 0 0;
+  padding: 2rem;
+  border: 1px dashed var(--border);
+  border-radius: .75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    padding: 2.5rem 0 1.5rem;
+  }
+}

@@ -12,6 +12,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { formatDate } from '@/lib/date';
 import styles from './LabSearch.module.css';
 
 export type SearchableLab = {
@@ -57,14 +58,6 @@ function matchesDuration(lab: SearchableLab, duration: DurationFilter) {
   if (duration === '31–60 min') return lab.estimatedTime > 30 && lab.estimatedTime <= 60;
   if (duration === 'Mais de 60 min') return lab.estimatedTime > 60;
   return true;
-}
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('pt-PT', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(`${value}T00:00:00`));
 }
 
 export default function LabSearch({ labs }: { labs: SearchableLab[] }) {

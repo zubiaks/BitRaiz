@@ -1,1 +1,118 @@
-.detail{max-width:58rem;padding:2.5rem 0 6rem}.breadcrumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;color:var(--muted)}.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem;margin:2rem 0}.details div{padding:.75rem 1rem;border:1px solid var(--border);border-radius:.75rem;background:var(--surface)}.details dt{color:var(--muted);font-size:.82rem}.details dd{margin:0;font-weight:700}.official{display:inline-flex;min-height:2.8rem;align-items:center;padding:.65rem 1rem;border-radius:.7rem;background:var(--blue);color:#06121e;font-weight:800;text-decoration:none}.footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.detail {
+  max-width: 58rem;
+  padding: 2.5rem 0 6rem;
+}
+
+/* ··· Now a real <ol> — reset list chrome and use ::before for "/". */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.breadcrumbs li + li::before {
+  content: '/';
+  margin-right: .5rem;
+  color: var(--border);
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.breadcrumbs a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.breadcrumbs li[aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: .8rem;
+  margin: 2rem 0;
+}
+
+.details div {
+  padding: .75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+
+.details dt {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.details dd {
+  margin: .2rem 0 0;
+  font-weight: 700;
+}
+
+/* ··· Platform pills — replaces the comma-joined string. */
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+
+.platforms li {
+  padding: .05rem .5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+
+.official {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: .35rem;
+  padding: .65rem 1rem;
+  border-radius: .7rem;
+  background: var(--blue);
+  color: #06121e;
+  font-weight: 800;
+  text-decoration: none;
+  /* ··· Previously no hover state — felt static on desktop. */
+  transition: background .2s ease, transform .2s ease;
+}
+
+.official:hover {
+  background: #4aa8ff;
+  color: #06121e;
+  transform: translateY(-1px);
+}
+
+.official:active {
+  transform: translateY(0);
+}
+
+/* ··· focus-visible inherited from globals gives the yellow ring, but the
+   bright blue background makes it a bit low-contrast — bump offset. */
+.official:focus-visible {
+  outline-offset: 3px;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}

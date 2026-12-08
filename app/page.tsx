@@ -7,10 +7,15 @@ import { getResources } from '@/lib/resources';
 import { getLabs } from '@/lib/labs';
 import styles from './page.module.css';
 
+// Hoisted — Intl formatters are relatively expensive to construct.
+const DATE_FMT = new Intl.DateTimeFormat('pt-PT', {
+  day: '2-digit', month: 'short', year: 'numeric',
+});
+
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat('pt-PT', {
-    day: '2-digit', month: 'short', year: 'numeric',
-  }).format(new Date(`${value}T00:00:00`));
+  const d = new Date(`${value}T00:00:00`);
+  // Guard against missing/invalid dates — otherwise RangeError crashes SSR.
+  return Number.isNaN(d.getTime()) ? value || '—' : DATE_FMT.format(d);
 }
 
 export default async function HomePage() {
@@ -57,16 +62,20 @@ export default async function HomePage() {
           </div>
 
           <aside className={styles.commandPanel} aria-label="Resumo da plataforma">
-            <div className={styles.commandBar}><span /><span /><span /><code>camada-zero://status</code></div>
+            <div className={styles.commandBar}>
+              {/* Decorative macOS-style window dots — hide from AT. */}
+              <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
+              <code>camada-zero://status</code>
+            </div>
             <div className={styles.commandBody}>
-              <p><span>$</span> status --resumo</p>
+              <p><span aria-hidden="true">$</span> status --resumo</p>
               <dl>
                 <div><dt>artigos</dt><dd>{articles.length}</dd></div>
                 <div><dt>recursos</dt><dd>{resources.length}</dd></div>
                 <div><dt>laboratórios</dt><dd>{publishedLabs.length}</dd></div>
                 <div><dt>total</dt><dd>{totalContent}</dd></div>
               </dl>
-              <p className={styles.commandReady}><span>✓</span> base operacional</p>
+              <p className={styles.commandReady}><span aria-hidden="true">✓</span> base operacional</p>
             </div>
           </aside>
         </div>
@@ -92,10 +101,10 @@ export default async function HomePage() {
           <Link href="/laboratorios/linux/laboratorio-001-vm-linux">Iniciar percurso →</Link>
         </div>
         <ol className={styles.pathSteps}>
-          <li><span>01</span><div><small>Wiki</small><strong>Introdução ao Linux</strong></div></li>
-          <li><span>02</span><div><small>Recurso</small><strong>Ubuntu e VirtualBox</strong></div></li>
-          <li><span>03</span><div><small>Laboratório</small><strong>Criar uma máquina virtual</strong></div></li>
-          <li><span>04</span><div><small>Laboratório</small><strong>Primeiros comandos</strong></div></li>
+          <li><span aria-hidden="true">01</span><div><small>Wiki</small><strong>Introdução ao Linux</strong></div></li>
+          <li><span aria-hidden="true">02</span><div><small>Recurso</small><strong>Ubuntu e VirtualBox</strong></div></li>
+          <li><span aria-hidden="true">03</span><div><small>Laboratório</small><strong>Criar uma máquina virtual</strong></div></li>
+          <li><span aria-hidden="true">04</span><div><small>Laboratório</small><strong>Primeiros comandos</strong></div></li>
         </ol>
       </section>
 
@@ -104,29 +113,40 @@ export default async function HomePage() {
           <div><p className="eyebrow">Núcleo atualizado</p><h2 id="recent-title">Artigos recentes</h2></div>
           <Link href="/wiki">Ver todos →</Link>
         </header>
-        <div className={styles.articleGrid}>
-          {recentArticles.map((article, index) => (
-            <article className={styles.articleCard} key={article.slug.join('/')}>
-              <div><span>{article.category}</span><time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time></div>
-              <small>0{index + 1}</small>
-              <h3><Link href={`/wiki/${article.slug.join('/')}`}>{article.title}</Link></h3>
-              <p>{article.description}</p>
-              <Link className={styles.inlineLink} href={`/wiki/${article.slug.join('/')}`}>Ler artigo →</Link>
-            </article>
-          ))}
-        </div>
+        {recentArticles.length === 0 ? (
+          <p className={styles.emptyState}>Os primeiros artigos estão a caminho.</p>
+        ) : (
+          <div className={styles.articleGrid}>
+            {recentArticles.map((article, index) => (
+              <article className={styles.articleCard} key={article.slug.join('/')}>
+                <div><span>{article.category}</span><time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time></div>
+                {/* Purely typographic ordinal — hide from AT. */}
+                <small aria-hidden="true">{String(index + 1).padStart(2, '0')}</small>
+                <h3><Link href={`/wiki/${article.slug.join('/')}`}>{article.title}</Link></h3>
+                <p>{article.description}</p>
+                <Link className={styles.inlineLink} href={`/wiki/${article.slug.join('/')}`}>Ler artigo →</Link>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className={`container ${styles.splitSection}`}>
         <div className={styles.featuredResources}>
           <header className={styles.compactHeading}><p className="eyebrow">Arquivo recomendado</p><h2>Ferramentas em destaque</h2></header>
-          <div className={styles.resourceList}>
-            {featuredResources.map((resource) => (
-              <Link href={`/recursos/${resource.slug.join('/')}`} key={resource.slug.join('/')}>
-                <span>{resource.title.slice(0, 1)}</span><div><strong>{resource.title}</strong><small>{resource.category}</small></div><i aria-hidden="true">→</i>
-              </Link>
-            ))}
-          </div>
+          {featuredResources.length === 0 ? (
+            <p className={styles.emptyState}>Ferramentas em preparação.</p>
+          ) : (
+            <div className={styles.resourceList}>
+              {featuredResources.map((resource) => (
+                <Link href={`/recursos/${resource.slug.join('/')}`} key={resource.slug.join('/')}>
+                  <span aria-hidden="true">{resource.title.slice(0, 1)}</span>
+                  <div><strong>{resource.title}</strong><small>{resource.category}</small></div>
+                  <i aria-hidden="true">→</i>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
         <div className={styles.featuredLab}>
           <p className="eyebrow">Prática recomendada</p>
@@ -141,21 +161,41 @@ export default async function HomePage() {
       <section className={styles.futureSection} aria-labelledby="future-title">
         <div className={`container ${styles.futureInner}`}>
           <div><p className="eyebrow">A seguir</p><h2 id="future-title">Uma comunidade construída por camadas</h2><p>Projetos, fórum técnico, perfis e espaços privados chegarão depois da base de conhecimento e prática estar consolidada.</p></div>
-          <div className={styles.futureRail} aria-label="Roadmap público">
-            <span className={styles.done}>Wiki</span><span className={styles.done}>Recursos</span><span className={styles.active}>Laboratórios</span><span>Projetos</span><span>Fórum</span><span>Espaços</span>
-          </div>
+          {/* Real list semantics + explicit role for Safari (list-style: none strips semantics). */}
+          <ul className={styles.futureRail} role="list" aria-label="Roadmap público">
+            <li className={styles.done}>Wiki</li>
+            <li className={styles.done}>Recursos</li>
+            <li className={styles.active}>Laboratórios</li>
+            <li>Projetos</li>
+            <li>Fórum</li>
+            <li>Espaços</li>
+          </ul>
         </div>
       </section>
     </>
   );
 }
 
-function Module({ href, className, index, mark, label, title, description, count }: {
-  href: string; className: string; index: string; mark: string; label: string; title: string; description: string; count: string;
-}) {
-  return <Link className={`${styles.moduleCard} ${className}`} href={href}>
-    <span className={styles.moduleIndex}>{index}</span><div className={styles.moduleIcon} aria-hidden="true">{mark}</div>
-    <p>{label}</p><h3>{title}</h3><span className={styles.moduleDescription}>{description}</span>
-    <strong>{count}</strong><span className={styles.moduleArrow} aria-hidden="true">→</span>
-  </Link>;
+type ModuleProps = {
+  href: string;
+  className: string;
+  index: string;
+  mark: string;
+  label: string;
+  title: string;
+  description: string;
+  count: string;
+};
+
+function Module({ href, className, index, mark, label, title, description, count }: ModuleProps) {
+  return (
+    <Link className={`${styles.moduleCard} ${className}`} href={href}>
+      <span className={styles.moduleIndex} aria-hidden="true">{index}</span>
+      <div className={styles.moduleIcon} aria-hidden="true">{mark}</div>
+      <p>{label}</p><h3>{title}</h3>
+      <span className={styles.moduleDescription}>{description}</span>
+      <strong>{count}</strong>
+      <span className={styles.moduleArrow} aria-hidden="true">→</span>
+    </Link>
+  );
 }

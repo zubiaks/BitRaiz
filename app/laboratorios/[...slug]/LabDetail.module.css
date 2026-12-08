@@ -1,31 +1,252 @@
-.detail { max-width: 64rem; padding: 2.5rem 0 7rem; }
-.breadcrumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; color: var(--muted); font-size: .85rem; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(18rem, .7fr); gap: 2rem; align-items: end; }
-.hero h1 { max-width: 14ch; }
-.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: .65rem; margin: 0; }
-.facts div { padding: .85rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); }
-.facts dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; }
-.facts dd { margin: .2rem 0 0; color: var(--labs); font-weight: 800; }
-.prerequisites { display: grid; grid-template-columns: minmax(12rem, .6fr) 1fr; gap: 1rem; align-items: center; margin: 3rem 0; padding: 1.25rem; border: 1px solid rgb(245 158 11 / 38%); border-radius: 1rem; background: rgb(245 158 11 / 6%); }
-.prerequisites h2 { margin: 0; }
-.prerequisites ul { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; margin: 0; padding: 0; list-style: none; }
-.prerequisites a { display: block; padding: .45rem .7rem; border: 1px solid rgb(245 158 11 / 34%); border-radius: 999px; color: #ffc65c; text-decoration: none; }
-.content { margin-top: 3.5rem; }
-.related { margin-top: 4.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
-.relatedHeading h2 { margin: 0; }
-.relatedGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; margin-top: 1rem; }
-.relatedGrid > a { display: flex; min-height: 10rem; flex-direction: column; padding: 1rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--surface); color: var(--text); text-decoration: none; }
-.relatedGrid small { font-weight: 850; text-transform: uppercase; }
-.relatedGrid strong { margin: .45rem 0; }
-.relatedGrid span { color: var(--muted); }
-.articleRelation { border-color: rgb(39 211 255 / 38%) !important; }
-.articleRelation small { color: var(--wiki); }
-.resourceRelation { border-color: rgb(34 197 94 / 38%) !important; }
-.resourceRelation small { color: var(--resources); }
-.footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); }
-.nextLab { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; max-width: 26rem; padding: .8rem 1rem; border: 1px solid rgb(245 158 11 / 42%); border-radius: .8rem; background: rgb(245 158 11 / 6%); color: var(--text); text-decoration: none; }
-.nextLab span { color: var(--labs); font-size: .7rem; text-transform: uppercase; }
-.nextLab strong { grid-column: 1; }
-.nextLab i { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--labs); font-style: normal; }
-@media (max-width: 52rem) { .hero { grid-template-columns: 1fr; } .prerequisites { grid-template-columns: 1fr; } .prerequisites ul { justify-content: flex-start; } }
-@media (max-width: 38rem) { .facts { grid-template-columns: 1fr; } .footer { align-items: flex-start; flex-direction: column; } .nextLab { width: 100%; } }
+.detail {
+  max-width: 64rem;
+  padding: 2.5rem 0 7rem;
+}
+
+/* ··· Now a real <ol> — reset list chrome and use li + li::before for "/". */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.breadcrumbs li + li::before {
+  content: '/';
+  margin-right: .5rem;
+  color: var(--border);
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.breadcrumbs a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.breadcrumbs li[aria-current='page'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(18rem, .7fr);
+  gap: 2rem;
+  align-items: end;
+}
+
+.hero h1 {
+  /* ··· 14ch is fine for short titles; verify visually on the longest
+      lab title you have. Loosen to 18ch if it wraps awkwardly. */
+  max-width: 16ch;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .65rem;
+  margin: 0;
+}
+
+.facts div {
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.facts dd {
+  margin: .2rem 0 0;
+  color: var(--labs);
+  font-weight: 800;
+}
+
+.prerequisites {
+  display: grid;
+  grid-template-columns: minmax(12rem, .6fr) 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 3rem 0;
+  padding: 1.25rem;
+  border: 1px solid rgb(245 158 11 / 38%);
+  border-radius: 1rem;
+  background: rgb(245 158 11 / 6%);
+}
+
+.prerequisites h2 {
+  margin: 0;
+}
+
+.prerequisites ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prerequisites a {
+  display: block;
+  padding: .45rem .7rem;
+  border: 1px solid rgb(245 158 11 / 34%);
+  border-radius: 999px;
+  color: #ffc65c;
+  text-decoration: none;
+}
+
+.prerequisites a:hover {
+  background: rgb(245 158 11 / 12%);
+  text-decoration: none;
+}
+
+.content {
+  margin-top: 3.5rem;
+}
+
+.related {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.relatedHeading h2 {
+  margin: 0;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: .8rem;
+  margin-top: 1rem;
+}
+
+.relatedGrid > a {
+  display: flex;
+  min-height: 10rem;
+  flex-direction: column;
+  padding: 1rem;
+  /* ··· Border colour driven by a custom prop so the type modifiers
+      don't need `!important` to win against this rule. */
+  border: 1px solid var(--relation-border, var(--border));
+  border-radius: .85rem;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.relatedGrid > a:hover {
+  transform: translateY(-2px);
+}
+
+.relatedGrid small {
+  /* ··· 850 → 700: snaps to 700 on non-variable fallbacks. */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.relatedGrid strong {
+  margin: .45rem 0;
+}
+
+.relatedGrid span {
+  color: var(--muted);
+}
+
+.articleRelation {
+  --relation-border: rgb(39 211 255 / 38%);
+}
+.articleRelation small {
+  color: var(--wiki);
+}
+
+.resourceRelation {
+  --relation-border: rgb(34 197 94 / 38%);
+}
+.resourceRelation small {
+  color: var(--resources);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.nextLab {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .1rem 1rem;
+  max-width: 26rem;
+  padding: .8rem 1rem;
+  border: 1px solid rgb(245 158 11 / 42%);
+  border-radius: .8rem;
+  background: rgb(245 158 11 / 6%);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nextLab span {
+  color: var(--labs);
+  font-size: .7rem;
+  text-transform: uppercase;
+}
+
+.nextLab strong {
+  grid-column: 1;
+}
+
+.nextLab i {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  color: var(--labs);
+  font-style: normal;
+}
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .prerequisites {
+    grid-template-columns: 1fr;
+  }
+  .prerequisites ul {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 38rem) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .nextLab {
+    width: 100%;
+  }
+}

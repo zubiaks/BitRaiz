@@ -41,3 +41,10 @@ docs/SHA256SUMS.txt
 # ZIPs gerados
 camada-zero-docs.zip
 camada-zero-*.zip
+# Backups locais e artefactos
+*.bak-*
+*.pre-repair-*
+build.log
+*.log
+tsconfig.tsbuildinfo
+docs/MANIFESTO-DE-FICHEIROS.txt

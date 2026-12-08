@@ -1,1 +1,16 @@
-.page{padding-bottom:5rem}.hero{padding:4rem 0 2rem}
+.page {
+  padding-bottom: 5rem;
+}
+
+.hero {
+  padding: 4rem 0 2rem;
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    /* ··· Site header already provides top breathing room — 4rem of
+        additional space above the h1 wastes the first viewport on
+        a phone. */
+    padding: 2.5rem 0 1.5rem;
+  }
+}
