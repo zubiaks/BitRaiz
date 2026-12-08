@@ -1,26 +1,31 @@
 /**
- * Camada Zero — Homepage temática v0.5.0.
+ * Camada Zero — Homepage temática.
  */
-import Link from 'next/link';
-import { getWikiArticles } from '@/lib/wiki';
-import { getResources } from '@/lib/resources';
-import { getLabs } from '@/lib/labs';
-import styles from './page.module.css';
+import Link from "next/link";
+import pkg from "@/package.json";
+import { getWikiArticles } from "@/lib/wiki";
+import { getResources } from "@/lib/resources";
+import { getLabs } from "@/lib/labs";
+import styles from "./page.module.css";
 
 // Hoisted — Intl formatters are relatively expensive to construct.
-const DATE_FMT = new Intl.DateTimeFormat('pt-PT', {
-  day: '2-digit', month: 'short', year: 'numeric',
+const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
 });
 
 function formatDate(value: string) {
   const d = new Date(`${value}T00:00:00`);
   // Guard against missing/invalid dates — otherwise RangeError crashes SSR.
-  return Number.isNaN(d.getTime()) ? value || '—' : DATE_FMT.format(d);
+  return Number.isNaN(d.getTime()) ? value || "—" : DATE_FMT.format(d);
 }
 
 export default async function HomePage() {
   const [articles, resources, labs] = await Promise.all([
-    getWikiArticles(), getResources(), getLabs(),
+    getWikiArticles(),
+    getResources(),
+    getLabs(),
   ]);
 
   const recentArticles = [...articles]
@@ -32,99 +37,236 @@ export default async function HomePage() {
     .slice(0, 3);
 
   const publishedLabs = labs
-    .filter((lab) => lab.status === 'Publicado')
+    .filter((lab) => lab.status === "Publicado")
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 
-  const featuredLab = publishedLabs.find((lab) => lab.featured) ?? publishedLabs[0] ?? null;
-  const totalContent = articles.length + resources.length + publishedLabs.length;
+  const featuredLab =
+    publishedLabs.find((lab) => lab.featured) ?? publishedLabs[0] ?? null;
+  const totalContent =
+    articles.length + resources.length + publishedLabs.length;
 
   return (
     <>
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
-            <div className={styles.statusLine}>
+            <div className={styles.statusLine} suppressHydrationWarning>
               <span className={styles.statusPulse} aria-hidden="true" />
-              Plataforma em expansão · v0.5.0
+              Plataforma em expansão · v{pkg.version}
             </div>
             <p className="eyebrow">Conhecimento técnico sem ruído</p>
-            <h1>Aprende a base.<span>Constrói o resto.</span></h1>
+            <h1>
+              Aprende a base.<span>Constrói o resto.</span>
+            </h1>
             <p className="lead">
-              Wiki, ferramentas verificadas e laboratórios guiados para transformar conceitos de informática em competências reais.
+              Wiki, ferramentas verificadas e laboratórios guiados para
+              transformar conceitos de informática em competências reais.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.primaryAction} href="/wiki">Começar pela Wiki <span aria-hidden="true">→</span></Link>
-              <Link className={styles.secondaryAction} href="/laboratorios">Abrir Laboratórios</Link>
+              <Link className={styles.primaryAction} href="/wiki">
+                Começar pela Wiki <span aria-hidden="true">→</span>
+              </Link>
+              <Link className={styles.secondaryAction} href="/laboratorios">
+                Abrir Laboratórios
+              </Link>
             </div>
-            <ul className={styles.heroFacts} aria-label="Características da plataforma">
-              <li>Português europeu</li><li>Conteúdo aberto</li><li>Aprendizagem prática</li>
+            <ul
+              className={styles.heroFacts}
+              aria-label="Características da plataforma"
+            >
+              <li>Português europeu</li>
+              <li>Conteúdo aberto</li>
+              <li>Aprendizagem prática</li>
             </ul>
           </div>
 
-          <aside className={styles.commandPanel} aria-label="Resumo da plataforma">
+          <aside
+            className={styles.commandPanel}
+            aria-label="Resumo da plataforma"
+          >
             <div className={styles.commandBar}>
               {/* Decorative macOS-style window dots — hide from AT. */}
-              <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
               <code>camada-zero://status</code>
             </div>
             <div className={styles.commandBody}>
-              <p><span aria-hidden="true">$</span> status --resumo</p>
+              <p>
+                <span aria-hidden="true">$</span> status --resumo
+              </p>
               <dl>
-                <div><dt>artigos</dt><dd>{articles.length}</dd></div>
-                <div><dt>recursos</dt><dd>{resources.length}</dd></div>
-                <div><dt>laboratórios</dt><dd>{publishedLabs.length}</dd></div>
-                <div><dt>total</dt><dd>{totalContent}</dd></div>
+                <div>
+                  <dt>artigos</dt>
+                  <dd>{articles.length}</dd>
+                </div>
+                <div>
+                  <dt>recursos</dt>
+                  <dd>{resources.length}</dd>
+                </div>
+                <div>
+                  <dt>laboratórios</dt>
+                  <dd>{publishedLabs.length}</dd>
+                </div>
+                <div>
+                  <dt>total</dt>
+                  <dd>{totalContent}</dd>
+                </div>
               </dl>
-              <p className={styles.commandReady}><span aria-hidden="true">✓</span> base operacional</p>
+              <p className={styles.commandReady}>
+                <span aria-hidden="true">✓</span> base operacional
+              </p>
             </div>
           </aside>
         </div>
       </section>
 
-      <section className={`container ${styles.moduleSection}`} aria-labelledby="modules-title">
+      <section
+        className={`container ${styles.moduleSection}`}
+        aria-labelledby="modules-title"
+      >
         <header className={styles.sectionHeading}>
-          <div><p className="eyebrow">Explorar por objetivo</p><h2 id="modules-title">Escolhe a tua próxima camada</h2></div>
+          <div>
+            <p className="eyebrow">Explorar por objetivo</p>
+            <h2 id="modules-title">Escolhe a tua próxima camada</h2>
+          </div>
           <p>Aprende, equipa-te, pratica e constrói.</p>
         </header>
         <div className={styles.moduleGrid}>
-          <Module href="/wiki" className={styles.wikiCard} index="01" mark="N" label="Núcleo" title="Wiki" description="Conceitos, explicações e guias técnicos organizados por área." count={`${articles.length} artigos`} />
-          <Module href="/recursos" className={styles.resourceCard} index="02" mark="A" label="Arquivo" title="Recursos" description="Software e serviços com licença, plataformas e fontes oficiais." count={`${resources.length} recursos`} />
-          <Module href="/laboratorios" className={styles.labCard} index="03" mark="L" label="Lab Zero" title="Laboratórios" description="Exercícios guiados com validação, segurança e resultado esperado." count={`${publishedLabs.length} laboratórios`} />
-          <Module href="/projetos" className={styles.projectCard} index="04" mark="O" label="Oficina" title="Projetos" description="O espaço futuro para aplicar competências e construir portefólio." count="Em preparação" />
+          <Module
+            href="/wiki"
+            className={styles.wikiCard}
+            index="01"
+            mark="N"
+            label="Núcleo"
+            title="Wiki"
+            description="Conceitos, explicações e guias técnicos organizados por área."
+            count={`${articles.length} artigos`}
+          />
+          <Module
+            href="/recursos"
+            className={styles.resourceCard}
+            index="02"
+            mark="A"
+            label="Arquivo"
+            title="Recursos"
+            description="Software e serviços com licença, plataformas e fontes oficiais."
+            count={`${resources.length} recursos`}
+          />
+          <Module
+            href="/laboratorios"
+            className={styles.labCard}
+            index="03"
+            mark="L"
+            label="Lab Zero"
+            title="Laboratórios"
+            description="Exercícios guiados com validação, segurança e resultado esperado."
+            count={`${publishedLabs.length} laboratórios`}
+          />
+          <Module
+            href="/projetos"
+            className={styles.projectCard}
+            index="04"
+            mark="O"
+            label="Oficina"
+            title="Projetos"
+            description="O espaço futuro para aplicar competências e construir portefólio."
+            count="Em preparação"
+          />
         </div>
       </section>
 
-      <section className={`container ${styles.learningPath}`} aria-labelledby="path-title">
+      <section
+        className={`container ${styles.learningPath}`}
+        aria-labelledby="path-title"
+      >
         <div className={styles.pathIntro}>
-          <p className="eyebrow">Primeiro percurso</p><h2 id="path-title">Linux desde a camada zero</h2>
-          <p>Um caminho curto entre teoria, ferramenta e prática. Sem conta, sem bloqueios e ao teu ritmo.</p>
-          <Link href="/laboratorios/linux/laboratorio-001-vm-linux">Iniciar percurso →</Link>
+          <p className="eyebrow">Primeiro percurso</p>
+          <h2 id="path-title">Linux desde a camada zero</h2>
+          <p>
+            Um caminho curto entre teoria, ferramenta e prática. Sem conta, sem
+            bloqueios e ao teu ritmo.
+          </p>
+          <Link href="/laboratorios/linux/laboratorio-001-vm-linux">
+            Iniciar percurso →
+          </Link>
         </div>
         <ol className={styles.pathSteps}>
-          <li><span aria-hidden="true">01</span><div><small>Wiki</small><strong>Introdução ao Linux</strong></div></li>
-          <li><span aria-hidden="true">02</span><div><small>Recurso</small><strong>Ubuntu e VirtualBox</strong></div></li>
-          <li><span aria-hidden="true">03</span><div><small>Laboratório</small><strong>Criar uma máquina virtual</strong></div></li>
-          <li><span aria-hidden="true">04</span><div><small>Laboratório</small><strong>Primeiros comandos</strong></div></li>
+          <li>
+            <span aria-hidden="true">01</span>
+            <div>
+              <small>Wiki</small>
+              <strong>Introdução ao Linux</strong>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
+            <div>
+              <small>Recurso</small>
+              <strong>Ubuntu e VirtualBox</strong>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
+            <div>
+              <small>Laboratório</small>
+              <strong>Criar uma máquina virtual</strong>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true">04</span>
+            <div>
+              <small>Laboratório</small>
+              <strong>Primeiros comandos</strong>
+            </div>
+          </li>
         </ol>
       </section>
 
-      <section className={`container ${styles.contentSection}`} aria-labelledby="recent-title">
+      <section
+        className={`container ${styles.contentSection}`}
+        aria-labelledby="recent-title"
+      >
         <header className={styles.sectionHeading}>
-          <div><p className="eyebrow">Núcleo atualizado</p><h2 id="recent-title">Artigos recentes</h2></div>
+          <div>
+            <p className="eyebrow">Núcleo atualizado</p>
+            <h2 id="recent-title">Artigos recentes</h2>
+          </div>
           <Link href="/wiki">Ver todos →</Link>
         </header>
         {recentArticles.length === 0 ? (
-          <p className={styles.emptyState}>Os primeiros artigos estão a caminho.</p>
+          <p className={styles.emptyState}>
+            Os primeiros artigos estão a caminho.
+          </p>
         ) : (
           <div className={styles.articleGrid}>
             {recentArticles.map((article, index) => (
-              <article className={styles.articleCard} key={article.slug.join('/')}>
-                <div><span>{article.category}</span><time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time></div>
+              <article
+                className={styles.articleCard}
+                key={article.slug.join("/")}
+              >
+                <div>
+                  <span>{article.category}</span>
+                  <time dateTime={article.updatedAt}>
+                    {formatDate(article.updatedAt)}
+                  </time>
+                </div>
                 {/* Purely typographic ordinal — hide from AT. */}
-                <small aria-hidden="true">{String(index + 1).padStart(2, '0')}</small>
-                <h3><Link href={`/wiki/${article.slug.join('/')}`}>{article.title}</Link></h3>
+                <small aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </small>
+                <h3>
+                  <Link href={`/wiki/${article.slug.join("/")}`}>
+                    {article.title}
+                  </Link>
+                </h3>
                 <p>{article.description}</p>
-                <Link className={styles.inlineLink} href={`/wiki/${article.slug.join('/')}`}>Ler artigo →</Link>
+                <Link
+                  className={styles.inlineLink}
+                  href={`/wiki/${article.slug.join("/")}`}
+                >
+                  Ler artigo →
+                </Link>
               </article>
             ))}
           </div>
@@ -133,15 +275,24 @@ export default async function HomePage() {
 
       <section className={`container ${styles.splitSection}`}>
         <div className={styles.featuredResources}>
-          <header className={styles.compactHeading}><p className="eyebrow">Arquivo recomendado</p><h2>Ferramentas em destaque</h2></header>
+          <header className={styles.compactHeading}>
+            <p className="eyebrow">Arquivo recomendado</p>
+            <h2>Ferramentas em destaque</h2>
+          </header>
           {featuredResources.length === 0 ? (
             <p className={styles.emptyState}>Ferramentas em preparação.</p>
           ) : (
             <div className={styles.resourceList}>
               {featuredResources.map((resource) => (
-                <Link href={`/recursos/${resource.slug.join('/')}`} key={resource.slug.join('/')}>
+                <Link
+                  href={`/recursos/${resource.slug.join("/")}`}
+                  key={resource.slug.join("/")}
+                >
                   <span aria-hidden="true">{resource.title.slice(0, 1)}</span>
-                  <div><strong>{resource.title}</strong><small>{resource.category}</small></div>
+                  <div>
+                    <strong>{resource.title}</strong>
+                    <small>{resource.category}</small>
+                  </div>
                   <i aria-hidden="true">→</i>
                 </Link>
               ))}
@@ -150,19 +301,45 @@ export default async function HomePage() {
         </div>
         <div className={styles.featuredLab}>
           <p className="eyebrow">Prática recomendada</p>
-          {featuredLab ? <>
-            <span className={styles.labMeta}>{featuredLab.difficulty} · {featuredLab.estimatedTime} min</span>
-            <h2>{featuredLab.title}</h2><p>{featuredLab.description}</p>
-            <Link href={`/laboratorios/${featuredLab.slug.join('/')}`}>Abrir laboratório →</Link>
-          </> : <><h2>Laboratórios em preparação</h2><p>A área prática será disponibilizada quando os conteúdos estiverem validados.</p></>}
+          {featuredLab ? (
+            <>
+              <span className={styles.labMeta}>
+                {featuredLab.difficulty} · {featuredLab.estimatedTime} min
+              </span>
+              <h2>{featuredLab.title}</h2>
+              <p>{featuredLab.description}</p>
+              <Link href={`/laboratorios/${featuredLab.slug.join("/")}`}>
+                Abrir laboratório →
+              </Link>
+            </>
+          ) : (
+            <>
+              <h2>Laboratórios em preparação</h2>
+              <p>
+                A área prática será disponibilizada quando os conteúdos
+                estiverem validados.
+              </p>
+            </>
+          )}
         </div>
       </section>
 
       <section className={styles.futureSection} aria-labelledby="future-title">
         <div className={`container ${styles.futureInner}`}>
-          <div><p className="eyebrow">A seguir</p><h2 id="future-title">Uma comunidade construída por camadas</h2><p>Projetos, fórum técnico, perfis e espaços privados chegarão depois da base de conhecimento e prática estar consolidada.</p></div>
+          <div>
+            <p className="eyebrow">A seguir</p>
+            <h2 id="future-title">Uma comunidade construída por camadas</h2>
+            <p>
+              Projetos, fórum técnico, perfis e espaços privados chegarão depois
+              da base de conhecimento e prática estar consolidada.
+            </p>
+          </div>
           {/* Real list semantics + explicit role for Safari (list-style: none strips semantics). */}
-          <ul className={styles.futureRail} role="list" aria-label="Roadmap público">
+          <ul
+            className={styles.futureRail}
+            role="list"
+            aria-label="Roadmap público"
+          >
             <li className={styles.done}>Wiki</li>
             <li className={styles.done}>Recursos</li>
             <li className={styles.active}>Laboratórios</li>
@@ -187,15 +364,31 @@ type ModuleProps = {
   count: string;
 };
 
-function Module({ href, className, index, mark, label, title, description, count }: ModuleProps) {
+function Module({
+  href,
+  className,
+  index,
+  mark,
+  label,
+  title,
+  description,
+  count,
+}: ModuleProps) {
   return (
     <Link className={`${styles.moduleCard} ${className}`} href={href}>
-      <span className={styles.moduleIndex} aria-hidden="true">{index}</span>
-      <div className={styles.moduleIcon} aria-hidden="true">{mark}</div>
-      <p>{label}</p><h3>{title}</h3>
+      <span className={styles.moduleIndex} aria-hidden="true">
+        {index}
+      </span>
+      <div className={styles.moduleIcon} aria-hidden="true">
+        {mark}
+      </div>
+      <p>{label}</p>
+      <h3>{title}</h3>
       <span className={styles.moduleDescription}>{description}</span>
       <strong>{count}</strong>
-      <span className={styles.moduleArrow} aria-hidden="true">→</span>
+      <span className={styles.moduleArrow} aria-hidden="true">
+        →
+      </span>
     </Link>
   );
 }

@@ -13,7 +13,7 @@ updatedAt: 2026-12-08
 
 Um endereço IPv4 identifica uma interface numa rede IP. Tem 32 bits e costuma ser escrito em quatro números decimais entre 0 e 255, como `192.168.1.10`.
 
-Se ainda não estás confortável com routers e switches, vê primeiro [Fundamentos de redes informáticas](/wiki/fundamentos-de-redes). Para dividir uma rede em segmentos, vê [Sub-redes IPv4](/wiki/sub-redes).
+Se ainda não estás confortável com routers e switches, vê primeiro [Fundamentos de redes informáticas](/wiki/redes/fundamentos-de-redes). Para dividir uma rede em segmentos, vê [Sub-redes IPv4](/wiki/redes/sub-redes).
 
 ## Anatomia de um endereço
 
@@ -60,7 +60,7 @@ Estes intervalos podem ser reutilizados em redes privadas e não devem aparecer 
 | `255.255.255.255` | Broadcast limitado à rede local |
 | `0.0.0.0` | "Sem endereço" / todas as interfaces |
 
-Um endereço `169.254.x.x` é o sinal clássico de que o cliente não obteve resposta DHCP — ver [DHCP](/wiki/dhcp).
+Um endereço `169.254.x.x` é o sinal clássico de que o cliente não obteve resposta DHCP — ver [DHCP](/wiki/redes/dhcp).
 
 ## Exemplo com `/24`
 
@@ -78,7 +78,7 @@ Na rede `192.168.1.0/24`:
 - Broadcast: `192.168.1.255`;
 - Total: 256 endereços, normalmente 254 utilizáveis por hosts.
 
-Para divisões em `/25`, `/26`, `/27`, vê [Sub-redes IPv4](/wiki/sub-redes).
+Para divisões em `/25`, `/26`, `/27`, vê [Sub-redes IPv4](/wiki/redes/sub-redes).
 
 ## IP não é identidade permanente
 

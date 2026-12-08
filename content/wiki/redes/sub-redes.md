@@ -18,7 +18,7 @@ Uma rede `/24` com 254 dispositivos tem um único domínio de broadcast. Todos o
 - Facilita regras de firewall entre segmentos;
 - Limita o impacto de um problema num segmento.
 
-Se ainda não estás confortável com máscaras e endereços, vê primeiro [IPv4 explicado](/wiki/ipv4-explicado). Para o contexto geral de equipamentos, vê [Fundamentos de redes informáticas](/wiki/fundamentos-de-redes).
+Se ainda não estás confortável com máscaras e endereços, vê primeiro [IPv4 explicado](/wiki/redes/ipv4-explicado). Para o contexto geral de equipamentos, vê [Fundamentos de redes informáticas](/wiki/redes/fundamentos-de-redes).
 
 ## Como o prefixo define a rede
 

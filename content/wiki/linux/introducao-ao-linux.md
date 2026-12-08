@@ -11,6 +11,8 @@ updatedAt: 2026-12-08
 
 ## Linux, kernel e distribuição
 
+Se o objetivo é entender primeiro o equipamento, começa por [Como funciona um computador](/wiki/hardware/como-funciona-um-computador).
+
 Linux é rigorosamente o kernel: o componente que gere CPU, memória, dispositivos e processos. Uma distribuição junta o kernel, ferramentas, bibliotecas, instalador, gestor de pacotes e normalmente uma interface gráfica.
 
 | Termo | Explicação |
@@ -59,7 +61,9 @@ GNOME, KDE Plasma, Cinnamon e outros ambientes disponibilizam interfaces gráfic
 
 Para uma primeira experiência, Ubuntu ou Linux Mint oferecem instalação simples e documentação abundante. Debian privilegia estabilidade. Fedora apresenta tecnologias recentes. A escolha depende do equipamento e objetivo.
 
-Para uma comparação mais detalhada, consulta [Distribuições Linux](/wiki/distribuicoes-linux).
+Depois de instalares, o passo seguinte são os [Comandos essenciais de Linux](/wiki/linux/comandos-essenciais-linux) e as [Permissões de ficheiros](/wiki/linux/permissoes-linux).
+
+Para uma comparação mais detalhada, consulta [Distribuições Linux](/wiki/linux/distribuicoes-linux).
 
 ## Experimentar sem apagar o sistema
 
@@ -95,7 +99,7 @@ pwd
 | `whoami` | Utilizador atual |
 | `pwd` | Diretório atual |
 
-Estes e outros comandos do dia a dia estão reunidos em [Comandos essenciais Linux](/wiki/comandos-essenciais-linux).
+Estes e outros comandos do dia a dia estão reunidos em [Comandos essenciais Linux](/wiki/linux/comandos-essenciais-linux).
 
 ## Mini exercício
 

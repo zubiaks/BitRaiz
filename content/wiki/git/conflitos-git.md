@@ -13,6 +13,8 @@ updatedAt: 2026-12-03
 
 Git combina alterações automaticamente quando consegue. Um conflito surge quando não consegue decidir como juntar mudanças, frequentemente porque duas branches alteraram as mesmas linhas ou uma removeu um ficheiro que a outra modificou.
 
+Se ainda não criaste branches, começa por [Branches no Git](/wiki/git/branches-git). A integração sem conflitos está descrita em [Integrar com merge](/wiki/git/merge).
+
 ## Marcadores
 
 ```text

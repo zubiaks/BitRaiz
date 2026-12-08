@@ -35,6 +35,8 @@ GitHub Desktop apresenta operações Git numa interface gráfica. É adequado pa
 8. Push origin;
 9. Criar pull request quando aplicável.
 
+Cada um destes passos está detalhado na wiki: [Introdução ao Git](/wiki/git/introducao-ao-git), [Branches no Git](/wiki/git/branches-git) e [Integrar com merge](/wiki/git/merge).
+
 ## Não confundas
 
 - **Commit** guarda no repositório local;

@@ -64,7 +64,7 @@ Os protocolos dividem responsabilidades:
 | Transporte | TCP, UDP | Entrega fiável ou rápida |
 | Aplicação | HTTPS, DNS, DHCP | Serviços concretos |
 
-Se quiseres aprofundar como os dispositivos obtêm endereço IP, vê [DHCP](/wiki/dhcp). Para a tradução de nomes em endereços, vê [DNS explicado](/wiki/dns-explicado). Para cálculos de rede e máscaras, vê [Sub-redes](/wiki/sub-redes).
+Se quiseres aprofundar como os dispositivos obtêm endereço IP, vê [DHCP](/wiki/redes/dhcp). Para a tradução de nomes em endereços, vê [DNS explicado](/wiki/redes/dns-explicado). Para cálculos de rede e máscaras, vê [Sub-redes](/wiki/redes/sub-redes).
 
 ## Comandos de diagnóstico
 

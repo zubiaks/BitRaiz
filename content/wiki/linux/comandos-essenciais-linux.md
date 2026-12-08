@@ -13,7 +13,7 @@ updatedAt: 2026-12-08
 
 A linha de comandos executa exatamente o que pedires. Lê o comando, confirma o diretório e compreende os parâmetros antes de carregar Enter.
 
-Se é a tua primeira vez em Linux, começa por [Introdução ao Linux](/wiki/introducao-ao-linux). Os comandos de instalação de pacotes (`apt`, `dnf`, `pacman`) variam por família de distribuição — vê [Distribuições Linux](/wiki/distribuicoes-linux).
+Se é a tua primeira vez em Linux, começa por [Introdução ao Linux](/wiki/linux/introducao-ao-linux). Os comandos de instalação de pacotes (`apt`, `dnf`, `pacman`) variam por família de distribuição — vê [Distribuições Linux](/wiki/linux/distribuicoes-linux).
 
 ## Como o sistema de ficheiros está organizado
 
@@ -67,7 +67,7 @@ A tua área pessoal é `/home/<utilizador>`. Evita trabalhar em `/` sem necessid
 -Exemplos: `chmod 644 ficheiro.txt` (dono lê/escreve, resto lê) e `chmod 755 script.sh` (dono tudo, resto lê/executa).
 +`chmod` altera permissões, `chown` altera dono. Para ver as permissões atuais, usa `ls -l`.
 +
-+Os detalhes — dono/grupo/outros, notação octal, permissões especiais e casos práticos — estão em [Permissões Linux](/wiki/permissoes-linux).
++Os detalhes — dono/grupo/outros, notação octal, permissões especiais e casos práticos — estão em [Permissões Linux](/wiki/linux/permissoes-linux).
 
 ## Pesquisa e filtragem
 

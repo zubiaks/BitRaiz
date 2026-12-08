@@ -9,7 +9,7 @@
  *   - Ligações internas e externas (externas abrem em nova aba).
  *   - Imagens (![alt](url)) com lazy loading.
  *   - Tabelas com cabeçalho e separador.
- *   - Títulos H2–H4 com âncoras geradas.
+ *   - Títulos H1–H4 com âncoras geradas.
  *   - Listas não ordenadas (-) e ordenadas (1.).
  *   - Citações (>).
  *   - Parágrafos.
@@ -91,7 +91,10 @@ function slugifyHeading(text: string): string {
     .toLocaleLowerCase("pt-PT")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
+    // Um hífen do título fica como `--`: é o que `rehype-slug` gera
+    // (`## Artigo 1 — Objeto` → `#artigo-1--objeto`), e os índices dos
+    // documentos legais já usam essa forma.
+    .replace(/[^a-z0-9-]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
 
@@ -206,13 +209,14 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
       }
     }
 
-    // Título H2–H4
-    const heading = line.match(/^(#{2,4})\s+(.+)$/);
+    // Título H1–H4 (H1 usado pelos documentos legais, cujo título
+    // vem do próprio Markdown).
+    const heading = line.match(/^(#{1,4})\s+(.+)$/);
     if (heading) {
       const level = heading[1].length;
       const text = heading[2];
       const id = slugifyHeading(text);
-      const Tag = `h${level}` as "h2" | "h3" | "h4";
+      const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4";
 
       nodes.push(
         <Tag id={id} key={index}>

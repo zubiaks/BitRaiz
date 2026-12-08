@@ -15,7 +15,7 @@ updatedAt: 2026-12-08
 
 As pessoas preferem nomes como `example.com`; as redes usam endereços IP. O Domain Name System liga estes dois mundos.
 
-Se precisares de rever como os dispositivos obtêm endereço IP, gateway e servidor DNS, vê [DHCP](/wiki/dhcp). Para o contexto geral de redes, vê [Fundamentos de redes informáticas](/wiki/fundamentos-de-redes).
+Se precisares de rever como os dispositivos obtêm endereço IP, gateway e servidor DNS, vê [DHCP](/wiki/redes/dhcp). Para o contexto geral de redes, vê [Fundamentos de redes informáticas](/wiki/redes/fundamentos-de-redes).
 
 ## Participantes numa consulta
 

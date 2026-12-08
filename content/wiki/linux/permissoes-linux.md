@@ -13,7 +13,7 @@ updatedAt: 2026-12-08
 
 Cada ficheiro e diretório em Linux tem um **dono**, um **grupo** e um conjunto de **permissões**. As permissões definem quem pode ler, escrever ou executar esse recurso. Sem esta camada, qualquer utilizador poderia alterar qualquer ficheiro do sistema.
 
-Se ainda não estás confortável com o terminal, vê primeiro [Comandos essenciais Linux](/wiki/comandos-essenciais-linux).
+Se ainda não estás confortável com o terminal, vê primeiro [Comandos essenciais Linux](/wiki/linux/comandos-essenciais-linux).
 
 ## Dono, grupo e outros
 

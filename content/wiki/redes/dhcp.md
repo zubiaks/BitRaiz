@@ -13,7 +13,7 @@ updatedAt: 2026-12-08
 
 O Dynamic Host Configuration Protocol fornece parâmetros de rede a clientes. Evita configurar manualmente cada dispositivo e permite reutilizar endereços através de concessões temporárias.
 
-Se ainda não estás familiarizado com routers, switches e gateways, vê primeiro [Fundamentos de redes informáticas](/wiki/fundamentos-de-redes). Para entender como o cliente usa depois esses parâmetros, vê [DNS explicado](/wiki/dns-explicado).
+Se ainda não estás familiarizado com routers, switches e gateways, vê primeiro [Fundamentos de redes informáticas](/wiki/redes/fundamentos-de-redes). Para entender como o cliente usa depois esses parâmetros, vê [DNS explicado](/wiki/redes/dns-explicado).
 
 ## O processo DORA
 

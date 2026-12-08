@@ -59,6 +59,8 @@ node_modules/
 
 Um ficheiro já acompanhado não deixa de ser acompanhado apenas por ser adicionado ao `.gitignore`.
 
+Com a base pronta, o passo seguinte é trabalhar em linhas separadas: vê [Branches no Git](/wiki/git/branches-git) e, quando duas alterações colidirem, [Conflitos no Git](/wiki/git/conflitos-git). Para a interface gráfica, vê [GitHub Desktop](/wiki/git/github-desktop).
+
 ## Boas mensagens
 
 Fraca: `alterações`

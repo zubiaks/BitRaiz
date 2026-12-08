@@ -1,7 +1,27 @@
 # Roadmap
 
-Versão atual: **0.5.2** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.3** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-08.
+
+## 0.5.3 — concluído
+
+- **Links internos corrigidos**: 21 links em 9 artigos da wiki apontavam
+  para `/wiki/<artigo>` quando o slug é `/wiki/<categoria>/<artigo>` — todos
+  respondiam 404 em produção.
+- **Teste de links internos** (`tests/internal-links.test.ts`): rotas
+  existentes, imagens em `public/`, artigos órfãos e âncoras dos documentos
+  legais.
+- **Wiki interligada**: os 6 artigos que não eram referenciados por nenhum
+  outro passam a ser.
+- **Páginas legais reais**: `/regulamento`, `/codigo-de-conduta`,
+  `/politica-de-privacidade` e `/politica-de-cookies` renderizam o Markdown de
+  `docs/legal/` (antes eram um aviso de "versão integral em docs/legal/").
+- **Sitemap**: deixa de anunciar `README`, `TEMPLATE-*` e laboratórios não
+  publicados; `robots.txt` sem a diretiva `Host` (não suportada).
+- **Âncoras**: `## Artigo 1 — Objeto` gera `#artigo-1-objeto`; os índices do
+  Regulamento foram corrigidos.
+- **Homepage**: a versão mostrada vem de `package.json` (estava fixa em
+  v0.5.0).
 
 ## 0.5.2 — concluído
 
@@ -64,6 +84,7 @@ Versão atual: **0.5.2** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 
 ## Histórico
 
+- `0.5.3` — links internos, páginas legais e sitemap
 - `0.5.2` — testes de frontmatter, CI e utilitários dos loaders
 - `0.4.2` — relações automáticas + homepage dinâmica (fundido em 0.5.0)
 - `0.4.1` — primeira versão de laboratórios (cresceu para 11)

@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 0.5.3 — 2026-12-08 · Links internos, páginas legais e sitemap
+
+- 21 links internos partidos corrigidos em 9 artigos da wiki (slug com
+  categoria).
+- `tests/internal-links.test.ts`: links, imagens, artigos órfãos e âncoras.
+- Wiki interligada: os 6 artigos sem ligações de entrada passam a ter.
+- Rotas legais renderizam `docs/legal/*.md` em vez de um aviso.
+- Sitemap sem `README`/`TEMPLATE-*`/laboratórios não publicados; `robots.txt`
+  sem `Host`.
+- Âncoras com hífen (`artigo-1-objeto`) e índices do Regulamento corrigidos.
+- Homepage lê a versão de `package.json`.
+- 364 testes.
+
 ## 0.5.2 — 2026-12-08 · Testes de conteúdo, CI e utilitários dos loaders
 
 - `lib/loader-utils.ts`: `shouldIgnoreFile` e `matchesReference` partilhados

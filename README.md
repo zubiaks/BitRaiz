@@ -54,7 +54,7 @@ npm run start	—	Servir o build
 npm run lint	~3s	ESLint
 npm run typecheck	~5s	TypeScript estrito
 npm run format	~5s	Prettier
-npm run test	~3s	Vitest (351 testes)
+npm run test	~3s	Vitest (364 testes)
 npm run manifest	~1s	Regenerar manifesto
 npm run check:docs	~1s	Validar versões nos docs
 npm run check:images	~1s	Validar referências de imagens

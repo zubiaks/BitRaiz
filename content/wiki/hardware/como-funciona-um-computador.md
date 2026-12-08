@@ -55,6 +55,8 @@ Se o computador estiver lento, não significa automaticamente que “o processad
 - Atualizações e malware;
 - Estado do armazenamento.
 
+Para o contexto de software, vê [Introdução ao Linux](/wiki/linux/introducao-ao-linux) e [Fundamentos de redes informáticas](/wiki/redes/fundamentos-de-redes).
+
 ## Para técnicos
 
 Um diagnóstico inicial deve separar CPU, memória, armazenamento, gráficos, rede e alimentação. No Windows, o Gestor de Tarefas ajuda a observar carga e memória; em Linux, `top`, `free -h`, `lsblk` e `dmesg` fornecem informação útil.

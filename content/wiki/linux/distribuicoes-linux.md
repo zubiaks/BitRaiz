@@ -13,7 +13,7 @@ updatedAt: 2026-12-08
 
 O ecossistema Linux permite combinar componentes diferentes. Projetos escolhem ciclos de lançamento, gestores de pacotes, ambientes gráficos, políticas de suporte e públicos distintos.
 
-Se ainda não tens presentes os conceitos de kernel, shell e repositório, vê primeiro [Introdução ao Linux](/wiki/introducao-ao-linux).
+Se ainda não tens presentes os conceitos de kernel, shell e repositório, vê primeiro [Introdução ao Linux](/wiki/linux/introducao-ao-linux).
 
 | Distribuição | Base | Perfil habitual | Modelo |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Uma distribuição pode servir ambos, mas a instalação de servidor costuma red
 
 Evita misturar instruções destinadas a famílias diferentes.
 
-Os comandos base de navegação e manipulação de ficheiros aplicam-se a qualquer família; consulta [Comandos essenciais Linux](/wiki/comandos-essenciais-linux).
+Os comandos base de navegação e manipulação de ficheiros aplicam-se a qualquer família; consulta [Comandos essenciais Linux](/wiki/linux/comandos-essenciais-linux).
 
 ## Erros comuns
 

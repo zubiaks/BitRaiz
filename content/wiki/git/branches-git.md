@@ -55,6 +55,8 @@ git switch feat/wiki-etiquetas
 | Rebase | História linear | Reescreve commits; evitar em branches partilhadas sem coordenação |
 | Squash | Um commit limpo por tarefa | Perde granularidade intermédia |
 
+O procedimento completo está em [Integrar com merge](/wiki/git/merge). Se a integração falhar, o passo a passo seguro está em [Conflitos no Git](/wiki/git/conflitos-git).
+
 ## Eliminar branch concluída
 
 ```powershell

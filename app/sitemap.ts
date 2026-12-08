@@ -3,6 +3,20 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { getSiteUrl } from "@/lib/site-url";
 
+/**
+ * Ficheiros de `content/` que não são conteúdo publicável: os mesmos
+ * que os loaders ignoram (README, templates, `_templates`). Sem isto o
+ * sitemap anuncia URLs que respondem 404.
+ */
+function isPublishable(name: string): boolean {
+  const lower = name.toLowerCase();
+  return (
+    lower !== "readme.md" &&
+    !lower.startsWith("template-") &&
+    !lower.startsWith("_")
+  );
+}
+
 const baseUrl = getSiteUrl();
 
 interface Entry {
@@ -17,16 +31,20 @@ function walkContent(dir: string, ext = ".md"): Entry[] {
     for (const name of readdirSync(current)) {
       const full = join(current, name);
       if (statSync(full).isDirectory()) {
-        if (name.startsWith("_") || name.startsWith(".")) continue;
+        if (name.startsWith(".") || !isPublishable(name)) continue;
         recurse(full);
         continue;
       }
-      if (!name.endsWith(ext)) continue;
-      if (name === "README.md") continue;
+      if (!name.endsWith(ext) || !isPublishable(name)) continue;
 
       const text = readFileSync(full, "utf8");
       const fmMatch = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       const dateMatch = fmMatch?.[1].match(/updatedAt:\s*([\d-]+)/);
+      const statusMatch = fmMatch?.[1].match(/status:\s*(.+)/);
+
+      // Só laboratórios publicados entram no sitemap.
+      if (statusMatch && statusMatch[1].trim() !== "Publicado") continue;
+
       const slug = relative(dir, full).replace(/\.md$/, "").replace(/\\/g, "/");
 
       entries.push({

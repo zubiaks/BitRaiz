@@ -1,3 +1,16 @@
-import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Política de Cookies' };
-export default function Page() { return <article className="doc container"><p className="eyebrow">Documento público</p><h1>Política de Cookies</h1><p>A versão integral encontra-se em <code>docs/legal/</code>. Esta rota está preparada para receber a renderização automática do ficheiro Markdown sem duplicar o conteúdo.</p><p><strong>Versão:</strong> 1.0<br/><strong>Entrada em vigor:</strong> 01/12/2026<br/><strong>Responsável:</strong> Zubiaks</p></article>; }
+/**
+ * Política de Cookies — renderiza `docs/legal/POLITICA-DE-COOKIES.md`.
+ * O texto vive num único sítio (Markdown); esta rota não o duplica.
+ */
+
+import type { Metadata } from "next";
+
+import LegalPage, { legalMetadata } from "@/components/legal/LegalPage";
+
+const KEY = "politica-de-cookies";
+
+export const metadata: Metadata = legalMetadata(KEY);
+
+export default function Page() {
+  return <LegalPage documentKey={KEY} />;
+}
