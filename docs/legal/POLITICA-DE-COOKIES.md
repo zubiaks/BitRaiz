@@ -1,18 +1,16 @@
 # Política de Cookies do Camada Zero
 
-**Versão:** 1.0  
-**Entrada em vigor:** 01/12/2026  
+**Versão:** 1.1  
+**Entrada em vigor:** 08/12/2026  
 **Responsável:** Zubiaks
 
 > Esta Política explica de forma clara como o Camada Zero utiliza cookies e tecnologias semelhantes, para que servem e como podem ser geridos.
 
-> **Nota de implementação:** a integração prevista utiliza o Google Analytics 4 apenas após consentimento expresso para a categoria de medição e análise. O identificador real, os nomes finais dos cookies e as respetivas durações devem ser confirmados numa auditoria técnica antes do lançamento público.
+> **Nota de implementação (v0.5.0):** A integração prevista utiliza o Google Analytics 4 apenas após consentimento expresso para a categoria de medição e análise. A v0.5.0 não utiliza cookies de sessão, autenticação, preferências persistidas no servidor ou proteção CSRF — a Plataforma é integralmente estática. A escolha de consentimento é guardada em armazenamento local do navegador sob a chave `camada-zero-cookie-consent-v1`, sem expiração automática. Os nomes finais dos cookies do Google Analytics 4 e as respetivas durações devem ser confirmados após a primeira ativação em produção.
 
 > **Estado em v0.5.0 (2026-12-08):** A referência a PM (§18) aplica-se
 > a partir de v0.6.0. No estado atual, pedidos relativos a cookies devem
-> ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Os campos `[A DEFINIR]` na
-> §10 e §18 serão preenchidos na auditoria técnica antes do lançamento
-> público (ver `CHECKLIST-DE-LANCAMENTO.md` §3).
+> ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
 
 ---
 
@@ -111,11 +109,15 @@ São indispensáveis para disponibilizar funcionalidades pedidas pelo utilizador
 
 Não podem ser desativados através do painel da Plataforma sem comprometer funções essenciais, mas podem ser bloqueados no navegador.
 
+Na v0.5.0, esta categoria inclui apenas o registo local da escolha de consentimento. Não existem cookies de sessão, autenticação ou proteção CSRF.
+
 ### 5.2. Preferências
 
 Guardam escolhas como idioma, tema, modo de alto contraste, tamanho de texto ou redução de movimento.
 
 Sempre que possível, estas preferências devem ser guardadas apenas no dispositivo e sem identificar a pessoa.
+
+Na v0.5.0, não existem cookies de preferências persistidas no servidor. O tema escuro é aplicado por omissão através de CSS e não é guardado.
 
 ### 5.3. Medição e análise
 
@@ -145,6 +147,8 @@ Podem ser usados para:
 
 Estes cookies têm como fundamento a necessidade de fornecer o serviço pedido e proteger a Plataforma e os membros.
 
+Na v0.5.0, apenas o registo local da escolha de consentimento se enquadra nesta categoria. Os restantes usos previstos dependem de funcionalidades a implementar em v0.6.0 ou posterior.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -161,6 +165,8 @@ Estes cookies têm como fundamento a necessidade de fornecer o serviço pedido e
 2. Estas opções não devem revelar publicamente necessidades de acessibilidade.
 3. Sempre que possível, serão guardadas localmente, sem envio para o servidor.
 4. Se uma preferência for associada à conta para sincronização entre dispositivos, o tratamento será explicado na Política de Privacidade.
+
+Na v0.5.0, não são guardadas preferências de utilizador.
 
 [Voltar ao índice](#índice)
 
@@ -198,16 +204,15 @@ Estes cookies têm como fundamento a necessidade de fornecer o serviço pedido e
 
 ## 10. Lista de cookies
 
-A lista seguinte deve ser validada tecnicamente antes do lançamento. Os nomes apresentados são categorias e exemplos, não uma declaração de cookies já ativos.
+A lista seguinte reflete o estado da v0.5.0. Os nomes do Google Analytics 4 devem ser confirmados após a primeira ativação em produção.
 
 | Nome                                                | Entidade           | Finalidade                                         | Categoria               | Duração                                  |
 | --------------------------------------------------- | ------------------ | -------------------------------------------------- | ----------------------- | ---------------------------------------- |
-| **[A DEFINIR]**                                     | Camada Zero        | Sessão e autenticação                              | Estritamente necessário | **[A DEFINIR]**                          |
-| **[A DEFINIR]**                                     | Camada Zero        | Proteção contra pedidos indevidos                  | Estritamente necessário | **[A DEFINIR]**                          |
 | Armazenamento local `camada-zero-cookie-consent-v1` | Camada Zero        | Guardar a versão e as escolhas de consentimento    | Estritamente necessário | Até nova escolha ou limpeza do navegador |
-| **[A DEFINIR]**                                     | Camada Zero        | Tema e preferências acessíveis                     | Preferências            | **[A DEFINIR]**                          |
 | `_ga`                                               | Google Analytics 4 | Distinguir utilizadores para medição estatística   | Medição e análise       | Até 2 anos, sujeito à configuração final |
 | `_ga_<ID>`                                          | Google Analytics 4 | Manter o estado da sessão e medição da propriedade | Medição e análise       | Até 2 anos, sujeito à configuração final |
+
+Não existem, na v0.5.0, cookies de sessão, autenticação, preferências ou proteção CSRF. Estas linhas serão adicionadas quando as funcionalidades correspondentes forem implementadas.
 
 O sufixo `<ID>` depende do identificador de medição GA4. A versão publicada deve indicar todos os cookies efetivamente observados, a duração configurada e quaisquer alterações introduzidas pelo fornecedor.
 
@@ -227,7 +232,7 @@ O sufixo `<ID>` depende do identificador de medição GA4. A versão publicada d
 5. As caixas de consentimento não devem estar previamente selecionadas.
 6. O silêncio, a continuação da navegação ou o encerramento do aviso não constituem consentimento.
 7. A recusa não deve limitar conteúdos ou funções que não dependam tecnicamente dos cookies recusados.
-8. A escolha será guardada durante **[A DEFINIR ANTES DO LANÇAMENTO]**, após o que poderá ser novamente solicitada.
+8. A escolha é guardada em armazenamento local do navegador sob a chave `camada-zero-cookie-consent-v1`, até nova escolha ou limpeza do navegador. O consentimento é novamente solicitado quando a versão do aviso é alterada.
 
 [Voltar ao índice](#índice)
 
@@ -249,14 +254,12 @@ O sufixo `<ID>` depende do identificador de medição GA4. A versão publicada d
 
 Os navegadores permitem consultar, bloquear ou eliminar cookies. O bloqueio geral pode impedir o início de sessão ou outras funções essenciais.
 
-As instruções dependem do navegador utilizado. O Camada Zero deve disponibilizar ligações atualizadas para documentação oficial de, pelo menos:
+As instruções dependem do navegador utilizado. Documentação oficial atualizada:
 
-- Microsoft Edge;
-- Mozilla Firefox;
-- Google Chrome;
-- Apple Safari.
-
-As ligações serão incluídas em **[A DEFINIR ANTES DO LANÇAMENTO]**.
+- [Microsoft Edge — Eliminar cookies](https://support.microsoft.com/microsoft-edge)
+- [Mozilla Firefox — Cookies e dados do site](https://support.mozilla.org/pt-PT/kb/cookies-informacao-que-os-sites-guardam-no-seu-computador)
+- [Google Chrome — Limpar cookies e outros dados do site](https://support.google.com/chrome/answer/95647?hl=pt-PT)
+- [Apple Safari — Gerir cookies e dados de sites](https://support.apple.com/pt-pt/guide/safari/sfri11471/mac)
 
 [Voltar ao índice](#índice)
 
@@ -269,6 +272,8 @@ As ligações serão incluídas em **[A DEFINIR ANTES DO LANÇAMENTO]**.
 3. O utilizador pode eliminar estes dados através das definições do navegador.
 4. A eliminação pode repor o tema, idioma, acessibilidade e outras preferências locais.
 5. Dados privados, palavras-passe e conteúdos completos de PM não devem ser guardados de forma persistente no armazenamento local.
+
+Na v0.5.0, o armazenamento local é utilizado exclusivamente para guardar a escolha de consentimento de cookies sob a chave `camada-zero-cookie-consent-v1`.
 
 [Voltar ao índice](#índice)
 
@@ -300,7 +305,7 @@ As ligações serão incluídas em **[A DEFINIR ANTES DO LANÇAMENTO]**.
    - Alternativa que não dependa apenas da cor.
 3. O aviso não deve bloquear indevidamente a leitura do conteúdo essencial.
 4. Não devem existir contagens decrescentes, consentimento por inatividade ou padrões manipuladores.
-5. Uma dificuldade de acesso pode ser comunicada por PM com o assunto **URGENTE — Acessibilidade**.
+5. Uma dificuldade de acesso pode ser comunicada para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)** com o assunto **URGENTE — Acessibilidade**.
 
 [Voltar ao índice](#índice)
 
@@ -319,10 +324,9 @@ As ligações serão incluídas em **[A DEFINIR ANTES DO LANÇAMENTO]**.
 
 ## 18. Comunicações
 
-1. Questões sobre cookies devem ser enviadas por PM a **Zubiaks** ou à conta oficial de privacidade.
-2. Quem não consiga aceder à conta deverá utilizar o canal alternativo indicado em **[A DEFINIR ANTES DO LANÇAMENTO]**.
+1. Na v0.5.0, questões sobre cookies devem ser enviadas para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Quando o sistema de mensagens privadas entrar em funcionamento (v0.6.0), será também possível contactar Zubiaks ou a conta oficial de privacidade por PM.
+2. Pedidos relativos a dados pessoais são tratados nos termos da Política de Privacidade.
 3. Não devem ser enviadas palavras-passe, códigos de autenticação, chaves privadas ou outros segredos.
-4. Pedidos relativos a dados pessoais são tratados nos termos da Política de Privacidade.
 
 [Voltar ao índice](#índice)
 
@@ -330,13 +334,14 @@ As ligações serão incluídas em **[A DEFINIR ANTES DO LANÇAMENTO]**.
 
 ## Registo de versões
 
-| Versão |    Data    | Alteração                                                                                    |
-| :----: | :--------: | -------------------------------------------------------------------------------------------- |
-|  1.0   | 01/12/2026 | Primeira versão da Política de Cookies, incluindo Google Analytics 4 sujeito a consentimento |
+| Versão |    Data    | Alteração                                                                                                                                                  |
+| :----: | :--------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  1.0   | 01/12/2026 | Primeira versão da Política de Cookies, incluindo Google Analytics 4 sujeito a consentimento                                                               |
+|  1.1   | 08/12/2026 | Resolve placeholders: canal de contacto por email, lista de cookies limitada ao estado real da v0.5.0, duração de consentimento e ligações dos navegadores |
 
 ---
 
-**Política de Cookies do Camada Zero · Versão 1.0**  
-**Entrada em vigor:** 01/12/2026  
+**Política de Cookies do Camada Zero · Versão 1.1**  
+**Entrada em vigor:** 08/12/2026  
 **Responsável:** Zubiaks  
-**Comunicações:** através de mensagens privadas na Plataforma.
+**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

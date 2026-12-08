@@ -8,6 +8,10 @@
 
 > **Estado em v0.5.0 (2026-12-08):** Este documento está redigido para a versão 1.0 da Plataforma. No estado atual, ainda não existem contas, PM ou fórum. As regras aplicam-se quando essas funcionalidades forem implementadas (ver `ROADMAP.md` → "Próximo"). Até lá, dúvidas ou problemas devem ser comunicados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
 
+---.
+
+---
+
 ---
 
 ---
@@ -452,4 +456,4 @@ A aceitação deve ser apresentada de forma acessível, sem caixas previamente s
 **Regulamento da Comunidade Camada Zero · Versão 1.0**  
 **Entrada em vigor:** 01/12/2026  
 **Responsável:** Zubiaks  
-**Comunicações:** através de mensagens privadas na Plataforma.
++**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

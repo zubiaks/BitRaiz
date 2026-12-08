@@ -381,4 +381,4 @@ Quando seja possível e adequado, um recurso deve ser analisado por pessoa difer
 **Código de Conduta da Comunidade Camada Zero · Versão 1.0**  
 **Entrada em vigor:** 01/12/2026  
 **Responsável:** Zubiaks  
-**Comunicações:** através de mensagens privadas na Plataforma.
++**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

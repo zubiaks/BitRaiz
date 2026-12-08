@@ -1,18 +1,14 @@
 # Política de Privacidade do Camada Zero
 
-**Versão:** 1.0  
-**Entrada em vigor:** 01/12/2026  
+**Versão:** 1.1  
+**Entrada em vigor:** 08/12/2026  
 **Responsável pelo tratamento:** Zubiaks
 
 > Esta Política explica, em linguagem clara, que dados pessoais podem ser tratados pelo Camada Zero, para que são utilizados, durante quanto tempo são conservados e como cada pessoa pode exercer os seus direitos.
 
-> **Nota de implementação:** a Plataforma prevê a utilização do Google Analytics 4 apenas após consentimento expresso para medição e análise. Os campos identificados como **[A DEFINIR ANTES DO LANÇAMENTO]** devem ser preenchidos quando forem escolhidos o alojamento, a base de dados, a autenticação e os restantes prestadores. A Plataforma não deve aceitar registos públicos antes dessa atualização.
+> **Nota de implementação (v0.5.0):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. A v0.5.0 **não tem registo, autenticação, base de dados de utilizadores, mensagens privadas, espaços privados, recompensas nem email transacional** — é um sítio estático. As secções desta Política relativas a essas funcionalidades descrevem o regime que será aplicado quando forem implementadas (v0.6.0 ou posterior) e serão revistas antes dessa implementação. A única recolha efetiva em v0.5.0 é a medição de utilização por Google Analytics 4, após consentimento, e os registos técnicos essenciais do alojamento.
 
-> **Estado em v0.5.0 (2026-12-08):** A referência a PM (§2, §15, §22)
-> aplica-se a partir de v0.6.0. O canal alternativo identificado em
-> **[A DEFINIR ANTES DO LANÇAMENTO]** (§2) deve ser resolvido antes da
-> publicação pública deste documento. No estado atual, pedidos de
-> privacidade devem ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+> **Estado em v0.5.0 (2026-12-08):** As referências a conta, perfil, espaços privados, mensagens privadas e recompensas aplicam-se a partir de v0.6.0. No estado atual, pedidos de privacidade devem ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
 
 ---
 
@@ -47,7 +43,7 @@
 ## 1. Objeto e âmbito
 
 1. A presente Política aplica-se ao tratamento de dados pessoais realizado no **Camada Zero**, adiante designado por **Plataforma**.
-2. A Política abrange a utilização da base de conhecimento, fórum, perfis, mensagens privadas, recompensas, laboratórios, projetos e espaços privados.
+2. A Política abrange a utilização da base de conhecimento, fórum, perfis, mensagens privadas, recompensas, laboratórios, projetos e espaços privados. Na v0.5.0, apenas a base de conhecimento, os laboratórios e os recursos estão disponíveis.
 3. A Política complementa o Regulamento e o Código de Conduta da Plataforma.
 4. O tratamento deverá respeitar o Regulamento (UE) 2016/679, ou **RGPD**, a Lei n.º 58/2019 e demais legislação portuguesa aplicável.
 
@@ -58,8 +54,8 @@
 ## 2. Responsável pelo tratamento
 
 1. O responsável pelo tratamento é **Zubiaks**.
-2. As comunicações devem ser efetuadas através de mensagem privada, ou **PM**, dirigida a Zubiaks ou à conta oficial de privacidade indicada na Plataforma.
-3. Antes do lançamento público deverá existir um canal alternativo, acessível a quem não consiga entrar na conta, identificado em **[A DEFINIR ANTES DO LANÇAMENTO]**.
+2. Na v0.5.0, as comunicações devem ser efetuadas para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. A partir de v0.6.0, será também possível contactar por mensagem privada (PM) dirigida a Zubiaks ou à conta oficial de privacidade indicada na Plataforma.
+3. O canal alternativo por email está disponível para quem não consiga (ou ainda não possa) aceder a uma conta.
 4. O contacto alternativo não será usado para publicidade nem divulgado além do necessário para o exercício de direitos e a comunicação de incidentes.
 
 [Voltar ao índice](#índice)
@@ -86,7 +82,7 @@ O Camada Zero deve tratar dados pessoais segundo os princípios de:
 
 ## 4. Dados pessoais tratados
 
-Consoante as funcionalidades utilizadas, podem ser tratados os seguintes dados:
+Consoante as funcionalidades utilizadas, podem ser tratados os seguintes dados. Na v0.5.0, apenas os pontos 4.6 e parte de 4.3 (conteúdo editorial da base de conhecimento) se aplicam — os restantes descrevem o regime previsto para versões futuras.
 
 ### 4.1. Conta e autenticação
 
@@ -144,7 +140,7 @@ Os campos não essenciais são facultativos e ficam vazios ou privados por defei
 - Navegador, sistema operativo e tipo de dispositivo;
 - Identificadores de sessão;
 - Páginas ou ações solicitadas;
-- Tentativas de autenticação;
+- Tentativas de autenticação (não aplicável em v0.5.0);
 - Registos de erro e eventos de segurança.
 
 A Plataforma não solicita categorias especiais de dados pessoais. Os membros devem evitar publicar dados de saúde, convicções, dados biométricos ou outras informações sensíveis.
@@ -155,7 +151,7 @@ A Plataforma não solicita categorias especiais de dados pessoais. Os membros de
 
 ## 5. Finalidades e fundamentos jurídicos
 
-Os dados podem ser tratados para as seguintes finalidades:
+Os dados podem ser tratados para as seguintes finalidades. Na v0.5.0, apenas "Medir a utilização geral da área pública" e os registos técnicos essenciais do alojamento se aplicam.
 
 | Finalidade                               | Dados principais                                                            | Fundamento jurídico                                      |
 | ---------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -189,6 +185,8 @@ Os dados podem ser tratados para as seguintes finalidades:
 4. Os perfis não devem revelar automaticamente a participação em cursos, turmas, grupos, equipas ou projetos privados.
 5. Os conteúdos públicos podem ser indexados por motores de pesquisa. A eliminação na Plataforma pode não produzir remoção imediata de cópias ou resultados mantidos por terceiros.
 
+Na v0.5.0 não existem perfis públicos nem dados de utilizador publicados.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -209,6 +207,8 @@ Os dados podem ser tratados para as seguintes finalidades:
 6. Contribuições integradas em conteúdos coletivos podem ser mantidas quando necessário, devendo ser anonimizadas quando adequado.
 7. Os acessos administrativos excecionais devem ser limitados, justificados e registados.
 
+Os espaços privados não existem na v0.5.0.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -226,6 +226,8 @@ Os dados podem ser tratados para as seguintes finalidades:
 5. Os membros não devem enviar palavras-passe, códigos de autenticação, chaves privadas ou outros segredos por PM.
 6. O sistema deverá permitir bloquear e denunciar mensagens abusivas, sem impedir comunicações oficiais indispensáveis.
 
+O sistema de PM não existe na v0.5.0. Será implementado em v0.6.0 ou posterior.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -238,6 +240,8 @@ Os dados podem ser tratados para as seguintes finalidades:
 4. Os registos podem ser analisados para corrigir erros e prevenir manipulação.
 5. O sistema de recompensas não concede automaticamente funções de moderação, acesso privado ou vantagens escolares ou profissionais.
 
+O sistema de recompensas não existe na v0.5.0.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -245,10 +249,10 @@ Os dados podem ser tratados para as seguintes finalidades:
 ## 10. Dados técnicos, cookies e armazenamento local
 
 1. A Plataforma pode utilizar cookies e armazenamento local estritamente necessários para:
-   - Manter sessões autenticadas;
-   - Proteger contas e formulários;
-   - Guardar a escolha de consentimento;
-   - Guardar preferências de idioma, tema e acessibilidade;
+   - Manter sessões autenticadas (v0.6.0+);
+   - Proteger contas e formulários (v0.6.0+);
+   - Guardar a escolha de consentimento (v0.5.0);
+   - Guardar preferências de idioma, tema e acessibilidade (v0.6.0+);
    - Assegurar o funcionamento técnico.
 2. A Plataforma pode utilizar o **Google Analytics 4**, fornecido pela Google, para medir visitas, páginas consultadas e utilização geral da área pública, exclusivamente após consentimento expresso.
 3. A integração utiliza um modelo de consentimento básico: sem autorização, a tag do Google Analytics não é carregada e não são enviados dados através dessa integração.
@@ -260,7 +264,7 @@ Os dados podem ser tratados para as seguintes finalidades:
 5. A escolha é guardada localmente sob o identificador `camada-zero-cookie-consent-v1`.
 6. A recusa ou retirada do consentimento impede recolhas futuras pelo Google Analytics. A Plataforma tenta remover os cookies `_ga` associados ao domínio atual, mas não consegue eliminar automaticamente dados já enviados ou cookies definidos noutros domínios.
 7. A recusa de cookies opcionais não pode impedir a utilização das funções essenciais.
-8. A lista concreta de cookies, finalidades e durações consta da Política de Cookies e deve ser confirmada por auditoria técnica antes do lançamento.
+8. A lista concreta de cookies, finalidades e durações consta da Política de Cookies.
 
 [Voltar ao índice](#índice)
 
@@ -268,26 +272,26 @@ Os dados podem ser tratados para as seguintes finalidades:
 
 ## 11. Conservação dos dados
 
-Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os seguintes prazos:
+Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os seguintes prazos. Na v0.5.0, apenas as linhas de registos técnicos, escolha de consentimento e Google Analytics 4 se aplicam.
 
-| Categoria                             |                                                                 Prazo previsto |
-| ------------------------------------- | -----------------------------------------------------------------------------: |
-| Conta ativa                           |                                                      Enquanto permanecer ativa |
-| Conta não confirmada                  |                                                                        30 dias |
-| Convite não aceite                    |                                                           30 dias após expirar |
-| Sessões e tokens                      |                                               Até expirarem ou serem revogados |
-| Registos técnicos normais             |                                                                        90 dias |
-| Escolha de consentimento no navegador |                                       Até nova escolha ou limpeza do navegador |
-| Dados do Google Analytics 4           | **[A DEFINIR ANTES DO LANÇAMENTO]**, segundo a configuração da propriedade GA4 |
-| Registos ligados a incidente          |                                                 Até 12 meses após encerramento |
-| PM normais                            |            Até eliminação pelo utilizador, sujeito ao limite técnico publicado |
-| PM denunciadas                        |                                        Até 12 meses após conclusão do processo |
-| Denúncias e moderação comum           |                                                     12 meses após encerramento |
-| Registo mínimo de infração grave      |                             Até 3 anos, quando necessário para prevenir evasão |
-| Pedidos de direitos                   |                                                       3 anos após encerramento |
-| Cópias de segurança                   |                                             Rotação máxima prevista de 90 dias |
-| Conta eliminada                       |                                      Eliminação ou anonimização em até 30 dias |
-| Conteúdos públicos colaborativos      |                        Enquanto forem úteis, com anonimização quando aplicável |
+| Categoria                             |                                                      Prazo previsto |
+| ------------------------------------- | ------------------------------------------------------------------: |
+| Conta ativa                           |                                           Enquanto permanecer ativa |
+| Conta não confirmada                  |                                                             30 dias |
+| Convite não aceite                    |                                                30 dias após expirar |
+| Sessões e tokens                      |                                    Até expirarem ou serem revogados |
+| Registos técnicos normais             |                                                             90 dias |
+| Escolha de consentimento no navegador |                            Até nova escolha ou limpeza do navegador |
+| Dados do Google Analytics 4           |                      14 meses (retenção configurada na propriedade) |
+| Registos ligados a incidente          |                                      Até 12 meses após encerramento |
+| PM normais                            | Até eliminação pelo utilizador, sujeito ao limite técnico publicado |
+| PM denunciadas                        |                             Até 12 meses após conclusão do processo |
+| Denúncias e moderação comum           |                                          12 meses após encerramento |
+| Registo mínimo de infração grave      |                  Até 3 anos, quando necessário para prevenir evasão |
+| Pedidos de direitos                   |                                            3 anos após encerramento |
+| Cópias de segurança                   |                                  Rotação máxima prevista de 90 dias |
+| Conta eliminada                       |                           Eliminação ou anonimização em até 30 dias |
+| Conteúdos públicos colaborativos      |             Enquanto forem úteis, com anonimização quando aplicável |
 
 1. Um prazo pode ser prolongado por litígio, obrigação legal ou incidente de segurança, limitando-se o tratamento ao necessário.
 2. Os prazos devem ser configurados e testados antes do lançamento.
@@ -301,15 +305,15 @@ Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os s
 
 1. Os dados podem ser tratados por prestadores necessários ao alojamento, autenticação, base de dados, armazenamento, email, cópias de segurança, segurança e monitorização de erros.
 2. Cada prestador deve ficar sujeito a deveres de confidencialidade, segurança e tratamento apenas segundo instruções legítimas.
-3. A lista de prestadores será publicada antes do lançamento:
+3. A lista de prestadores reflete o estado da v0.5.0. As linhas não aplicáveis serão preenchidas quando os serviços forem contratados:
 
-| Prestador       | Serviço                                          | Local do tratamento                 | Informação adicional                                                                  |
-| --------------- | ------------------------------------------------ | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| **[A DEFINIR]** | Alojamento                                       | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
-| **[A DEFINIR]** | Base de dados e autenticação                     | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
-| **[A DEFINIR]** | Armazenamento                                    | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
-| **[A DEFINIR]** | Email transacional                               | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
-| Google          | Google Analytics 4, condicionado a consentimento | **[A DEFINIR ANTES DO LANÇAMENTO]** | Medição da utilização geral da área pública; publicidade e Google Signals desativados |
+| Prestador                       | Serviço                                          | Local do tratamento                                 | Informação adicional                                                                  |
+| ------------------------------- | ------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| A confirmar antes do lançamento | Alojamento                                       | A confirmar                                         | Serviço de alojamento estático / edge; sem base de dados                              |
+| Não aplicável em v0.5.0         | Base de dados e autenticação                     | —                                                   | Será preenchido quando a autenticação for implementada                                |
+| Não aplicável em v0.5.0         | Armazenamento                                    | —                                                   | Será preenchido quando houver uploads de utilizadores                                 |
+| Não aplicável em v0.5.0         | Email transacional                               | —                                                   | Será preenchido quando existirem notificações por email                               |
+| Google                          | Google Analytics 4, condicionado a consentimento | A confirmar (região configurada na propriedade GA4) | Medição da utilização geral da área pública; publicidade e Google Signals desativados |
 
 4. Os dados também podem ser comunicados a autoridades quando exista obrigação legal ou pedido válido.
 5. A Plataforma não vende dados pessoais.
@@ -348,6 +352,8 @@ A Plataforma deve adotar medidas proporcionais ao risco, incluindo:
 
 Nenhum sistema é totalmente isento de risco. A Plataforma não garante segurança absoluta, mas compromete-se a adotar medidas técnicas e organizativas adequadas.
 
+Na v0.5.0, aplicam-se as medidas compatíveis com um sítio estático: HTTPS obrigatório, cabeçalhos de segurança (CSP, HSTS, COOP, CORP), sem autenticação ou dados de utilizador armazenados.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -368,13 +374,12 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 
 ### Como exercer os direitos
 
-1. O pedido deve ser enviado por PM a **Zubiaks** ou à conta oficial de privacidade.
-2. Quem não consiga entrar na conta deverá utilizar o canal alternativo indicado na secção 2.
-3. A identidade poderá ser confirmada através dos dados já associados à conta, sem recolher informação excessiva.
-4. O pedido é gratuito, salvo se for manifestamente infundado ou excessivo nos termos legais.
-5. A resposta será prestada, em regra, no prazo de um mês. Em casos complexos, o prazo pode ser prolongado por mais dois meses, mediante informação e justificação dentro do primeiro mês.
-6. O exercício de direitos não pode prejudicar os direitos e liberdades de terceiros.
-7. A pessoa deve conservar prova do pedido e da respetiva data.
+1. Na v0.5.0, o pedido deve ser enviado para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. A partir de v0.6.0, será também possível enviar por PM a **Zubiaks** ou à conta oficial de privacidade.
+2. A identidade poderá ser confirmada através dos dados já associados à conta (quando existir) ou de prova razoável de titularidade, sem recolher informação excessiva.
+3. O pedido é gratuito, salvo se for manifestamente infundado ou excessivo nos termos legais.
+4. A resposta será prestada, em regra, no prazo de um mês. Em casos complexos, o prazo pode ser prolongado por mais dois meses, mediante informação e justificação dentro do primeiro mês.
+5. O exercício de direitos não pode prejudicar os direitos e liberdades de terceiros.
+6. A pessoa deve conservar prova do pedido e da respetiva data.
 
 [Voltar ao índice](#índice)
 
@@ -398,6 +403,8 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
    - Um registo mínimo pode ser conservado quando necessário para cumprir a lei ou impedir evasão de sanção grave.
 4. O processo deverá ficar concluído, em regra, no prazo de 30 dias, sem prejuízo das exceções legalmente justificadas.
 
+Esta secção não se aplica à v0.5.0, que não tem contas.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -409,6 +416,8 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 3. Se for identificado um registo abaixo da idade mínima, a conta será suspensa e os dados serão eliminados, salvo obrigação legal.
 4. A participação de menores em futuros espaços educativos só poderá ocorrer após definição de regras próprias, verificação do fundamento jurídico e, quando necessário, autorização do representante legal.
 5. Até essas regras existirem, não devem ser criadas contas para menores de 16 anos.
+
+A v0.5.0 não tem registo, pelo que esta secção só se aplicará quando existir sistema de contas.
 
 [Voltar ao índice](#índice)
 
@@ -425,6 +434,8 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
    - Classificação definitiva de uma pessoa como fraudulenta.
 3. Os sinais automáticos que possam produzir consequências relevantes ficam sujeitos a revisão humana.
 
+Na v0.5.0 não existem decisões automatizadas com efeitos sobre utilizadores.
+
 [Voltar ao índice](#índice)
 
 ---
@@ -433,7 +444,7 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 
 1. A equipa deve avaliar e conter qualquer violação de dados pessoais sem demora injustificada.
 2. Quando exigido por lei, a violação será comunicada à CNPD no prazo aplicável e às pessoas afetadas quando exista elevado risco para os seus direitos e liberdades.
-3. Uma suspeita de exposição, perda ou acesso indevido deve ser comunicada por PM com o assunto **URGENTE — Privacidade** ou através do canal alternativo.
+3. Uma suspeita de exposição, perda ou acesso indevido deve ser comunicada para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)** com o assunto **URGENTE — Privacidade**. A partir de v0.6.0, será também possível comunicar por PM.
 4. A comunicação não deve incluir palavras-passe, códigos de autenticação ou chaves privadas.
 
 [Voltar ao índice](#índice)
@@ -464,11 +475,11 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 
 ## 22. Comunicações sobre privacidade
 
-1. Os pedidos devem ser enviados por PM a **Zubiaks** ou à conta oficial de privacidade.
+1. Na v0.5.0, os pedidos devem ser enviados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. A partir de v0.6.0, será também possível enviar por PM a **Zubiaks** ou à conta oficial de privacidade.
 2. As mensagens urgentes devem utilizar o assunto **URGENTE — Privacidade**.
 3. Informações confidenciais não devem ser publicadas em fóruns, comentários ou perfis.
 4. Palavras-passe, códigos de autenticação, chaves privadas e credenciais nunca devem ser enviados.
-5. O canal alternativo para quem não consiga aceder à conta será indicado em **[A DEFINIR ANTES DO LANÇAMENTO]**.
+5. O canal alternativo para quem não consiga aceder a uma conta está disponível em **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
 
 [Voltar ao índice](#índice)
 
@@ -476,13 +487,14 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 
 ## Registo de versões
 
-| Versão |    Data    | Alteração                                                                                        |
-| :----: | :--------: | ------------------------------------------------------------------------------------------------ |
-|  1.0   | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento |
+| Versão |    Data    | Alteração                                                                                                                                                                         |
+| :----: | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  1.0   | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento                                                                                  |
+|  1.1   | 08/12/2026 | Resolve placeholders: canal de contacto por email, retenção GA4 (14 meses), prestadores limitados ao estado real da v0.5.0, secções de conta/PM/privacidade marcadas como futuras |
 
 ---
 
-**Política de Privacidade do Camada Zero · Versão 1.0**  
-**Entrada em vigor:** 01/12/2026  
+**Política de Privacidade do Camada Zero · Versão 1.1**  
+**Entrada em vigor:** 08/12/2026  
 **Responsável pelo tratamento:** Zubiaks  
-**Comunicações:** através de mensagens privadas na Plataforma.
+**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)
