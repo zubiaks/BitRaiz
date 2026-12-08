@@ -1,19 +1,46 @@
 # Histórico de alterações
 
-## 0.1.3 — Atualização da base técnica
+## 0.5.1 — 2026-12-06 · Módulo de laboratórios completo (código)
 
-- Atualizadas e fixadas as versões estáveis atuais de Next.js, React, TypeScript e tipos.
-- Definida a linha Node.js 26 LTS e npm 11.
-- Adicionado ESLint 10 com configuração oficial do Next.js.
-- Substituído o comando antigo `next lint` por `eslint .`.
-- Adicionados `.nvmrc`, `engines`, `packageManager` e o comando `npm run check`.
+- Listagem com pesquisa, filtros e percursos por categoria.
+- Rota de detalhe com pré-requisitos, conteúdo relacionado e próximo lab.
+- JSON-LD `LearningResource`.
+- 11 laboratórios publicados (git: 3, linux: 5, redes: 3).
 
+## 0.5.0 — 2026-12-06 · Homepage temática e fundações técnicas
 
-## 0.1.0 — Fundação consolidada
+- Homepage redesenhada com dados reais.
+- Sistema de tokens em `globals.css`, identidade por módulo.
+- SEO por página (canonical, OpenGraph, Twitter).
+- JSON-LD em rotas dinâmicas e de listagem.
+- ISR (`revalidate`) em listagens, `cache()` em loaders.
+- Correções: `formatDate` timezone-safe, `makeMatcher`, filtro de publicados.
+- Acessibilidade: landmarks, `<ol>` breadcrumbs, listas semânticas.
 
-- Criada aplicação Next.js modular.
-- Adicionada página inicial responsiva e acessível.
-- Integrados Regulamento, Código de Conduta e políticas.
-- Adicionado consentimento de cookies com escolha granular.
-- Preparada integração opcional do Google Analytics 4.
-- Criadas regras de organização, arquitetura e lançamento.
+## 0.4.1 — 2026-12-05 · Laboratórios (código)
+
+- `lib/labs.ts`, páginas de listagem e detalhe.
+- 5 laboratórios iniciais (cresceu para 11 em 0.5.1).
+
+## 0.4.0 — 2026-12-04 · Fundação
+
+- 5 componentes UI (`Badge`, `Card`, `EmptyState`, `SectionHeader`, `StatCard`).
+- Estrutura preparada para Laboratórios e Projetos.
+- CSS Modules completos.
+
+## 0.3.1 — 2026-12-04 · Refatoração CSS Modules
+
+- Migração de estilos globais para CSS Modules por componente/página.
+- `globals.css` reduzido ao essencial.
+
+## 0.1.4 — 2026-12-03 · Fundação modular
+
+- Criação da aplicação Next.js modular.
+- Página inicial responsiva e acessível.
+- Regulamento, Código de Conduta e políticas.
+- Consentimento de cookies com escolha granular.
+- Google Analytics 4 opcional, após consentimento.
+
+## Antes de 0.1.4
+
+Histórico anterior não versionado no git. Ver `git log --reverse`.

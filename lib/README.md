@@ -1,3 +1,7 @@
-# Pasta lib
+# lib/
 
-Esta pasta está reservada para o módulo **lib**. Manter apenas ficheiros relacionados com esta responsabilidade. Não incluir credenciais, dados pessoais, materiais privados ou ficheiros sem licença/autorização.
+Lógica de negócio. Carrega `content/`, valida frontmatter, resolve relações, expõe funções tipadas para `app/` e `components/`.
+
+**Regras:** sem JSX. Sem imports de `components/`. Tudo o que lê `content/` passa por aqui.
+
+Ver [`docs/GUIA-ESTRUTURA-DE-PASTAS.md`](../docs/GUIA-ESTRUTURA-DE-PASTAS.md) §4.

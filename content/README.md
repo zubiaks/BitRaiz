@@ -1,3 +1,7 @@
-# Pasta content
+# content/
 
-Esta pasta está reservada para o módulo **content**. Manter apenas ficheiros relacionados com esta responsabilidade. Não incluir credenciais, dados pessoais, materiais privados ou ficheiros sem licença/autorização.
+Conteúdo editorial em Markdown com frontmatter YAML. Cada subpasta é um módulo: `wiki/`, `recursos/`, `laboratorios/`, `projetos/`.
+
+**Frontmatter obrigatório:** `id`, `title`, `description`, `category`, `difficulty`, `tags`, `publishedAt`, `updatedAt`.
+
+Validado em `lib/*.ts`. Alterar um `.md` não exige alterar código da aplicação.

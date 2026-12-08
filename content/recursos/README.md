@@ -1,3 +1,7 @@
-# Pasta content/recursos
+# content/recursos/
 
-Esta pasta está reservada para o módulo **content/recursos**. Manter apenas ficheiros relacionados com esta responsabilidade. Não incluir credenciais, dados pessoais, materiais privados ou ficheiros sem licença/autorização.
+Recursos verificados. Categorias ativas: `desenvolvimento`, `redes`, `sistemas-operativos`, `utilitarios`, `virtualizacao`.
+
+Frontmatter obrigatório — ver [`content/README.md`](../README.md).
+
+Template: `TEMPLATE-RECURSO.md.txt`.

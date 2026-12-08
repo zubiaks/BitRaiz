@@ -107,12 +107,12 @@ export default async function Page({ params }: Props) {
     <div className={`container ${styles.detail}`}>
       <script
         type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
+         
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
+         
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resourceJsonLd) }}
       />
 
