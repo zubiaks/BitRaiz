@@ -47,6 +47,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    google: "PvShP1B3NQBtuLY-aMiu5xzlG9u-LBdkRKWjo4oVKes",
+  },
   openGraph: {
     type: "website",
     locale: "pt_PT",
