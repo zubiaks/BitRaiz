@@ -12,7 +12,6 @@
  * Utilizado por:
  * - app/wiki/page.tsx
  * - app/wiki/[...slug]/page.tsx
- * - lib/content-index.ts
  * - lib/relationships.ts
  *
  * Regras:

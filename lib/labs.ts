@@ -14,7 +14,6 @@
  * Utilizado por:
  * - app/laboratorios/page.tsx
  * - app/laboratorios/[...slug]/page.tsx
- * - lib/content-index.ts
  * - lib/relationships.ts
  *
  * Regras:

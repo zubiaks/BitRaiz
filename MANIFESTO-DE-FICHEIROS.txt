@@ -136,7 +136,6 @@
 ./docs/tecnico/VERSOES-TECNICAS.md
 ./eslint.config.mjs
 ./lib/README.md
-./lib/content-index.ts
 ./lib/cookieConsent.ts
 ./lib/date.ts
 ./lib/labs.ts
