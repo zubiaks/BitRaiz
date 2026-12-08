@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "PvShP1B3NQBtuLY-aMiu5xzlG9u-LBdkRKWjo4oVKes",
+    google: "or7PQRVUcAORlQCp56eUHGAlI8q9NjtiEdkV1QT8WbM",
   },
   openGraph: {
     type: "website",
