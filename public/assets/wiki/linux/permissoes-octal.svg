@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Ler permissões de ls -l">
+  <rect width="1200" height="480" fill="#0b1828"/>
+  <text x="60" y="72" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="600" fill="#e6f1ff">Ler permissões de ls -l</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38d6ff"/>
+    </marker>
+  </defs>
+<text x="60" y="160" font-family="Consolas, monospace" font-size="26" fill="#e6f1ff">-rwxr-x---  1 ana  devs  214  8 dez 10:00  ola.sh</text>
+  <rect x="60" y="200" width="200" height="90" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="160" y="242" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">tipo</text>
+  <text x="160" y="271" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">- ficheiro / d pasta</text>
+  <rect x="280" y="200" width="260" height="90" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="410" y="242" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">dono (u)</text>
+  <text x="410" y="271" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">rwx = 7</text>
+  <rect x="560" y="200" width="260" height="90" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="690" y="242" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">grupo (g)</text>
+  <text x="690" y="271" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">r-x = 5</text>
+  <rect x="840" y="200" width="260" height="90" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="970" y="242" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">outros (o)</text>
+  <text x="970" y="271" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">--- = 0</text>
+<text x="60" y="360" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" fill="#e6f1ff">Modo 750</text>
+<text x="60" y="395" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#93a7bd">Num diretório, x significa "atravessar": sem x não se entra, mesmo com r.</text>
+<text x="60" y="425" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#93a7bd">777 dá escrita a qualquer conta — não é uma solução, é um sintoma.</text>
+</svg>

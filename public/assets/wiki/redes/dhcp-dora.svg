@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Processo DORA">
+  <rect width="1200" height="620" fill="#0b1828"/>
+  <text x="60" y="72" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="600" fill="#e6f1ff">Processo DORA</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38d6ff"/>
+    </marker>
+  </defs>
+  <rect x="80" y="150" width="260" height="90" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="210" y="192" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Cliente</text>
+  <text x="210" y="221" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">sem IP</text>
+  <rect x="860" y="150" width="260" height="90" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="990" y="202" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Servidor DHCP</text>
+  <line x1="345" y1="180" x2="855" y2="180" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="600" y="170" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">1. Discover (broadcast)</text>
+  <line x1="855" y1="230" x2="345" y2="230" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="600" y="220" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">2. Offer</text>
+  <line x1="345" y1="290" x2="855" y2="290" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="600" y="280" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">3. Request (broadcast)</text>
+  <line x1="855" y1="340" x2="345" y2="340" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="600" y="330" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">4. Acknowledge + TTL</text>
+  <rect x="380" y="400" width="440" height="110" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="600" y="452" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Concessão</text>
+  <text x="600" y="481" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">IP, máscara, gateway, DNS, duração</text>
+  <line x1="990" y1="400" x2="825" y2="405" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="80" y="560" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#93a7bd">Sem resposta: o cliente fica com um endereço 169.254.x.x (APIPA).</text>
+</svg>

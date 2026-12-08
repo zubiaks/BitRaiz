@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Sub-redes /26">
+  <rect width="1200" height="480" fill="#0b1828"/>
+  <text x="60" y="72" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="600" fill="#e6f1ff">Sub-redes /26</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38d6ff"/>
+    </marker>
+  </defs>
+<text x="60" y="150" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" fill="#93a7bd">192.168.10.0/24 dividido em quatro /26 (62 hosts úteis cada)</text>
+  <rect x="40" y="190" width="265" height="120" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="172.5" y="247" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">/26 rede 1</text>
+  <text x="172.5" y="276" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">.0 – .63</text>
+  <rect x="325" y="190" width="265" height="120" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="457.5" y="247" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">/26 rede 2</text>
+  <text x="457.5" y="276" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">.64 – .127</text>
+  <rect x="610" y="190" width="265" height="120" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="742.5" y="247" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">/26 rede 3</text>
+  <text x="742.5" y="276" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">.128 – .191</text>
+  <rect x="895" y="190" width="265" height="120" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="1027.5" y="247" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">/26 rede 4</text>
+  <text x="1027.5" y="276" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">.192 – .255</text>
+
+  <line x1="315" y1="175" x2="315" y2="340" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="600" y1="175" x2="600" y2="340" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="885" y1="175" x2="885" y2="340" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="60" y="390" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#93a7bd">Salto de 64 endereços: cada sub-rede reserva o primeiro (rede) e o último (broadcast).</text>
+<text x="60" y="420" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#93a7bd">O broadcast da rede 1 (.63) é um endereço normal na rede 2.</text>
+</svg>

@@ -12,7 +12,7 @@
 | Módulo              | Rota                | Conteúdo                                                                                             | Estado                 |
 | ------------------- | ------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------- |
 | Homepage            | `app/page.tsx`      | —                                                                                                    | ✅ operacional         |
-| Wiki                | `app/wiki/`         | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5)                                                 | ✅ ativo               |
+| Wiki                | `app/wiki/`         | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5), todos revistos                                 | ✅ ativo               |
 | Recursos            | `app/recursos/`     | 20 recursos (desenvolvimento: 5, redes: 4, sistemas-operativos: 4, utilitarios: 4, virtualizacao: 3) | ✅ ativo               |
 | Laboratórios        | `app/laboratorios/` | 11 publicados (git: 3, linux: 5, redes: 3), todos revistos                                            | ✅ ativo               |
 | Projetos            | `app/projetos/`     | 0 publicados                                                                                         | 🟡 estrutura preparada |
@@ -44,6 +44,7 @@ Contagens exatas: `npm run manifest`.
 | `scripts/check-docs.mjs`                                                                           | ✅                                                                    |
 | `scripts/check-images.mjs`                                                                         | ✅                                                                    |
 | `scripts/generate-manifest.mjs`                                                                    | ✅                                                                    |
+| `scripts/gen-diagrams.mjs` (8 diagramas SVG + PNG)                                                 | ✅                                                                    |
 | `lib/loader-utils.ts` (regras de ficheiros e referências partilhadas)                              | ✅                                                                    |
 | `react-markdown` / `remark-gfm` em `deps`                                                          | ✅                                                                    |
 | `favicon.ico`                                                                                      | ✅                                                                    |

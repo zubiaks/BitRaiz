@@ -69,6 +69,8 @@ Se a `main` não recebeu nenhum commit desde que a branch foi criada, o Git
 avança o ponteiro (_Fast-forward_) e não cria commit nenhum. Se recebeu, cria um
 commit de merge com duas linhas de histórico.
 
+![Verificar o estado antes e depois de integrar](/assets/laboratorios/git/estado-antes-depois.png)
+
 ### 4. Validar o resultado
 
 ```powershell

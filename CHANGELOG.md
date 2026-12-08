@@ -1,5 +1,15 @@
 # Histórico de alterações
 
+## 0.5.5 — 2026-12-09 · Wiki revista e diagramas
+
+- 15 artigos da wiki revistos: tabelas com critério, consequência e alternativa
+  em vez de listas vagas.
+- `scripts/gen-diagrams.mjs` (`npm run diagrams`): 8 diagramas técnicos gerados
+  em SVG + PNG na paleta do site.
+- Imagens antigas recomprimidas de ~1,7 MB para ~0,4 MB cada.
+- Guia de imagens atualizado com o fluxo de geração.
+- Exercícios com resposta em `<details>` e ligações artigo ↔ laboratório.
+
 ## 0.5.4 — 2026-12-09 · Revisão dos laboratórios
 
 - Os 11 laboratórios publicados revistos: sai o texto genérico partilhado,

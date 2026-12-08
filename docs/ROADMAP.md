@@ -1,7 +1,21 @@
 # Roadmap
 
-Versão atual: **0.5.4** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.5** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.5.5 — concluído
+
+- **15 artigos da wiki revistos**: o texto genérico passa a tabelas com
+  critérios, consequências e alternativas.
+- **Novos diagramas** (`scripts/gen-diagrams.mjs`, `npm run diagrams`): fluxo do
+  commit, merge com dois pais, resolução DNS, DORA, sub-redes `/26`, leitura de
+  `ls -l`, gargalo de hardware e verificação antes/depois de integrar.
+- **Imagens existentes otimizadas**: 1,5–1,9 MB → 357–456 KB (limite do guia:
+  500 KB).
+- `docs/GUIA-IMAGENS-E-DIAGRAMAS.md` documenta o gerador e a regra de desenhar
+  diagramas em código, não à mão.
+- Exercícios com resposta em `<details>` nos artigos de IPv4, sub-redes e DHCP.
+- Ligações de cada artigo ao laboratório correspondente.
 
 ## 0.5.4 — concluído
 

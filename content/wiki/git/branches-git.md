@@ -15,12 +15,12 @@ Uma branch permite desenvolver uma alteração sem modificar imediatamente `main
 
 ## Convenções úteis
 
-| Prefixo | Exemplo | Utilização |
-|---|---|---|
-| `feat/` | `feat/wiki-pesquisa` | Nova funcionalidade |
-| `fix/` | `fix/banner-cookies` | Correção |
-| `docs/` | `docs/privacidade` | Documentação |
-| `chore/` | `chore/dependencias` | Manutenção |
+| Prefixo  | Exemplo              | Utilização          |
+| -------- | -------------------- | ------------------- |
+| `feat/`  | `feat/wiki-pesquisa` | Nova funcionalidade |
+| `fix/`   | `fix/banner-cookies` | Correção            |
+| `docs/`  | `docs/privacidade`   | Documentação        |
+| `chore/` | `chore/dependencias` | Manutenção          |
 
 ## Comandos essenciais
 
@@ -31,12 +31,24 @@ git status
 git push -u origin feat/wiki-etiquetas
 ```
 
+| Comando                     | O que faz                                         |
+| --------------------------- | ------------------------------------------------- |
+| `git switch -c <nome>`      | Cria a branch no commit atual **e** muda para ela |
+| `git branch`                | Lista as branches locais; `*` marca a atual       |
+| `git push -u origin <nome>` | Publica a branch e passa a acompanhá-la           |
+
+`-u` (_upstream_) fica gravado: a partir daí basta `git push` e `git pull`.
+
 Para mudar de branch:
 
 ```powershell
 git switch main
 git switch feat/wiki-etiquetas
 ```
+
+A branch é uma **referência a um commit**, não uma cópia da pasta. Ao mudar,
+o Git altera os ficheiros no disco para refletir o estado daquela linha de
+histórico — é o mesmo diretório, com outro conteúdo.
 
 ## Antes de integrar
 
@@ -49,11 +61,11 @@ git switch feat/wiki-etiquetas
 
 ## Merge ou rebase?
 
-| Método | Vantagem | Cuidado |
-|---|---|---|
-| Merge | Preserva a história de integração | Pode criar mais commits de merge |
-| Rebase | História linear | Reescreve commits; evitar em branches partilhadas sem coordenação |
-| Squash | Um commit limpo por tarefa | Perde granularidade intermédia |
+| Método | Vantagem                          | Cuidado                                                           |
+| ------ | --------------------------------- | ----------------------------------------------------------------- |
+| Merge  | Preserva a história de integração | Pode criar mais commits de merge                                  |
+| Rebase | História linear                   | Reescreve commits; evitar em branches partilhadas sem coordenação |
+| Squash | Um commit limpo por tarefa        | Perde granularidade intermédia                                    |
 
 O procedimento completo está em [Integrar com merge](/wiki/git/merge). Se a integração falhar, o passo a passo seguro está em [Conflitos no Git](/wiki/git/conflitos-git).
 
@@ -68,11 +80,26 @@ Usa `-D` apenas quando compreendes que estás a forçar a eliminação.
 
 ## Erros comuns
 
-- Trabalhar sempre em `main`;
-- Misturar várias funcionalidades numa branch;
-- Manter branches durante demasiado tempo sem sincronizar;
-- Fazer rebase de commits já usados por outras pessoas;
-- Integrar sem executar testes.
+| Erro                                        | Porque é um problema                | Correção                                     |
+| ------------------------------------------- | ----------------------------------- | -------------------------------------------- |
+| Trabalhar sempre em `main`                  | Não há revisão nem ponto de retorno | `git switch -c feat/…` antes de editar       |
+| Misturar várias funcionalidades numa branch | Um problema bloqueia tudo           | Uma branch por tarefa                        |
+| Manter branches sem sincronizar             | Conflitos grandes de uma só vez     | `git switch main && git pull` com frequência |
+| Rebase de commits já publicados             | Reescreve o histórico de outros     | Rebase só em branches locais                 |
+| Integrar sem executar testes                | A regressão entra na `main`         | `npm run check` antes do merge               |
+
+![Merge: um commit com dois pais](/assets/wiki/git/merge-commit.png)
+
+## Verificar antes de integrar
+
+```powershell
+git log --oneline main..HEAD
+git diff main...HEAD --stat
+```
+
+A primeira linha mostra o que a branch tem e a `main` não; a segunda, os
+ficheiros que a integração vai tocar. Se a lista for maior do que esperavas, algo
+entrou na branch por engano.
 
 ## Fonte
 

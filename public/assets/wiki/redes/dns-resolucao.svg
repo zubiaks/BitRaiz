@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Resolução de um nome DNS">
+  <rect width="1200" height="600" fill="#0b1828"/>
+  <text x="60" y="72" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="600" fill="#e6f1ff">Resolução de um nome DNS</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38d6ff"/>
+    </marker>
+  </defs>
+  <rect x="60" y="160" width="260" height="100" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="190" y="207" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Cliente</text>
+  <text x="190" y="236" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">navegador</text>
+  <rect x="420" y="160" width="300" height="100" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="570" y="207" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Resolvedor recursivo</text>
+  <text x="570" y="236" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">router / ISP</text>
+  <rect x="830" y="160" width="310" height="100" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="985" y="207" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Servidor raiz .</text>
+  <text x="985" y="236" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">indica TLD</text>
+  <rect x="830" y="300" width="310" height="100" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="985" y="347" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Servidor TLD .com</text>
+  <text x="985" y="376" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">indica autoritativo</text>
+  <rect x="830" y="440" width="310" height="100" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="985" y="487" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Autoritativo</text>
+  <text x="985" y="516" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">devolve registo A</text>
+  <line x1="320" y1="200" x2="415" y2="200" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="367.5" y="190" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">1</text>
+  <line x1="725" y1="200" x2="825" y2="200" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="775" y="190" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">2</text>
+  <line x1="985" y1="265" x2="985" y2="295" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="985" y="270" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">3</text>
+  <line x1="985" y1="405" x2="985" y2="435" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="985" y="410" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">4</text>
+  <rect x="420" y="440" width="300" height="100" rx="14" fill="#12253c" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="570" y="487" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#e6f1ff" text-anchor="middle">Cache + TTL</text>
+  <text x="570" y="516" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#93a7bd" text-anchor="middle">guarda respostas</text>
+  <line x1="725" y1="490" x2="825" y2="490" stroke="#38d6ff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="60" y="380" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#93a7bd">O cliente só fala com o resolvedor.</text>
+<text x="60" y="410" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#93a7bd">A resposta volta com um TTL: é a validade da cache.</text>
+</svg>
