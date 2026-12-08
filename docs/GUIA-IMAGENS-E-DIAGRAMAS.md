@@ -3,7 +3,7 @@
 **Versão:** 2.0
 **Responsável:** Zubiaks
 **Última atualização:** 2026-12-08
-**Estado do módulo:** ver [`INVENTARIO.md`](./INVENTARIO.md) — não fixar aqui.
+**Estado do módulo:** ver [`ESTADO-ATUAL.md`](./ESTADO-ATUAL.md) — não fixar aqui.
 
 ---
 

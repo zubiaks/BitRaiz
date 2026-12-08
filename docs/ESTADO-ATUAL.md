@@ -1,24 +1,31 @@
 # Estado Atual
 
-**Versão:** ver `package.json` — **não fixar aqui**
+**Versão:** ver [`package.json`](../package.json) → `version`
 **Última atualização:** 2026-12-08
-**Responsável:** Zubiaks
+**Mantenedor atual:** Zubiaks
+**Idioma de referência:** pt-PT
 
 ---
 
 ## Módulos
 
-| Módulo | Rota | Estado |
-|---|---|---|
-| Homepage | `app/page.tsx` | ✅ operacional |
-| Wiki | `app/wiki/` | ✅ operacional (15 artigos) |
-| Recursos | `app/recursos/` | ✅ operacional (20 recursos) |
-| Laboratórios | `app/laboratorios/` | ✅ operacional (11 publicados) |
-| Projetos | `app/projetos/` | 🟡 estrutura preparada (placeholder) |
-| Páginas legais | `app/*/page.tsx` | ✅ operacional |
-| Cookies / Analytics | `app/layout.tsx` | ✅ operacional |
+| Módulo | Rota | Conteúdo | Estado |
+|---|---|---|---|
+| Homepage | `app/page.tsx` | — | ✅ operacional |
+| Wiki | `app/wiki/` | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5) | ✅ ativo |
+| Recursos | `app/recursos/` | 20 recursos (desenvolvimento: 5, redes: 4, sistemas-operativos: 4, utilitarios: 4, virtualizacao: 3) | ✅ ativo |
+| Laboratórios | `app/laboratorios/` | 11 publicados (git: 3, linux: 5, redes: 3) | ✅ ativo |
+| Projetos | `app/projetos/` | 0 publicados | 🟡 estrutura preparada |
+| Legal | `app/*/page.tsx` | 4 páginas | ✅ operacional |
+| Cookies / Analytics | `app/layout.tsx` | — | ✅ operacional |
 
-**Contagens de conteúdo:** ver `INVENTARIO.md` ou correr `npm run manifest`.
+**Legenda**
+
+- **ativo** — conteúdo público e pesquisável.
+- **estrutura preparada** — rotas e componentes existem, sem conteúdo publicado.
+- **planeado** — sem código.
+
+Contagens exatas: `npm run manifest`.
 
 ## Infraestrutura
 
@@ -28,29 +35,53 @@
 | CSS Modules | ✅ |
 | Markdown + frontmatter YAML | ✅ |
 | Pesquisa em wiki / recursos | ✅ |
-| Metadata SEO por página | ✅ |
-| JSON-LD | ✅ |
-| ISR (`revalidate`) | ✅ |
-| `cache()` em loaders | ✅ |
+| Metadata SEO por página (canonical, OG, Twitter) | ✅ |
+| JSON-LD (`Article`, `LearningResource`, `BreadcrumbList`, `SoftwareApplication`, `CollectionPage`) | ✅ |
+| ISR (`revalidate`) em rotas de listagem | ✅ |
+| `cache()` em loaders de detalhe | ✅ |
 | Timezone-safe dates (`lib/date.ts`) | ✅ |
-| Acessibilidade | ✅ |
+| Acessibilidade (landmarks, `<ol>` breadcrumbs, listas de tags) | ✅ |
 | `scripts/check-docs.mjs` | ✅ |
 | `scripts/check-images.mjs` | ✅ |
 | `scripts/generate-manifest.mjs` | ✅ |
-| **`next/font/google` (Inter + Space Grotesk)** | ⚠️ verificar |
 | `react-markdown` / `remark-gfm` em `deps` | ✅ |
+| `favicon.ico` | ✅ |
+| `next/font/google` (Inter + Space Grotesk) | ⚠️ verificar |
 | `app/not-found.tsx` | ❌ a criar |
 | `app/error.tsx` | ❌ a criar |
 | `app/sitemap.ts` | ❌ a criar |
 | `app/robots.ts` | ❌ a criar |
-| `favicon.ico` | ✅ |
 | `apple-touch-icon.png`, `manifest.webmanifest`, `og/camada-zero.png` | ❌ a criar |
 | Testes | ⚠️ vitest configurado, 0 testes |
 | CI (GitHub Actions) | ❌ ausente |
 
+## Convenções
+
+- Codificação: UTF-8 sem BOM.
+- Idioma: pt-PT.
+- Frontmatter obrigatório por `.md` — validado em `lib/*.ts`.
+- CSS Modules por módulo.
+- Conteúdo separado da interface: `content/` nunca importado por `app/`.
+- Pré-commit: `npm run check:fast`. CI: `npm run check`.
+
+## Regras
+
+1. Conteúdo separado da interface (`lib/*`).
+2. CSS Modules por módulo.
+3. Documentação atualizada na mesma PR que altera estado.
+4. `npm run check:fast` antes de commit — valida versão entre `package.json`
+   e `ROADMAP.md`.
+
 ## Próximo passo
 
-Ver `ROADMAP.md` → secção "Próximo".
+Ver [`ROADMAP.md`](./ROADMAP.md) → secção "Próximo".
+
+## Ver também
+
+- [`ROADMAP.md`](./ROADMAP.md) — trabalho concluído e planeado
+- [`GUIA-ESTRUTURA-DE-PASTAS.md`](./GUIA-ESTRUTURA-DE-PASTAS.md) — onde cada pasta vive
+- [`ARQUITETURA.md`](./ARQUITETURA.md) — princípios estruturais
+- [`DECISOES-TECNICAS.md`](./DECISOES-TECNICAS.md) — decisões técnicas
 
 ---
 

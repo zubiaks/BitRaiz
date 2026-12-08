@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.5.0** (ver [PROJETO-CAMADA-ZERO.md](./PROJETO-CAMADA-ZERO.md)).
+Versão atual: **0.5.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-08.
 
 ## 0.5.1 — concluído
@@ -35,7 +35,7 @@ Versão atual: **0.5.0** (ver [PROJETO-CAMADA-ZERO.md](./PROJETO-CAMADA-ZERO.md)
 
 **Conteúdo editorial:**
 
-- Revisão editorial dos 11 laboratórios atuais (ver `INVENTARIO.md`)
+- Revisão editorial dos 11 laboratórios atuais (ver `ESTADO-ATUAL.md`)
 - Publicar primeiro artigo revisto por pares
 
 **Infraestrutura (0.5.2):**
