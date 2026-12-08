@@ -1,4 +1,5 @@
 ---
+id: article-redes-dns
 title: DNS explicado
 description: Compreende como nomes de domínio são convertidos em endereços IP, como funciona a cache e como diagnosticar falhas.
 category: Redes

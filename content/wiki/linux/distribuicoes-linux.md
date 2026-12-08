@@ -1,4 +1,5 @@
 ---
+id: article-linux-distribuicoes
 title: Distribuições Linux
 description: Compara distribuições Linux sem procurar uma vencedora universal e escolhe de acordo com estabilidade, suporte e utilização.
 category: Linux

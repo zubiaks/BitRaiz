@@ -1,4 +1,5 @@
 ---
+id: article-git-branches
 title: Branches Git
 description: Aprende a criar, nomear, sincronizar e integrar branches sem colocar a versão principal em risco.
 category: Git e GitHub

@@ -1,4 +1,5 @@
 ---
+id: article-redes-dhcp
 title: DHCP
 description: Aprende como os dispositivos recebem automaticamente IP, gateway e DNS, incluindo o processo DORA e boas práticas.
 category: Redes

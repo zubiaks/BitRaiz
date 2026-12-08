@@ -1,4 +1,5 @@
 ---
+id: article-linux-introducao
 title: Introdução ao Linux
 description: Descobre o que são Linux, kernel, distribuição e shell, onde são usados e como começar com segurança.
 category: Linux

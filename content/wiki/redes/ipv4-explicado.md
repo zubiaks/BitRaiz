@@ -1,4 +1,5 @@
 ---
+id: article-redes-ipv4
 title: IPv4 explicado
 description: Aprende a interpretar endereços IPv4, máscaras, gateways e intervalos privados sem começar pela matemática avançada.
 category: Redes

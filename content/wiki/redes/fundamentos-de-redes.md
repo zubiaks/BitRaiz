@@ -1,4 +1,5 @@
 ---
+id: article-redes-fundamentos
 title: Fundamentos de redes informáticas
 description: Introdução prática a redes, equipamentos, comunicação e diagnóstico para utilizadores técnicos e não técnicos.
 category: Redes

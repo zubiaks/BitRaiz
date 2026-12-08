@@ -1,4 +1,5 @@
 ---
+id: article-git-conflitos
 title: Conflitos Git
 description: Percebe porque surgem conflitos, como os resolver e como evitar perdas ao integrar trabalho concorrente.
 category: Git e GitHub

@@ -1,4 +1,5 @@
 ---
+id: article-linux-comandos-essenciais
 title: Comandos essenciais Linux
 description: Aprende a navegar, consultar e manipular ficheiros no terminal Linux com exemplos e precauções.
 category: Linux

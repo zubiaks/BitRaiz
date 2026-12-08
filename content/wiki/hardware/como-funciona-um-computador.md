@@ -1,4 +1,5 @@
 ---
+id: article-hardware-como-funciona
 title: Como funciona um computador
 description: Percebe como CPU, RAM, armazenamento, placa-mãe e periféricos trabalham em conjunto, com exemplos úteis para qualquer pessoa.
 category: Hardware

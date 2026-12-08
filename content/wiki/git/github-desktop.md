@@ -1,4 +1,5 @@
 ---
+id: article-git-github-desktop
 title: GitHub Desktop
 description: Usa GitHub Desktop para rever alterações, criar commits, branches, pull requests e sincronizar o projeto com segurança.
 category: Git e GitHub

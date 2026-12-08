@@ -1,4 +1,5 @@
 ---
+id: article-git-introducao
 title: Introdução ao Git
 description: Aprende controlo de versões, commits, branches e remotes com um fluxo seguro e reproduzível.
 category: Git e GitHub
