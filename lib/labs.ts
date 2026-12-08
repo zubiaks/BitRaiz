@@ -24,23 +24,22 @@
  * - README ignorado
  */
 
-import 'server-only';
+import "server-only";
 
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { load } from 'js-yaml';
+import fs from "node:fs/promises";
+import path from "node:path";
+import { load } from "js-yaml";
+
+import { shouldIgnoreFile } from "./loader-utils";
 
 export type LabStatus =
-  | 'Rascunho'
-  | 'Em revisão'
-  | 'Publicado'
-  | 'Necessita de atualização'
-  | 'Arquivado';
+  | "Rascunho"
+  | "Em revisão"
+  | "Publicado"
+  | "Necessita de atualização"
+  | "Arquivado";
 
-export type LabDifficulty =
-  | 'Iniciação'
-  | 'Intermédio'
-  | 'Avançado';
+export type LabDifficulty = "Iniciação" | "Intermédio" | "Avançado";
 
 export type Lab = {
   id: string;
@@ -80,38 +79,26 @@ export type Lab = {
   sourcePath: string;
 };
 
-const LABS_ROOT = path.join(
-  process.cwd(),
-  'content',
-  'laboratorios',
-);
+const LABS_ROOT = path.join(process.cwd(), "content", "laboratorios");
 
 const VALID_DIFFICULTIES: LabDifficulty[] = [
-  'Iniciação',
-  'Intermédio',
-  'Avançado',
+  "Iniciação",
+  "Intermédio",
+  "Avançado",
 ];
 
 const VALID_STATUSES: LabStatus[] = [
-  'Rascunho',
-  'Em revisão',
-  'Publicado',
-  'Necessita de atualização',
-  'Arquivado',
+  "Rascunho",
+  "Em revisão",
+  "Publicado",
+  "Necessita de atualização",
+  "Arquivado",
 ];
 
-function parseFrontmatter(
-  source: string,
-  sourcePath: string,
-) {
-  const cleanSource = source.replace(
-    /^\uFEFF/,
-    '',
-  );
+function parseFrontmatter(source: string, sourcePath: string) {
+  const cleanSource = source.replace(/^\uFEFF/, "");
 
-  const match = cleanSource.match(
-    /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/,
-  );
+  const match = cleanSource.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
 
   if (!match) {
     throw new Error(
@@ -119,11 +106,7 @@ function parseFrontmatter(
     );
   }
 
-  const metadata =
-    (load(match[1]) ?? {}) as Record<
-      string,
-      unknown
-    >;
+  const metadata = (load(match[1]) ?? {}) as Record<string, unknown>;
 
   return {
     metadata,
@@ -131,9 +114,7 @@ function parseFrontmatter(
   };
 }
 
-function toStringArray(
-  value: unknown,
-): string[] {
+function toStringArray(value: unknown): string[] {
   if (!value) {
     return [];
   }
@@ -145,9 +126,9 @@ function toStringArray(
       .filter(Boolean);
   }
 
-  if (typeof value === 'string') {
+  if (typeof value === "string") {
     return value
-      .split(',')
+      .split(",")
       .map((item) => item.trim())
       .filter(Boolean);
   }
@@ -155,49 +136,22 @@ function toStringArray(
   return [];
 }
 
-function isValidDate(
-  value: unknown,
-): boolean {
-  if (
-    !value ||
-    typeof value !== 'string'
-  ) {
+function isValidDate(value: unknown): boolean {
+  if (!value || typeof value !== "string") {
     return false;
   }
 
-  return !Number.isNaN(
-    Date.parse(value),
-  );
-}
-
-function shouldIgnoreFile(
-  fileName: string,
-) {
-  const lower =
-    fileName.toLowerCase();
-
-  return (
-    lower === 'readme.md'
-    || lower.startsWith('template-')
-    || lower.startsWith('_')
-  );
+  return !Number.isNaN(Date.parse(value));
 }
 
 function required(
-  metadata: Record<
-    string,
-    unknown
-  >,
+  metadata: Record<string, unknown>,
   field: string,
   sourcePath: string,
 ) {
   const value = metadata[field];
 
-  if (
-    value === undefined ||
-    value === null ||
-    String(value).trim() === ''
-  ) {
+  if (value === undefined || value === null || String(value).trim() === "") {
     throw new Error(
       `Falta o metadado obrigatório "${field}" no laboratório "${sourcePath}".`,
     );
@@ -206,144 +160,56 @@ function required(
   return value;
 }
 
-function toLab(
-  source: string,
-  slug: string[],
-): Lab {
-  const sourcePath =
-    `${slug.join('/')}.md`;
+function toLab(source: string, slug: string[]): Lab {
+  const sourcePath = `${slug.join("/")}.md`;
 
-  const {
+  const { metadata, content } = parseFrontmatter(source, sourcePath);
+
+  const difficulty = required(
     metadata,
-    content,
-  } = parseFrontmatter(
-    source,
+    "difficulty",
     sourcePath,
+  ) as LabDifficulty;
+
+  if (!VALID_DIFFICULTIES.includes(difficulty)) {
+    throw new Error(`Dificuldade inválida em ${sourcePath}.`);
+  }
+
+  const status = (metadata.status as LabStatus) ?? "Rascunho";
+
+  if (!VALID_STATUSES.includes(status)) {
+    throw new Error(`Estado inválido em ${sourcePath}.`);
+  }
+
+  const estimatedTime = Number.parseInt(
+    String(required(metadata, "estimatedTime", sourcePath)),
+    10,
   );
 
-  const difficulty =
-    required(
-      metadata,
-      'difficulty',
-      sourcePath,
-    ) as LabDifficulty;
-
-  if (
-    !VALID_DIFFICULTIES.includes(
-      difficulty,
-    )
-  ) {
-    throw new Error(
-      `Dificuldade inválida em ${sourcePath}.`,
-    );
+  if (Number.isNaN(estimatedTime)) {
+    throw new Error(`Tempo estimado inválido em ${sourcePath}.`);
   }
 
-  const status =
-    (metadata.status as LabStatus)
-    ?? 'Rascunho';
+  const publishedAt = String(required(metadata, "publishedAt", sourcePath));
 
-  if (
-    !VALID_STATUSES.includes(
-      status,
-    )
-  ) {
-    throw new Error(
-      `Estado inválido em ${sourcePath}.`,
-    );
+  const updatedAt = String(required(metadata, "updatedAt", sourcePath));
+
+  if (!isValidDate(publishedAt)) {
+    throw new Error(`publishedAt inválido em ${sourcePath}.`);
   }
 
-  const estimatedTime =
-    Number.parseInt(
-      String(
-        required(
-          metadata,
-          'estimatedTime',
-          sourcePath,
-        ),
-      ),
-      10,
-    );
-
-  if (
-    Number.isNaN(
-      estimatedTime,
-    )
-  ) {
-    throw new Error(
-      `Tempo estimado inválido em ${sourcePath}.`,
-    );
-  }
-
-  const publishedAt =
-    String(
-      required(
-        metadata,
-        'publishedAt',
-        sourcePath,
-      ),
-    );
-
-  const updatedAt =
-    String(
-      required(
-        metadata,
-        'updatedAt',
-        sourcePath,
-      ),
-    );
-
-  if (
-    !isValidDate(
-      publishedAt,
-    )
-  ) {
-    throw new Error(
-      `publishedAt inválido em ${sourcePath}.`,
-    );
-  }
-
-  if (
-    !isValidDate(
-      updatedAt,
-    )
-  ) {
-    throw new Error(
-      `updatedAt inválido em ${sourcePath}.`,
-    );
+  if (!isValidDate(updatedAt)) {
+    throw new Error(`updatedAt inválido em ${sourcePath}.`);
   }
 
   return {
-    id: String(
-      required(
-        metadata,
-        'id',
-        sourcePath,
-      ),
-    ),
+    id: String(required(metadata, "id", sourcePath)),
 
-    title: String(
-      required(
-        metadata,
-        'title',
-        sourcePath,
-      ),
-    ),
+    title: String(required(metadata, "title", sourcePath)),
 
-    description: String(
-      required(
-        metadata,
-        'description',
-        sourcePath,
-      ),
-    ),
+    description: String(required(metadata, "description", sourcePath)),
 
-    category: String(
-      required(
-        metadata,
-        'category',
-        sourcePath,
-      ),
-    ),
+    category: String(required(metadata, "category", sourcePath)),
 
     difficulty,
 
@@ -351,32 +217,17 @@ function toLab(
 
     status,
 
-    featured:
-      metadata.featured === true,
+    featured: metadata.featured === true,
 
-    tags: toStringArray(
-      metadata.tags,
-    ),
+    tags: toStringArray(metadata.tags),
 
-    relatedArticles:
-      toStringArray(
-        metadata.relatedArticles,
-      ),
+    relatedArticles: toStringArray(metadata.relatedArticles),
 
-    relatedResources:
-      toStringArray(
-        metadata.relatedResources,
-      ),
+    relatedResources: toStringArray(metadata.relatedResources),
 
-    prerequisites:
-      toStringArray(
-        metadata.prerequisites,
-      ),
+    prerequisites: toStringArray(metadata.prerequisites),
 
-    nextLab:
-      toStringArray(
-        metadata.nextLab,
-      ),
+    nextLab: toStringArray(metadata.nextLab),
 
     publishedAt,
 
@@ -390,15 +241,11 @@ function toLab(
   };
 }
 
-function validateUniqueIds(
-  labs: Lab[],
-) {
-  const ids =
-    new Map<string, string>();
+function validateUniqueIds(labs: Lab[]) {
+  const ids = new Map<string, string>();
 
   for (const lab of labs) {
-    const existing =
-      ids.get(lab.id);
+    const existing = ids.get(lab.id);
 
     if (existing) {
       throw new Error(
@@ -406,10 +253,7 @@ function validateUniqueIds(
       );
     }
 
-    ids.set(
-      lab.id,
-      lab.sourcePath,
-    );
+    ids.set(lab.id, lab.sourcePath);
   }
 }
 
@@ -417,111 +261,54 @@ async function walk(
   directory: string,
   segments: string[] = [],
 ): Promise<Lab[]> {
-  const entries =
-    await fs.readdir(
-      directory,
-      {
-        withFileTypes: true,
-      },
-    );
+  const entries = await fs.readdir(directory, {
+    withFileTypes: true,
+  });
 
-  const labs =
-    await Promise.all(
-      entries.map(
-        async (entry) => {
-          if (
-            shouldIgnoreFile(
-              entry.name,
-            )
-          ) {
-            return [];
-          }
+  const labs = await Promise.all(
+    entries.map(async (entry) => {
+      if (shouldIgnoreFile(entry.name)) {
+        return [];
+      }
 
-          if (
-            entry.isDirectory()
-          ) {
-            return walk(
-              path.join(
-                directory,
-                entry.name,
-              ),
-              [
-                ...segments,
-                entry.name,
-              ],
-            );
-          }
+      if (entry.isDirectory()) {
+        return walk(path.join(directory, entry.name), [
+          ...segments,
+          entry.name,
+        ]);
+      }
 
-          if (
-            !entry.name.endsWith(
-              '.md',
-            )
-          ) {
-            return [];
-          }
+      if (!entry.name.endsWith(".md")) {
+        return [];
+      }
 
-          const fileSlug =
-            entry.name.replace(
-              /\.md$/i,
-              '',
-            );
+      const fileSlug = entry.name.replace(/\.md$/i, "");
 
-          const slug = [
-            ...segments,
-            fileSlug,
-          ];
+      const slug = [...segments, fileSlug];
 
-          const source =
-            await fs.readFile(
-              path.join(
-                directory,
-                entry.name,
-              ),
-              'utf8',
-            );
+      const source = await fs.readFile(
+        path.join(directory, entry.name),
+        "utf8",
+      );
 
-          return [
-            toLab(
-              source,
-              slug,
-            ),
-          ];
-        },
-      ),
-    );
+      return [toLab(source, slug)];
+    }),
+  );
 
   return labs.flat();
 }
 
-export async function getLabs(): Promise<
-  Lab[]
-> {
+export async function getLabs(): Promise<Lab[]> {
   try {
-    const labs =
-      await walk(
-        LABS_ROOT,
-      );
+    const labs = await walk(LABS_ROOT);
 
-    validateUniqueIds(
-      labs,
-    );
+    validateUniqueIds(labs);
 
-    return labs.sort(
-      (
-        first,
-        second,
-      ) =>
-        first.title.localeCompare(
-          second.title,
-          'pt-PT',
-        ),
+    return labs.sort((first, second) =>
+      first.title.localeCompare(second.title, "pt-PT"),
     );
   } catch (error) {
-    if (
-      (
-        error as NodeJS.ErrnoException
-      ).code === 'ENOENT'
-    ) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
       return [];
     }
 
@@ -529,64 +316,27 @@ export async function getLabs(): Promise<
   }
 }
 
-export async function getLab(
-  slug: string[],
-): Promise<Lab | null> {
-  const safeSegments =
-    slug.filter(
-      (segment) =>
-        /^[a-z0-9-]+$/.test(
-          segment,
-        ),
-    );
+export async function getLab(slug: string[]): Promise<Lab | null> {
+  const safeSegments = slug.filter((segment) => /^[a-z0-9-]+$/.test(segment));
 
-  if (
-    safeSegments.length !==
-    slug.length
-  ) {
+  if (safeSegments.length !== slug.length) {
     return null;
   }
 
-  const filePath =
-    path.resolve(
-      LABS_ROOT,
-      ...safeSegments,
-    ) + '.md';
+  const filePath = path.resolve(LABS_ROOT, ...safeSegments) + ".md";
 
-  const relativePath =
-    path.relative(
-      LABS_ROOT,
-      filePath,
-    );
+  const relativePath = path.relative(LABS_ROOT, filePath);
 
-  if (
-    relativePath.startsWith(
-      '..',
-    ) ||
-    path.isAbsolute(
-      relativePath,
-    )
-  ) {
+  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
     return null;
   }
 
   try {
-    const source =
-      await fs.readFile(
-        filePath,
-        'utf8',
-      );
+    const source = await fs.readFile(filePath, "utf8");
 
-    return toLab(
-      source,
-      safeSegments,
-    );
+    return toLab(source, safeSegments);
   } catch (error) {
-    if (
-      (
-        error as NodeJS.ErrnoException
-      ).code === 'ENOENT'
-    ) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
       return null;
     }
 
@@ -594,16 +344,8 @@ export async function getLab(
   }
 }
 
-export async function getLabById(
-  id: string,
-): Promise<Lab | null> {
-  const labs =
-    await getLabs();
+export async function getLabById(id: string): Promise<Lab | null> {
+  const labs = await getLabs();
 
-  return (
-    labs.find(
-      (lab) =>
-        lab.id === id,
-    ) ?? null
-  );
+  return labs.find((lab) => lab.id === id) ?? null;
 }

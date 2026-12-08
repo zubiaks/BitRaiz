@@ -11,14 +11,14 @@ verificados e laboratórios práticos — sem conta, sem bloqueios, ao teu ritmo
 
 ## O que existe hoje
 
-| Módulo | Rota | Estado |
-|---|---|---|
-| **Wiki** | `/wiki` | 15 artigos publicados, com pesquisa |
-| **Recursos** | `/recursos` | 20 recursos verificados, com pesquisa |
-| **Laboratórios** | `/laboratorios` | 11 laboratórios publicados (git, linux, redes) |
-| **Projetos** | `/projetos` | Placeholder (`robots: noindex`) |
-| **Legal** | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos |
-| **Consentimento** | banner global | GA4 só após consentimento expresso |
+| Módulo            | Rota                                                                                     | Estado                                         |
+| ----------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| **Wiki**          | `/wiki`                                                                                  | 15 artigos publicados, com pesquisa            |
+| **Recursos**      | `/recursos`                                                                              | 20 recursos verificados, com pesquisa          |
+| **Laboratórios**  | `/laboratorios`                                                                          | 11 laboratórios publicados (git, linux, redes) |
+| **Projetos**      | `/projetos`                                                                              | Placeholder (`robots: noindex`)                |
+| **Legal**         | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                   |
+| **Consentimento** | banner global                                                                            | GA4 só após consentimento expresso             |
 
 **Ainda não existe:** fórum, autenticação, base de dados, mensagens privadas,
 espaços privados, sistema de recompensas. Ver
@@ -49,12 +49,12 @@ enviado.
 Comandos
 Comando	Duração	O que faz
 npm run dev	—	Servidor de desenvolvimento
-npm run build	~15s	Build de produção (57 páginas SSG)
+npm run build	~15s	Build de produção (59 páginas SSG)
 npm run start	—	Servir o build
 npm run lint	~3s	ESLint
 npm run typecheck	~5s	TypeScript estrito
 npm run format	~5s	Prettier
-npm run test	~2s	Vitest
+npm run test	~3s	Vitest (351 testes)
 npm run manifest	~1s	Regenerar manifesto
 npm run check:docs	~1s	Validar versões nos docs
 npm run check:images	~1s	Validar referências de imagens
@@ -148,3 +148,4 @@ Resumo em [`LICENSE`](./LICENSE).
 
 Detalhes e justificação em
 [`docs/tecnico/VERSOES-TECNICAS.md`](./docs/tecnico/VERSOES-TECNICAS.md).
+```

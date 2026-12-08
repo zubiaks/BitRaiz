@@ -1,7 +1,18 @@
 # Roadmap
 
-Versão atual: **0.5.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.2** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-08.
+
+## 0.5.2 — concluído
+
+- `lib/loader-utils.ts`: `shouldIgnoreFile` e `matchesReference` partilhados
+  pelos três loaders (fim da duplicação; `lib/resources.ts` passa a ignorar
+  templates e ficheiros com `_`).
+- Testes de frontmatter sobre `content/`: wiki, recursos e laboratórios
+  (campos obrigatórios, datas, IDs, referências cruzadas, ciclos).
+- Testes unitários de `matchesReference` (regressão `lab-1` → `lab-11`).
+- `.github/workflows/ci.yml`: `npm ci` + `npm run check` em `main` e PRs.
+- Total: 351 testes; build com 59 páginas SSG.
 
 ## 0.5.1 — concluído
 
@@ -38,14 +49,9 @@ Versão atual: **0.5.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 - Revisão editorial dos 11 laboratórios atuais (ver `ESTADO-ATUAL.md`)
 - Publicar primeiro artigo revisto por pares
 
-**Infraestrutura (0.5.2):**
+**Domínio próprio:**
 
-- `app/not-found.tsx`, `app/error.tsx`
-- `app/sitemap.ts`, `app/robots.ts`
-- Assets públicos (`apple-touch-icon.png`, `manifest.webmanifest`, `og/camada-zero.png`)
-- `next/font/google` para Inter + Space Grotesk (ou remover claim de tipografia)
-- 3 testes mínimos: `lib/wiki`, `lib/resources`, `lib/labs` (frontmatter válido)
-- `.github/workflows/ci.yml` a correr `npm run check`
+- Apontar `camada-zero.pt` na Vercel e atualizar `NEXT_PUBLIC_SITE_URL`
 
 **Futuro (0.6.0):**
 
@@ -58,6 +64,7 @@ Versão atual: **0.5.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 
 ## Histórico
 
+- `0.5.2` — testes de frontmatter, CI e utilitários dos loaders
 - `0.4.2` — relações automáticas + homepage dinâmica (fundido em 0.5.0)
 - `0.4.1` — primeira versão de laboratórios (cresceu para 11)
 - `0.4.0` — componentes UI + módulos preparados

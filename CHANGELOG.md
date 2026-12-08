@@ -1,5 +1,16 @@
 # Histórico de alterações
 
+## 0.5.2 — 2026-12-08 · Testes de conteúdo, CI e utilitários dos loaders
+
+- `lib/loader-utils.ts`: `shouldIgnoreFile` e `matchesReference` partilhados
+  por wiki, recursos e laboratórios.
+- `lib/resources.ts` passa a ignorar templates e ficheiros com `_`.
+- Testes de frontmatter sobre `content/` (wiki, recursos, laboratórios):
+  campos obrigatórios, datas, IDs, referências cruzadas e ciclos.
+- Testes unitários de `matchesReference` (regressão `lab-1` → `lab-11`).
+- `.github/workflows/ci.yml` a correr `npm run check` em `main` e PRs.
+- 351 testes; build com 59 páginas SSG.
+
 ## 0.5.1 — 2026-12-06 · Módulo de laboratórios completo (código)
 
 - Listagem com pesquisa, filtros e percursos por categoria.

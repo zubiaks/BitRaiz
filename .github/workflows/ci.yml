@@ -1,0 +1,46 @@
+name: CI
+
+# Corre o mesmo comando que o pre-commit, mais testes e build.
+# Requisitos do workflow: lint → typecheck → check:docs → check:images
+# → vitest → next build (59 páginas SSG).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: npm run check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar (lint, tipos, docs, imagens, testes, build)
+        run: npm run check
+        env:
+          # lib/site-url.ts falha em produção sem esta variável.
+          # Em CI o valor só serve para o build estático.
+          NEXT_PUBLIC_SITE_URL: https://camada-zero-one.vercel.app
+          NEXT_TELEMETRY_DISABLED: "1"

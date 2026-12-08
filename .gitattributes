@@ -1,0 +1,12 @@
+# Normalização de fim de linha: o repositório guarda LF (regra do projeto:
+# UTF-8, LF, sem BOM). O Windows continua a poder usar CRLF na working copy.
+* text=auto eol=lf
+
+# Binários — nunca normalizar
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff binary
+*.woff2 binary
