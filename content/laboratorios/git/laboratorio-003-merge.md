@@ -30,7 +30,9 @@ Integrar a branch criada no laboratório anterior na `main` e confirmar que o hi
 
 ## Cenário
 
-A funcionalidade foi revista e está pronta para entrar na versão principal.
+A funcionalidade foi revista e está pronta para entrar na versão principal. O
+merge traz os commits da branch para a `main` — a decisão importante é **como**:
+avanço direto, commit de integração ou histórico linear.
 
 ## Pré-requisitos
 
@@ -51,13 +53,21 @@ git branch
 
 ```powershell
 git switch main
+git pull --ff-only
 ```
+
+O merge faz-se **na** branch que recebe. Se trabalhaste com um remote, atualiza
+primeiro a `main`: integrar sobre uma versão antiga cria trabalho duplicado.
 
 ### 3. Integrar a funcionalidade
 
 ```powershell
 git merge feat/pagina-ajuda
 ```
+
+Se a `main` não recebeu nenhum commit desde que a branch foi criada, o Git
+avança o ponteiro (_Fast-forward_) e não cria commit nenhum. Se recebeu, cria um
+commit de merge com duas linhas de histórico.
 
 ### 4. Validar o resultado
 
@@ -67,32 +77,54 @@ git log --oneline --decorate --all --graph
 git status
 ```
 
+Confirmar o ficheiro não chega: corre os testes do projeto antes de considerar a
+integração terminada.
+
 ### 5. Eliminar a branch já integrada
 
 ```powershell
 git branch -d feat/pagina-ajuda
 ```
 
+`-d` recusa apagar uma branch com commits que não estão na `main` — é uma rede de
+segurança. Se o comando disser `not fully merged`, o trabalho não foi integrado:
+investiga antes de pensar em `-D`, que apaga sem perguntar.
+
 ## Tipos comuns de integração
 
-| Tipo | Característica |
-|---|---|
-| Fast-forward | A `main` avança diretamente |
-| Merge commit | Cria um commit que une duas linhas |
-| Squash | Combina alterações num único commit, quando a plataforma o suporta |
+| Tipo         | Característica                                  | Quando faz sentido                                                                   |
+| ------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Fast-forward | A `main` avança diretamente; nenhum commit novo | A `main` não mudou desde a criação da branch                                         |
+| Merge commit | Um commit com dois pais, que une as duas linhas | Queres ver no histórico quando a integração aconteceu                                |
+| Squash       | Combina os commits num único commit na `main`   | A branch tem commits de trabalho ("wip", "correção") que não interessam ao histórico |
 
 ## Validação
 
-- [ ] `AJUDA.md` existe na `main`;
-- [ ] O histórico mostra a integração;
-- [ ] A branch foi eliminada sem usar `-D`;
-- [ ] O repositório está limpo.
+- [ ] `AJUDA.md` existe na `main` e com o conteúdo esperado;
+- [ ] O histórico mostra a integração (`--graph`);
+- [ ] A branch foi eliminada com `-d`, sem usar `-D`;
+- [ ] `git status` está limpo.
 
 ## Problemas comuns
 
-### Conflito de merge
+### `CONFLICT (content): Merge conflict in <ficheiro>`
 
-Não uses `--force`. Abre os ficheiros indicados por `git status`, resolve o conteúdo, executa os testes e conclui a integração.
+O merge **não** foi abortado: ficou a meio, com marcadores no ficheiro.
+
+```powershell
+git status
+```
+
+Os ficheiros listados em `both modified` precisam de decisão. Abre cada um,
+escolhe o conteúdo final (pode ser uma mistura dos dois lados), apaga os
+marcadores `<<<<<<<`, `=======` e `>>>>>>>`, e depois:
+
+```powershell
+git add <ficheiro>
+git commit
+```
+
+O `git commit` sem `-m` abre o editor com a mensagem de merge já preparada.
 
 ### Abandonar uma integração problemática
 
@@ -100,4 +132,18 @@ Não uses `--force`. Abre os ficheiros indicados por `git status`, resolve o con
 git merge --abort
 ```
 
-Usa este comando antes de criar novos commits de resolução.
+Repõe o estado anterior ao merge, desde que ainda não tenhas feito commit da
+resolução. Depois desse commit, desfazer exige `git reset`, que reescreve o
+histórico local.
+
+## O que aprendeste
+
+- O merge acontece na branch que recebe;
+- Fast-forward não cria commit; merge commit cria um com dois pais;
+- Um conflito pára o merge e exige decisão ficheiro a ficheiro;
+- `git branch -d` protege trabalho não integrado.
+
+## Fontes
+
+- [git-merge](https://git-scm.com/docs/git-merge)
+- [Git Branching — Basic Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)

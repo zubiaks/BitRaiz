@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 0.5.4 — 2026-12-09 · Revisão dos laboratórios
+
+- Os 11 laboratórios publicados revistos: sai o texto genérico partilhado,
+  entra conteúdo específico de cada um.
+- Cada comando acompanha explicação e resultado esperado, com mensagens de
+  erro reais (`Author identity unknown`, `CONFLICT (content)`,
+  `Could not get lock /var/lib/dpkg/lock-frontend`).
+- Novas secções `## O que aprendeste` e `## Fontes` em todos os laboratórios.
+- Correções de rigor: `Set-Content -Encoding utf8` no Git 001; `apt remove`
+  mantém ficheiros de configuração; `git branch -d` como proteção;
+  `ipconfig /all` com a linha real de cada parâmetro.
+- 364 testes.
+
 ## 0.5.3 — 2026-12-08 · Links internos, páginas legais e sitemap
 
 - 21 links internos partidos corrigidos em 9 artigos da wiki (slug com

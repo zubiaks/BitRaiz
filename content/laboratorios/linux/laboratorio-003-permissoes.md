@@ -28,16 +28,31 @@ updatedAt: 2026-12-06
 
 Interpretar `r`, `w` e `x`, alterar permissões e confirmar o efeito com uma conta normal.
 
-## Quadro de permissões
+## Como ler `ls -l`
 
-| Valor | Permissão |
-|---:|---|
-| 4 | Leitura (`r`) |
-| 2 | Escrita (`w`) |
-| 1 | Execução (`x`) |
-| 7 | Leitura, escrita e execução |
-| 6 | Leitura e escrita |
-| 5 | Leitura e execução |
+```text
+-rwxr-x---  1 ana  devs  214  8 dez 10:00  ola.sh
+│└┬┘└┬┘└┬┘     │    │
+│ │  │  └─ outros: ---
+│ │  └──── grupo: r-x
+│ └─────── dono: rwx
+└───────── tipo: - ficheiro, d pasta
+```
+
+Cada bloco de três letras responde a três perguntas: pode **ler** (`r`), pode
+**escrever** (`w`), pode **executar** (`x`)? A ausência da letra é um hífen.
+
+| Valor | Permissão                   |
+| ----: | --------------------------- |
+|     4 | Leitura (`r`)               |
+|     2 | Escrita (`w`)               |
+|     1 | Execução (`x`)              |
+|     7 | Leitura, escrita e execução |
+|     6 | Leitura e escrita           |
+|     5 | Leitura e execução          |
+
+Os valores somam-se: `chmod 750` é `rwx` para o dono (4+2+1), `r-x` para o grupo
+(4+0+1) e nada para os outros.
 
 ## Passos
 
@@ -52,13 +67,19 @@ echo "Olá"
 ls -l ola.sh
 ```
 
+A primeira linha (`#!`) é o _shebang_: diz ao sistema que o ficheiro deve ser
+executado pelo `bash` indicado. Sem ela, o shell tenta interpretar o ficheiro
+como comandos e o resultado é imprevisível.
+
 ### 2. Tentar executar
 
 ```bash
 ./ola.sh
 ```
 
-A execução deverá falhar enquanto não existir permissão `x`.
+A execução deverá falhar com `Permission denied`, porque o ficheiro criado pelo
+`printf` nasce sem permissão `x`. É o comportamento correto: um ficheiro
+descarregado não se torna executável por si.
 
 ### 3. Conceder execução ao proprietário
 
@@ -68,12 +89,19 @@ ls -l ola.sh
 ./ola.sh
 ```
 
+`u` é o dono (_user_), `g` o grupo, `o` os outros e `a` todos. `u+x` acrescenta
+execução só ao dono, sem tocar no resto.
+
 ### 4. Aplicar modo numérico seguro
 
 ```bash
 chmod 750 ola.sh
 ls -l ola.sh
 ```
+
+Agora o dono tem `rwx`, o grupo `r-x` e os outros nada (`---`). Repara que o
+modo numérico **substitui** o conjunto inteiro — não acrescenta. `750` retira
+escrita ao dono, mas mantém a execução.
 
 ## Validação
 
@@ -86,10 +114,31 @@ ls -l ola.sh
 
 ### Permissão negada apesar de `x`
 
-Confirma as permissões dos diretórios superiores e se o sistema de ficheiros permite execução.
+Executar exige `x` no ficheiro **e** `x` em todos os diretórios do caminho até
+ele. Confirma com `namei -l ./ola.sh`, que mostra as permissões de cada nível.
+
+### `chmod: changing permissions: Operation not permitted`
+
+O ficheiro pertence a outro utilizador. Só o dono ou `root` altera permissões —
+usa `sudo` apenas quando é mesmo necessário.
 
 ## Boas práticas
 
-- Aplicar o mínimo privilégio;
-- Evitar alterações recursivas sem revisão;
+- Aplicar o mínimo privilégio: `750` em vez de `777`;
+- `chmod -R` propaga o modo a tudo o que está dentro — revê o que vais afetar
+  com `ls -lR` antes;
+- `777` dá escrita a qualquer conta do sistema e é aceite por atacantes como
+  sinal de configuração descuidada;
 - Usar `sudo` apenas quando necessário.
+
+## O que aprendeste
+
+- Ler a coluna de permissões de `ls -l`;
+- Que `x` num ficheiro só funciona com `x` nos diretórios do caminho;
+- A diferença entre `chmod u+x` (acrescenta) e `chmod 750` (substitui);
+- Porque `777` não é uma solução.
+
+## Fontes
+
+- [chmod — coreutils manual](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
+- [Ubuntu — Command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners)

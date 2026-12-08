@@ -28,9 +28,16 @@ updatedAt: 2026-12-06
 
 Criar um grupo e uma conta temporária, associar a conta ao grupo e remover os objetos no final.
 
+## Cenário
+
+Uma turma vai partilhar ficheiros de um projeto, mas cada pessoa deve poder
+escrever apenas no que lhe pertence. O instrumento certo para isso não é uma
+permissão `777`: é um grupo.
+
 ## Atenção
 
-Este laboratório altera contas locais. Executa apenas na máquina virtual de laboratório e mantém o snapshot do Lab Linux 001.
+Este laboratório altera contas locais. Executa apenas na máquina virtual de
+laboratório e mantém o snapshot do Lab Linux 001.
 
 ## Passos
 
@@ -41,6 +48,10 @@ sudo groupadd camada-lab
 getent group camada-lab
 ```
 
+`getent group` consulta a base de dados de grupos (não só `/etc/group`, também
+fontes remotas). A saída termina com dois pontos e uma lista de membros vazia:
+ainda ninguém pertence ao grupo.
+
 ### 2. Criar a conta
 
 ```bash
@@ -48,7 +59,12 @@ sudo useradd --create-home --shell /bin/bash formando-lab
 sudo passwd formando-lab
 ```
 
-Usa uma palavra-passe exclusiva e temporária.
+- `--create-home` cria `/home/formando-lab` e copia o esqueleto de `/etc/skel`;
+- `--shell /bin/bash` evita ficar com o shell predefinido, que pode ser `sh`;
+- `passwd` pede a palavra-passe duas vezes e não a mostra no ecrã.
+
+Usa uma palavra-passe exclusiva e temporária. Sem `passwd`, a conta fica com a
+palavra-passe bloqueada e não é possível entrar nela.
 
 ### 3. Associar ao grupo
 
@@ -56,6 +72,9 @@ Usa uma palavra-passe exclusiva e temporária.
 sudo usermod --append --groups camada-lab formando-lab
 id formando-lab
 ```
+
+`--append` é essencial: sem ele, `--groups` **substitui** todos os grupos
+secundários da conta e pode retirar acessos que já existiam.
 
 ### 4. Testar a conta
 
@@ -66,12 +85,18 @@ id
 exit
 ```
 
+O hífen em `su -` carrega o ambiente da conta (pasta pessoal, `PATH`); sem ele,
+ficarias com o ambiente do utilizador anterior. `exit` devolve-te à tua conta.
+
 ### 5. Remover a conta e o grupo
 
 ```bash
 sudo userdel --remove formando-lab
 sudo groupdel camada-lab
 ```
+
+`--remove` apaga também a pasta pessoal e o correio da conta. Sem ele, os
+ficheiros ficam no disco com um UID que já não corresponde a ninguém.
 
 ## Validação
 
@@ -82,10 +107,30 @@ sudo groupdel camada-lab
 
 ## Problemas comuns
 
-### Grupo ainda em utilização
+### `groupdel: cannot remove the primary group of user '...'`
 
-Confirma se existem outros membros antes de eliminar.
+O grupo ainda é o grupo principal de alguma conta. Confirma com
+`getent group camada-lab` e remove primeiro a conta.
+
+### A conta continua em sessão depois de `userdel`
+
+`userdel` remove a conta, não encerra sessões abertas. Verifica com `who` e, se
+necessário, termina os processos com `pkill -u formando-lab`.
 
 ## Segurança
 
-Nunca cries contas de laboratório em servidores de produção sem autorização, registo e plano de remoção.
+Nunca cries contas de laboratório em servidores de produção sem autorização,
+registo e plano de remoção. Uma conta esquecida com palavra-passe temporária é
+uma porta aberta; o passo 5 não é opcional.
+
+## O que aprendeste
+
+- Grupos são o mecanismo correto para partilhar acesso;
+- `--append` preserva os grupos que a conta já tinha;
+- `su -` carrega o ambiente da conta;
+- Uma conta de laboratório remove-se com `userdel --remove`, sem deixar rasto.
+
+## Fontes
+
+- [useradd(8)](https://manpages.ubuntu.com/manpages/noble/en/man8/useradd.8.html)
+- [usermod(8)](https://manpages.ubuntu.com/manpages/noble/en/man8/usermod.8.html)

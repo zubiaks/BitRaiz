@@ -35,7 +35,9 @@ No final deverás conseguir:
 
 ## Cenário
 
-Recebeste uma pasta de projeto que ainda não tem controlo de versões. Vais criar um histórico local sem publicar dados confidenciais.
+Recebeste uma pasta de projeto que ainda não tem controlo de versões. Antes de a
+publicar, precisas de um histórico local que registe quem mudou o quê — e que não
+leve contigo ficheiros com dados confidenciais.
 
 ## Pré-requisitos
 
@@ -45,10 +47,10 @@ Recebeste uma pasta de projeto que ainda não tem controlo de versões. Vais cri
 
 ## Recursos necessários
 
-| Recurso | Finalidade |
-|---|---|
-| Git | Controlo de versões |
-| Editor de texto | Criar o README |
+| Recurso         | Finalidade          |
+| --------------- | ------------------- |
+| Git             | Controlo de versões |
+| Editor de texto | Criar o README      |
 
 ## Passos
 
@@ -60,12 +62,21 @@ git --version
 
 ### 2. Configurar a identidade
 
-Usa o teu nome e email reais de autoria Git.
+O Git grava nome e email em **cada** commit. Se estiverem em falta, o commit é
+recusado com `Author identity unknown`.
 
 ```powershell
 git config --global user.name "Nome do Autor"
 git config --global user.email "email@example.com"
+git config --global --list
 ```
+
+`--global` aplica-se a todos os repositórios da tua conta de utilizador. Para
+usar uma identidade diferente num projeto, repete os comandos dentro da pasta,
+sem `--global`.
+
+> Usa um email que aceites tornar público: fica no histórico de todos os clones
+> do repositório, mesmo depois de o apagares.
 
 ### 3. Criar a pasta de laboratório
 
@@ -81,11 +92,19 @@ git init
 git branch -M main
 ```
 
+`git init` cria a pasta `.git/` com o histórico. A `git branch -M main` renomeia
+a branch inicial para `main` — sem isto, versões antigas do Git criam `master`, e
+o primeiro push para uma plataforma que espera `main` falha.
+
 ### 5. Criar conteúdo
 
 ```powershell
-Set-Content README.md "# Laboratório Git"
+Set-Content -Encoding utf8 README.md "# Laboratório Git"
+Get-Content README.md
 ```
+
+`Set-Content` cria o ficheiro se não existir e **substitui** o conteúdo se
+existir. Confirma sempre com `Get-Content` antes de continuar.
 
 ### 6. Rever e criar o commit
 
@@ -93,8 +112,18 @@ Set-Content README.md "# Laboratório Git"
 git status
 git diff
 git add README.md
+git status
 git commit -m "Cria o README inicial"
 ```
+
+Cada linha tem um propósito:
+
+- `git status` — lista os ficheiros não acompanhados (`Untracked files`);
+- `git diff` — mostra alterações em ficheiros **já** acompanhados; num ficheiro
+  novo não mostra nada, porque ainda não há versão anterior com que comparar;
+- `git add` — move a alteração para a staging area;
+- `git commit` — grava a staging area como uma versão imutável, com autor, data
+  e mensagem.
 
 ### 7. Confirmar o histórico
 
@@ -102,6 +131,10 @@ git commit -m "Cria o README inicial"
 git log --oneline --decorate -5
 git status
 ```
+
+`--decorate` acrescenta `(HEAD -> main)` ao commit atual. `git status` deve
+terminar com `nothing to commit, working tree clean`: nada ficou de fora do
+commit.
 
 ## Validação
 
@@ -112,13 +145,21 @@ git status
 
 ## Problemas comuns
 
-### Autor desconhecido
+### `Author identity unknown`
 
-Repete `git config --global user.name` e `git config --global user.email`.
+O commit foi recusado porque falta nome ou email. Executa os dois `git config
+--global` do passo 2 e repete o commit — nada se perdeu, a staging area continua
+intacta.
 
-### Ficheiros indesejados preparados
+### Ficheiros indesejados na staging area
 
-Usa `git restore --staged <ficheiro>` antes do commit e cria um `.gitignore` adequado.
+`git restore --staged <ficheiro>` retira-o do commit sem apagar o ficheiro do
+disco. A seguir, acrescenta o padrão ao `.gitignore` para não voltar a entrar.
+
+### A branch chama-se `master`
+
+O `git branch -M main` não foi executado, ou falhou por não haver ainda nenhum
+commit. Repete-o depois do primeiro commit.
 
 ## Boas práticas
 
@@ -128,6 +169,13 @@ Usa `git restore --staged <ficheiro>` antes do commit e cria um `.gitignore` ade
 
 ## O que aprendeste
 
-- Estrutura básica de um repositório;
-- Diferença entre ficheiros alterados, staging e commit;
-- Como confirmar um estado limpo.
+- A pasta `.git/` guarda o histórico; o resto é a working tree;
+- A diferença entre working tree, staging area e commit;
+- Que um commit é recusado sem identidade configurada;
+- Como confirmar um estado limpo com `git status`.
+
+## Fontes
+
+- [git-init](https://git-scm.com/docs/git-init)
+- [git-config](https://git-scm.com/docs/git-config)
+- [git-commit](https://git-scm.com/docs/git-commit)

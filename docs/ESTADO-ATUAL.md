@@ -1,7 +1,7 @@
 # Estado Atual
 
 **Versão:** ver [`package.json`](../package.json) → `version`
-**Última atualização:** 2026-12-08
+**Última atualização:** 2026-12-09
 **Mantenedor atual:** Zubiaks
 **Idioma de referência:** pt-PT
 
@@ -14,7 +14,7 @@
 | Homepage            | `app/page.tsx`      | —                                                                                                    | ✅ operacional         |
 | Wiki                | `app/wiki/`         | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5)                                                 | ✅ ativo               |
 | Recursos            | `app/recursos/`     | 20 recursos (desenvolvimento: 5, redes: 4, sistemas-operativos: 4, utilitarios: 4, virtualizacao: 3) | ✅ ativo               |
-| Laboratórios        | `app/laboratorios/` | 11 publicados (git: 3, linux: 5, redes: 3)                                                           | ✅ ativo               |
+| Laboratórios        | `app/laboratorios/` | 11 publicados (git: 3, linux: 5, redes: 3), todos revistos                                            | ✅ ativo               |
 | Projetos            | `app/projetos/`     | 0 publicados                                                                                         | 🟡 estrutura preparada |
 | Legal               | `app/*/page.tsx`    | 4 páginas                                                                                            | ✅ operacional         |
 | Cookies / Analytics | `app/layout.tsx`    | —                                                                                                    | ✅ operacional         |

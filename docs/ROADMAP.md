@@ -1,7 +1,22 @@
 # Roadmap
 
-Versão atual: **0.5.3** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
-Última atualização: 2026-12-08.
+Versão atual: **0.5.4** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Última atualização: 2026-12-09.
+
+## 0.5.4 — concluído
+
+- **Revisão dos 11 laboratórios**: o texto genérico repetido entre
+  laboratórios (boas práticas, problemas comuns, validação) passa a conteúdo
+  próprio de cada um.
+- Cada passo explica o comando e o resultado esperado, incluindo a saída de
+  erro real (`Author identity unknown`, `CONFLICT (content)`,
+  `Could not get lock /var/lib/dpkg/lock-frontend`, `Non-existent domain`).
+- Cenários concretos: partilha de ficheiros por grupo, verificação de hash da
+  ISO, diagnóstico por camadas.
+- Secções `## O que aprendeste` e `## Fontes` em todos os laboratórios.
+- Correções: `Set-Content` com `-Encoding utf8`; `apt remove` mantém
+  configurações; `git branch -d` documentado como rede de segurança;
+  tabelas de parâmetros com a linha real de `ipconfig /all`.
 
 ## 0.5.3 — concluído
 
