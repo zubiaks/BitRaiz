@@ -1,8 +1,9 @@
 # Guia de Gestão de Imagens e Diagramas — Camada Zero
 
-**Versão:** 1.0
+**Versão:** 2.0
 **Responsável:** Zubiaks
-**Última atualização:** 2026-12-05
+**Última atualização:** 2026-12-08
+**Estado do módulo:** ver [`INVENTARIO.md`](./INVENTARIO.md) — não fixar aqui.
 
 ---
 
@@ -10,86 +11,31 @@
 
 1. **Nunca** colocar imagens diretamente em `content/`.
 2. Cada imagem pertence a **um domínio** (`wiki`, `recursos`, `laboratorios`, `projetos`).
-3. O nome do ficheiro descreve o **conteúdo**.
-4. Formatos: **`.png`, `.webp`, `.svg`, `.jpg`**.
-5. Peso ≤ **500 KB**.
-6. Largura mínima: **1200 px** (diagramas).
-7. Toda a imagem tem **alt text**.
+3. O nome do ficheiro descreve o **conteúdo** (minúsculas, hífenes).
+4. **Resolução natural mínima:** 1200 px de largura na origem (para nitidez em ecrãs retina). A largura **apresentada** adapta-se ao contentor via `max-width: 100%` — não é a largura natural.
+5. **Peso por ficheiro:** ≤ 500 KB.
+6. **Orçamento por artigo:** ≤ 2 MB total de imagens (ideal: ≤ 1 MB).
+7. **Toda a imagem tem `alt`** — descritivo (≤ 125 caracteres) ou vazio (`alt=""`) para imagens puramente decorativas.
+8. **`width` e `height` obrigatórios** em cada referência — evita *Cumulative Layout Shift* (CLS).
 
 ---
 
-## 2. Estrutura de Pastas
+## 2. Estrutura de pastas
+
+As imagens vivem em `public/assets/<domínio>/<categoria>/` — **não** em `public/<domínio>/`.
+O prefixo `/assets/` evita colisão de *namespace* com as rotas `app/wiki/`, `app/recursos/`, etc.
 
 ```text
 public/
-├── wiki/
-│   ├── linux/  redes/  git/  hardware/  seguranca/  virtualizacao/  programacao/
-├── recursos/
-│   ├── desenvolvimento/  linux/  redes/  sistemas-operativos/  seguranca/  utilitarios/  virtualizacao/
-├── laboratorios/
-│   ├── linux/  redes/  git/  hardware/  seguranca/  virtualizacao/
-└── projetos/
-    ├── pessoais/  comunitarios/  demonstracao/
-```
-
----
-
-## 3. Convenção de Nomes
-
-```text
-<assunto>-<detalhe>[-<variante>].<ext>          (minúsculas, hífenes)
-
-✅ dns-resolucao.png
-✅ ipv4-mascara-sub-rede.svg
-✅ ubuntu-vs-fedora-comparacao.svg
-```
-
----
-
-## 4. Diagramas — Secção Obrigatória
-
-```markdown
-## Diagrama sugerido
-
-**Imagem:** `Fluxo DNS`
-**Ficheiro:** `/wiki/redes/dns-resolucao.png`
-**Descrição:** Percurso de uma consulta DNS.
-**Elementos:** Cliente → Resolver → Root → TLD → Autoritativo
-```
-
----
-
-## 5. Referência em Markdown
-
-```markdown
-![Fluxo de resolução DNS](/wiki/redes/dns-resolucao.png)
-```
-
-- Caminho **absoluto**.
-- Sempre com **alt text**.
-- ❌ Nunca caminhos relativos.
-
----
-
-## 6. Renderização
-
-As imagens são renderizadas por `components/wiki/MarkdownContent.tsx`, que usa
-`<img>` nativo com `loading="lazy"` e `decoding="async"`.
-A decisão está registada em `docs/DECISOES-TECNICAS.md`.
-
----
-
-## 7. Checklist por Imagem
-
-- [ ] Em `public/<domínio>/<categoria>/`
-- [ ] Nome em minúsculas com hífenes
-- [ ] Formato permitido
-- [ ] Peso ≤ 500 KB
-- [ ] Largura ≥ 1200 px (diagramas)
-- [ ] Referenciada com `/caminho/absoluto`
-- [ ] Alt text descritivo
-- [ ] Documentada em *Diagrama sugerido*
-
----
-
-**Fim do documento.**
+└── assets/
+    ├── wiki/
+    │   ├── git/  hardware/  linux/  redes/
+    │   └── (preparadas: seguranca/  programacao/  virtualizacao/)
+    ├── recursos/
+    │   ├── desenvolvimento/  redes/  sistemas-operativos/  utilitarios/  virtualizacao/
+    │   └── (preparadas: linux/  seguranca/)
+    ├── laboratorios/
+    │   ├── git/  linux/  redes/
+    │   └── (preparadas: hardware/  seguranca/  virtualizacao/)
+    └── projetos/
+        └── (preparadas: pessoais/  comunitarios/  demonstracao/)

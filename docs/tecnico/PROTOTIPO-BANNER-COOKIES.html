@@ -1,3 +1,34 @@
+<!--
+  ═══════════════════════════════════════════════════════════════
+  PROTÓTIPO CONGELADO — não atualizar.
+
+  Este ficheiro é a referência visual e de interação do banner de
+  consentimento, escrito antes da implementação em React (v0.3.x).
+  Mostra o comportamento acessível esperado: focus trap, aria-live,
+  forced-colors, prefers-reduced-motion.
+
+  Implementação real (fonte de verdade):
+    components/analytics/AnalyticsConsentProvider.tsx
+    components/analytics/GoogleAnalytics.tsx
+    components/cookies/CookieConsentBanner.tsx
+    components/cookies/CookieConsentBanner.module.css
+
+  Quando houver conflito entre este protótipo e o código real, o código
+  real prevalece. Não sincronizar manualmente.
+
+  Divergências conhecidas (a partir de v0.4.0):
+
+  - A secção "Medição e análise" diz "indisponível" e tem `analytics: false`
+    hardcoded. Isto reflete o design pré-GA4. O código atual carrega GA4
+    quando o utilizador aceita análise. Ver docs/tecnico/ANALYTICS-SETUP.md §3.
+
+  - O link "POLITICA-DE-COOKIES.md" aponta para um ficheiro relativo
+    (protótipo standalone). No app, a rota é /politica-de-cookies.
+
+  Última verificação contra o código: 2026-12-08 (v0.5.0).
+  ═══════════════════════════════════════════════════════════════
+-->
+<!doctype html>
 <!doctype html>
 <html lang="pt-PT">
 <head>

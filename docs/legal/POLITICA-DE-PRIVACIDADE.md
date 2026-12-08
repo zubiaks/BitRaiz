@@ -8,6 +8,12 @@
 
 > **Nota de implementação:** a Plataforma prevê a utilização do Google Analytics 4 apenas após consentimento expresso para medição e análise. Os campos identificados como **[A DEFINIR ANTES DO LANÇAMENTO]** devem ser preenchidos quando forem escolhidos o alojamento, a base de dados, a autenticação e os restantes prestadores. A Plataforma não deve aceitar registos públicos antes dessa atualização.
 
+> **Estado em v0.5.0 (2026-12-08):** A referência a PM (§2, §15, §22)
+> aplica-se a partir de v0.6.0. O canal alternativo identificado em
+> **[A DEFINIR ANTES DO LANÇAMENTO]** (§2) deve ser resolvido antes da
+> publicação pública deste documento. No estado atual, pedidos de
+> privacidade devem ser dirigidos a **[endereço de email]**.
+
 ---
 
 ## Índice

@@ -1,40 +1,17 @@
 # Estado Atual
 
-**Versão estrutural:** 0.4.1
-**Última atualização:** 2026-12-05
+**Versão:** 0.5.0 (ver `package.json` — **não fixar aqui**)
+**Última atualização:** 2026-12-08
 **Responsável:** Zubiaks
 
 ---
 
-## Operacional
+## ⚠️ Tabela gerada por script
 
-- Homepage
-- Wiki (13 artigos SSG + pesquisa)
-- Recursos (20 recursos SSG + pesquisa)
-- Laboratórios (5 laboratórios SSG)
-- Páginas legais (regulamento, código de conduta, política de cookies, política de privacidade)
-- Banner de cookies + Google Analytics 4 com consentimento
-- CSS Modules (concluído em v0.3.1)
-- Componentes UI base (v0.4.0)
+Esta tabela é preenchida por `scripts/generate-state-table.mjs`, que lê
+`getWikiArticles()`, `getResources()` e `getLabs()` diretamente. Os números
+abaixo **não são editados à mão**. Se um valor estiver errado, corrija
+`content/` e regenere:
 
-## Estrutura preparada
-
-- Projetos (`/projetos` com página de listagem)
-
-## Previsto
-
-- Espaços privados
-- Comunidade / Fórum
-- Sistema de recompensas
-- Autenticação e contas
-- Mensagens privadas
-
-## Estado da documentação
-
-- Documentos mestre: completos.
-- `ESTADO-ATUAL.md` e `DECISOES-TECNICAS.md`: criados.
-- `GUIA-ESTRUTURA-DE-PASTAS.md` e `GUIA-IMAGENS-E-DIAGRAMAS.md`: criados.
-
----
-
-**Próximo passo:** primeiro projeto completo e testado (ver `ROADMAP.md`).
+```bash
+npm run state-table

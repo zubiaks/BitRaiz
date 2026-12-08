@@ -8,6 +8,12 @@
 
 > **Nota de implementação:** a integração prevista utiliza o Google Analytics 4 apenas após consentimento expresso para a categoria de medição e análise. O identificador real, os nomes finais dos cookies e as respetivas durações devem ser confirmados numa auditoria técnica antes do lançamento público.
 
+> **Estado em v0.5.0 (2026-12-08):** A referência a PM (§18) aplica-se
+> a partir de v0.6.0. No estado atual, pedidos relativos a cookies devem
+> ser dirigidos a **[endereço de email]**. Os campos `[A DEFINIR]` na
+> §10 e §18 serão preenchidos na auditoria técnica antes do lançamento
+> público (ver `CHECKLIST-DE-LANCAMENTO.md` §3).
+
 ---
 
 ## Índice

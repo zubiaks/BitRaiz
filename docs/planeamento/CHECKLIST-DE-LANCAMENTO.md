@@ -1,11 +1,101 @@
 # Checklist de Lançamento do Camada Zero
 
-**Versão:** 1.0  
-**Data de referência:** 01/12/2026  
+**Versão do checklist:** 2.0  
+**Última atualização:** 2026-12-08  
+**Aplicável a:** v1.0.0 (lançamento público completo)  
 **Responsável:** Zubiaks
 
-> Utilizar este documento como controlo antes de publicar a primeira versão do Camada Zero. Um item só deve ser assinalado quando tiver sido executado e verificado.
+> Este documento cobre o lançamento da **plataforma completa** — wiki,
+> recursos, laboratórios, projetos, fórum, autenticação, espaços privados,
+> PM, recompensas.
+>
+> No estado atual (v0.5.0), a maioria destes módulos não existe. Ver
+> secção **"Aplicável hoje (v0.5.0)"** abaixo para saber o que verificar
+> agora. As restantes secções ficam como referência para quando cada
+> módulo for implementado.
+>
+> Um item só deve ser assinalado quando tiver sido **executado e verificado**.
 
+---
+
+## Como usar este checklist
+
+Cada secção aplica-se num estado específico do projeto. Antes de percorrer
+o documento, identifique o estado atual:
+
+| Secção | Aplica-se |
+|---|---|
+| 1. Âmbito | v0.5.0 (adaptar versão) |
+| 2. Identidade e conteúdo | v0.5.0 |
+| 3. Documentos públicos | v0.5.0 |
+| 4. Privacidade e RGPD | v0.5.0 (parcial — sem contas) |
+| 5. Cookies e GA4 | v0.5.0 |
+| 6. Acessibilidade | v0.5.0 |
+| 7. Autenticação | quando `auth` existir |
+| 8. Espaços privados | quando `spaces` existir |
+| 9. PM | quando `messaging` existir |
+| 10. Segurança técnica | v0.5.0 |
+| 11. Base de dados | quando DB existir |
+| 12. Fórum e comunidade | quando `community` existir |
+| 13. Recompensas | quando `rewards` existir |
+| 14. Desempenho | v0.5.0 |
+| 15. Testes | v0.5.0 (testes a criar) |
+| 16. Infraestrutura | v0.5.0 (depende de domínio) |
+| 17. Git e documentação | v0.5.0 |
+| 18. Preparação da comunidade | quando `community` existir |
+| 19. Ensaio | v1.0.0 |
+| 20. Aprovação | v1.0.0 |
+
+---
+
+## Aplicável hoje (v0.5.0)
+
+Itens verificáveis **sem** dependências de módulos futuros.
+
+### Bloqueadores — antes de qualquer deploy público
+
+- [ ] `npm run build` passa sem erros
+- [ ] `npm run check` passa (lint + typecheck)
+- [ ] Google Analytics 4 **não** carrega antes do consentimento (testar em janela privada)
+- [ ] Política de Privacidade publicada e correta
+- [ ] Política de Cookies publicada e ligada ao banner
+- [ ] **`js-yaml@^5.5.0` corrigido** para `^4.1.0` (versão inexistente no registry — `npm ci` falha em ambiente limpo)
+- [ ] Nenhum segredo no histórico Git (`git log -p | grep -i "api_key\|password\|token"`)
+- [ ] **Nenhum link de partilha social quebrado:** `og/camada-zero.png` existe ou OG metadata é removida
+- [ ] Acessibilidade: zero violações "serious" ou "critical" em axe DevTools
+- [ ] Nenhuma página responde com erro 500 em navegação normal
+
+### Recomendado — antes de promoção ativa
+
+- [ ] `app/not-found.tsx` — página 404 clara e útil
+- [ ] `app/error.tsx` — boundary de erro amigável
+- [ ] `app/sitemap.ts` — sitemap XML automático
+- [ ] `app/robots.ts` — robots.txt com regras corretas
+- [ ] `favicon.ico`, `apple-touch-icon.png`, `manifest.webmanifest` em `public/`
+- [ ] `og/camada-zero.png` (1200×630)
+- [ ] `react-markdown` + `remark-gfm` em `dependencies` (o `MarkdownContent` precisa)
+- [ ] `next/font/google` para Inter + Space Grotesk **ou** remover a claim de tipografia de `0.5.0.md`
+- [ ] `vitest` instalado + 3 testes mínimos (`lib/wiki`, `lib/resources`, `lib/labs` — frontmatter válido)
+- [ ] `.github/workflows/ci.yml` a correr `npm run check`
+- [ ] `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `README.md` atualizados
+
+### Não aplicável ainda
+
+Itens que ficam para quando o módulo correspondente existir. Manter no
+documento como referência, mas **não tentar marcar agora**:
+
+- Toda a secção 7 (autenticação), 8 (espaços privados), 9 (PM), 11 (base de dados), 12 (fórum), 13 (recompensas)
+- Em §4: eliminação de conta, processo de direitos, exportação
+- Em §5: "espaços privados, PM e áreas administrativas não enviam..."
+- Em §6: teste com NVDA/Edge (a fazer quando houver CI de acessibilidade)
+- Em §16: monitorização, alertas, cópias de segurança (quando houver produção)
+- Em §18: tudo (precisa de fórum e comunidade)
+- Em §19 e §20: ensaio completo e assinatura (v1.0.0)
+
+---
+
+> **Nota sobre `npm test`:** o `package.json` atual **não tem** script `test`.
+> Antes de usar §15, adicionar `vitest` e o script. Ver `BOAS-PRATICAS-DE-CODIGO.md` §8.
 ---
 
 ## Estado geral
@@ -368,12 +458,15 @@ A aprovação automática não substitui os testes manuais.
 npm ci
 npm run lint
 npm run typecheck
-npm test
+npm run check:fast   # pre-commit: lint + typecheck + check-docs + check-images
+npm run check        # CI: check:fast + test + build
+# npm test           # quando vitest estiver instalado (ver BOAS-PRATICAS-DE-CODIGO.md §8)
 npm run build
 ```
 
-Adaptar os comandos aos scripts reais do projeto.
-
+Os comandos `check:fast` e `check:docs` ainda não existem no `package.json`.
+Ver `ROADMAP.md` → "Próximo" → infraestrutura 0.5.2. Até lá, usar
+`npm run lint && npm run typecheck && npm run build`.
 ---
 
 ## 16. Infraestrutura e operação
@@ -489,9 +582,10 @@ ____________________________________________________________________
 
 | Versão | Data | Alteração |
 |:---:|:---:|---|
+| 2.0 | 2026-12-08 | Separar itens aplicáveis hoje (v0.5.0) dos que dependem de módulos futuros; corrigir comandos de teste |
 | 1.0 | 01/12/2026 | Primeira versão do checklist de lançamento |
 
 ---
 
-**Checklist de Lançamento do Camada Zero · Versão 1.0**  
+**Checklist de Lançamento do Camada Zero · Versão 2.0**  
 **Responsável:** Zubiaks

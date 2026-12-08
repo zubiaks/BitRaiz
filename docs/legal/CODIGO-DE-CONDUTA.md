@@ -6,6 +6,12 @@
 
 > O Camada Zero é um espaço para aprender, experimentar e partilhar conhecimento sobre informática. Todas as pessoas devem poder participar com segurança, respeito e autonomia, independentemente da experiência, capacidade ou forma de comunicar.
 
+> **Estado em v0.5.0 (2026-12-08):** Este documento está redigido para a
+> versão 1.0 da Plataforma. No estado atual, ainda não existem contas,
+> PM ou fórum. As regras aplicam-se quando essas funcionalidades forem
+> implementadas (ver `ROADMAP.md` → "Próximo"). Até lá, dúvidas ou
+> problemas devem ser comunicados por **[endereço de email]**.
+
 ---
 
 ## Índice
