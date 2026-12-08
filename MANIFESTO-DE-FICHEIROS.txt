@@ -139,7 +139,6 @@
 ./lib/cookieConsent.ts
 ./lib/date.ts
 ./lib/labs.ts
-./lib/relationships.ts
 ./lib/resources.ts
 ./lib/wiki.ts
 ./next-env.d.ts
