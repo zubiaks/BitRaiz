@@ -1,6 +1,8 @@
 # Gerado por scripts/generate-manifest.mjs — não editar.
 
 ./.env.example
+./.gitattributes
+./.github/workflows/ci.yml
 ./.gitignore
 ./.husky/_/.gitignore
 ./.husky/_/applypatch-msg
@@ -151,6 +153,7 @@
 ./docs/atualizacoes/0.4.1-LABORATORIOS.md
 ./docs/atualizacoes/0.5.0.md
 ./docs/atualizacoes/0.5.1-LABORATORIOS-COMPLETOS.md
+./docs/atualizacoes/0.5.2-TESTES-E-CI.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
@@ -163,6 +166,8 @@
 ./lib/cookieConsent.ts
 ./lib/date.ts
 ./lib/labs.ts
+./lib/loader-utils.test.ts
+./lib/loader-utils.ts
 ./lib/markdown.test.ts
 ./lib/resources.ts
 ./lib/site-url.ts
@@ -187,6 +192,10 @@
 ./scripts/check-images.mjs
 ./scripts/generate-assets.mjs
 ./scripts/generate-manifest.mjs
+./tests/content-fixtures.ts
+./tests/labs-frontmatter.test.ts
+./tests/resources-frontmatter.test.ts
+./tests/wiki-frontmatter.test.ts
 ./tsconfig.json
 ./tsconfig.tsbuildinfo
 ./types/README.md
