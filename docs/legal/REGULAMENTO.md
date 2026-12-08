@@ -6,6 +6,10 @@
 
 > O presente Regulamento define as regras de utilização e participação na comunidade Camada Zero.
 
+> **Estado em v0.5.0 (2026-12-08):** Este documento está redigido para a versão 1.0 da Plataforma. No estado atual, ainda não existem contas, PM ou fórum. As regras aplicam-se quando essas funcionalidades forem implementadas (ver `ROADMAP.md` → "Próximo"). Até lá, dúvidas ou problemas devem ser comunicados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+
+---
+
 ---
 
 ## Índice
@@ -439,9 +443,9 @@ A aceitação deve ser apresentada de forma acessível, sem caixas previamente s
 
 ## Registo de versões
 
-| Versão | Data | Alteração |
-|:---:|:---:|---|
-| 1.0 | 01/12/2026 | Primeira versão pública do Regulamento |
+| Versão |    Data    | Alteração                              |
+| :----: | :--------: | -------------------------------------- |
+|  1.0   | 01/12/2026 | Primeira versão pública do Regulamento |
 
 ---
 

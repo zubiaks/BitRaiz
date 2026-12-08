@@ -12,7 +12,7 @@
 > aplica-se a partir de v0.6.0. O canal alternativo identificado em
 > **[A DEFINIR ANTES DO LANÇAMENTO]** (§2) deve ser resolvido antes da
 > publicação pública deste documento. No estado atual, pedidos de
-> privacidade devem ser dirigidos a **[endereço de email]**.
+> privacidade devem ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
 
 ---
 
@@ -157,18 +157,18 @@ A Plataforma não solicita categorias especiais de dados pessoais. Os membros de
 
 Os dados podem ser tratados para as seguintes finalidades:
 
-| Finalidade | Dados principais | Fundamento jurídico |
-|---|---|---|
-| Criar e gerir a conta | Email, nome de utilizador e identificador | Execução dos termos aceites pelo membro |
-| Autenticar e proteger a conta | Sessões, IP e eventos de segurança | Execução dos termos e interesse legítimo em segurança |
-| Disponibilizar conteúdos e participação | Publicações, autoria e histórico | Execução dos termos |
-| Operar espaços privados | Adesão, função e atividade privada | Execução dos termos e interesse legítimo dos membros |
-| Disponibilizar PM | Remetente, destinatário e conteúdo | Execução dos termos |
-| Moderar e prevenir abusos | Conteúdos, denúncias e registos | Interesse legítimo em segurança e cumprimento das regras |
-| Gerir recompensas | XP, distintivos e histórico | Execução dos termos |
-| Cumprir obrigações legais | Dados estritamente necessários | Obrigação jurídica |
-| Enviar comunicações opcionais | Email e preferências | Consentimento |
-| Medir a utilização geral da área pública | Identificadores, páginas consultadas e dados técnicos do Google Analytics 4 | Consentimento |
+| Finalidade                               | Dados principais                                                            | Fundamento jurídico                                      |
+| ---------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Criar e gerir a conta                    | Email, nome de utilizador e identificador                                   | Execução dos termos aceites pelo membro                  |
+| Autenticar e proteger a conta            | Sessões, IP e eventos de segurança                                          | Execução dos termos e interesse legítimo em segurança    |
+| Disponibilizar conteúdos e participação  | Publicações, autoria e histórico                                            | Execução dos termos                                      |
+| Operar espaços privados                  | Adesão, função e atividade privada                                          | Execução dos termos e interesse legítimo dos membros     |
+| Disponibilizar PM                        | Remetente, destinatário e conteúdo                                          | Execução dos termos                                      |
+| Moderar e prevenir abusos                | Conteúdos, denúncias e registos                                             | Interesse legítimo em segurança e cumprimento das regras |
+| Gerir recompensas                        | XP, distintivos e histórico                                                 | Execução dos termos                                      |
+| Cumprir obrigações legais                | Dados estritamente necessários                                              | Obrigação jurídica                                       |
+| Enviar comunicações opcionais            | Email e preferências                                                        | Consentimento                                            |
+| Medir a utilização geral da área pública | Identificadores, páginas consultadas e dados técnicos do Google Analytics 4 | Consentimento                                            |
 
 1. Quando o tratamento se basear no consentimento, este deve ser livre, específico, informado e inequívoco.
 2. O consentimento pode ser retirado a qualquer momento, sem afetar a licitude do tratamento anterior.
@@ -270,24 +270,24 @@ Os dados podem ser tratados para as seguintes finalidades:
 
 Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os seguintes prazos:
 
-| Categoria | Prazo previsto |
-|---|---:|
-| Conta ativa | Enquanto permanecer ativa |
-| Conta não confirmada | 30 dias |
-| Convite não aceite | 30 dias após expirar |
-| Sessões e tokens | Até expirarem ou serem revogados |
-| Registos técnicos normais | 90 dias |
-| Escolha de consentimento no navegador | Até nova escolha ou limpeza do navegador |
-| Dados do Google Analytics 4 | **[A DEFINIR ANTES DO LANÇAMENTO]**, segundo a configuração da propriedade GA4 |
-| Registos ligados a incidente | Até 12 meses após encerramento |
-| PM normais | Até eliminação pelo utilizador, sujeito ao limite técnico publicado |
-| PM denunciadas | Até 12 meses após conclusão do processo |
-| Denúncias e moderação comum | 12 meses após encerramento |
-| Registo mínimo de infração grave | Até 3 anos, quando necessário para prevenir evasão |
-| Pedidos de direitos | 3 anos após encerramento |
-| Cópias de segurança | Rotação máxima prevista de 90 dias |
-| Conta eliminada | Eliminação ou anonimização em até 30 dias |
-| Conteúdos públicos colaborativos | Enquanto forem úteis, com anonimização quando aplicável |
+| Categoria                             |                                                                 Prazo previsto |
+| ------------------------------------- | -----------------------------------------------------------------------------: |
+| Conta ativa                           |                                                      Enquanto permanecer ativa |
+| Conta não confirmada                  |                                                                        30 dias |
+| Convite não aceite                    |                                                           30 dias após expirar |
+| Sessões e tokens                      |                                               Até expirarem ou serem revogados |
+| Registos técnicos normais             |                                                                        90 dias |
+| Escolha de consentimento no navegador |                                       Até nova escolha ou limpeza do navegador |
+| Dados do Google Analytics 4           | **[A DEFINIR ANTES DO LANÇAMENTO]**, segundo a configuração da propriedade GA4 |
+| Registos ligados a incidente          |                                                 Até 12 meses após encerramento |
+| PM normais                            |            Até eliminação pelo utilizador, sujeito ao limite técnico publicado |
+| PM denunciadas                        |                                        Até 12 meses após conclusão do processo |
+| Denúncias e moderação comum           |                                                     12 meses após encerramento |
+| Registo mínimo de infração grave      |                             Até 3 anos, quando necessário para prevenir evasão |
+| Pedidos de direitos                   |                                                       3 anos após encerramento |
+| Cópias de segurança                   |                                             Rotação máxima prevista de 90 dias |
+| Conta eliminada                       |                                      Eliminação ou anonimização em até 30 dias |
+| Conteúdos públicos colaborativos      |                        Enquanto forem úteis, com anonimização quando aplicável |
 
 1. Um prazo pode ser prolongado por litígio, obrigação legal ou incidente de segurança, limitando-se o tratamento ao necessário.
 2. Os prazos devem ser configurados e testados antes do lançamento.
@@ -303,13 +303,13 @@ Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os s
 2. Cada prestador deve ficar sujeito a deveres de confidencialidade, segurança e tratamento apenas segundo instruções legítimas.
 3. A lista de prestadores será publicada antes do lançamento:
 
-| Prestador | Serviço | Local do tratamento | Informação adicional |
-|---|---|---|---|
-| **[A DEFINIR]** | Alojamento | **[A DEFINIR]** | **[A DEFINIR]** |
-| **[A DEFINIR]** | Base de dados e autenticação | **[A DEFINIR]** | **[A DEFINIR]** |
-| **[A DEFINIR]** | Armazenamento | **[A DEFINIR]** | **[A DEFINIR]** |
-| **[A DEFINIR]** | Email transacional | **[A DEFINIR]** | **[A DEFINIR]** |
-| Google | Google Analytics 4, condicionado a consentimento | **[A DEFINIR ANTES DO LANÇAMENTO]** | Medição da utilização geral da área pública; publicidade e Google Signals desativados |
+| Prestador       | Serviço                                          | Local do tratamento                 | Informação adicional                                                                  |
+| --------------- | ------------------------------------------------ | ----------------------------------- | ------------------------------------------------------------------------------------- |
+| **[A DEFINIR]** | Alojamento                                       | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
+| **[A DEFINIR]** | Base de dados e autenticação                     | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
+| **[A DEFINIR]** | Armazenamento                                    | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
+| **[A DEFINIR]** | Email transacional                               | **[A DEFINIR]**                     | **[A DEFINIR]**                                                                       |
+| Google          | Google Analytics 4, condicionado a consentimento | **[A DEFINIR ANTES DO LANÇAMENTO]** | Medição da utilização geral da área pública; publicidade e Google Signals desativados |
 
 4. Os dados também podem ser comunicados a autoridades quando exista obrigação legal ou pedido válido.
 5. A Plataforma não vende dados pessoais.
@@ -476,9 +476,9 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 
 ## Registo de versões
 
-| Versão | Data | Alteração |
-|:---:|:---:|---|
-| 1.0 | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento |
+| Versão |    Data    | Alteração                                                                                        |
+| :----: | :--------: | ------------------------------------------------------------------------------------------------ |
+|  1.0   | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento |
 
 ---
 

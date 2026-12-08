@@ -10,7 +10,7 @@
 
 > **Estado em v0.5.0 (2026-12-08):** A referência a PM (§18) aplica-se
 > a partir de v0.6.0. No estado atual, pedidos relativos a cookies devem
-> ser dirigidos a **[endereço de email]**. Os campos `[A DEFINIR]` na
+> ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Os campos `[A DEFINIR]` na
 > §10 e §18 serão preenchidos na auditoria técnica antes do lançamento
 > público (ver `CHECKLIST-DE-LANCAMENTO.md` §3).
 
@@ -200,14 +200,14 @@ Estes cookies têm como fundamento a necessidade de fornecer o serviço pedido e
 
 A lista seguinte deve ser validada tecnicamente antes do lançamento. Os nomes apresentados são categorias e exemplos, não uma declaração de cookies já ativos.
 
-| Nome | Entidade | Finalidade | Categoria | Duração |
-|---|---|---|---|---|
-| **[A DEFINIR]** | Camada Zero | Sessão e autenticação | Estritamente necessário | **[A DEFINIR]** |
-| **[A DEFINIR]** | Camada Zero | Proteção contra pedidos indevidos | Estritamente necessário | **[A DEFINIR]** |
-| Armazenamento local `camada-zero-cookie-consent-v1` | Camada Zero | Guardar a versão e as escolhas de consentimento | Estritamente necessário | Até nova escolha ou limpeza do navegador |
-| **[A DEFINIR]** | Camada Zero | Tema e preferências acessíveis | Preferências | **[A DEFINIR]** |
-| `_ga` | Google Analytics 4 | Distinguir utilizadores para medição estatística | Medição e análise | Até 2 anos, sujeito à configuração final |
-| `_ga_<ID>` | Google Analytics 4 | Manter o estado da sessão e medição da propriedade | Medição e análise | Até 2 anos, sujeito à configuração final |
+| Nome                                                | Entidade           | Finalidade                                         | Categoria               | Duração                                  |
+| --------------------------------------------------- | ------------------ | -------------------------------------------------- | ----------------------- | ---------------------------------------- |
+| **[A DEFINIR]**                                     | Camada Zero        | Sessão e autenticação                              | Estritamente necessário | **[A DEFINIR]**                          |
+| **[A DEFINIR]**                                     | Camada Zero        | Proteção contra pedidos indevidos                  | Estritamente necessário | **[A DEFINIR]**                          |
+| Armazenamento local `camada-zero-cookie-consent-v1` | Camada Zero        | Guardar a versão e as escolhas de consentimento    | Estritamente necessário | Até nova escolha ou limpeza do navegador |
+| **[A DEFINIR]**                                     | Camada Zero        | Tema e preferências acessíveis                     | Preferências            | **[A DEFINIR]**                          |
+| `_ga`                                               | Google Analytics 4 | Distinguir utilizadores para medição estatística   | Medição e análise       | Até 2 anos, sujeito à configuração final |
+| `_ga_<ID>`                                          | Google Analytics 4 | Manter o estado da sessão e medição da propriedade | Medição e análise       | Até 2 anos, sujeito à configuração final |
 
 O sufixo `<ID>` depende do identificador de medição GA4. A versão publicada deve indicar todos os cookies efetivamente observados, a duração configurada e quaisquer alterações introduzidas pelo fornecedor.
 
@@ -330,9 +330,9 @@ As ligações serão incluídas em **[A DEFINIR ANTES DO LANÇAMENTO]**.
 
 ## Registo de versões
 
-| Versão | Data | Alteração |
-|:---:|:---:|---|
-| 1.0 | 01/12/2026 | Primeira versão da Política de Cookies, incluindo Google Analytics 4 sujeito a consentimento |
+| Versão |    Data    | Alteração                                                                                    |
+| :----: | :--------: | -------------------------------------------------------------------------------------------- |
+|  1.0   | 01/12/2026 | Primeira versão da Política de Cookies, incluindo Google Analytics 4 sujeito a consentimento |
 
 ---
 
