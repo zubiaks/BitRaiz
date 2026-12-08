@@ -8,7 +8,7 @@ publishedAt: 2026-12-03
 updatedAt: 2026-12-03
 ---
 
-![Diagrama dos componentes e do fluxo de dados num computador](/wiki/computador-componentes.png)
+![Diagrama dos componentes e do fluxo de dados num computador](/assets/wiki/computador-componentes.png)
 
 ## Visão rápida
 

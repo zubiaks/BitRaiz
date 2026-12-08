@@ -1,17 +1,14 @@
 ---
+id: article-nome-do-artigo
 title: Nome do Artigo
-
-description: Resumo do artigo.
-
+description: Resumo de uma linha.
 category: Linux
-
 difficulty: Iniciação
-
-tags:
-  - linux
-
+tags: linux, bash, terminal
+relatedResources: recurso-a, recurso-b
+relatedLabs: lab-a, lab-b
+featured: false
 publishedAt: 2026-12-04
-
 updatedAt: 2026-12-04
 ---
 
@@ -21,76 +18,9 @@ updatedAt: 2026-12-04
 
 Explicação simples.
 
----
-
-## Porque é importante?
-
-Explicação prática.
-
----
-
-## Como funciona?
-
-Descrição técnica.
-
----
-
-## Exemplo do Mundo Real
-
-Caso prático.
-
----
-
-## Quadro Resumo
-
-| Conceito | Explicação |
-|----------|-----------|
-| Item | Descrição |
-
----
-
 ## Vantagens
 
 - Vantagem
-- Vantagem
-
----
-
-## Limitações
-
-- Limitação
-- Limitação
-
----
-
-## Erros Comuns
-
-- Erro
-- Erro
-
----
-
-## Perguntas Frequentes
-
-### Pergunta?
-
-Resposta.
-
----
-
-## Artigos Relacionados
-
-- Artigo A
-- Artigo B
-
----
-
-## Recursos Relacionados
-
-- Recurso A
-- Recurso B
-
----
 
 ## Fontes
 

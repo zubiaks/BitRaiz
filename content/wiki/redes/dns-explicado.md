@@ -8,7 +8,7 @@ publishedAt: 2026-12-03
 updatedAt: 2026-12-03
 ---
 
-![Diagrama do processo de resolução DNS](/wiki/dns-resolucao.png)
+![Diagrama do processo de resolução DNS](/assets/wiki/dns-resolucao.png)
 
 ## O problema que o DNS resolve
 

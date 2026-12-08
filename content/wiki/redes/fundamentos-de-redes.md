@@ -8,7 +8,7 @@ publishedAt: 2026-12-03
 updatedAt: 2026-12-03
 ---
 
-![Diagrama de uma rede de pequeno escritório](/wiki/rede-pequeno-escritorio.png)
+![Diagrama de uma rede de pequeno escritório](/assets/wiki/rede-pequeno-escritorio.png)
 
 ## O que é uma rede?
 
