@@ -6,12 +6,31 @@ category: Linux
 difficulty: Iniciação
 tags: linux, bash, terminal, comandos
 publishedAt: 2026-12-03
-updatedAt: 2026-12-03
+updatedAt: 2026-12-08
 ---
 
 ## Antes de começar
 
 A linha de comandos executa exatamente o que pedires. Lê o comando, confirma o diretório e compreende os parâmetros antes de carregar Enter.
+
+Se é a tua primeira vez em Linux, começa por [Introdução ao Linux](/wiki/introducao-ao-linux). Os comandos de instalação de pacotes (`apt`, `dnf`, `pacman`) variam por família de distribuição — vê [Distribuições Linux](/wiki/distribuicoes-linux).
+
+## Como o sistema de ficheiros está organizado
+
+```
+/
+├── etc/     Configurações do sistema
+├── home/    Diretórios dos utilizadores (/home/teu-nome)
+├── var/     Dados variáveis (logs, cache, filas)
+├── usr/     Programas e bibliotecas instalados
+├── tmp/     Ficheiros temporários (limpos no reinício)
+├── opt/     Software adicional de terceiros
+├── bin/     Comandos essenciais do sistema
+├── sbin/    Comandos administrativos
+└── dev/     Dispositivos (discos, terminais)
+```
+
+A tua área pessoal é `/home/<utilizador>`. Evita trabalhar em `/` sem necessidade.
 
 ## Navegação
 
@@ -33,6 +52,23 @@ A linha de comandos executa exatamente o que pedires. Lê o comando, confirma o 
 | `less ficheiro` | Ler conteúdo longo |
 | `file nome` | Identificar tipo |
 
+ ## Permissões
+ 
+-Cada ficheiro tem três grupos de permissões — dono, grupo e outros — cada um com leitura (`r`), escrita (`w`) e execução (`x`).
+-
+-| Valor | Notação | Significado típico |
+-|---|---|---|
+-| `7` | `rwx` | Leitura, escrita e execução |
+-| `6` | `rw-` | Leitura e escrita |
+-| `5` | `r-x` | Leitura e execução |
+-| `4` | `r--` | Apenas leitura |
+-| `0` | `---` | Sem permissões |
+-
+-Exemplos: `chmod 644 ficheiro.txt` (dono lê/escreve, resto lê) e `chmod 755 script.sh` (dono tudo, resto lê/executa).
++`chmod` altera permissões, `chown` altera dono. Para ver as permissões atuais, usa `ls -l`.
++
++Os detalhes — dono/grupo/outros, notação octal, permissões especiais e casos práticos — estão em [Permissões Linux](/wiki/permissoes-linux).
+
 ## Pesquisa e filtragem
 
 ```bash
@@ -52,6 +88,14 @@ ps aux
 top
 ```
 
+| Comando | O que mostra |
+|---|---|
+| `df -h` | Espaço livre por partição |
+| `du -sh <pasta>` | Tamanho total de uma pasta |
+| `free -h` | Memória RAM usada e livre |
+| `ps aux` | Processos em execução |
+| `top` | Monitor interativo (q para sair) |
+
 ## Redirecionamento e pipelines
 
 ```bash
@@ -59,7 +103,26 @@ ls -la > lista.txt
 cat /etc/os-release | grep NAME
 ```
 
+| Operador | Efeito |
+|---|---|
+| `>` | Substitui o conteúdo do ficheiro de destino |
+| `>>` | Acrescenta ao fim do ficheiro |
+| `\|` | Envia a saída de um comando para outro |
+| `2>` | Redireciona erros (stderr) |
+| `2>/dev/null` | Descarta erros |
+
 `>` substitui o ficheiro de destino. `>>` acrescenta. O pipe `|` entrega a saída de um comando a outro.
+
+## Atalhos úteis do terminal
+
+| Atalho | Função |
+|---|---|
+| `Tab` | Autocompletar nomes de ficheiros e comandos |
+| `Ctrl+C` | Interromper o comando atual |
+| `Ctrl+D` | Terminar a sessão de shell |
+| `Ctrl+L` | Limpar o ecrã |
+| `↑` / `↓` | Percorrer histórico de comandos |
+| `Ctrl+R` | Pesquisar no histórico |
 
 ## Privilégios
 

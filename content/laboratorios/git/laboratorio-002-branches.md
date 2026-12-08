@@ -25,8 +25,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Trabalhar com branches Git
-
 ## Objetivo
 
 Criar uma branch de funcionalidade, fazer uma alteração isolada e regressar à `main` sem perder trabalho.

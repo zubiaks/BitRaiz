@@ -18,6 +18,8 @@ Uma rede `/24` com 254 dispositivos tem um único domínio de broadcast. Todos o
 - Facilita regras de firewall entre segmentos;
 - Limita o impacto de um problema num segmento.
 
+Se ainda não estás confortável com máscaras e endereços, vê primeiro [IPv4 explicado](/wiki/ipv4-explicado). Para o contexto geral de equipamentos, vê [Fundamentos de redes informáticas](/wiki/fundamentos-de-redes).
+
 ## Como o prefixo define a rede
 
 O prefixo `/N` indica quantos bits identificam a rede. Os restantes `32 − N` bits identificam hosts.
@@ -34,9 +36,27 @@ O prefixo `/N` indica quantos bits identificam a rede. Os restantes `32 − N` b
 
 Sempre **2 endereços reservados**: o da rede (todos os bits de host a 0) e o de broadcast (todos a 1).
 
+```
+/24  ─┬─ 0                    todos os bits de host a 0  → rede
+      ├─ 1..254                hosts utilizáveis
+      └─ 255                  todos os bits de host a 1  → broadcast
+
+/26  ─┬─ .0 / .64 / .128 / .192  → rede de cada sub-rede
+      ├─ 62 hosts utilizáveis por sub-rede
+      └─ .63 / .127 / .191 / .255 → broadcast de cada sub-rede
+```
+
 ## Caso real: `/24` dividido em quatro `/26`
 
 Rede de origem: `192.168.10.0/24`
+
+```
+192.168.10.0/24
+┌────────────────┬────────────────┬────────────────┬────────────────┐
+│  .0   →  .63   │  .64  → .127   │ .128  → .191   │ .192  → .255   │
+│  /26 uso 1     │  /26 uso 2     │  /26 uso 3     │  /26 uso 4     │
+└────────────────┴────────────────┴────────────────┴────────────────┘
+```
 
 | Sub-rede | Endereço | Hosts úteis | Uso sugerido |
 |---|---|---|---|
@@ -59,45 +79,52 @@ Windows:
 ipconfig /all
 route print
 arp -a
+```
 
 Linux:
 
+```bash
 ip addr show
 ip route
 ip neigh
+```
+
 Calcular uma sub-rede:
 
+```bash
 # Linux (ipcalc)
 ipcalc 192.168.10.0/26
 
 # Online: https://jodies.de/ipcalc
-Erros comuns
-Usar o endereço de rede ou broadcast num host — ficam inacessíveis ou causam conflitos;
+```
 
-Sobrepor sub-redes — duas sub-redes no mesmo switch com intervalos que se sobrepõem dividem o domínio de broadcast;
+| Ferramenta | Uso |
+|---|---|
+| `ipcalc` | Calcula rede, broadcast, hosts por prefixo |
+| `sipcalc` | Alternativa multiplataforma |
+| `ip route` / `route print` | Ver rotas instaladas |
+| `arp -a` / `ip neigh` | Ver vizinhos na mesma sub-rede |
 
-Gateway fora da sub-rede — o router tem de ter um IP dentro da mesma sub-rede que o cliente;
+## Erros comuns
 
-Esquecer reserva para equipamentos fixos — switches, impressoras e servidores não devem estar no pool DHCP;
+- Usar o endereço de rede ou broadcast num host — ficam inacessíveis ou causam conflitos;
+- Sobrepor sub-redes — duas sub-redes no mesmo switch com intervalos que se sobrepõem dividem o domínio de broadcast;
+- Gateway fora da sub-rede — o router tem de ter um IP dentro da mesma sub-rede que o cliente;
+- Esquecer reserva para equipamentos fixos — switches, impressoras e servidores não devem estar no pool DHCP;
+- Aplicar `/31` em equipamentos antigos — pode não funcionar.
 
-Aplicar /31 em equipamentos antigos — pode não funcionar.
+## Mini exercício
 
-Mini exercício
-Divide 172.16.50.0/24 em quatro sub-redes iguais. Para cada uma, indica:
+Divide `172.16.50.0/24` em quatro sub-redes iguais. Para cada uma, indica:
 
-Endereço de rede;
+- Endereço de rede;
+- Máscara;
+- Intervalo de hosts úteis;
+- Endereço de broadcast;
+- Um gateway possível.
 
-Máscara;
+## Fontes
 
-Intervalo de hosts úteis;
-
-Endereço de broadcast;
-
-Um gateway possível.
-
-Fontes
-RFC 4632 — Classless Inter-domain Routing (CIDR)
-
-RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links
-
-IANA — IPv4 Address Space
+- [IETF RFC 4632 — Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632)
+- [IETF RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://www.rfc-editor.org/rfc/rfc3021)
+- [IANA — IPv4 Address Space](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)

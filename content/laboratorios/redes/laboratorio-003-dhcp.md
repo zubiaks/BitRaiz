@@ -23,8 +23,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Diagnosticar uma concessão DHCP
-
 ## Objetivo
 
 Identificar os parâmetros fornecidos por DHCP, renovar a concessão num ambiente local e reconhecer APIPA.

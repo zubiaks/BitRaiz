@@ -24,8 +24,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Gerir utilizadores e grupos Linux
-
 ## Objetivo
 
 Criar um grupo e uma conta temporária, associar a conta ao grupo e remover os objetos no final.

@@ -24,8 +24,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Integrar branches com Git merge
-
 ## Objetivo
 
 Integrar a branch criada no laboratório anterior na `main` e confirmar que o histórico e os ficheiros ficam corretos.

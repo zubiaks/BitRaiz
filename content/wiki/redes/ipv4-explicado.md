@@ -6,12 +6,27 @@ category: Redes
 difficulty: Iniciação
 tags: ipv4, endereçamento, gateway, rede
 publishedAt: 2026-12-03
-updatedAt: 2026-12-03
+updatedAt: 2026-12-08
 ---
 
 ## Para que serve um endereço IPv4?
 
 Um endereço IPv4 identifica uma interface numa rede IP. Tem 32 bits e costuma ser escrito em quatro números decimais entre 0 e 255, como `192.168.1.10`.
+
+Se ainda não estás confortável com routers e switches, vê primeiro [Fundamentos de redes informáticas](/wiki/fundamentos-de-redes). Para dividir uma rede em segmentos, vê [Sub-redes IPv4](/wiki/sub-redes).
+
+## Anatomia de um endereço
+
+```
+       192      .    168      .     1       .     10
+    ┌───────┐    ┌───────┐    ┌───────┐    ┌───────┐
+    │ 8 bits│    │ 8 bits│    │ 8 bits│    │ 8 bits│
+    └───────┘    └───────┘    └───────┘    └───────┘
+    └──────────────── 32 bits ────────────────┘
+                     │
+                     ├─ parte de rede  (depende do prefixo)
+                     └─ parte de host  (restantes bits)
+```
 
 ## Configuração típica
 
@@ -23,30 +38,62 @@ Um endereço IPv4 identifica uma interface numa rede IP. Tem 32 bits e costuma s
 | Gateway | `192.168.1.1` | Saída para outras redes |
 | DNS | `192.168.1.1` | Resolve nomes |
 
+O gateway tem **obrigatoriamente** de estar na mesma sub-rede que o cliente — caso contrário, o sistema não consegue encaminhar tráfego para fora.
+
 ## Endereços privados
 
-| Intervalo | Prefixo |
-|---|---|
-| `10.0.0.0` a `10.255.255.255` | `10.0.0.0/8` |
-| `172.16.0.0` a `172.31.255.255` | `172.16.0.0/12` |
-| `192.168.0.0` a `192.168.255.255` | `192.168.0.0/16` |
+| Intervalo | Prefixo | Nº de endereços |
+|---|---|---|
+| `10.0.0.0` a `10.255.255.255` | `10.0.0.0/8` | ~16,7 milhões |
+| `172.16.0.0` a `172.31.255.255` | `172.16.0.0/12` | ~1 milhão |
+| `192.168.0.0` a `192.168.255.255` | `192.168.0.0/16` | 65 536 |
 
 Estes intervalos podem ser reutilizados em redes privadas e não devem aparecer como origem encaminhável na Internet pública.
+
+## Endereços reservados e especiais
+
+| Intervalo | Uso |
+|---|---|
+| `127.0.0.0/8` | Loopback (`127.0.0.1` = "este dispositivo") |
+| `169.254.0.0/16` | APIPA (autoatribuído quando DHCP falha) |
+| `224.0.0.0/4` | Multicast |
+| `255.255.255.255` | Broadcast limitado à rede local |
+| `0.0.0.0` | "Sem endereço" / todas as interfaces |
+
+Um endereço `169.254.x.x` é o sinal clássico de que o cliente não obteve resposta DHCP — ver [DHCP](/wiki/dhcp).
 
 ## Exemplo com `/24`
 
 Na rede `192.168.1.0/24`:
+
+```
+192.168.1.0/24
+├─ .0           endereço de rede  (não atribuir a hosts)
+├─ .1 – .254    hosts utilizáveis (254 disponíveis)
+└─ .255         broadcast da sub-rede (não atribuir)
+```
 
 - Endereço da rede: `192.168.1.0`;
 - Hosts habituais: `192.168.1.1` a `192.168.1.254`;
 - Broadcast: `192.168.1.255`;
 - Total: 256 endereços, normalmente 254 utilizáveis por hosts.
 
+Para divisões em `/25`, `/26`, `/27`, vê [Sub-redes IPv4](/wiki/sub-redes).
+
 ## IP não é identidade permanente
 
 Um dispositivo pode receber endereços diferentes ao longo do tempo. Além disso, uma rede pode usar NAT, fazendo vários equipamentos partilharem um endereço público.
 
+| Cenário | O IP identifica |
+|---|---|
+| LAN doméstica sem NAT | Dispositivo |
+| LAN com NAT doméstico | Dispositivo (IP privado) |
+| Internet pública | Operadora / empresa (IP público partilhado) |
+| Servidor dedicado | Máquina (IP fixo) |
+
 ## Diagnóstico
+
+Windows:
 
 ```powershell
 ipconfig /all
@@ -54,13 +101,20 @@ ping 192.168.1.1
 arp -a
 ```
 
-Em Linux:
+Linux:
 
 ```bash
 ip address
 ip route
 ip neighbour
 ```
+
+| Comando | O que revela |
+|---|---|
+| `ipconfig /all` / `ip address` | IP, máscara, gateway, DNS |
+| `ip route` / `route print` | Tabela de rotas |
+| `arp -a` / `ip neighbour` | Vizinhos na mesma sub-rede |
+| `ping <gateway>` | Alcançabilidade do gateway |
 
 ## Erros comuns
 
@@ -78,3 +132,4 @@ Para `192.168.50.25/24`, identifica a rede, o intervalo de hosts, o broadcast e 
 
 - [IANA — Private-use IP addresses](https://www.iana.org/help/private-addresses)
 - [IANA — IPv4 Address Space](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)
+- [IETF RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)

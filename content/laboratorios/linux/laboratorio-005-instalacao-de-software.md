@@ -23,8 +23,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Instalar e remover software com APT
-
 ## Objetivo
 
 Consultar, instalar e remover um pacote proveniente dos repositórios configurados no Ubuntu.

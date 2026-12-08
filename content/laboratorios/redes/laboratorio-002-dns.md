@@ -24,8 +24,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Diagnosticar DNS na prática
-
 ## Objetivo
 
 Consultar registos DNS e determinar se uma falha ocorre na resolução de nomes ou noutra camada.

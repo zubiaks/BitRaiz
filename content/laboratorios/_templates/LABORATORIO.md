@@ -17,8 +17,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Nome do laboratório
-
 ## Objetivo
 
 ## Cenário

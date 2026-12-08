@@ -8,8 +8,6 @@ tags: git, merge
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
-# Git Merge
-
 ## Fluxo
 ```bash
 git switch main

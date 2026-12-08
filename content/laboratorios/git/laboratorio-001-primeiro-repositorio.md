@@ -24,8 +24,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Criar o primeiro repositório Git
-
 ## Objetivo
 
 No final deverás conseguir:

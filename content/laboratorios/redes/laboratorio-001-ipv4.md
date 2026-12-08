@@ -23,8 +23,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Identificar a configuração IPv4
-
 ## Objetivo
 
 Identificar parâmetros IPv4 e localizar a primeira etapa que falha num diagnóstico básico.

@@ -24,8 +24,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Permissões Linux na prática
-
 ## Objetivo
 
 Interpretar `r`, `w` e `x`, alterar permissões e confirmar o efeito com uma conta normal.

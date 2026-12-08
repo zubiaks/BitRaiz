@@ -24,8 +24,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Criar uma máquina virtual Linux
-
 ## Objetivo
 
 Criar uma máquina virtual Ubuntu que possa ser usada nos laboratórios seguintes sem alterar o sistema operativo principal.

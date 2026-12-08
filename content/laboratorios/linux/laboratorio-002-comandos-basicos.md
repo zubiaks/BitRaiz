@@ -24,8 +24,6 @@ publishedAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-# Primeiros comandos Linux
-
 ## Objetivo
 
 Usar o terminal para navegar, criar conteúdo e eliminar apenas uma pasta de laboratório controlada.

@@ -6,7 +6,7 @@ category: Redes
 difficulty: Iniciação
 tags: redes, lan, router, switch, wifi
 publishedAt: 2026-12-03
-updatedAt: 2026-12-03
+updatedAt: 2026-12-08
 ---
 
 ![Diagrama de uma rede de pequeno escritório](/assets/wiki/rede-pequeno-escritorio.png)
@@ -28,23 +28,43 @@ Uma rede informática liga dispositivos para partilhar dados e serviços. A rede
 
 ## LAN, WAN e Internet
 
-- **LAN:** rede local, como uma casa ou escritório;
-- **WAN:** liga locais geograficamente separados;
-- **Internet:** conjunto mundial de redes interligadas;
-- **WLAN:** rede local sem fios.
+| Sigla | Significado | Âmbito típico |
+|---|---|---|
+| LAN | Local Area Network | Casa, escritório, edifício |
+| WLAN | Wireless LAN | LAN servida por Wi-Fi |
+| WAN | Wide Area Network | Liga locais geograficamente separados |
+| Internet | Conjunto mundial de redes interligadas | Global |
 
 ## Como circulam os dados?
 
 Quando um portátil abre um site, o pedido pode seguir este percurso:
 
-1. Portátil para ponto de acesso por Wi-Fi;
-2. Ponto de acesso para switch;
-3. Switch para router/firewall;
-4. Router para o operador;
-5. Internet até ao servidor;
-6. Resposta pelo percurso inverso.
+```
+[Portátil]
+    │ Wi-Fi
+    ▼
+[Ponto de acesso] ── cabo ──► [Switch]
+                                  │
+                                  ▼
+                              [Router / Firewall]
+                                  │
+                                  ▼
+                              [Modem / ONT]
+                                  │
+                                  ▼
+                              [Operador] ──► [Internet] ──► [Servidor]
+```
 
-Os protocolos dividem responsabilidades. Ethernet e Wi-Fi tratam a ligação local, IP identifica e encaminha, TCP ou UDP transporta dados, e aplicações usam protocolos como HTTPS e DNS.
+Os protocolos dividem responsabilidades:
+
+| Camada | Protocolo típico | Função |
+|---|---|---|
+| Ligação local | Ethernet, Wi-Fi | Transporta quadros no segmento |
+| Rede | IP | Identifica e encaminha entre redes |
+| Transporte | TCP, UDP | Entrega fiável ou rápida |
+| Aplicação | HTTPS, DNS, DHCP | Serviços concretos |
+
+Se quiseres aprofundar como os dispositivos obtêm endereço IP, vê [DHCP](/wiki/dhcp). Para a tradução de nomes em endereços, vê [DNS explicado](/wiki/dns-explicado). Para cálculos de rede e máscaras, vê [Sub-redes](/wiki/sub-redes).
 
 ## Comandos de diagnóstico
 
