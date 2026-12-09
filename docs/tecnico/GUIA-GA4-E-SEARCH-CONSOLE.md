@@ -126,7 +126,8 @@ o deploy na Vercel.
 1. Na propriedade, **Fluxos de dados** → **Web**.
 2. URL do site: `https://camada-zero-one.vercel.app`. Nome do fluxo:
    `Camada Zero (produção)`.
-3. Copiar o **ID de medição**, que começa por `G-` (ex.: `G-ABC123DEF4`).
+3. Copiar o **ID de medição**, que começa por `G-`. O desta propriedade é
+   **`G-N471K1CJCW`**.
    Este valor é **público** — aparece no HTML de qualquer site com GA4 — mas
    deve ser tratado como configuração, não como segredo partilhado em issues.
 
@@ -138,7 +139,7 @@ No painel da Vercel → projeto **camada-zero** → **Settings** →
 | Campo        | Valor                                       |
 | ------------ | ------------------------------------------- |
 | Key          | `NEXT_PUBLIC_GA_MEASUREMENT_ID`             |
-| Value        | `G-XXXXXXXXXX` (o teu ID)                   |
+| Value        | `G-N471K1CJCW` (ID da propriedade Camada Zero) |
 | Environments | Production, Preview e Development (as três) |
 
 Guardar e **fazer redeploy** — variáveis `NEXT_PUBLIC_*` são lidas no build, por
