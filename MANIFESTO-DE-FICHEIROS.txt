@@ -34,6 +34,7 @@
 ./app/codigo-de-conduta/page.tsx
 ./app/error.module.css
 ./app/error.tsx
+./app/global-error.tsx
 ./app/globals.css
 ./app/laboratorios/[...slug]/LabDetail.module.css
 ./app/laboratorios/[...slug]/page.tsx
@@ -160,11 +161,13 @@
 ./docs/atualizacoes/0.5.4-REVISAO-LABORATORIOS.md
 ./docs/atualizacoes/0.5.5-WIKI-E-DIAGRAMAS.md
 ./docs/atualizacoes/0.5.6-METADATA-E-ASSETS.md
+./docs/atualizacoes/0.5.7-ACESSIBILIDADE.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
 ./docs/legal/REGULAMENTO.md
 ./docs/planeamento/CHECKLIST-DE-LANCAMENTO.md
+./docs/tecnico/ACESSIBILIDADE.md
 ./docs/tecnico/ANALYTICS-SETUP.md
 ./docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md
 ./docs/tecnico/VERSOES-TECNICAS.md
@@ -212,6 +215,7 @@
 ./public/manifest.webmanifest
 ./public/og/camada-zero.png
 ./public/og/camada-zero.svg
+./scripts/check-a11y.mjs
 ./scripts/check-docs.mjs
 ./scripts/check-images.mjs
 ./scripts/gen-diagrams.mjs

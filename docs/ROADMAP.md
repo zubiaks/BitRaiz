@@ -1,7 +1,19 @@
 # Roadmap
 
-Versão atual: **0.5.6** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.7** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.5.7 — concluído
+
+- **`npm run check:a11y`** (`scripts/check-a11y.mjs`): audita as 57 páginas do
+  build — `lang`, `<main>` único, `<h1>`, ligação de salto válida, níveis de
+  título, `alt`, rótulos de campos e `aria-modal`. Corre dentro de `npm run check`.
+- **`app/global-error.tsx`**: a fronteira de erro mais rara era a mais feia —
+  o Next usava um documento mínimo, em inglês, sem `lang` nem o tema escuro.
+- **Dois `<main>` na página 404** corrigidos (`not-found.tsx` e `error.tsx`
+  passam a envolver o conteúdo em `div`).
+- `docs/tecnico/ACESSIBILIDADE.md` separa o que o código garante do que exige
+  teste manual; o checklist §6 passa de 0 para 13 itens verificados.
 
 ## 0.5.6 — concluído
 

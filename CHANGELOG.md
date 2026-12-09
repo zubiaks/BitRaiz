@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.5.7 — 2026-12-09 · Acessibilidade verificável
+
+- `npm run check:a11y` audita 57 páginas do build e corre dentro de `npm run check`.
+- `app/global-error.tsx` criado: fronteira de erro com `lang="pt-PT"` e tema.
+- Corrigidos dois `<main>` nas páginas 404 e de erro.
+- `docs/tecnico/ACESSIBILIDADE.md` e checklist §6 atualizado.
+
 ## 0.5.6 — 2026-12-09 · Metadata e assets
 
 - Removido o handle `@camadazero` da metadata do X (a conta não existe).

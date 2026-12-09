@@ -136,11 +136,11 @@ o deploy na Vercel.
 No painel da Vercel → projeto **camada-zero** → **Settings** →
 **Environment Variables**:
 
-| Campo        | Valor                                       |
-| ------------ | ------------------------------------------- |
-| Key          | `NEXT_PUBLIC_GA_MEASUREMENT_ID`             |
+| Campo        | Valor                                          |
+| ------------ | ---------------------------------------------- |
+| Key          | `NEXT_PUBLIC_GA_MEASUREMENT_ID`                |
 | Value        | `G-N471K1CJCW` (ID da propriedade Camada Zero) |
-| Environments | Production, Preview e Development (as três) |
+| Environments | Production, Preview e Development (as três)    |
 
 Guardar e **fazer redeploy** — variáveis `NEXT_PUBLIC_*` são lidas no build, por
 isso um deploy antigo continua com o valor antigo.

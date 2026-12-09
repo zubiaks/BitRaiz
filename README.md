@@ -59,6 +59,7 @@ npm run test	~3s	Vitest (364 testes)
 npm run manifest	~1s	Regenerar manifesto
 npm run check:docs	~1s	Validar versões nos docs
 npm run check:images	~1s	Validar referências de imagens
+npm run check:a11y	~5s	Acessibilidade do build (57 páginas)
 npm run check:fast	~10s	lint + typecheck + checks (pré-commit)
 npm run check	~30s	check:fast + test + build (CI)
 Antes de commit: npm run check:fast

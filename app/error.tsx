@@ -15,7 +15,7 @@ export default function Error({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <main className={styles.wrapper}>
+    <div className={styles.wrapper}>
       <div className={styles.content}>
         <p className={styles.code} aria-hidden="true">
           500
@@ -41,6 +41,6 @@ export default function Error({ error, reset }: ErrorProps) {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

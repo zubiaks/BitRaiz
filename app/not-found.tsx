@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className={styles.wrapper}>
+    <div className={styles.wrapper}>
       <div className={styles.content}>
         <p className={styles.code} aria-hidden="true">
           404
@@ -30,6 +30,6 @@ export default function NotFound() {
           </Link>
         </nav>
       </div>
-    </main>
+    </div>
   );
 }

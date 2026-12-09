@@ -1,6 +1,6 @@
 {
   "name": "camada-zero",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "private": true,
   "description": "Plataforma comunitária modular de conhecimento informático.",
   "license": "SEE LICENSE IN LICENSE",
@@ -25,8 +25,9 @@
     "diagrams": "node scripts/gen-diagrams.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "check:images": "node scripts/check-images.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
     "check:fast": "npm run lint && npm run typecheck && npm run check:docs && npm run check:images",
-    "check": "npm run check:fast && npm run test && npm run build",
+    "check": "npm run check:fast && npm run test && npm run build && npm run check:a11y",
     "prepare": "husky",
     "precommit": "lint-staged && npm run check:fast && npm run manifest"
   },

@@ -250,38 +250,43 @@ O lançamento público não deve avançar se a Política de Privacidade mantiver
 
 ## 6. Acessibilidade
 
-- [ ] Objetivo de conformidade **WCAG 2.2, nível AA** registado.
-- [ ] Navegação integral por teclado testada.
-- [ ] Ordem de foco é lógica.
-- [ ] Foco é sempre visível.
-- [ ] Existe ligação **Saltar para o conteúdo principal**.
-- [ ] Estrutura de títulos não salta níveis sem motivo.
-- [ ] Regiões `header`, `nav`, `main` e `footer` são usadas corretamente.
-- [ ] Cada página apresenta um título principal claro.
-- [ ] Formulários possuem rótulos associados aos campos.
-- [ ] Erros são explicados em texto e não apenas por cor.
-- [ ] Contraste de texto e componentes foi medido.
-- [ ] Ampliação até 200% não perde conteúdo nem funcionalidade.
-- [ ] Interface funciona a 320 píxeis de largura sem deslocamento horizontal indevido.
-- [ ] `prefers-reduced-motion` é respeitado.
-- [ ] Modo de alto contraste do sistema foi testado.
-- [ ] Leitor de ecrã testado, por exemplo NVDA com Microsoft Edge ou Mozilla Firefox.
-- [ ] Banner e painel de cookies funcionam por teclado e leitor de ecrã.
-- [ ] Janelas modais controlam o foco e fecham com `Esc`.
-- [ ] Mensagens dinâmicas relevantes usam regiões `aria-live` adequadas.
-- [ ] Elementos temáticos não escondem a função real.
-- [ ] Não existem limites de tempo injustificados.
-- [ ] Processo para comunicar barreiras de acessibilidade está disponível.
+- [x] Objetivo de conformidade **WCAG 2.2, nível AA** registado (ver `docs/tecnico/ACESSIBILIDADE.md`).
+- [ ] Navegação integral por teclado testada — **manual**
+- [ ] Ordem de foco é lógica — **manual**
+- [x] Foco é sempre visível — `:focus-visible` com anel de 2px em `app/globals.css`; o anel de rato é suprimido, o de teclado não.
+- [x] Existe ligação **Saltar para o conteúdo principal** — verificada em todas as páginas por `npm run check:a11y`.
+- [x] Estrutura de títulos não salta níveis sem motivo — idem.
+- [x] Regiões `header`, `nav`, `main` e `footer` são usadas corretamente — `main` único, verificado por página.
+- [x] Cada página apresenta um título principal claro — um `<h1>` por página, verificado.
+- [x] Formulários possuem rótulos associados aos campos — verificado (o rótulo envolve o campo).
+- [ ] Erros são explicados em texto e não apenas por cor — **manual** (hoje só há um formulário de pesquisa, sem validação)
+- [ ] Contraste de texto e componentes foi medido — **manual**; requer `jsdom` para o axe medir
+- [ ] Ampliação até 200% não perde conteúdo nem funcionalidade — **manual**
+- [ ] Interface funciona a 320 píxeis de largura sem deslocamento horizontal indevido — **manual**
+- [x] `prefers-reduced-motion` é respeitado — `app/globals.css`, `app/page.module.css` e `CookieConsentBanner.module.css`.
+- [ ] Modo de alto contraste do sistema foi testado — **manual**
+- [ ] Leitor de ecrã testado, por exemplo NVDA com Microsoft Edge ou Mozilla Firefox — **manual**
+- [ ] Banner e painel de cookies funcionam por teclado e leitor de ecrã — **manual** (o código tem `role="dialog"`, `aria-modal` e fecha com `Esc`)
+- [x] Janelas modais controlam o foco e fecham com `Esc` — `role="dialog"` com `aria-modal` verificado; o fecho com `Esc` está em `CookieConsentBanner.tsx`.
+- [x] Mensagens dinâmicas relevantes usam regiões `aria-live` adequadas — `role="status"` com `aria-live="polite"` nas pesquisas e no banner.
+- [x] Elementos temáticos não escondem a função real — sem `div` clicáveis; navegação por `a` e `button`.
+- [x] Não existem limites de tempo injustificados — não há sessões nem temporizadores.
+- [ ] Processo para comunicar barreiras de acessibilidade está disponível — **falta criar uma página de contacto/`mailto:`**
 
 ### Ferramentas de verificação
 
+- [x] Verificação estrutural automática — `npm run check:a11y` (corre dentro de
+      `npm run check`), 57 páginas: `lang`, `main` único, `h1`, salto, níveis de
+      título, `alt`, rótulos, `aria-modal`.
+- [ ] axe-core (WCAG 2.2 A/AA) — o script já o suporta; falta instalar o
+      `jsdom` (`npm i -D jsdom`) para o correr sobre o build.
 - [ ] Lighthouse Accessibility executado.
-- [ ] axe DevTools ou axe-core executado.
 - [ ] Accessibility Insights for Web executado.
 - [ ] Teste manual por teclado concluído.
 - [ ] Teste manual com leitor de ecrã concluído.
 
-A aprovação automática não substitui os testes manuais.
+A aprovação automática não substitui os testes manuais. O que o script
+consegue provar está marcado acima; o resto exige um browser.
 
 ---
 
