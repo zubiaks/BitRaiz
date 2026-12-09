@@ -2,28 +2,25 @@
  * Camada Zero
  *
  * Responsabilidade:
- * Ler, validar e filtrar as contribuições da comunidade
- * guardadas em content/contribuicoes.json.
+ * Tipos e validação das contribuições da comunidade. Não lê nem escreve
+ * nada — isso é o armazenamento, em lib/community/.
+ *
+ * Esta separação existe para que a validação seja usada em três sítios
+ * diferentes sem duplicação: na API, no armazenamento de ficheiro e nos
+ * testes.
  *
  * Dependências:
- * - node:fs/promises
- * - server-only
+ * - nenhuma
  *
  * Utilizado por:
- * - app/contribuir/page.tsx
- * - app/contribuir/mural/page.tsx
+ * - lib/community/stores/file-store.ts
  * - app/api/contribuicoes/route.ts
+ * - lib/contributions.test.ts
  *
  * Regras:
  * - `email` nunca sai desta camada para a interface pública
- * - Só as contribuições com estado "Aceite" aparecem no mural
  * - Tipos e estados inválidos são descartados, não corrigidos
  */
-
-import "server-only";
-
-import fs from "node:fs/promises";
-import path from "node:path";
 
 export const CONTRIBUTION_TYPES = [
   "erro",
@@ -61,8 +58,6 @@ export type PublicContribution = {
   body: string;
   createdAt: string;
 };
-
-const STORE = path.join(process.cwd(), "content", "contribuicoes.json");
 
 const TYPE_LABELS: Record<ContributionType, string> = {
   erro: "Erro encontrado",
@@ -132,47 +127,5 @@ export function toPublic(entry: StoredContribution): PublicContribution {
     title: entry.title,
     body: entry.body,
     createdAt: entry.createdAt,
-  };
-}
-
-export async function getContributions(): Promise<StoredContribution[]> {
-  try {
-    const source = await fs.readFile(STORE, "utf8");
-    const parsed = JSON.parse(source) as { contributions?: unknown[] };
-    const list = Array.isArray(parsed.contributions)
-      ? parsed.contributions
-      : [];
-
-    return list
-      .map(normalise)
-      .filter((entry): entry is StoredContribution => entry !== null)
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException).code;
-    if (code === "ENOENT" || error instanceof SyntaxError) return [];
-    throw error;
-  }
-}
-
-/** Contribuições aceites, sem dados privados, prontas para o mural. */
-export async function getAcceptedContributions(): Promise<
-  PublicContribution[]
-> {
-  const all = await getContributions();
-  return all.filter((entry) => entry.status === "Aceite").map(toPublic);
-}
-
-export async function getContributionStats() {
-  const all = await getContributions();
-
-  return {
-    total: all.length,
-    accepted: all.filter((entry) => entry.status === "Aceite").length,
-    pending: all.filter((entry) => entry.status === "Nova").length,
-    byType: CONTRIBUTION_TYPES.map((type) => ({
-      type,
-      label: TYPE_LABELS[type],
-      count: all.filter((entry) => entry.type === type).length,
-    })),
   };
 }

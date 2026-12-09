@@ -1,7 +1,20 @@
 # Roadmap
 
-Versão atual: **0.6.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.7.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.7.0 — concluído · Contrato de armazenamento e visão da comunidade
+
+- **`docs/tecnico/VISAO-COMUNIDADE.md`**: o plano completo — base de dados,
+  contas, favoritos, projetos de utilizadores, e a ordem em que entram.
+- **`lib/community/`**: interface `ContributionStore`, implementação de
+  ficheiro, fábrica e funções públicas. Trocar de armazenamento passa a ser um
+  ficheiro novo e uma linha na fábrica.
+- **`lib/contributions.ts`** fica só com tipos e validação — sem `server-only`,
+  testável diretamente.
+- **`npm run revisao`** usa a mesma camada de dados em vez de duplicar regras.
+- ADRs 009 a 013: contrato antes da BD, validação separada, Postgres como
+  destino, OAuth como identidade, favoritos privados.
 
 ## 0.6.1 — concluído · Preparado para o futuro
 

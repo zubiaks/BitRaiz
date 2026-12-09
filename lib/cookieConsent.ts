@@ -1,6 +1,6 @@
-export const COOKIE_CONSENT_STORAGE_KEY = 'camada-zero-cookie-consent-v1';
-export const COOKIE_CONSENT_VERSION = '1.0';
-export const COOKIE_CONSENT_EVENT = 'camada-zero:cookie-consent';
+export const COOKIE_CONSENT_STORAGE_KEY = "camada-zero-cookie-consent-v1";
+export const COOKIE_CONSENT_VERSION = "1.0";
+export const COOKIE_CONSENT_EVENT = "camada-zero:cookie-consent";
 
 export type CookieConsent = {
   version: string;
@@ -22,7 +22,7 @@ export function parseCookieConsent(raw: string | null): CookieConsent | null {
       necessary: true,
       preferences: Boolean(parsed.preferences),
       analytics: Boolean(parsed.analytics),
-      decidedAt: typeof parsed.decidedAt === 'string' ? parsed.decidedAt : '',
+      decidedAt: typeof parsed.decidedAt === "string" ? parsed.decidedAt : "",
     };
   } catch {
     return null;
@@ -30,8 +30,10 @@ export function parseCookieConsent(raw: string | null): CookieConsent | null {
 }
 
 export function readCookieConsent(): CookieConsent | null {
-  if (typeof window === 'undefined') return null;
-  return parseCookieConsent(window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY));
+  if (typeof window === "undefined") return null;
+  return parseCookieConsent(
+    window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY),
+  );
 }
 
 export function notifyCookieConsent(consent: CookieConsent) {

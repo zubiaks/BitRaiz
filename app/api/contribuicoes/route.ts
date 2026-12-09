@@ -5,6 +5,7 @@ import {
   normalise,
   type StoredContribution,
 } from "@/lib/contributions";
+import { addContribution } from "@/lib/community";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -129,18 +130,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const writable = process.env.NODE_ENV !== "production";
+  // A escrita passa pelo armazenamento (lib/community). Hoje é um ficheiro;
+  // quando existir base de dados, esta rota não muda uma linha.
   let persisted = false;
 
-  if (writable) {
+  if (process.env.NODE_ENV !== "production") {
     try {
-      const fs = await import("node:fs/promises");
-      const path = await import("node:path");
-      const store = path.join(process.cwd(), "content", "contribuicoes.json");
-      const source = await fs.readFile(store, "utf8");
-      const parsed = JSON.parse(source) as { contributions?: unknown[] };
-      parsed.contributions = [...(parsed.contributions ?? []), entry];
-      await fs.writeFile(store, `${JSON.stringify(parsed, null, 2)}\n`, "utf8");
+      await addContribution(entry);
       persisted = true;
     } catch {
       persisted = false;

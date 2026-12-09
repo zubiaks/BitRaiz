@@ -5,11 +5,11 @@
  *               components/labs/LabSearch.
  */
 
-const DATE_FMT = new Intl.DateTimeFormat('pt-PT', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'Europe/Lisbon',
+const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Europe/Lisbon",
 });
 
 /**
@@ -21,9 +21,9 @@ const DATE_FMT = new Intl.DateTimeFormat('pt-PT', {
  *   - "—" se inválida, vazia ou undefined
  */
 export function formatDate(value: string | undefined | null): string {
-  if (!value) return '—';
+  if (!value) return "—";
   const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
+  if (Number.isNaN(d.getTime())) return "—";
   return DATE_FMT.format(d);
 }

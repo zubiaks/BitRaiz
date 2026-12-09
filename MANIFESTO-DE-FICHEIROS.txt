@@ -180,6 +180,7 @@
 ./docs/atualizacoes/0.5.9-PROJETOS.md
 ./docs/atualizacoes/0.6.0-COMUNIDADE.md
 ./docs/atualizacoes/0.6.1-FUTURO.md
+./docs/atualizacoes/0.7.0-CONTRATO-DADOS.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
@@ -190,8 +191,13 @@
 ./docs/tecnico/DECISOES-ARQUITETURA.md
 ./docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md
 ./docs/tecnico/VERSOES-TECNICAS.md
+./docs/tecnico/VISAO-COMUNIDADE.md
 ./eslint.config.mjs
 ./lib/README.md
+./lib/community/index.ts
+./lib/community/store.test.ts
+./lib/community/store.ts
+./lib/community/stores/file-store.ts
 ./lib/contributions.test.ts
 ./lib/contributions.ts
 ./lib/cookieConsent.ts

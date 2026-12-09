@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContributionForm from "@/components/community/ContributionForm";
-import { getContributionStats } from "@/lib/contributions";
+import { getContributionStats } from "@/lib/community";
 import styles from "./ContribuirPage.module.css";
 
 export const revalidate = 600;

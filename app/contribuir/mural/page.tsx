@@ -3,8 +3,8 @@ import Link from "next/link";
 import {
   getAcceptedContributions,
   getContributionStats,
-  typeLabel,
-} from "@/lib/contributions";
+} from "@/lib/community";
+import { typeLabel } from "@/lib/contributions";
 import styles from "./MuralPage.module.css";
 
 export const revalidate = 600;

@@ -163,6 +163,93 @@ Markdown, tem de passar por uma allowlist.
 
 ---
 
+## ADR-009 · Contrato de armazenamento antes da base de dados
+
+**Estado:** aceite · 2026-12-09 · implementado em 0.7.0
+
+**Decisão.** A comunidade fala com uma interface (`ContributionStore`), não
+com um ficheiro nem com SQL. A fábrica em `lib/community/index.ts` escolhe a
+implementação; hoje devolve sempre a de ficheiro.
+
+**Porquê.** Escrever a base de dados primeiro obrigaria a reescrever as
+páginas, a rota e o script de revisão no dia da migração. Com o contrato, a
+migração é **um ficheiro novo e uma linha na fábrica**.
+
+**O que se aceita perder.** Uma indireção: quem lê o código tem de saltar da
+página para `lib/community/` para perceber onde os dados estão.
+
+**Como se prova que está certo.** `lib/community/store.test.ts` corre contra a
+fábrica, não contra a implementação. Quando entrar o Postgres, os mesmos testes
+têm de passar sem alterações.
+
+---
+
+## ADR-010 · Validação separada do armazenamento
+
+**Estado:** aceite · 2026-12-09 · implementado em 0.7.0
+
+**Decisão.** `lib/contributions.ts` só tem tipos e validação. Não lê, não
+escreve, não importa `server-only`. Ler e escrever é `lib/community/`.
+
+**Porquê.** A validação é usada em três sítios — na API, no armazenamento e nos
+testes — e duplicá-la seria a primeira coisa a divergir. E, sem `server-only`,
+o módulo passa a ser testável diretamente.
+
+**Para o futuro.** Se um dia houver validação partilhada com o browser (para
+avisar antes de enviar), este ficheiro já pode ser importado dos dois lados.
+
+---
+
+## ADR-011 · Postgres para os dados da comunidade
+
+**Estado:** aceite como destino · 2026-12-09 · detalhe em
+[VISAO-COMUNIDADE.md](./VISAO-COMUNIDADE.md)
+
+**Decisão.** Quando a persistência for real, é Postgres (Neon ou Supabase), não
+KV nem ficheiro remoto.
+
+**Porquê.** As relações são reais: utilizador → favoritos → recurso, utilizador
+→ projetos. Um armazenamento de chave-valor obrigaria a manter índices à mão.
+E de Postgres não se migra para trás — mas também não é preciso.
+
+**O que se aceita perder.** Um serviço a manter, com backups e um subprocessador
+novo no RGPD.
+
+---
+
+## ADR-012 · Identidade por OAuth, nunca passwords caseiras
+
+**Estado:** aceite · 2026-12-09
+
+**Decisão.** Contas entram por OAuth (GitHub primeiro). E-mail e password só se
+houver uma razão forte, e nesse caso com uma biblioteca auditada.
+
+**Porquê.** Guardar passwords exige hash correto, política de força, reset
+seguro, verificação de e-mail e proteção contra enumeração. É onde os projetos
+pequenos se afundam. Numa plataforma de informática, o GitHub é a identidade
+natural de quem partilha projetos.
+
+**O que se aceita perder.** Dependência de um terceiro no caminho de entrada, e
+quem não tem GitHub fica de fora — até existir uma segunda via.
+
+---
+
+## ADR-013 · Favoritos privados por omissão
+
+**Estado:** aceite · 2026-12-09
+
+**Decisão.** Uma lista de favoritos não é pública a não ser que o utilizador a
+torne pública.
+
+**Porquê.** Uma lista pública de interesses é uma declaração que ninguém pediu
+para fazer. O favorito serve para voltar a algo, não para exibir.
+
+**Para o futuro.** O mesmo modelo (`favourites(user_id, kind, slug)`) serve
+artigos, laboratórios, recursos e projetos. Coisas novas entram como um `kind`
+novo, não como uma tabela nova.
+
+---
+
 ## Como se adiciona um ADR
 
 1. Numera a seguir ao último.

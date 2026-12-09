@@ -1,5 +1,20 @@
 # Histórico de alterações
 
+## 0.7.0 — 2026-12-09 · Contrato de armazenamento e visão da comunidade
+
+- **`docs/tecnico/VISAO-COMUNIDADE.md`** — plano da comunidade: base de dados,
+  esquema inicial, autenticação, favoritos, projetos de utilizadores e os
+  critérios de aceitação de cada passo.
+- **`lib/community/`** — interface `ContributionStore`, implementação de
+  ficheiro, fábrica e funções públicas. Mudar de armazenamento é um ficheiro
+  novo e uma linha na fábrica.
+- **`lib/contributions.ts`** — passa a ter só tipos e validação, sem
+  `server-only`, e por isso testável diretamente.
+- **`npm run revisao`** — usa a camada de dados em vez de regras próprias.
+- **8 testes de contrato** — correm contra a fábrica; servem de garantia para o
+  Postgres futuro.
+- ADRs 009 a 013.
+
 ## 0.6.1 — 2026-12-09 · Preparado para o futuro
 
 - **`docs/tecnico/DECISOES-ARQUITETURA.md`** — oito ADRs que registam o que se
