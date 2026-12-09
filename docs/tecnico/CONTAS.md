@@ -120,9 +120,9 @@ por uma imagem numa página qualquer.
 
 ## 4. O que ainda não está feito
 
-- **Ligar os favoritos à conta.** Os favoritos continuam no browser. O passo
-  seguinte é copiá-los para a tabela `favourites` no primeiro login — o que é
-  simples porque o que está guardado são pares `(kind, slug)`, nunca ids.
+- **Escrever na conta a cada favorito.** Hoje a conta recebe uma cópia por
+  botão, em `/meu-espaco`. O passo seguinte é o próprio botão Guardar escrever
+  nos dois sítios quando há sessão.
 - **Apagar a conta.** A tabela tem `on delete cascade` em tudo o que depende do
   utilizador, mas falta a interface. A Política de Privacidade promete-o, e por
   isso é o próximo item depois dos favoritos.

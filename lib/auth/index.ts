@@ -30,6 +30,7 @@ import {
   randomToken,
 } from "@/lib/auth/tokens";
 import type { AuthStore } from "@/lib/auth/store";
+import type { FavouriteStore } from "@/lib/auth/favourites";
 import type { AuthUser, StoredUser } from "@/lib/auth/types";
 import { toAuthUser } from "@/lib/auth/types";
 
@@ -58,6 +59,7 @@ export async function getAuthStore(): Promise<AuthStore> {
 /** Só para testes. */
 export function resetAuthStore(): void {
   cachedStore = null;
+  cachedFavourites = null;
 }
 
 /** O utilizador da sessão atual, ou `null`. Nunca lança. */
@@ -106,6 +108,22 @@ export async function startSession(user: StoredUser): Promise<string> {
 export async function endSession(token: string): Promise<void> {
   const store = await getAuthStore();
   await store.deleteSession(token);
+}
+
+let cachedFavourites: Promise<FavouriteStore> | null = null;
+
+export async function getFavouriteStore(): Promise<FavouriteStore> {
+  if (!cachedFavourites) {
+    cachedFavourites = (async () => {
+      const [{ getPostgresDialect }, { PostgresFavouriteStore }] =
+        await Promise.all([
+          import("@/lib/db/postgres"),
+          import("@/lib/auth/stores/postgres-favourites"),
+        ]);
+      return new PostgresFavouriteStore(await getPostgresDialect());
+    })();
+  }
+  return cachedFavourites;
 }
 
 /** Id para uma conta nova. `uuid` porque é o tipo da coluna desde a 0001. */

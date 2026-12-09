@@ -264,12 +264,17 @@ export class MemoryDialect implements Dialect {
   }
 
   private insert(sql: string, params: SqlValue[]): QueryResult {
+    // `on conflict do nothing` é a forma de dizer «guardar é idempotente» sem
+    // uma leitura antes. Vale a pena suportá-la: é o que faz uma importação
+    // poder ser repetida sem duplicar.
     const match = sql.match(
-      /^insert into (\w+) \(([^)]+)\) values \(([^)]+)\)(?: returning (\w+))?$/i,
+      /^insert into (\w+) \(([^)]+)\) values \(([^)]+)\)(?: on conflict(?: \(([^)]+)\))? do nothing)?(?: returning (\w+))?$/i,
     );
     if (!match) throw new UnsupportedSqlError(sql);
 
-    const [, name, columnList, valueList, returning] = match;
+    const [, name, columnList, valueList, conflictTarget, returning] = match;
+    const ignoreConflict =
+      conflictTarget !== undefined || /on conflict/i.test(sql);
     const table = this.requireTable(name);
     const columns = columnList.split(",").map((column) => column.trim());
 
@@ -295,6 +300,8 @@ export class MemoryDialect implements Dialect {
       ),
     );
     if (conflict && table.primaryKey.length > 0) {
+      if (ignoreConflict) return { rows: [], rowCount: 0 };
+
       const error = new Error(
         `duplicate key value violates unique constraint "${name}_pkey"`,
       );
@@ -403,7 +410,8 @@ export class MemoryDialect implements Dialect {
       const [, column, placeholder, literal] = parsed;
       let value: unknown;
 
-      if (placeholder !== undefined) value = params[Number(placeholder) - 1] ?? null;
+      if (placeholder !== undefined)
+        value = params[Number(placeholder) - 1] ?? null;
       else if (literal !== undefined) value = literal;
       else if (/current_date/i.test(assignment)) {
         value = new Date().toISOString().slice(0, 10);

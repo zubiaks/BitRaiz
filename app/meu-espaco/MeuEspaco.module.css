@@ -272,6 +272,53 @@
   outline-offset: 2px;
 }
 
+.accountBox {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.accountText {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.action {
+  min-height: 2.7rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--spaces);
+  background: var(--spaces);
+  color: var(--surface);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.actionSecondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.7rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.actionSecondary:hover {
+  border-color: var(--muted);
+}
+
 .feedback {
   margin: 0.9rem 0 0;
   font-size: 0.85rem;

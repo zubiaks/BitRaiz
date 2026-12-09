@@ -13,6 +13,7 @@
 import Link from "next/link";
 import { useState, type ChangeEvent } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
+import { useAccountFavourites } from "@/components/personal/useAccountFavourites";
 import { usePersonal } from "@/components/personal/PersonalProvider";
 import { SITE } from "@/lib/site";
 import { clearState, exportState, importState } from "@/lib/personal/store";
@@ -53,6 +54,7 @@ function formatDate(value: string): string {
 export default function MeuEspacoClient() {
   const { state, ready, toggleFavourite, setPreferences, replaceState } =
     usePersonal();
+  const conta = useAccountFavourites();
   const [feedback, setFeedback] = useState<{
     tone: "success" | "error";
     text: string;
@@ -132,6 +134,60 @@ export default function MeuEspacoClient() {
 
   return (
     <div className={styles.page}>
+      <section aria-labelledby="conta-title" className={styles.section}>
+        <h2 id="conta-title">Conta</h2>
+
+        {conta.signedIn === false ? (
+          <p className={styles.empty}>
+            Sem conta, os favoritos ficam neste browser — e é assim que continua
+            a ser para quem não quiser entrar.{" "}
+            <Link href="/entrar?voltar=/meu-espaco">Entrar com o GitHub</Link>{" "}
+            copia-os para a conta, sem apagar nada daqui.
+          </p>
+        ) : conta.signedIn ? (
+          <div className={styles.accountBox}>
+            <p className={styles.accountText}>
+              Tens sessão aberta. Os favoritos da conta aparecem aqui quando
+              voltares noutro computador.
+            </p>
+
+            {conta.pending.length > 0 ? (
+              <ul className={styles.list}>
+                {conta.pending.map((item) => (
+                  <li key={`${item.kind}:${item.slug}`}>
+                    <span className={styles.kind}>{KIND_LABEL[item.kind]}</span>
+                    <Link href={hrefFor(item)}>{item.slug}</Link>
+                    <span>na conta</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            <div className={styles.actions}>
+              <button
+                type="button"
+                className={styles.action}
+                onClick={() => void conta.importToAccount()}
+                disabled={conta.importing || favourites.length === 0}
+              >
+                {conta.importing
+                  ? "A copiar…"
+                  : "Copiar os favoritos deste browser para a conta"}
+              </button>
+              <Link className={styles.actionSecondary} href="/perfil">
+                O meu perfil
+              </Link>
+            </div>
+
+            {conta.message ? (
+              <p className={styles.feedback} role="status">
+                {conta.message}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </section>
+
       <section aria-labelledby="favoritos-title" className={styles.section}>
         <h2 id="favoritos-title">Favoritos</h2>
 

@@ -13,6 +13,24 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.12.0] — 2026-12-09
+
+### Acrescentado
+
+- **Os favoritos do browser passam a poder ir para a conta**, com um botão em
+  `/meu-espaco`. A cópia é idempotente e nunca apaga nada: o que está no
+  browser fica onde está.
+- **`/api/favoritos`** (`GET`, `POST`, `DELETE`) e o contrato
+  `FavouriteStore`, para que trocar de armazenamento não toque nas páginas.
+- **A secção «Conta» em `/meu-espaco`** mostra o que está na conta e ainda não
+  no browser — é o que faz sentido ver ao entrar noutro computador.
+
+### Mudado
+
+- O motor de base de dados em memória aceita `insert … on conflict do
+nothing`, que é a forma de dizer «guardar é idempotente» sem uma leitura
+  antes.
+
 ## [0.11.0] — 2026-12-09
 
 ### Acrescentado
@@ -372,6 +390,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.12.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.12.0
 [0.11.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.11.0
 [0.10.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.10.0
 [0.9.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.9.0

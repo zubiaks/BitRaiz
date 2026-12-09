@@ -142,7 +142,9 @@ export const MIGRATIONS: Migration[] = [
 
       // O mesmo motivo para o `handle`: vem do GitHub, mas é só um nome de
       // apresentação — nunca serve para autenticar.
-      await db.query(`alter table users add column if not exists provider text`);
+      await db.query(
+        `alter table users add column if not exists provider text`,
+      );
       await db.query(
         `alter table users add column if not exists provider_id text`,
       );

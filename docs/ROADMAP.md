@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.11.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.12.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -284,6 +284,23 @@ seja seguro por construção, não por cuidado.
 
 Sem `COMMUNITY_DATABASE_URL` e sem as chaves do GitHub, `/entrar` diz que o
 início de sessão não está disponível e o resto da plataforma não muda.
+
+## 0.12.0 — Favoritos ligados à conta
+
+A conta deixou de ser só um nome e um avatar. Os favoritos guardados no
+browser passam a poder ir para a conta — e nada se perde no caminho.
+
+- **`lib/auth/favourites.ts`** — contrato do armazenamento de favoritos de
+  uma conta. Mesmos pares `(kind, slug)` do browser: migrar é copiar, não
+  traduzir.
+- **`PostgresFavouriteStore`** — sobre a tabela `favourites` da 0001.
+  `merge` é idempotente: carregar duas vezes não duplica.
+- **`/api/favoritos`** — `GET`, `POST` (importar) e `DELETE`.
+- **Secção «Conta» em `/meu-espaco`** — diz se há sessão, lista o que está na
+  conta e ainda não no browser, e copia com um botão.
+- **Motor em memória** — `on conflict do nothing` no `insert`.
+
+Sem sessão, nada muda: os favoritos continuam no browser.
 
 ## Próximo
 
