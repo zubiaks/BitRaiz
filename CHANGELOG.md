@@ -13,6 +13,36 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.10.0] — 2026-12-09
+
+### Acrescentado
+
+- **Uma camada SQL própria** (`lib/db/`): nenhum ficheiro importa `pg` a não
+  ser um, e tudo o resto fala com três métodos — `query`, `transaction`,
+  `close`. Trocar de motor passa a ser um ficheiro novo.
+- **Esquema inicial versionado** — contas, sessões, favoritos, projetos de
+  utilizador e contribuições, com índices. As tabelas de contas ficam criadas
+  antes de haver contas, para o OAuth não voltar a mexer nas migrações.
+- **`npm run db:migrate`** e **`npm run db:status`** — aplicar e ver o estado
+  do esquema. Seguro de repetir: a segunda vez não faz nada.
+- **Contribuições em Postgres** quando `COMMUNITY_DATABASE_URL` existe. A rota
+  deixa de responder `persisted: false` em produção, e nenhuma página muda.
+- **Um motor SQL em memória** para os testes: o esquema e os adaptadores
+  correm na CI sem servidor nenhum.
+
+### Mudado
+
+- **Os testes de contrato correm contra as duas implementações** — ficheiro e
+  Postgres. É isto que prova que trocar de armazenamento não muda o
+  comportamento.
+- **Os testes deixam de escrever no registo do projeto**: o armazenamento de
+  ficheiro aceita um caminho, e os testes usam uma cópia temporária.
+
+### Corrigido
+
+- Um teste que escrevia em `content/contribuicoes.json` deixava contribuições
+  inventadas a caminho de um commit.
+
 ## [0.9.0] — 2026-12-09
 
 ### Mudado
@@ -316,6 +346,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.10.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.10.0
 [0.9.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.9.0
 [0.8.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.8.1
 [0.8.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.8.0

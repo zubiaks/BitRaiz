@@ -5,19 +5,24 @@ import {
   normalise,
   type StoredContribution,
 } from "@/lib/contributions";
-import { addContribution } from "@/lib/community";
+import { addContribution, hasDatabase } from "@/lib/community";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Recebe uma contribuição e escreve-a em `content/contribuicoes.json`.
+ * Recebe uma contribuição e guarda-a.
  *
- * LIMITAÇÃO CONHECIDA: num ambiente serverless (Vercel) o sistema de
- * ficheiros é só de leitura e as escritas não persistem entre invocações.
- * Por isso a rota devolve sempre `persisted: false` em produção e o texto
- * da contribuição é entregue por e-mail ao mantenedor. Ver
- * docs/COMUNIDADE.md → «Porque é que não há base de dados».
+ * Duas realidades, uma rota:
+ * - **com** `COMMUNITY_DATABASE_URL`: guarda em Postgres, em qualquer
+ *   ambiente. `persisted: true` quer dizer que ficou guardada.
+ * - **sem** base de dados: em desenvolvimento escreve em
+ *   `content/contribuicoes.json`; num ambiente serverless o sistema de
+ *   ficheiros é só de leitura e a escrita não persiste entre invocações, por
+ *   isso responde `persisted: false` e pede para enviar também por e-mail.
+ *
+ * A rota não sabe qual é o caso — pergunta à camada de dados. Ver
+ * docs/COMUNIDADE.md.
  */
 
 const MAX_BODY = 4000;
@@ -130,11 +135,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // A escrita passa pelo armazenamento (lib/community). Hoje é um ficheiro;
-  // quando existir base de dados, esta rota não muda uma linha.
+  // A escrita passa pelo armazenamento (lib/community). Com base de dados,
+  // vale em produção; sem ela, só onde o disco é gravável.
+  const gravavel = hasDatabase() || process.env.NODE_ENV !== "production";
   let persisted = false;
 
-  if (process.env.NODE_ENV !== "production") {
+  if (gravavel) {
     try {
       await addContribution(entry);
       persisted = true;
@@ -149,6 +155,6 @@ export async function POST(request: NextRequest) {
     id: entry.id,
     message: persisted
       ? "Contribuição registada. Obrigado."
-      : "Contribuição recebida. Como o sítio é estático, ela não fica guardada automaticamente — envia-a também por e-mail para não se perder.",
+      : "Contribuição recebida, mas não ficou guardada automaticamente — envia-a também por e-mail para não se perder.",
   });
 }

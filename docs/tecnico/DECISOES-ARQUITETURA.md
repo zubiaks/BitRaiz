@@ -250,6 +250,38 @@ novo, não como uma tabela nova.
 
 ---
 
+## ADR-014 · Uma camada SQL própria, e um motor em memória para a testar
+
+**Estado:** aceite · 2026-12-09
+
+**Decisão.** Nenhum ficheiro do projeto importa `pg` a não ser
+`lib/db/postgres.ts`. Tudo o resto fala com a interface `Dialect` — três
+métodos: `query`, `transaction`, `close`. As migrações são código TypeScript
+versionado, não ficheiros `.sql` lidos do disco. E existe uma segunda
+implementação de `Dialect`, em memória, que os testes usam.
+
+**Porquê.** Três problemas resolvidos de uma vez:
+
+1. **Testar SQL sem servidor.** Sem isto, a primeira vez que o esquema corria
+   seria em produção, e um erro de sintaxe aparecia no ar. Com o motor em
+   memória, as migrações correm na CI como tudo o resto.
+2. **Provar a troca de armazenamento.** Os testes de contrato das contribuições
+   correm contra **as duas** implementações e exigem o mesmo comportamento. É
+   isso que faz o Postgres entrar sem confiança cega.
+3. **Não ficar preso ao Postgres.** Se um dia for preciso outro motor, é um
+   ficheiro novo — não uma revisão de todos os adaptadores.
+
+**O que se aceita perder.** O motor em memória entende um subconjunto de SQL:
+`create table`, `create index`, `insert`, `select` com `where`/`order
+by`/`count`, `update`, `delete`. Sem `join`, sem subconsultas, sem funções. O
+que não entende **falha**, em vez de devolver linhas a mais — mas não substitui
+um teste contra Postgres real, que ainda falta.
+
+**Como se reverte.** Apagar `lib/db/memory.ts` e passar as migrações a ficheiros
+`.sql` lidos do disco. As migrações em si não mudam.
+
+---
+
 ## Como se adiciona um ADR
 
 1. Numera a seguir ao último.

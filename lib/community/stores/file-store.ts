@@ -33,16 +33,17 @@ import type {
   ContributionStore,
 } from "@/lib/community/store";
 
-const STORE = path.join(process.cwd(), "content", "contribuicoes.json");
+/** Registo por omissão: o ficheiro versionado do projeto. */
+const DEFAULT_STORE = path.join(process.cwd(), "content", "contribuicoes.json");
 
 type FileShape = {
   version?: number;
   contributions?: unknown[];
 };
 
-async function readFile(): Promise<FileShape> {
+async function readFile(file: string): Promise<FileShape> {
   try {
-    const source = await fs.readFile(STORE, "utf8");
+    const source = await fs.readFile(file, "utf8");
     return JSON.parse(source) as FileShape;
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
@@ -51,9 +52,9 @@ async function readFile(): Promise<FileShape> {
   }
 }
 
-async function writeFile(store: FileShape): Promise<void> {
+async function writeFile(file: string, store: FileShape): Promise<void> {
   await fs.writeFile(
-    STORE,
+    file,
     `${JSON.stringify({ version: 1, ...store }, null, 2)}\n`,
     "utf8",
   );
@@ -69,8 +70,14 @@ function readAll(store: FileShape): StoredContribution[] {
 export class FileContributionStore implements ContributionStore {
   readonly kind = "file:content/contribuicoes.json";
 
+  /**
+   * `file` existe para os testes poderem trabalhar sobre uma cópia. Um teste
+   * que escreve no registo do projeto é um teste que acaba num commit.
+   */
+  constructor(private readonly file: string = DEFAULT_STORE) {}
+
   async list(query: ContributionQuery = {}): Promise<StoredContribution[]> {
-    const all = readAll(await readFile());
+    const all = readAll(await readFile(this.file));
 
     return all
       .filter((entry) => !query.status || entry.status === query.status)
@@ -79,17 +86,17 @@ export class FileContributionStore implements ContributionStore {
   }
 
   async find(id: string): Promise<StoredContribution | null> {
-    const all = readAll(await readFile());
+    const all = readAll(await readFile(this.file));
     return all.find((entry) => entry.id === id) ?? null;
   }
 
   async add(entry: StoredContribution): Promise<StoredContribution> {
-    const store = await readFile();
+    const store = await readFile(this.file);
     const existing = Array.isArray(store.contributions)
       ? store.contributions
       : [];
 
-    await writeFile({
+    await writeFile(this.file, {
       version: store.version ?? 1,
       contributions: [...existing, entry],
     });
@@ -102,7 +109,7 @@ export class FileContributionStore implements ContributionStore {
     status: ContributionStatus,
     reviewedAt: string,
   ): Promise<StoredContribution | null> {
-    const store = await readFile();
+    const store = await readFile(this.file);
     const existing = Array.isArray(store.contributions)
       ? store.contributions
       : [];
@@ -118,12 +125,15 @@ export class FileContributionStore implements ContributionStore {
 
     if (!updated) return null;
 
-    await writeFile({ version: store.version ?? 1, contributions: next });
+    await writeFile(this.file, {
+      version: store.version ?? 1,
+      contributions: next,
+    });
     return updated;
   }
 
   async listAccepted(): Promise<PublicContribution[]> {
-    const all = readAll(await readFile());
+    const all = readAll(await readFile(this.file));
     return all
       .filter((entry) => entry.status === "Aceite")
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -131,7 +141,7 @@ export class FileContributionStore implements ContributionStore {
   }
 
   async stats(): Promise<ContributionStats> {
-    const all = readAll(await readFile());
+    const all = readAll(await readFile(this.file));
 
     return {
       total: all.length,

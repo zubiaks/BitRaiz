@@ -56,10 +56,10 @@ Se devolver isto, o lado do site está pronto.
 
 Se o Google recusar:
 
-| Mensagem                                | Causa                             | Correção                                                                   |
-| --------------------------------------- | --------------------------------- | -------------------------------------------------------------------------- |
-| "Não foi possível encontrar a etiqueta" | O deploy ainda não tinha a meta   | Esperar o deploy, recarregar a página do Google e verificar outra vez      |
-| "A etiqueta não corresponde"            | O valor mudou no `app/layout.tsx` | Copiar o valor do Google para `verification.google` e fazer deploy         |
+| Mensagem                                | Causa                             | Correção                                                               |
+| --------------------------------------- | --------------------------------- | ---------------------------------------------------------------------- |
+| "Não foi possível encontrar a etiqueta" | O deploy ainda não tinha a meta   | Esperar o deploy, recarregar a página do Google e verificar outra vez  |
+| "A etiqueta não corresponde"            | O valor mudou no `app/layout.tsx` | Copiar o valor do Google para `verification.google` e fazer deploy     |
 | Verificação falha sempre                | Está a verificar o URL errado     | Confirmar que o prefixo é exatamente `https://bitraiz-one.vercel.app/` |
 
 ### 1.2 Submeter o sitemap
@@ -136,11 +136,11 @@ o deploy na Vercel.
 No painel da Vercel → projeto **bitraiz** → **Settings** →
 **Environment Variables**:
 
-| Campo        | Valor                                          |
-| ------------ | ---------------------------------------------- |
-| Key          | `NEXT_PUBLIC_GA_MEASUREMENT_ID`                |
-| Value        | `G-N471K1CJCW` (ID da propriedade BitRaiz) |
-| Environments | Production, Preview e Development (as três)    |
+| Campo        | Valor                                       |
+| ------------ | ------------------------------------------- |
+| Key          | `NEXT_PUBLIC_GA_MEASUREMENT_ID`             |
+| Value        | `G-N471K1CJCW` (ID da propriedade BitRaiz)  |
+| Environments | Production, Preview e Development (as três) |
 
 Guardar e **fazer redeploy** — variáveis `NEXT_PUBLIC_*` são lidas no build, por
 isso um deploy antigo continua com o valor antigo.

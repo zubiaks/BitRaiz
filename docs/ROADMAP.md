@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.9.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.10.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -241,6 +241,32 @@ Versão atual: **0.9.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 - 0.4.1: Laboratórios (código) — conteúdo cresceu para 11
 - 0.4.0: Componentes UI base (5) + CSS Modules
 - 0.3.1: Refatoração CSS Modules
+
+## 0.10.0 — Base de dados: esquema, migrações e camada SQL
+
+A peça que faltava para as contas existirem. Feita de forma a que o dia em que
+o Postgres real entra em produção não seja o primeiro dia em que o esquema
+corre.
+
+- **`lib/db/dialect.ts`** — interface `Dialect` (`query`, `transaction`,
+  `close`). Único ponto do projeto que conhece SQL.
+- **`lib/db/migrations.ts`** — migração `0001_esquema_inicial`: `users`,
+  `sessions`, `favourites`, `projects`, `contributions`, com índices.
+- **`lib/db/migrate.ts`** — corredor idempotente, cada migração numa transação,
+  registo em `schema_migrations`.
+- **`lib/db/memory.ts`** — `Dialect` em memória que recusa o SQL que não
+  entende. É o que permite testar esquema e adaptadores na CI.
+- **`lib/db/postgres.ts`** — implementação com `pg`, ligação preguiçosa e pool
+  de 3 ligações (o pool é do processo, não do servidor).
+- **`lib/community/stores/postgres-store.ts`** — contribuições em Postgres,
+  escolhidas por `COMMUNITY_DATABASE_URL` na fábrica.
+- **`npm run db:migrate`** e **`npm run db:status`**.
+- **Testes de contrato contra as duas implementações** — a mesma bateria corre
+  contra ficheiro e contra Postgres em memória.
+- **ADR-014** e **`docs/tecnico/BASE-DE-DADOS.md`**.
+
+Sem `COMMUNITY_DATABASE_URL` nada disto é preciso: a plataforma funciona por
+inteiro, como até aqui.
 
 ## Próximo
 

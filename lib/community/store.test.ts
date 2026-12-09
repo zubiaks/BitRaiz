@@ -1,12 +1,34 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { FileContributionStore } from "@/lib/community/stores/file-store";
+import { PostgresContributionStore } from "@/lib/community/stores/postgres-store";
 import { getContributionStore } from "@/lib/community";
+import { MemoryDialect } from "@/lib/db/memory";
+import { migrate } from "@/lib/db/migrate";
 import type { ContributionStore } from "@/lib/community/store";
 import type { StoredContribution } from "@/lib/contributions";
 
 const STORE = path.join(process.cwd(), "content", "contribuicoes.json");
+
+/**
+ * Um teste que escreve no registo real do projeto é um teste que, um dia,
+ * aparece num commit. A implementação de ficheiro trabalha sobre uma cópia
+ * temporária; o registo real só é **lido**, no teste que verifica o formato.
+ */
+const SANDBOX = fs.mkdtempSync(path.join(os.tmpdir(), "bitraiz-contrato-"));
+const SANDBOX_STORE = path.join(SANDBOX, "contribuicoes.json");
+
+fs.writeFileSync(
+  SANDBOX_STORE,
+  `${JSON.stringify({ version: 1, contributions: [] }, null, 2)}\n`,
+  "utf8",
+);
+
+afterAll(() => {
+  fs.rmSync(SANDBOX, { recursive: true, force: true });
+});
 
 function entry(
   overrides: Partial<StoredContribution> = {},
@@ -27,13 +49,38 @@ function entry(
 }
 
 /**
- * Testes de contrato: correm contra a fábrica, não contra uma implementação.
- * Quando entrar o Postgres, este ficheiro é a garantia de que o novo
- * armazenamento cumpre a interface.
+ * Testes de contrato: a mesma bateria corre contra **todas** as
+ * implementações. É isto que garante que trocar de armazenamento não muda o
+ * comportamento — e é o que faz o Postgres entrar sem confiança cega.
+ *
+ * O armazenamento de ficheiro trabalha sobre uma cópia temporária do registo;
+ * o de Postgres sobre um motor em memória com o esquema migrado. Os dois têm
+ * de responder o mesmo.
  */
-describe("ContributionStore (contrato)", () => {
-  it("a fábrica devolve um armazenamento com a interface completa", () => {
-    const store = getContributionStore();
+
+type Caso = {
+  nome: string;
+  criar: () => Promise<ContributionStore>;
+};
+
+const CASOS: Caso[] = [
+  {
+    nome: "ficheiro (cópia temporária do registo)",
+    criar: async () => new FileContributionStore(SANDBOX_STORE),
+  },
+  {
+    nome: "postgres (motor em memória com o esquema migrado)",
+    criar: async () => {
+      const db = new MemoryDialect();
+      await migrate(db);
+      return new PostgresContributionStore(db);
+    },
+  },
+];
+
+describe.each(CASOS)("ContributionStore — $nome", ({ criar }) => {
+  it("expõe a interface completa", async () => {
+    const store = await criar();
 
     expect(typeof store.kind).toBe("string");
     expect(store.kind.length).toBeGreaterThan(0);
@@ -52,12 +99,8 @@ describe("ContributionStore (contrato)", () => {
     }
   });
 
-  it("a implementação de ficheiro aponta para o registo do projeto", () => {
-    expect(new FileContributionStore().kind).toContain("contribuicoes.json");
-  });
-
-  it("list devolve um array e respeita a ordem por data", async () => {
-    const store = getContributionStore();
+  it("list devolve um array ordenado por data, mais recente primeiro", async () => {
+    const store = await criar();
     const all = await store.list();
 
     expect(Array.isArray(all)).toBe(true);
@@ -68,12 +111,60 @@ describe("ContributionStore (contrato)", () => {
   });
 
   it("find devolve null para um id inexistente", async () => {
-    const store = getContributionStore();
+    const store = await criar();
     expect(await store.find("nao-existe-000")).toBeNull();
   });
 
+  it("add guarda e find devolve a mesma contribuição", async () => {
+    const store = await criar();
+    const nova = entry({ id: "contrato-add-001" });
+
+    const guardada = await store.add(nova);
+    expect(guardada).toEqual(nova);
+
+    const encontrada = await store.find(nova.id);
+    expect(encontrada).toEqual(nova);
+  });
+
+  it("setStatus muda o estado e devolve null para um id que não existe", async () => {
+    const store = await criar();
+    const nova = entry({ id: "contrato-status-001" });
+    await store.add(nova);
+
+    const aceite = await store.setStatus(nova.id, "Aceite", "2026-12-10");
+    expect(aceite?.status).toBe("Aceite");
+    expect(aceite?.reviewedAt).toBe("2026-12-10");
+
+    expect(
+      await store.setStatus("nao-existe-000", "Aceite", "2026-12-10"),
+    ).toBeNull();
+  });
+
+  it("list filtra por estado e por tipo", async () => {
+    const store = await criar();
+    await store.add(
+      entry({ id: "contrato-f1-001", type: "erro", status: "Nova" }),
+    );
+    await store.add(
+      entry({ id: "contrato-f2-001", type: "sugestao", status: "Aceite" }),
+    );
+
+    const aceites = await store.list({ status: "Aceite" });
+    expect(aceites.every((item) => item.status === "Aceite")).toBe(true);
+
+    const sugestoes = await store.list({ type: "sugestao" });
+    expect(sugestoes.every((item) => item.type === "sugestao")).toBe(true);
+
+    const ambas = await store.list({ status: "Aceite", type: "sugestao" });
+    expect(
+      ambas.every(
+        (item) => item.type === "sugestao" && item.status === "Aceite",
+      ),
+    ).toBe(true);
+  });
+
   it("listAccepted nunca inclui dados privados", async () => {
-    const store = getContributionStore();
+    const store = await criar();
     const accepted = await store.listAccepted();
 
     for (const item of accepted) {
@@ -83,7 +174,7 @@ describe("ContributionStore (contrato)", () => {
   });
 
   it("stats tem a mesma forma que a página espera", async () => {
-    const store = getContributionStore();
+    const store = await criar();
     const stats = await store.stats();
 
     expect(stats.total).toBeGreaterThanOrEqual(0);
@@ -91,6 +182,21 @@ describe("ContributionStore (contrato)", () => {
     expect(stats.pending).toBeGreaterThanOrEqual(0);
     expect(stats.byType).toHaveLength(4);
     expect(stats.accepted + stats.pending).toBeLessThanOrEqual(stats.total);
+  });
+});
+
+describe("ContributionStore — fábrica", () => {
+  it("sem COMMUNITY_DATABASE_URL devolve a implementação de ficheiro", async () => {
+    const previous = process.env.COMMUNITY_DATABASE_URL;
+    delete process.env.COMMUNITY_DATABASE_URL;
+
+    try {
+      const store = await getContributionStore();
+      expect(store).toBeInstanceOf(FileContributionStore);
+      expect(store.kind).toContain("contribuicoes.json");
+    } finally {
+      if (previous !== undefined) process.env.COMMUNITY_DATABASE_URL = previous;
+    }
   });
 
   it("o ficheiro de registo continua a ser JSON válido", () => {
