@@ -1,0 +1,259 @@
+/**
+ * BitRaiz
+ *
+ * Responsabilidade:
+ * Espaços, pertença, convites e materiais em Postgres, sobre a migração 0003.
+ *
+ * A regra que dá forma a esta classe: **todos os métodos recebem `userId`.**
+ * Não há `listMaterials(spaceId)` — se houvesse, alguém chamava-o de uma rota
+ * que se esqueceu de verificar a pertença. Recebendo `userId`, a verificação
+ * não é uma escolha do chamador.
+ *
+ * Dependências:
+ * - lib/db/dialect
+ * - lib/spaces/store, lib/spaces/types
+ *
+ * Utilizado por:
+ * - lib/spaces/index.ts
+ */
+
+import "server-only";
+
+import type { Dialect, SqlValue } from "@/lib/db/dialect";
+import type { SpaceStore, SpaceView } from "@/lib/spaces/store";
+import type {
+  Space,
+  SpaceMaterial,
+  SpaceMember,
+  SpaceRole,
+} from "@/lib/spaces/types";
+
+function iso(value: unknown): string {
+  if (value instanceof Date) return value.toISOString();
+  return String(value ?? "");
+}
+
+function toSpace(row: Record<string, unknown>): Space {
+  return {
+    id: String(row.id),
+    slug: String(row.slug),
+    name: String(row.name),
+    description: String(row.description ?? ""),
+    createdAt: iso(row.created_at),
+  };
+}
+
+function toMaterial(row: Record<string, unknown>): SpaceMaterial {
+  return {
+    id: String(row.id),
+    spaceId: String(row.space_id),
+    slug: String(row.slug),
+    title: String(row.title),
+    body: String(row.body),
+    published: Boolean(row.published),
+    createdAt: iso(row.created_at),
+    updatedAt: iso(row.updated_at),
+  };
+}
+
+export class PostgresSpaceStore implements SpaceStore {
+  readonly kind = "postgres:spaces";
+
+  constructor(private readonly db: Dialect) {}
+
+  /** A pertença, lida uma vez por pedido. `null` = não é membro. */
+  private async membership(
+    userId: string,
+    spaceId: string,
+  ): Promise<SpaceMember | null> {
+    const { rows } = await this.db.query(
+      `select space_id, user_id, role, joined_at
+         from space_members
+        where space_id = $1 and user_id = $2`,
+      [spaceId, userId],
+    );
+
+    if (rows.length === 0) return null;
+    const row = rows[0];
+
+    return {
+      spaceId: String(row.space_id),
+      userId: String(row.user_id),
+      role: row.role as SpaceRole,
+      joinedAt: iso(row.joined_at),
+    };
+  }
+
+  async findSpaceFor(userId: string, slug: string): Promise<SpaceView | null> {
+    const { rows } = await this.db.query(
+      `select id, slug, name, description, created_at from spaces where slug = $1`,
+      [slug],
+    );
+    if (rows.length === 0) return null;
+
+    const space = toSpace(rows[0]);
+    const member = await this.membership(userId, space.id);
+
+    // Não é membro: o espaço não existe para ele. Um 404 e não um 403 —
+    // um 403 confirmaria que o nome está certo.
+    if (!member) return null;
+
+    const materials = (await this.listMaterials(userId, space.id)) ?? [];
+
+    return { space, role: member.role, materials };
+  }
+
+  async listSpacesFor(
+    userId: string,
+  ): Promise<Array<Space & { role: SpaceRole }>> {
+    // Duas leituras em vez de um `join`: o motor de teste recusa `join` de
+    // propósito (ADR-014), e um `join` aqui não traria nada que duas
+    // leituras por chave não tragam. Um utilizador tem poucos espaços.
+    const { rows: memberships } = await this.db.query(
+      `select space_id, role from space_members where user_id = $1`,
+      [userId],
+    );
+
+    const result: Array<Space & { role: SpaceRole }> = [];
+
+    for (const membership of memberships) {
+      const { rows } = await this.db.query(
+        `select id, slug, name, description, created_at from spaces where id = $1`,
+        [String(membership.space_id)],
+      );
+      if (rows.length === 0) continue;
+
+      result.push({
+        ...toSpace(rows[0]),
+        role: membership.role as SpaceRole,
+      });
+    }
+
+    return result.sort((a, b) => a.name.localeCompare(b.name, "pt"));
+  }
+
+  async listMaterials(
+    userId: string,
+    spaceId: string,
+  ): Promise<SpaceMaterial[] | null> {
+    const member = await this.membership(userId, spaceId);
+    if (!member) return null;
+
+    // Um membro vê os publicados. Um gestor vê também os rascunhos — é o que
+    // lhe permite publicar sem ir à base de dados.
+    //
+    // Duas instruções e não SQL montado com um `and published = true`: uma
+    // consulta que muda de forma conforme o papel é uma consulta que se lê mal
+    // e se revê pior.
+    const sql =
+      member.role === "gestor"
+        ? `select id, space_id, slug, title, body, published, created_at, updated_at
+             from space_materials
+            where space_id = $1
+            order by created_at desc`
+        : `select id, space_id, slug, title, body, published, created_at, updated_at
+             from space_materials
+            where space_id = $1 and published = $2
+            order by created_at desc`;
+
+    const params: SqlValue[] =
+      member.role === "gestor" ? [spaceId] : [spaceId, true];
+    const { rows } = await this.db.query(sql, params);
+
+    return rows.map(toMaterial);
+  }
+
+  async createMaterial(
+    userId: string,
+    spaceId: string,
+    material: Omit<SpaceMaterial, "id" | "spaceId" | "createdAt" | "updatedAt">,
+  ): Promise<SpaceMaterial | null> {
+    const member = await this.membership(userId, spaceId);
+    if (!member || member.role !== "gestor") return null;
+
+    const id = crypto.randomUUID();
+    const now = new Date();
+
+    await this.db.query(
+      `insert into space_materials
+         (id, space_id, slug, title, body, published, created_by, created_at, updated_at)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+      [
+        id,
+        spaceId,
+        material.slug,
+        material.title,
+        material.body,
+        material.published,
+        userId,
+        now,
+        now,
+      ] satisfies SqlValue[],
+    );
+
+    return {
+      id,
+      spaceId,
+      slug: material.slug,
+      title: material.title,
+      body: material.body,
+      published: material.published,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString(),
+    };
+  }
+
+  async redeemInvite(
+    userId: string,
+    code: string,
+  ): Promise<{ space: Space; role: SpaceRole } | null> {
+    const { rows } = await this.db.query(
+      `select code, space_id, role, max_uses, uses, expires_at
+         from space_invites
+        where code = $1`,
+      [code],
+    );
+
+    if (rows.length === 0) return null;
+    const invite = rows[0];
+
+    const expiresAt = invite.expires_at == null ? null : iso(invite.expires_at);
+    if (expiresAt && new Date(expiresAt).getTime() < Date.now()) return null;
+    if (Number(invite.uses) >= Number(invite.max_uses)) return null;
+
+    const spaceId = String(invite.space_id);
+    const role = invite.role as SpaceRole;
+
+    // Já é membro: o convite não é consumido outra vez. Um convite gasto por
+    // quem já lá estava seria um convite perdido para outra pessoa.
+    const existing = await this.membership(userId, spaceId);
+    if (existing) {
+      const { rows: spaceRows } = await this.db.query(
+        `select id, slug, name, description, created_at from spaces where id = $1`,
+        [spaceId],
+      );
+      if (spaceRows.length === 0) return null;
+      return { space: toSpace(spaceRows[0]), role: existing.role };
+    }
+
+    const now = new Date();
+    await this.db.query(
+      `insert into space_members (space_id, user_id, role, joined_at)
+       values ($1, $2, $3, $4)`,
+      [spaceId, userId, role, now],
+    );
+
+    await this.db.query(
+      `update space_invites set uses = uses + 1 where code = $1`,
+      [code],
+    );
+
+    const { rows: spaceRows } = await this.db.query(
+      `select id, slug, name, description, created_at from spaces where id = $1`,
+      [spaceId],
+    );
+    if (spaceRows.length === 0) return null;
+
+    return { space: toSpace(spaceRows[0]), role };
+  }
+}

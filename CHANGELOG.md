@@ -13,6 +13,26 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.15.0] — 2026-12-09
+
+### Acrescentado
+
+- **Espaços fechados** (`/espacos`): uma turma, um curso, um clube. Invisíveis
+  por omissão — quem não é membro vê o mesmo que veria se não existissem.
+- **Convites** (`/espacos/entrar`), com prazo e limite de usos. Um convite
+  usado até ao fim deixa de servir.
+- **Materiais em Markdown** dentro de um espaço, com rascunhos que só o gestor
+  vê.
+- **`npm run espaco`** — criar espaços e gerar convites pela linha de comandos.
+- **`Disallow` em `/espacos`** no `robots.txt`, além do `noindex` das páginas:
+  um motor que não pode entrar também não pode ver o `noindex`.
+
+### Mudado
+
+- O motor de base de dados em memória aprendeu `default <número>`,
+  `set x = x + 1` e `insert … on conflict do nothing` — cada um porque um teste
+  real o exigiu, e cada um recusando o que não entende.
+
 ## [0.14.0] — 2026-12-09
 
 ### Acrescentado
@@ -425,6 +445,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.15.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.15.0
 [0.14.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.14.0
 [0.13.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.13.0
 [0.12.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.12.0

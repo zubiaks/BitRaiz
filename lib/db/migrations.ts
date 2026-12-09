@@ -154,6 +154,93 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0003_espacos_e_materiais",
+    async up(db) {
+      // ── Espaços: a unidade de pertença do Anel 3.
+      //
+      // Um espaço é um grupo fechado — uma turma, um curso, um clube. A
+      // pertença é uma linha em `space_members`, não uma lista no código:
+      // quem entra e sai muda a cada semestre, e um `if` no servidor não
+      // envelhece bem.
+      //
+      // `slug` é o endereço e não muda depois de criado; `name` é o que se
+      // mostra. Separados porque um nome de turma tem espaços e acentos, e
+      // um endereço não deve ter.
+      await db.query(`
+        create table if not exists spaces (
+          id          uuid primary key,
+          slug        text not null unique,
+          name        text not null,
+          description text not null default '',
+          created_at  timestamptz not null default now()
+        )
+      `);
+
+      // A pertença. `role` é 'membro' ou 'gestor' — dois papéis, não cinco:
+      // quem publica materiais e quem os lê. Mais papéis é uma decisão para
+      // quando houver quem os use.
+      await db.query(`
+        create table if not exists space_members (
+          space_id   uuid not null references spaces(id) on delete cascade,
+          user_id    uuid not null references users(id) on delete cascade,
+          role       text not null default 'membro'
+                       check (role in ('membro','gestor')),
+          joined_at  timestamptz not null default now(),
+          primary key (space_id, user_id)
+        )
+      `);
+      await db.query(
+        `create index if not exists space_members_user_idx on space_members (user_id)`,
+      );
+
+      // ── Convites. Um código, um espaço, um prazo.
+      //
+      // O código é aleatório e não derivado de nada: um convite que se adivinha
+      // é uma porta aberta. `used_at` fica a null enquanto não for usado, e
+      // `max_uses` permite um convite para a turma toda sem criar trinta.
+      await db.query(`
+        create table if not exists space_invites (
+          code       text primary key,
+          space_id   uuid not null references spaces(id) on delete cascade,
+          role       text not null default 'membro'
+                       check (role in ('membro','gestor')),
+          max_uses   integer not null default 1,
+          uses       integer not null default 0,
+          expires_at timestamptz,
+          created_by uuid references users(id) on delete set null,
+          created_at timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists space_invites_space_idx on space_invites (space_id)`,
+      );
+
+      // ── Materiais do espaço. Markdown, como o resto da plataforma: uma
+      // pessoa escreve num sítio, não aprende um editor novo por cada anel.
+      //
+      // `slug` é único dentro do espaço e não em todo o lado — duas turmas
+      // podem ter «aula-1» sem colidir.
+      await db.query(`
+        create table if not exists space_materials (
+          id         uuid primary key,
+          space_id   uuid not null references spaces(id) on delete cascade,
+          slug       text not null,
+          title      text not null,
+          body       text not null,
+          published  boolean not null default false,
+          created_by uuid references users(id) on delete set null,
+          created_at timestamptz not null default now(),
+          updated_at timestamptz not null default now(),
+          unique (space_id, slug)
+        )
+      `);
+      await db.query(
+        `create index if not exists space_materials_space_idx
+           on space_materials (space_id, published, created_at desc)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

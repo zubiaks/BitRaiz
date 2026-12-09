@@ -71,6 +71,12 @@ const navigationItems: NavigationItem[] = [
     tone: "personal",
   },
   {
+    href: "/espacos",
+    label: "Espaços",
+    shortLabel: "Turma",
+    tone: "account",
+  },
+  {
     href: "/perfil",
     label: "Perfil",
     shortLabel: "Entrar",

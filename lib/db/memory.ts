@@ -107,6 +107,15 @@ function parseCreateTable(sql: string): {
     if (/\bdefault\s+'\{\}'/i.test(rest)) {
       defaults[columnName] = () => [];
     }
+    // `default 0`, `default 1` — números simples. Sem isto, uma coluna
+    // `uses integer not null default 0` ficava sem default e um insert que
+    // não a nomeasse era recusado, ao contrário do que o Postgres faria.
+    if (/\bdefault\s+-?\d+(\.\d+)?\b/i.test(rest)) {
+      const literal = Number(
+        rest.match(/\bdefault\s+(-?\d+(?:\.\d+)?)/i)?.[1] ?? "0",
+      );
+      defaults[columnName] = () => literal;
+    }
     if (/\bnot null\b/i.test(rest) && !(columnName in defaults)) {
       required[columnName] = true;
     }
@@ -402,6 +411,13 @@ export class MemoryDialect implements Dialect {
     const [, name, assignments, where] = match;
     const table = this.requireTable(name);
     const changes = splitTopLevel(assignments).map((assignment) => {
+      // `set uses = uses + 1` — incrementar sem ler primeiro. É o que faz um
+      // contador de convites ser atómico, e por isso tem de estar no motor.
+      const increment = assignment.match(/^(\w+)\s*=\s*(\w+)\s*\+\s*(\d+)$/i);
+      if (increment && increment[1] === increment[2]) {
+        return { column: increment[1], increment: Number(increment[3]) };
+      }
+
       const parsed = assignment.match(
         /^(\w+)\s*=\s*(?:\$(\d+)|'([^']*)'|null|now\(\)|current_date)$/i,
       );
@@ -426,7 +442,13 @@ export class MemoryDialect implements Dialect {
 
     for (const row of table.rows) {
       if (!condition(row)) continue;
-      for (const change of changes) row[change.column] = change.value;
+      for (const change of changes) {
+        if (change.increment !== undefined) {
+          row[change.column] = Number(row[change.column] ?? 0) + change.increment;
+        } else {
+          row[change.column] = change.value;
+        }
+      }
       rowCount += 1;
     }
 

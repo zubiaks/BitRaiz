@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.14.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.15.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -327,6 +327,24 @@ O direito que a Política de Privacidade já prometia, exercido por quem o tem.
 - **Zona de perigo em `/perfil`** — diz o que sai, o que fica e porquê, antes
   do botão.
 - **Política de Privacidade v1.3** — a §16 passa a descrever o que existe.
+
+## 0.15.0 — Anel 3: espaços fechados
+
+A primeira peça que não existe para todos. Um espaço é uma turma, um curso, um
+clube: invisível por omissão, verificado em cada pedido.
+
+- **Migração `0003_espacos_e_materiais`** — `spaces`, `space_members`,
+  `space_invites`, `space_materials`.
+- **`lib/spaces/`** — tipos, contrato e implementação. **Todos os métodos
+  recebem `userId`**: a verificação de pertença não é uma escolha do chamador.
+- **`/espacos`** e **`/espacos/[slug]`** — a lista dos teus espaços e o
+  espaço em si, com materiais em Markdown.
+- **`/espacos/entrar`** — um convite abre a porta. `POST`, não `GET`: um link
+  de e-mail acaba num scanner de correio.
+- **`npm run espaco`** — criar espaços e gerar convites pela linha de comandos,
+  em vez de uma página de administração que é superfície de ataque permanente
+  para uma tarefa que acontece duas vezes por semestre.
+- **`robots.ts`** — `Disallow` em `/espacos`, `/perfil` e `/api/`.
 
 ## Próximo
 
