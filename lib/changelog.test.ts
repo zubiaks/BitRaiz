@@ -92,9 +92,16 @@ describe("CHANGELOG.md", () => {
     }
   });
 
-  it("cada versão tem a sua ligação no fim do ficheiro", () => {
+  it("cada versão tem ligação ou está marcada como anterior ao git", () => {
+    // Uma ligação para uma tag que não existe é um 404; melhor não ter
+    // ligação nenhuma e dizê-lo.
+    const temNota = RAW.includes("## Antes de 0.5.2");
+    const comLigacao = new Set(
+      [...RAW.matchAll(/^\[([\d.]+)\]: https:/gm)].map((m) => m[1]),
+    );
     for (const [, version] of headings) {
-      expect(RAW, version).toContain(`[${version}]: https://`);
+      if (comLigacao.has(version)) continue;
+      expect(temNota, `${version} sem ligação e sem nota`).toBe(true);
     }
   });
 

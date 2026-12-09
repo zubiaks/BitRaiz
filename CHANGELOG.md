@@ -308,9 +308,12 @@ Nada por publicar.
 - Regulamento, Código de Conduta e políticas.
 - Consentimento de cookies com escolha granular e Google Analytics 4 opcional.
 
-## Antes de 0.1.4
+## Antes de 0.5.2
 
-Histórico anterior não versionado no git. Ver `git log --reverse`.
+Estas versões estão descritas aqui mas **não têm tag no git**: o histórico
+começa em 0.5.2, quando o projeto passou a ter CI. As entradas ficam porque
+dizem o que foi feito, não porque se possa voltar a elas. Ver
+`git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
 [0.9.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.9.0
@@ -328,9 +331,3 @@ Histórico anterior não versionado no git. Ver `git log --reverse`.
 [0.5.4]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.4
 [0.5.3]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.3
 [0.5.2]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.2
-[0.5.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.1
-[0.5.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.0
-[0.4.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.4.1
-[0.4.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.4.0
-[0.3.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.3.1
-[0.1.4]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.1.4
