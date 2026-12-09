@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { getSiteUrl } from "@/lib/site-url";
 
 /**
@@ -42,8 +42,12 @@ function walkContent(dir: string, ext = ".md"): Entry[] {
       const dateMatch = fmMatch?.[1].match(/updatedAt:\s*([\d-]+)/);
       const statusMatch = fmMatch?.[1].match(/status:\s*(.+)/);
 
-      // Só laboratórios publicados entram no sitemap.
-      if (statusMatch && statusMatch[1].trim() !== "Publicado") continue;
+      // ··· Só os laboratórios usam `status` para decidir publicação; os
+      // projetos também têm `status`, mas `Arquivado` continua publicado.
+      // Aplicar a regra a todos removia os projetos do sitemap em silêncio.
+      if (dir.endsWith(`${sep}laboratorios`) && statusMatch) {
+        if (statusMatch[1].trim() !== "Publicado") continue;
+      }
 
       const slug = relative(dir, full).replace(/\.md$/, "").replace(/\\/g, "/");
 
