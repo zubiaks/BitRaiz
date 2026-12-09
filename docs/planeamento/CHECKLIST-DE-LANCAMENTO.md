@@ -1,7 +1,7 @@
 # Checklist de Lançamento do Camada Zero
 
-**Versão do checklist:** 2.0  
-**Última atualização:** 2026-12-08  
+**Versão do checklist:** 2.1  
+**Última atualização:** 2026-12-09  
 **Aplicável a:** v1.0.0 (lançamento público completo)  
 **Responsável:** Zubiaks
 
@@ -9,8 +9,8 @@
 > recursos, laboratórios, projetos, fórum, autenticação, espaços privados,
 > PM, recompensas.
 >
-> No estado atual (v0.5.0), a maioria destes módulos não existe. Ver
-> secção **"Aplicável hoje (v0.5.0)"** abaixo para saber o que verificar
+> No estado atual (v0.5.6), a maioria destes módulos não existe. Ver
+> secção **"Aplicável hoje (v0.5.6)"** abaixo para saber o que verificar
 > agora. As restantes secções ficam como referência para quando cada
 > módulo for implementado.
 >
@@ -23,61 +23,75 @@
 Cada secção aplica-se num estado específico do projeto. Antes de percorrer
 o documento, identifique o estado atual:
 
-| Secção | Aplica-se |
-|---|---|
-| 1. Âmbito | v0.5.0 (adaptar versão) |
-| 2. Identidade e conteúdo | v0.5.0 |
-| 3. Documentos públicos | v0.5.0 |
-| 4. Privacidade e RGPD | v0.5.0 (parcial — sem contas) |
-| 5. Cookies e GA4 | v0.5.0 |
-| 6. Acessibilidade | v0.5.0 |
-| 7. Autenticação | quando `auth` existir |
-| 8. Espaços privados | quando `spaces` existir |
-| 9. PM | quando `messaging` existir |
-| 10. Segurança técnica | v0.5.0 |
-| 11. Base de dados | quando DB existir |
-| 12. Fórum e comunidade | quando `community` existir |
-| 13. Recompensas | quando `rewards` existir |
-| 14. Desempenho | v0.5.0 |
-| 15. Testes | v0.5.0 (testes a criar) |
-| 16. Infraestrutura | v0.5.0 (depende de domínio) |
-| 17. Git e documentação | v0.5.0 |
-| 18. Preparação da comunidade | quando `community` existir |
-| 19. Ensaio | v1.0.0 |
-| 20. Aprovação | v1.0.0 |
+| Secção                       | Aplica-se                     |
+| ---------------------------- | ----------------------------- |
+| 1. Âmbito                    | v0.5.6 (adaptar versão)       |
+| 2. Identidade e conteúdo     | v0.5.6                        |
+| 3. Documentos públicos       | v0.5.6                        |
+| 4. Privacidade e RGPD        | v0.5.6 (parcial — sem contas) |
+| 5. Cookies e GA4             | v0.5.6                        |
+| 6. Acessibilidade            | v0.5.6                        |
+| 7. Autenticação              | quando `auth` existir         |
+| 8. Espaços privados          | quando `spaces` existir       |
+| 9. PM                        | quando `messaging` existir    |
+| 10. Segurança técnica        | v0.5.6                        |
+| 11. Base de dados            | quando DB existir             |
+| 12. Fórum e comunidade       | quando `community` existir    |
+| 13. Recompensas              | quando `rewards` existir      |
+| 14. Desempenho               | v0.5.6                        |
+| 15. Testes                   | v0.5.6                        |
+| 16. Infraestrutura           | v0.5.6 (depende de domínio)   |
+| 17. Git e documentação       | v0.5.6                        |
+| 18. Preparação da comunidade | quando `community` existir    |
+| 19. Ensaio                   | v1.0.0                        |
+| 20. Aprovação                | v1.0.0                        |
 
 ---
 
-## Aplicável hoje (v0.5.0)
+## Aplicável hoje (v0.5.6)
 
-Itens verificáveis **sem** dependências de módulos futuros.
+Itens verificáveis **sem** dependências de módulos futuros. O que está marcado
+foi executado e confirmado nesta versão; o que fica por marcar exige uma ação
+que só tu podes fazer (conta, domínio) ou uma decisão de produto.
 
 ### Bloqueadores — antes de qualquer deploy público
 
-- [ ] `npm run build` passa sem erros
-- [ ] `npm run check` passa (lint + typecheck)
-- [ ] Google Analytics 4 **não** carrega antes do consentimento (testar em janela privada)
-- [ ] Política de Privacidade publicada e correta
-- [ ] Política de Cookies publicada e ligada ao banner
-- [ ] **`js-yaml@^5.5.0` corrigido** para `^4.1.0` (versão inexistente no registry — `npm ci` falha em ambiente limpo)
-- [ ] Nenhum segredo no histórico Git (`git log -p | grep -i "api_key\|password\|token"`)
-- [ ] **Nenhum link de partilha social quebrado:** `og/camada-zero.png` existe ou OG metadata é removida
-- [ ] Acessibilidade: zero violações "serious" ou "critical" em axe DevTools
-- [ ] Nenhuma página responde com erro 500 em navegação normal
+- [x] `npm run build` passa sem erros
+- [x] `npm run check` passa (lint + typecheck + check:docs + check:images + test + build)
+- [x] Google Analytics 4 **não** carrega antes do consentimento — `GoogleAnalytics` devolve `null` sem `analytics: true` e apaga os cookies `_ga` quando o consentimento é retirado
+- [x] Política de Privacidade publicada e correta (`/politica-de-privacidade`, fonte em `docs/legal/`)
+- [x] Política de Cookies publicada e ligada ao banner (`/politica-de-cookies`)
+- [x] `js-yaml` em `^4.1.0` (a `^5.5.0` não existe no registry)
+- [x] Nenhum segredo no histórico Git — `git log -p --all` revisto: só documentação
+      sobre não commitar segredos e o token público `google-site-verification`
+      (que é, por desenho, público).
+- [x] Nenhum link de partilha social quebrado: `og/camada-zero.png` (1200×630) existe e responde 200
+- [ ] Acessibilidade: zero violações "serious" ou "critical" em axe DevTools — **teste manual**
+- [x] Nenhuma página responde com erro 500 em navegação normal (59 páginas SSG, todas 200)
 
 ### Recomendado — antes de promoção ativa
 
-- [ ] `app/not-found.tsx` — página 404 clara e útil
-- [ ] `app/error.tsx` — boundary de erro amigável
-- [ ] `app/sitemap.ts` — sitemap XML automático
-- [ ] `app/robots.ts` — robots.txt com regras corretas
-- [ ] `favicon.ico`, `apple-touch-icon.png`, `manifest.webmanifest` em `public/`
-- [ ] `og/camada-zero.png` (1200×630)
-- [ ] `react-markdown` + `remark-gfm` em `dependencies` (o `MarkdownContent` precisa)
-- [ ] `next/font/google` para Inter + Space Grotesk **ou** remover a claim de tipografia de `0.5.0.md`
-- [ ] `vitest` instalado + 3 testes mínimos (`lib/wiki`, `lib/resources`, `lib/labs` — frontmatter válido)
-- [ ] `.github/workflows/ci.yml` a correr `npm run check`
-- [ ] `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `README.md` atualizados
+- [x] `app/not-found.tsx` — página 404 clara e útil
+- [x] `app/error.tsx` — boundary de erro amigável (mostra `digest`, não a stack)
+- [x] `app/sitemap.ts` — sitemap XML automático
+- [x] `app/robots.ts` — robots.txt com regras corretas
+- [x] `favicon.ico`, `apple-touch-icon.png`, `manifest.webmanifest` em `public/`
+- [x] `og/camada-zero.png` (1200×630)
+- [x] `react-markdown` + `remark-gfm` em `dependencies`
+- [x] Tipografia: as fontes do sistema estão assumidas (`Inter`/`Space Grotesk` como
+      primeira escolha da pilha, sem download). `0.5.0.md` descreve a pilha real.
+- [x] `vitest` instalado, 6 ficheiros e 364 testes (`lib/`, `tests/`)
+- [x] `.github/workflows/ci.yml` a correr `npm run check`
+- [x] `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `README.md` atualizados
+- [x] Handle `@camadazero` removido da metadata do X (a conta não existe)
+- [ ] Google Analytics 4 ativo — **falta criar a propriedade GA4** e definir
+      `NEXT_PUBLIC_GA_MEASUREMENT_ID` na Vercel. Sem ID o código não carrega nada,
+      que é o estado seguro; não há trabalho de código pendente.
+- [ ] Verificação do Google Search Console — o código já está pronto: o token
+      público está em `app/layout.tsx` (`verification.google`) e é emitido como
+      `<meta name="google-site-verification">`. Falta **confirmar a propriedade
+      em search.google.com/search-console** (exige a tua conta Google) e submeter
+      `https://camada-zero-one.vercel.app/sitemap.xml`.
 
 ### Não aplicável ainda
 
@@ -94,8 +108,9 @@ documento como referência, mas **não tentar marcar agora**:
 
 ---
 
-> **Nota sobre `npm test`:** o `package.json` atual **não tem** script `test`.
-> Antes de usar §15, adicionar `vitest` e o script. Ver `BOAS-PRATICAS-DE-CODIGO.md` §8.
+> **Nota sobre `npm test`:** o script existe (`vitest run`) e corre dentro de
+> `npm run check`. Ver `BOAS-PRATICAS-DE-CODIGO.md` §8.
+
 ---
 
 ## Estado geral
@@ -460,13 +475,11 @@ npm run lint
 npm run typecheck
 npm run check:fast   # pre-commit: lint + typecheck + check-docs + check-images
 npm run check        # CI: check:fast + test + build
-# npm test           # quando vitest estiver instalado (ver BOAS-PRATICAS-DE-CODIGO.md §8)
+npm test             # vitest run
 npm run build
 ```
 
-Os comandos `check:fast` e `check:docs` ainda não existem no `package.json`.
-Ver `ROADMAP.md` → "Próximo" → infraestrutura 0.5.2. Até lá, usar
-`npm run lint && npm run typecheck && npm run build`.
+Todos os comandos acima existem e passam na v0.5.6.
 ---
 
 ## 16. Infraestrutura e operação
@@ -564,11 +577,11 @@ O lançamento deve ser adiado se existir qualquer uma destas situações:
 - [ ] Conteúdo aprovado.
 - [ ] Reversão preparada.
 
-**Decisão:** [ ] APROVADO  [ ] ADIADO  [ ] CANCELADO  
+**Decisão:** [ ] APROVADO [ ] ADIADO [ ] CANCELADO  
 **Versão:** ____________________  
 **Data:** ____________________  
 **Responsável:** Zubiaks  
-**Observações:**  
+**Observações:**
 
 ```text
 ____________________________________________________________________
@@ -580,10 +593,10 @@ ____________________________________________________________________
 
 ## Registo de versões
 
-| Versão | Data | Alteração |
-|:---:|:---:|---|
-| 2.0 | 2026-12-08 | Separar itens aplicáveis hoje (v0.5.0) dos que dependem de módulos futuros; corrigir comandos de teste |
-| 1.0 | 01/12/2026 | Primeira versão do checklist de lançamento |
+| Versão |    Data    | Alteração                                                                                              |
+| :----: | :--------: | ------------------------------------------------------------------------------------------------------ |
+|  2.0   | 2026-12-08 | Separar itens aplicáveis hoje (v0.5.0) dos que dependem de módulos futuros; corrigir comandos de teste |
+|  1.0   | 01/12/2026 | Primeira versão do checklist de lançamento                                                             |
 
 ---
 

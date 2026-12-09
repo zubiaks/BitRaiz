@@ -6,6 +6,10 @@
 - `og/camada-zero.png`, `apple-touch-icon.png`, `icon-192/512` e `favicon.ico`
   regenerados a partir dos SVG de origem e verificados.
 - `public/README.md` e `docs/ESTADO-ATUAL.md` atualizados.
+- **Checklist de lançamento revisto (v2.1)**: 21 itens verificados e marcados,
+  com o que falta e porque falta (GA4, Search Console).
+- `docs/atualizacoes/0.5.0.md` e `ESTADO-ATUAL.md` deixam de sugerir
+  `next/font/google`: a pilha do sistema é a decisão assumida.
 
 ## 0.5.5 — 2026-12-09 · Wiki revista e diagramas
 

@@ -11,6 +11,7 @@
 ```
 
 ## Regras
+
 - Não guardar credenciais
 - Commits pequenos
 - Um módulo por alteração

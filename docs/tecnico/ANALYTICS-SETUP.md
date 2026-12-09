@@ -22,3 +22,4 @@ components/
 └── cookies/
     ├── CookieConsentBanner.tsx        ← UI do banner (renderizado por AnalyticsConsentProvider)
     └── CookieConsentBanner.module.css
+```

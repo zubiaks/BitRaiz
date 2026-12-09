@@ -1,7 +1,6 @@
-
 ### `DECISOES-TECNICAS.md` — revised
 
-```md
+````md
 # Decisões Técnicas
 
 **Versão:** 2.0
@@ -38,7 +37,7 @@
     - caminho de `slug` completo (`linux/lab-001-vm`)
     - último segmento do `slug` (`lab-001-vm`)
     - `id` sem prefixo (`abc123`)
-    **Não usar** `endsWith` — causa falsos positivos (`lab-1` → `lab-11`).
+      **Não usar** `endsWith` — causa falsos positivos (`lab-1` → `lab-11`).
 13. Imagens em `public/assets/<domínio>/<categoria>/`.
     Prefixo `/assets/` evita colisão de namespace com `app/wiki/`, `app/recursos/`.
     **Dimensões obrigatórias na referência Markdown** (ver §6).
@@ -75,4 +74,10 @@ não LCP. `loading="lazy"` e `decoding="async"` **não** previnem CLS.
 - `scripts/check-images.mjs` falha se uma imagem não tiver dimensões.
 - CSS de fallback em `MarkdownContent.module.css`:
   ```css
-  .content img { aspect-ratio: 16 / 9; max-width: 100%; height: auto; }
+  .content img {
+    aspect-ratio: 16 / 9;
+    max-width: 100%;
+    height: auto;
+  }
+  ```
+````

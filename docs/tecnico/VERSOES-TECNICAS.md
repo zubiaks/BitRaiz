@@ -5,6 +5,7 @@
 **Responsável:** Zubiaks
 
 > **Fonte de verdade:**
+>
 > - Runtime deps: `package.json` → `dependencies`
 > - Dev deps: `package.json` → `devDependencies`
 > - Node/npm: `.nvmrc` (fixado) e `package.json` → `engines` (range)
@@ -16,11 +17,11 @@
 
 ## Runtime
 
-| Tecnologia | Versão | Motivo |
-|---|---:|---|
-| Next.js | 16.4.6 | Versão estável atual |
-| React | 19.3.1 | Versão estável atual, compatível com Next.js |
-| React DOM | 19.3.1 | Deve coincidir com React |
+| Tecnologia  |     Versão | Motivo                                                         |
+| ----------- | ---------: | -------------------------------------------------------------- |
+| Next.js     |     16.4.6 | Versão estável atual                                           |
+| React       |     19.3.1 | Versão estável atual, compatível com Next.js                   |
+| React DOM   |     19.3.1 | Deve coincidir com React                                       |
 | **js-yaml** | **^4.1.0** | Parsing de frontmatter YAML em `lib/*.ts`. **Ver nota abaixo** |
 
 **Nota sobre `js-yaml`:** o `package.json` declara `^5.5.0`, que **não existe
@@ -34,19 +35,19 @@ a opção recomendada (ver `DECISOES-TECNICAS.md` §1.3). A adicionar.
 
 ## Ferramentas de desenvolvimento
 
-| Tecnologia | Versão | Motivo |
-|---|---:|---|
-| TypeScript | 5.9.2 | Última linha estável suportada pelo `typescript-eslint` incluído |
-| ESLint | 9.39.4 | Evita avisos de peer deps dos plugins; mantém suporte atual |
-| `eslint-config-next` | 16.4.6 | Acompanha o Next.js |
-| `@types/*` | (compatíveis com runtime) | `@types/react`, `@types/react-dom`, `@types/node`, `@types/js-yaml` |
+| Tecnologia           |                    Versão | Motivo                                                              |
+| -------------------- | ------------------------: | ------------------------------------------------------------------- |
+| TypeScript           |                     5.9.2 | Última linha estável suportada pelo `typescript-eslint` incluído    |
+| ESLint               |                    9.39.4 | Evita avisos de peer deps dos plugins; mantém suporte atual         |
+| `eslint-config-next` |                    16.4.6 | Acompanha o Next.js                                                 |
+| `@types/*`           | (compatíveis com runtime) | `@types/react`, `@types/react-dom`, `@types/node`, `@types/js-yaml` |
 
 ## Runtime de execução (`.nvmrc` + `engines`)
 
 | Tecnologia | Fixado (`.nvmrc`) | Range (`engines`) |
-|---|---:|---|
-| Node.js | 24.14.0 | `>=24.14.0 <27` |
-| npm | 10.9.4 | `>=10.9.4 <12` |
+| ---------- | ----------------: | ----------------- |
+| Node.js    |           24.14.0 | `>=24.14.0 <27`   |
+| npm        |            10.9.4 | `>=10.9.4 <12`    |
 
 Node 24 está em **Maintenance LTS** desde outubro de 2026. Para contribuidores
 que ainda não têm Node 24, o range permite instalar sem erro — mas a CI deve
@@ -67,6 +68,7 @@ A versão numericamente mais recente **não** é usada se ainda não for suporta
 pelo conjunto de ferramentas.
 
 **Histórico:**
+
 - TypeScript 7.0 foi considerado e rejeitado — o `typescript-eslint` incluído
   no `eslint-config-next` ainda não o suporta. Mantido em 5.9.2.
 - Node 25+ rejeitado — `engines` limita a `<27`, mas CI deve fixar via `.nvmrc`.

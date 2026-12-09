@@ -43,19 +43,19 @@ Camada-Zero/
 
 ### Estado por módulo (v0.4.1)
 
-| Módulo | Estado |
-|---|---|
-| Homepage | ✅ Operacional |
-| Wiki | ✅ Operacional (13 artigos SSG) |
-| Recursos | ✅ Operacional (20 recursos SSG) |
-| Laboratórios | ✅ Operacional (5 laboratórios SSG) |
-| Políticas legais | ✅ Operacional |
-| Cookies / Analytics | ✅ Operacional |
-| CSS Modules | ✅ Concluído (v0.3.1) |
-| Componentes UI | ✅ v0.4.0 |
-| Projetos | 🟡 Estrutura preparada |
-| Espaços privados | ⬜ Previsto |
-| Comunidade / Fórum | ⬜ Previsto |
+| Módulo              | Estado                              |
+| ------------------- | ----------------------------------- |
+| Homepage            | ✅ Operacional                      |
+| Wiki                | ✅ Operacional (13 artigos SSG)     |
+| Recursos            | ✅ Operacional (20 recursos SSG)    |
+| Laboratórios        | ✅ Operacional (5 laboratórios SSG) |
+| Políticas legais    | ✅ Operacional                      |
+| Cookies / Analytics | ✅ Operacional                      |
+| CSS Modules         | ✅ Concluído (v0.3.1)               |
+| Componentes UI      | ✅ v0.4.0                           |
+| Projetos            | 🟡 Estrutura preparada              |
+| Espaços privados    | ⬜ Previsto                         |
+| Comunidade / Fórum  | ⬜ Previsto                         |
 
 ---
 
@@ -91,11 +91,11 @@ app/
 
 **Regras**
 
-| ✅ Permitido | ❌ Proibido |
-|---|---|
-| Páginas, layouts, `loading/error/not-found` | Conteúdo editorial |
-| `metadata`, `generateMetadata` | Acesso direto ao sistema de ficheiros |
-| Importar `lib/` e `components/` | Importar `content/` diretamente |
+| ✅ Permitido                                | ❌ Proibido                           |
+| ------------------------------------------- | ------------------------------------- |
+| Páginas, layouts, `loading/error/not-found` | Conteúdo editorial                    |
+| `metadata`, `generateMetadata`              | Acesso direto ao sistema de ficheiros |
+| Importar `lib/` e `components/`             | Importar `content/` diretamente       |
 
 ---
 
@@ -158,6 +158,7 @@ content/
 ```
 
 **Categorias ativas:**
+
 - Wiki: `git`, `hardware`, `linux`, `redes`.
 - Recursos: `desenvolvimento`, `redes`, `sistemas-operativos`, `utilitarios`, `virtualizacao`.
 - Laboratórios: `git`, `linux`, `redes`.
@@ -208,10 +209,10 @@ lib/
 
 **Previsto:** `projects.ts`, `relationships.ts`, `images.ts`.
 
-| ✅ Permitido | ❌ Proibido |
-|---|---|
-| Carregar conteúdo | JSX |
-| Validar frontmatter | Componentes visuais |
+| ✅ Permitido             | ❌ Proibido                   |
+| ------------------------ | ----------------------------- |
+| Carregar conteúdo        | JSX                           |
+| Validar frontmatter      | Componentes visuais           |
 | Resolver relações por ID | Dependências de `components/` |
 
 ---
@@ -260,18 +261,22 @@ updatedAt:
 ```
 
 ### 9.2 Codificação
+
 UTF-8 · LF · Sem BOM.
 
 ### 9.3 Idioma
+
 Português Europeu (pt-PT).
 
 ### 9.4 CSS
+
 ```text
 globals.css        → estilos universais
 Nome.module.css    → estilos por componente/módulo
 ```
 
 ### 9.5 Cabeçalho Obrigatório
+
 ```ts
 /**
  * Camada Zero
@@ -283,6 +288,7 @@ Nome.module.css    → estilos por componente/módulo
 ```
 
 ### 9.6 Nunca no Git
+
 ```text
 node_modules/
 .next/
@@ -294,6 +300,7 @@ SHA256SUMS.txt
 ```
 
 ### 9.7 Antes de Commit
+
 ```bash
 npm run check
 ```
@@ -329,14 +336,15 @@ Conteúdo (content/)  ──referencia──▶  Imagem (public/)
                           app/ + components/
 ```
 
-| Domínio | Conteúdo | Imagens | Tipos | Lógica | Componentes |
-|---|---|---|---|---|---|
-| Wiki | `content/wiki/` | `public/wiki/` | `types/wiki.ts` | `lib/wiki.ts` | `components/wiki/` |
-| Recursos | `content/recursos/` | `public/recursos/` | `types/resources.ts` | `lib/resources.ts` | `components/resources/` |
-| Laboratórios | `content/laboratorios/` | `public/laboratorios/` | `types/labs.ts` | `lib/labs.ts` | `components/labs/` |
-| Projetos | `content/projetos/` | `public/projetos/` | `types/projects.ts` | `lib/projects.ts` | — |
+| Domínio      | Conteúdo                | Imagens                | Tipos                | Lógica             | Componentes             |
+| ------------ | ----------------------- | ---------------------- | -------------------- | ------------------ | ----------------------- |
+| Wiki         | `content/wiki/`         | `public/wiki/`         | `types/wiki.ts`      | `lib/wiki.ts`      | `components/wiki/`      |
+| Recursos     | `content/recursos/`     | `public/recursos/`     | `types/resources.ts` | `lib/resources.ts` | `components/resources/` |
+| Laboratórios | `content/laboratorios/` | `public/laboratorios/` | `types/labs.ts`      | `lib/labs.ts`      | `components/labs/`      |
+| Projetos     | `content/projetos/`     | `public/projetos/`     | `types/projects.ts`  | `lib/projects.ts`  | —                       |
 
 **Legenda:**
+
 - ✅ Existe e operacional
 - 🟡 Estrutura preparada / a criar
 - ⬜ Previsto no roadmap
