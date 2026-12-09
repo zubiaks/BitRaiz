@@ -1,8 +1,13 @@
 # Google Analytics com consentimento — Setup
 
-**Versão:** 2.0
-**Última atualização:** 2026-12-08
+**Versão:** 2.1
+**Última atualização:** 2026-12-09
 **Responsável:** Zubiaks
+
+> **Configuração da conta Google (criar propriedade, definir a variável na
+> Vercel, verificar o consentimento):** ver
+> [`GUIA-GA4-E-SEARCH-CONSOLE.md`](./GUIA-GA4-E-SEARCH-CONSOLE.md). Este
+> documento explica o código; o outro explica o processo.
 
 ---
 

@@ -44,7 +44,8 @@ Abrir http://localhost:3000.
 
 Sem NEXT_PUBLIC_GA_MEASUREMENT_ID configurado, o Google Analytics não
 carrega — o site funciona normalmente, o banner aparece mas nenhum dado é
-enviado.
+enviado. Para ativar o GA4 e o Search Console, seguir
+[docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md](docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md).
 
 Comandos
 Comando	Duração	O que faz

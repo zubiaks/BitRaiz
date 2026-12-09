@@ -86,12 +86,14 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
 - [x] Handle `@camadazero` removido da metadata do X (a conta não existe)
 - [ ] Google Analytics 4 ativo — **falta criar a propriedade GA4** e definir
       `NEXT_PUBLIC_GA_MEASUREMENT_ID` na Vercel. Sem ID o código não carrega nada,
-      que é o estado seguro; não há trabalho de código pendente.
+      que é o estado seguro; não há trabalho de código pendente. Passo a passo em
+      [`docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md`](../tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md).
 - [ ] Verificação do Google Search Console — o código já está pronto: o token
       público está em `app/layout.tsx` (`verification.google`) e é emitido como
       `<meta name="google-site-verification">`. Falta **confirmar a propriedade
       em search.google.com/search-console** (exige a tua conta Google) e submeter
-      `https://camada-zero-one.vercel.app/sitemap.xml`.
+      `https://camada-zero-one.vercel.app/sitemap.xml`. Passo a passo em
+      [`docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md`](../tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md).
 
 ### Não aplicável ainda
 

@@ -166,6 +166,7 @@
 ./docs/legal/REGULAMENTO.md
 ./docs/planeamento/CHECKLIST-DE-LANCAMENTO.md
 ./docs/tecnico/ANALYTICS-SETUP.md
+./docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md
 ./docs/tecnico/VERSOES-TECNICAS.md
 ./eslint.config.mjs
 ./lib/README.md
