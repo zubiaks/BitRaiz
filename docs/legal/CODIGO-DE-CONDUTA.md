@@ -1,18 +1,15 @@
-# Código de Conduta da Comunidade Camada Zero
+# Código de Conduta da Comunidade BitRaiz
 
-**Versão:** 1.0  
+**Versão:** 1.2  
 **Entrada em vigor:** 01/12/2026  
+**Última alteração:** 09/12/2026  
 **Responsável:** Zubiaks
 
-> O Camada Zero é um espaço para aprender, experimentar e partilhar conhecimento sobre informática. Todas as pessoas devem poder participar com segurança, respeito e autonomia, independentemente da experiência, capacidade ou forma de comunicar.
+> **Alteração v1.2 (2026-12-09):** apenas identidade. O projeto passou a chamar-se **BitRaiz**; o texto das regras, dos direitos e das obrigações não mudou. A chave de armazenamento local do consentimento passou a `bitraiz-cookie-consent-v1` (a anterior continua a ser lida, para ninguém voltar a ver o aviso).
 
-> **Estado atual (v0.5.9, 2026-12-09):** a Plataforma é pública e estática. Não
-> existem contas, perfis, mensagens privadas, fórum nem espaços privados. Os
-> artigos que os descrevem ficam como **regras para quando existirem** — não
-> como funcionalidades anunciadas. Nenhuma dessas funcionalidades tem data
-> prevista, e nenhuma será aberta sem um período de aviso prévio. Até lá,
-> qualquer questão deve ser dirigida a
-> **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+> A BitRaiz é um espaço para aprender, experimentar e partilhar conhecimento sobre informática. Todas as pessoas devem poder participar com segurança, respeito e autonomia, independentemente da experiência, capacidade ou forma de comunicar.
+
+> **Estado atual (09/12/2026):** a Plataforma é pública e estática. Não existem contas, perfis, mensagens privadas, fórum nem espaços privados. O que existe é: artigos, recursos, laboratórios e projetos (conteúdo editorial), um formulário de contribuições com revisão humana antes de qualquer publicação, e um espaço pessoal guardado **apenas no browser do leitor** (favoritos, histórico e preferências), sem envio para servidor. As secções que descrevem contas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
 
 ---
 
@@ -38,7 +35,7 @@
 
 ## 1. Finalidade
 
-O presente Código de Conduta define as regras de convivência da comunidade **Camada Zero**.
+O presente Código de Conduta define as regras de convivência da comunidade **BitRaiz**.
 
 Pretende garantir um ambiente:
 
@@ -57,7 +54,7 @@ Este Código complementa o Regulamento da Comunidade e não o substitui.
 
 ## 2. Âmbito de aplicação
 
-Este Código aplica-se a todas as áreas e formas de participação no Camada Zero, incluindo:
+Este Código aplica-se a todas as áreas e formas de participação na BitRaiz, incluindo:
 
 - Base de conhecimento;
 - Fórum, perguntas e respostas;
@@ -67,7 +64,7 @@ Este Código aplica-se a todas as áreas e formas de participação no Camada Ze
 - Mensagens privadas;
 - Espaços privados;
 - Eventos e atividades associados à Plataforma;
-- Comunicações realizadas em nome do Camada Zero.
+- Comunicações realizadas em nome da BitRaiz.
 
 As regras aplicam-se a membros, colaboradores, responsáveis de espaços, moderadores e administradores.
 
@@ -322,7 +319,7 @@ O membro pode pedir a revisão da decisão através de PM, nos termos do Regulam
 
 ## 12. Responsabilidade da equipa
 
-A equipa do Camada Zero deve:
+A equipa da BitRaiz deve:
 
 - Aplicar as regras de forma coerente e proporcional;
 - Proteger a confidencialidade das denúncias;
@@ -374,13 +371,15 @@ Quando seja possível e adequado, um recurso deve ser analisado por pessoa difer
 
 ## Registo de versões
 
-| Versão |    Data    | Alteração                                    |
-| :----: | :--------: | -------------------------------------------- |
-|  1.0   | 01/12/2026 | Primeira versão pública do Código de Conduta |
+| Versão |    Data    | Alteração                                                              |
+| :----: | :--------: | ---------------------------------------------------------------------- |
+|  1.0   | 01/12/2026 | Primeira versão pública do Código de Conduta                           |
+|  1.1   | 09/12/2026 | Nota de estado: regras para quando existirem contas e espaços privados |
+|  1.2   | 09/12/2026 | Apenas identidade: Camada Zero passa a BitRaiz. Regras inalteradas     |
 
 ---
 
-**Código de Conduta da Comunidade Camada Zero · Versão 1.0**  
+**Código de Conduta da Comunidade BitRaiz · Versão 1.2**  
 **Entrada em vigor:** 01/12/2026  
 **Responsável:** Zubiaks  
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

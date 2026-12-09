@@ -15,6 +15,9 @@
 - **Marca no menu e no rodapé** passam a ler `lib/site.ts`: o cabeçalho ainda
   tinha «Camada Zero» escrito à mão, em duas tags separadas.
 - **Repositório renomeado** para `zubiaks/BitRaiz`.
+- **Documentos legais na v1.2** — identidade atualizada e notas de estado
+  corrigidas: diziam «na v0.5.0 não existe tema nem preferências», o que já não
+  é verdade. Registo de versões em cada um dos quatro documentos.
 
 ## 0.8.1 — 2026-12-09 · Temas e acessibilidade
 

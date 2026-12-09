@@ -1,20 +1,17 @@
-# Política de Privacidade do Camada Zero
+# Política de Privacidade da BitRaiz
 
-**Versão:** 1.1  
+**Versão:** 1.2  
 **Entrada em vigor:** 08/12/2026  
+**Última alteração:** 09/12/2026  
 **Responsável pelo tratamento:** Zubiaks
 
-> Esta Política explica, em linguagem clara, que dados pessoais podem ser tratados pelo Camada Zero, para que são utilizados, durante quanto tempo são conservados e como cada pessoa pode exercer os seus direitos.
+> **Alteração v1.2 (2026-12-09):** apenas identidade. O projeto passou a chamar-se **BitRaiz**; o texto das regras, dos direitos e das obrigações não mudou. A chave de armazenamento local do consentimento passou a `bitraiz-cookie-consent-v1` (a anterior continua a ser lida, para ninguém voltar a ver o aviso).
 
-> **Nota de implementação (v0.5.0):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. A v0.5.0 **não tem registo, autenticação, base de dados de utilizadores, mensagens privadas, espaços privados, recompensas nem email transacional** — é um sítio estático. As secções desta Política relativas a essas funcionalidades descrevem o regime que será aplicado quando forem implementadas (v0.6.0 ou posterior) e serão revistas antes dessa implementação. A única recolha efetiva em v0.5.0 é a medição de utilização por Google Analytics 4, após consentimento, e os registos técnicos essenciais do alojamento.
+> Esta Política explica, em linguagem clara, que dados pessoais podem ser tratados pela BitRaiz, para que são utilizados, durante quanto tempo são conservados e como cada pessoa pode exercer os seus direitos.
 
-> **Estado atual (v0.5.9, 2026-12-09):** a Plataforma é pública e estática. Não
-> existem contas, perfis, mensagens privadas, fórum nem espaços privados. Os
-> artigos que os descrevem ficam como **regras para quando existirem** — não
-> como funcionalidades anunciadas. Nenhuma dessas funcionalidades tem data
-> prevista, e nenhuma será aberta sem um período de aviso prévio. Até lá,
-> qualquer questão deve ser dirigida a
-> **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+> **Nota de implementação (09/12/2026):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. **Não tem registo, autenticação, base de dados de utilizadores, mensagens privadas, espaços privados, recompensas nem email transacional** — é um sítio estático. As secções desta Política relativas a essas funcionalidades descrevem o regime que será aplicado quando forem implementadas e serão revistas antes dessa implementação. O que a Plataforma efetivamente trata hoje: a medição de utilização por Google Analytics 4 (após consentimento), os registos técnicos essenciais do alojamento, e — quando alguém submete uma contribuição — o texto submetido, o nome indicado (que pode ser vazio, ficando «Anónimo») e o email de contacto, que nunca é publicado e serve apenas para responder. O espaço pessoal (`/meu-espaco`) não é tratamento pela Plataforma: os dados ficam no browser do leitor e nunca são recebidos por nós.
+
+> **Estado atual (09/12/2026):** a Plataforma é pública e estática. Não existem contas, perfis, mensagens privadas, fórum nem espaços privados. O que existe é: artigos, recursos, laboratórios e projetos (conteúdo editorial), um formulário de contribuições com revisão humana antes de qualquer publicação, e um espaço pessoal guardado **apenas no browser do leitor** (favoritos, histórico e preferências), sem envio para servidor. As secções que descrevem contas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
 
 ---
 
@@ -48,8 +45,8 @@
 
 ## 1. Objeto e âmbito
 
-1. A presente Política aplica-se ao tratamento de dados pessoais realizado no **Camada Zero**, adiante designado por **Plataforma**.
-2. A Política abrange a utilização da base de conhecimento, fórum, perfis, mensagens privadas, recompensas, laboratórios, projetos e espaços privados. Na v0.5.0, apenas a base de conhecimento, os laboratórios e os recursos estão disponíveis.
+1. A presente Política aplica-se ao tratamento de dados pessoais realizado no **BitRaiz**, adiante designado por **Plataforma**.
+2. A Política abrange a utilização da base de conhecimento, fórum, perfis, mensagens privadas, recompensas, laboratórios, projetos e espaços privados. Atualmente, apenas a base de conhecimento, os laboratórios, os recursos e os projetos estão disponíveis.
 3. A Política complementa o Regulamento e o Código de Conduta da Plataforma.
 4. O tratamento deverá respeitar o Regulamento (UE) 2016/679, ou **RGPD**, a Lei n.º 58/2019 e demais legislação portuguesa aplicável.
 
@@ -70,7 +67,7 @@
 
 ## 3. Princípios de proteção de dados
 
-O Camada Zero deve tratar dados pessoais segundo os princípios de:
+A BitRaiz deve tratar dados pessoais segundo os princípios de:
 
 1. **Licitude, lealdade e transparência**;
 2. **Limitação das finalidades**;
@@ -88,7 +85,7 @@ O Camada Zero deve tratar dados pessoais segundo os princípios de:
 
 ## 4. Dados pessoais tratados
 
-Consoante as funcionalidades utilizadas, podem ser tratados os seguintes dados. Na v0.5.0, apenas os pontos 4.6 e parte de 4.3 (conteúdo editorial da base de conhecimento) se aplicam — os restantes descrevem o regime previsto para versões futuras.
+Consoante as funcionalidades utilizadas, podem ser tratados os seguintes dados. Atualmente, apenas os pontos 4.6 e parte de 4.3 (conteúdo editorial da base de conhecimento) se aplicam, além dos dados que uma pessoa escolhe enviar numa contribuição (texto, nome indicado e email de contacto) — os restantes descrevem o regime previsto para versões futuras.
 
 ### 4.1. Conta e autenticação
 
@@ -146,7 +143,7 @@ Os campos não essenciais são facultativos e ficam vazios ou privados por defei
 - Navegador, sistema operativo e tipo de dispositivo;
 - Identificadores de sessão;
 - Páginas ou ações solicitadas;
-- Tentativas de autenticação (não aplicável em v0.5.0);
+- Tentativas de autenticação (não aplicável: não há autenticação);
 - Registos de erro e eventos de segurança.
 
 A Plataforma não solicita categorias especiais de dados pessoais. Os membros devem evitar publicar dados de saúde, convicções, dados biométricos ou outras informações sensíveis.
@@ -157,7 +154,7 @@ A Plataforma não solicita categorias especiais de dados pessoais. Os membros de
 
 ## 5. Finalidades e fundamentos jurídicos
 
-Os dados podem ser tratados para as seguintes finalidades. Na v0.5.0, apenas "Medir a utilização geral da área pública" e os registos técnicos essenciais do alojamento se aplicam.
+Os dados podem ser tratados para as seguintes finalidades. Atualmente, apenas "Medir a utilização geral da área pública", os registos técnicos essenciais do alojamento e a resposta a contribuições submetidas se aplicam.
 
 | Finalidade                               | Dados principais                                                            | Fundamento jurídico                                      |
 | ---------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -191,7 +188,7 @@ Os dados podem ser tratados para as seguintes finalidades. Na v0.5.0, apenas "Me
 4. Os perfis não devem revelar automaticamente a participação em cursos, turmas, grupos, equipas ou projetos privados.
 5. Os conteúdos públicos podem ser indexados por motores de pesquisa. A eliminação na Plataforma pode não produzir remoção imediata de cópias ou resultados mantidos por terceiros.
 
-Na v0.5.0 não existem perfis públicos nem dados de utilizador publicados.
+Não existem perfis públicos nem dados de utilizador publicados. Uma contribuição aceite é publicada no mural apenas com o nome indicado (ou «Anónimo»); o email nunca é publicado.
 
 [Voltar ao índice](#índice)
 
@@ -213,7 +210,7 @@ Na v0.5.0 não existem perfis públicos nem dados de utilizador publicados.
 6. Contribuições integradas em conteúdos coletivos podem ser mantidas quando necessário, devendo ser anonimizadas quando adequado.
 7. Os acessos administrativos excecionais devem ser limitados, justificados e registados.
 
-Os espaços privados não existem na v0.5.0.
+Os espaços privados não existem.
 
 [Voltar ao índice](#índice)
 
@@ -232,7 +229,7 @@ Os espaços privados não existem na v0.5.0.
 5. Os membros não devem enviar palavras-passe, códigos de autenticação, chaves privadas ou outros segredos por PM.
 6. O sistema deverá permitir bloquear e denunciar mensagens abusivas, sem impedir comunicações oficiais indispensáveis.
 
-O sistema de PM não existe na v0.5.0. Será implementado em v0.6.0 ou posterior.
+O sistema de PM não existe. Será implementado apenas depois de as contas existirem.
 
 [Voltar ao índice](#índice)
 
@@ -246,7 +243,7 @@ O sistema de PM não existe na v0.5.0. Será implementado em v0.6.0 ou posterior
 4. Os registos podem ser analisados para corrigir erros e prevenir manipulação.
 5. O sistema de recompensas não concede automaticamente funções de moderação, acesso privado ou vantagens escolares ou profissionais.
 
-O sistema de recompensas não existe na v0.5.0.
+O sistema de recompensas não existe.
 
 [Voltar ao índice](#índice)
 
@@ -255,10 +252,10 @@ O sistema de recompensas não existe na v0.5.0.
 ## 10. Dados técnicos, cookies e armazenamento local
 
 1. A Plataforma pode utilizar cookies e armazenamento local estritamente necessários para:
-   - Manter sessões autenticadas (v0.6.0+);
-   - Proteger contas e formulários (v0.6.0+);
-   - Guardar a escolha de consentimento (v0.5.0);
-   - Guardar preferências de idioma, tema e acessibilidade (v0.6.0+);
+   - Manter sessões autenticadas (quando as contas existirem);
+   - Proteger contas e formulários (quando as contas existirem);
+   - Guardar a escolha de consentimento (armazenamento local);
+   - Guardar preferências de idioma, tema e acessibilidade (hoje apenas no browser do leitor, nunca em servidor);
    - Assegurar o funcionamento técnico.
 2. A Plataforma pode utilizar o **Google Analytics 4**, fornecido pela Google, para medir visitas, páginas consultadas e utilização geral da área pública, exclusivamente após consentimento expresso.
 3. A integração utiliza um modelo de consentimento básico: sem autorização, a tag do Google Analytics não é carregada e não são enviados dados através dessa integração.
@@ -267,7 +264,7 @@ O sistema de recompensas não existe na v0.5.0.
    - `ad_storage`, `ad_user_data` e `ad_personalization` permanecem recusados;
    - Google Signals e personalização de anúncios permanecem desativados;
    - Não são ativados Google Ads, remarketing ou publicidade comportamental.
-5. A escolha é guardada localmente sob o identificador `camada-zero-cookie-consent-v1`.
+5. A escolha é guardada localmente sob o identificador `bitraiz-cookie-consent-v1`. O tema e o espaço pessoal usam `bitraiz:theme` e `bitraiz:personal:v1`, também apenas no browser do leitor.
 6. A recusa ou retirada do consentimento impede recolhas futuras pelo Google Analytics. A Plataforma tenta remover os cookies `_ga` associados ao domínio atual, mas não consegue eliminar automaticamente dados já enviados ou cookies definidos noutros domínios.
 7. A recusa de cookies opcionais não pode impedir a utilização das funções essenciais.
 8. A lista concreta de cookies, finalidades e durações consta da Política de Cookies.
@@ -278,7 +275,7 @@ O sistema de recompensas não existe na v0.5.0.
 
 ## 11. Conservação dos dados
 
-Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os seguintes prazos. Na v0.5.0, apenas as linhas de registos técnicos, escolha de consentimento e Google Analytics 4 se aplicam.
+Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os seguintes prazos. Atualmente, apenas as linhas de registos técnicos, escolha de consentimento, contribuições e Google Analytics 4 se aplicam.
 
 | Categoria                             |                                                      Prazo previsto |
 | ------------------------------------- | ------------------------------------------------------------------: |
@@ -311,14 +308,14 @@ Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os s
 
 1. Os dados podem ser tratados por prestadores necessários ao alojamento, autenticação, base de dados, armazenamento, email, cópias de segurança, segurança e monitorização de erros.
 2. Cada prestador deve ficar sujeito a deveres de confidencialidade, segurança e tratamento apenas segundo instruções legítimas.
-3. A lista de prestadores reflete o estado da v0.5.0. As linhas não aplicáveis serão preenchidas quando os serviços forem contratados:
+3. A lista de prestadores reflete o estado atual. As linhas não aplicáveis serão preenchidas quando os serviços forem contratados:
 
 | Prestador                       | Serviço                                          | Local do tratamento                                 | Informação adicional                                                                  |
 | ------------------------------- | ------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | A confirmar antes do lançamento | Alojamento                                       | A confirmar                                         | Serviço de alojamento estático / edge; sem base de dados                              |
-| Não aplicável em v0.5.0         | Base de dados e autenticação                     | —                                                   | Será preenchido quando a autenticação for implementada                                |
-| Não aplicável em v0.5.0         | Armazenamento                                    | —                                                   | Será preenchido quando houver uploads de utilizadores                                 |
-| Não aplicável em v0.5.0         | Email transacional                               | —                                                   | Será preenchido quando existirem notificações por email                               |
+| Não aplicável                   | Base de dados e autenticação                     | —                                                   | Será preenchido quando a autenticação for implementada                                |
+| Não aplicável                   | Armazenamento                                    | —                                                   | Será preenchido quando houver uploads de utilizadores                                 |
+| Não aplicável                   | Email transacional                               | —                                                   | Será preenchido quando existirem notificações por email                               |
 | Google                          | Google Analytics 4, condicionado a consentimento | A confirmar (região configurada na propriedade GA4) | Medição da utilização geral da área pública; publicidade e Google Signals desativados |
 
 4. Os dados também podem ser comunicados a autoridades quando exista obrigação legal ou pedido válido.
@@ -358,7 +355,7 @@ A Plataforma deve adotar medidas proporcionais ao risco, incluindo:
 
 Nenhum sistema é totalmente isento de risco. A Plataforma não garante segurança absoluta, mas compromete-se a adotar medidas técnicas e organizativas adequadas.
 
-Na v0.5.0, aplicam-se as medidas compatíveis com um sítio estático: HTTPS obrigatório, cabeçalhos de segurança (CSP, HSTS, COOP, CORP), sem autenticação ou dados de utilizador armazenados.
+Aplicam-se as medidas compatíveis com um sítio estático: HTTPS obrigatório, cabeçalhos de segurança (CSP, HSTS, COOP, CORP), sem autenticação e sem dados de utilizador armazenados em servidor.
 
 [Voltar ao índice](#índice)
 
@@ -409,7 +406,7 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
    - Um registo mínimo pode ser conservado quando necessário para cumprir a lei ou impedir evasão de sanção grave.
 4. O processo deverá ficar concluído, em regra, no prazo de 30 dias, sem prejuízo das exceções legalmente justificadas.
 
-Esta secção não se aplica à v0.5.0, que não tem contas.
+Esta secção não se aplica, porque não existem contas.
 
 [Voltar ao índice](#índice)
 
@@ -418,12 +415,12 @@ Esta secção não se aplica à v0.5.0, que não tem contas.
 ## 17. Menores
 
 1. A idade mínima geral para criar uma conta será **16 anos**.
-2. O Camada Zero não pretende recolher conscientemente dados de menores de 16 anos através de registo autónomo.
+2. A BitRaiz não pretende recolher conscientemente dados de menores de 16 anos através de registo autónomo.
 3. Se for identificado um registo abaixo da idade mínima, a conta será suspensa e os dados serão eliminados, salvo obrigação legal.
 4. A participação de menores em futuros espaços educativos só poderá ocorrer após definição de regras próprias, verificação do fundamento jurídico e, quando necessário, autorização do representante legal.
 5. Até essas regras existirem, não devem ser criadas contas para menores de 16 anos.
 
-A v0.5.0 não tem registo, pelo que esta secção só se aplicará quando existir sistema de contas.
+Não há registo, pelo que esta secção só se aplicará quando existir sistema de contas.
 
 [Voltar ao índice](#índice)
 
@@ -440,7 +437,7 @@ A v0.5.0 não tem registo, pelo que esta secção só se aplicará quando existi
    - Classificação definitiva de uma pessoa como fraudulenta.
 3. Os sinais automáticos que possam produzir consequências relevantes ficam sujeitos a revisão humana.
 
-Na v0.5.0 não existem decisões automatizadas com efeitos sobre utilizadores.
+Não existem decisões automatizadas com efeitos sobre utilizadores.
 
 [Voltar ao índice](#índice)
 
@@ -461,7 +458,7 @@ Na v0.5.0 não existem decisões automatizadas com efeitos sobre utilizadores.
 
 1. A Plataforma pode incluir ligações para documentação, repositórios, vídeos, cursos e outros serviços.
 2. Os serviços externos possuem políticas próprias e podem recolher dados quando são visitados.
-3. A inclusão de uma ligação não significa que o Camada Zero controle ou aprove todas as práticas do serviço externo.
+3. A inclusão de uma ligação não significa que a BitRaiz controle ou aprove todas as práticas do serviço externo.
 4. Sempre que possível, as ligações externas devem ser identificadas como tal antes da navegação.
 
 [Voltar ao índice](#índice)
@@ -481,7 +478,7 @@ Na v0.5.0 não existem decisões automatizadas com efeitos sobre utilizadores.
 
 ## 22. Comunicações sobre privacidade
 
-1. Na v0.5.0, os pedidos devem ser enviados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. A partir de v0.6.0, será também possível enviar por PM a **Zubiaks** ou à conta oficial de privacidade.
+1. Os pedidos devem ser enviados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Quando existirem contas, será também possível enviá-los por mensagem privada ao responsável.
 2. As mensagens urgentes devem utilizar o assunto **URGENTE — Privacidade**.
 3. Informações confidenciais não devem ser publicadas em fóruns, comentários ou perfis.
 4. Palavras-passe, códigos de autenticação, chaves privadas e credenciais nunca devem ser enviados.
@@ -496,11 +493,12 @@ Na v0.5.0 não existem decisões automatizadas com efeitos sobre utilizadores.
 | Versão |    Data    | Alteração                                                                                                                                                                         |
 | :----: | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |  1.0   | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento                                                                                  |
+|  1.2   | 09/12/2026 | Identidade BitRaiz; notas de estado atualizadas (contribuições, espaço pessoal no browser, tema); chave de consentimento renomeada com migração                                   |
 |  1.1   | 08/12/2026 | Resolve placeholders: canal de contacto por email, retenção GA4 (14 meses), prestadores limitados ao estado real da v0.5.0, secções de conta/PM/privacidade marcadas como futuras |
 
 ---
 
-**Política de Privacidade do Camada Zero · Versão 1.1**  
+**Política de Privacidade da BitRaiz · Versão 1.2**  
 **Entrada em vigor:** 08/12/2026  
 **Responsável pelo tratamento:** Zubiaks  
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

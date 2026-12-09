@@ -20,6 +20,10 @@ Versão atual: **0.9.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
   impede de repetir.
 - **Repositório renomeado** para `github.com/zubiaks/BitRaiz` (o GitHub
   redireciona o nome antigo).
+- **Documentos legais na v1.2** (Regulamento, Código de Conduta, Política de
+  Privacidade, Política de Cookies): identidade atualizada, notas de estado a
+  descrever o que existe hoje (contribuições, espaço pessoal no browser, tema),
+  e registo de versões em cada um. Nenhuma regra, direito ou obrigação mudou.
 
 ## 0.8.1 — concluído · Temas e acessibilidade
 

@@ -1,12 +1,15 @@
-# Regulamento da Comunidade Camada Zero
+# Regulamento da Comunidade BitRaiz
 
-**Versão:** 1.0  
+**Versão:** 1.2  
 **Entrada em vigor:** 01/12/2026  
+**Última alteração:** 09/12/2026  
 **Responsável:** Zubiaks
 
-> O presente Regulamento define as regras de utilização e participação na comunidade Camada Zero.
+> **Alteração v1.2 (2026-12-09):** apenas identidade. O projeto passou a chamar-se **BitRaiz**; o texto das regras, dos direitos e das obrigações não mudou. A chave de armazenamento local do consentimento passou a `bitraiz-cookie-consent-v1` (a anterior continua a ser lida, para ninguém voltar a ver o aviso).
 
-> **Estado em v0.5.0 (2026-12-08):** Este documento está redigido para a versão 1.0 da Plataforma. No estado atual, ainda não existem contas, PM ou fórum. As regras aplicam-se quando essas funcionalidades forem implementadas (ver `ROADMAP.md` → "Próximo"). Até lá, dúvidas ou problemas devem ser comunicados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+> O presente Regulamento define as regras de utilização e participação na comunidade BitRaiz.
+
+> **Estado atual (09/12/2026):** a Plataforma é pública e estática. Não existem contas, perfis, mensagens privadas, fórum nem espaços privados. O que existe é: artigos, recursos, laboratórios e projetos (conteúdo editorial), um formulário de contribuições com revisão humana antes de qualquer publicação, e um espaço pessoal guardado **apenas no browser do leitor** (favoritos, histórico e preferências), sem envio para servidor. As secções que descrevem contas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
 
 ---.
 
@@ -50,8 +53,8 @@
 
 ## Artigo 1 — Objeto
 
-1. O presente Regulamento estabelece as regras de utilização do **Camada Zero**, adiante designado por **Plataforma**.
-2. O Camada Zero é uma plataforma dedicada à aprendizagem, organização e partilha de conhecimento sobre informática.
+1. O presente Regulamento estabelece as regras de utilização do **BitRaiz**, adiante designado por **Plataforma**.
+2. A BitRaiz é uma plataforma dedicada à aprendizagem, organização e partilha de conhecimento sobre informática.
 3. A Plataforma disponibiliza atualmente:
    - Uma base de conhecimento;
    - Recursos e ferramentas;
@@ -66,7 +69,7 @@
 
 ## Artigo 2 — Princípios da comunidade
 
-A participação no Camada Zero deve respeitar os seguintes princípios:
+A participação na BitRaiz deve respeitar os seguintes princípios:
 
 1. Respeito entre os membros;
 2. Partilha responsável de informação;
@@ -85,7 +88,7 @@ Não é necessário possuir conhecimentos avançados de informática para partic
 
 ## Artigo 3 — Acessibilidade e inclusão
 
-1. O Camada Zero deve ser concebido para poder ser utilizado pelo maior número possível de pessoas, incluindo pessoas com deficiência ou limitações temporárias.
+1. A BitRaiz deve ser concebido para poder ser utilizado pelo maior número possível de pessoas, incluindo pessoas com deficiência ou limitações temporárias.
 2. A Plataforma deve procurar respeitar as **Diretrizes de Acessibilidade para Conteúdo Web, versão 2.2, nível AA**, ou norma equivalente que venha a substituí-las.
 3. Sempre que aplicável, devem ser assegurados:
    - Navegação por teclado;
@@ -121,7 +124,7 @@ Não é necessário possuir conhecimentos avançados de informática para partic
    - Utilizar nomes ou imagens de terceiros sem autorização.
 3. A Plataforma pode solicitar a alteração de um nome ou imagem que seja enganador, ofensivo ou contrário aos direitos de terceiros.
 4. O membro é responsável por proteger as respetivas credenciais.
-5. A equipa do Camada Zero nunca deverá solicitar palavras-passe, códigos de autenticação ou chaves privadas.
+5. A equipa da BitRaiz nunca deverá solicitar palavras-passe, códigos de autenticação ou chaves privadas.
 
 [Voltar ao índice](#índice)
 
@@ -206,7 +209,7 @@ Os conteúdos que representem risco para pessoas, sistemas ou dados podem ser oc
 
 1. São permitidos conteúdos de cibersegurança com finalidade educativa, defensiva, preventiva ou laboratorial.
 2. Os testes devem ser realizados apenas em equipamentos próprios, ambientes simulados, plataformas destinadas a testes ou sistemas para os quais exista autorização expressa.
-3. Não é permitido utilizar o Camada Zero para atacar sistemas, roubar credenciais, distribuir malware, interromper serviços, contornar controlos de acesso, expor vulnerabilidades de forma irresponsável ou publicar dados obtidos sem autorização.
+3. Não é permitido utilizar a BitRaiz para atacar sistemas, roubar credenciais, distribuir malware, interromper serviços, contornar controlos de acesso, expor vulnerabilidades de forma irresponsável ou publicar dados obtidos sem autorização.
 
 [Voltar ao índice](#índice)
 
@@ -267,7 +270,7 @@ Os conteúdos que representem risco para pessoas, sistemas ou dados podem ser oc
 3. Sem autorização, a Plataforma não deve revelar a existência, o nome, a finalidade, os membros, os responsáveis, os conteúdos, a atividade, os eventos, os ficheiros, as estatísticas ou a relação de um membro com o espaço.
 4. Os espaços privados não devem aparecer em pesquisa pública, perfis públicos, diretórios, recomendações, feeds gerais, mapas do site ou motores de pesquisa.
 5. O acesso depende de convite, aprovação ou atribuição por pessoa autorizada.
-6. Uma conta no Camada Zero não concede acesso automático a qualquer espaço.
+6. Uma conta na BitRaiz não concede acesso automático a qualquer espaço.
 7. Os convites devem ser individuais, revogáveis e, sempre que possível, ter validade limitada.
 8. Uma tentativa de acesso sem autorização deve apresentar uma mensagem genérica que não confirme a existência do espaço.
 9. Os controlos de acesso devem ser aplicados no servidor e na base de dados, e não apenas através da interface.
@@ -371,7 +374,7 @@ Os conteúdos que representem risco para pessoas, sistemas ou dados podem ser oc
 1. Os conteúdos da Plataforma têm finalidade educativa e informativa.
 2. Não é possível garantir que toda a informação esteja completa, atualizada, isenta de erros ou adequada a todos os sistemas.
 3. Antes de executar uma operação com risco, o membro deve confirmar a informação, criar cópias de segurança, testar num ambiente não crítico e verificar se possui autorização.
-4. O Camada Zero não substitui apoio técnico profissional em sistemas críticos, empresariais ou que tratem dados importantes.
+4. A BitRaiz não substitui apoio técnico profissional em sistemas críticos, empresariais ou que tratem dados importantes.
 5. A Plataforma pode ficar temporariamente indisponível devido a manutenção, falha técnica, incidente de segurança, atualização, dependência de serviços externos ou outras circunstâncias imprevistas.
 
 [Voltar ao índice](#índice)
@@ -449,10 +452,11 @@ A aceitação deve ser apresentada de forma acessível, sem caixas previamente s
 | :----: | :--------: | --------------------------------------------------------------------------------------------------------------------------- |
 |  1.0   | 01/12/2026 | Primeira versão pública do Regulamento                                                                                      |
 |  1.1   | 09/12/2026 | Artigo 1 distingue o que existe do que está previsto; removidas as promessas de datas para contas, fórum e espaços privados |
+|  1.2   | 09/12/2026 | Apenas identidade: Camada Zero passa a BitRaiz. Regras, direitos e obrigações inalterados                                   |
 
 ---
 
-**Regulamento da Comunidade Camada Zero · Versão 1.1**  
+**Regulamento da Comunidade BitRaiz · Versão 1.2**  
 **Entrada em vigor:** 01/12/2026  
 **Responsável:** Zubiaks  
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

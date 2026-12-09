@@ -1,16 +1,17 @@
-# Política de Cookies do Camada Zero
+# Política de Cookies da BitRaiz
 
-**Versão:** 1.1  
+**Versão:** 1.2  
 **Entrada em vigor:** 08/12/2026  
+**Última alteração:** 09/12/2026  
 **Responsável:** Zubiaks
 
-> Esta Política explica de forma clara como o Camada Zero utiliza cookies e tecnologias semelhantes, para que servem e como podem ser geridos.
+> **Alteração v1.2 (2026-12-09):** apenas identidade. O projeto passou a chamar-se **BitRaiz**; o texto das regras, dos direitos e das obrigações não mudou. A chave de armazenamento local do consentimento passou a `bitraiz-cookie-consent-v1` (a anterior continua a ser lida, para ninguém voltar a ver o aviso).
 
-> **Nota de implementação (v0.5.0):** A integração prevista utiliza o Google Analytics 4 apenas após consentimento expresso para a categoria de medição e análise. A v0.5.0 não utiliza cookies de sessão, autenticação, preferências persistidas no servidor ou proteção CSRF — a Plataforma é integralmente estática. A escolha de consentimento é guardada em armazenamento local do navegador sob a chave `camada-zero-cookie-consent-v1`, sem expiração automática. Os nomes finais dos cookies do Google Analytics 4 e as respetivas durações devem ser confirmados após a primeira ativação em produção.
+> Esta Política explica de forma clara como a BitRaiz utiliza cookies e tecnologias semelhantes, para que servem e como podem ser geridos.
 
-> **Estado em v0.5.0 (2026-12-08):** A referência a PM (§18) aplica-se
-> a partir de v0.6.0. No estado atual, pedidos relativos a cookies devem
-> ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+> **Nota de implementação (09/12/2026):** o Google Analytics 4 só carrega após consentimento expresso para a categoria de medição e análise. A Plataforma não utiliza cookies de sessão, autenticação, preferências persistidas no servidor ou proteção CSRF — é integralmente estática. O que existe em armazenamento local, sempre no browser do leitor: a escolha de consentimento (`bitraiz-cookie-consent-v1`), o tema (`bitraiz:theme`) e o espaço pessoal (`bitraiz:personal:v1` — favoritos, histórico e preferências). Nenhum destes dados é enviado para servidor. Os nomes finais dos cookies do Google Analytics 4 e as respetivas durações devem ser confirmados após a primeira ativação em produção.
+
+> **Estado atual (09/12/2026):** a Plataforma é pública e estática. Não existem contas, perfis, mensagens privadas, fórum nem espaços privados. O que existe é: artigos, recursos, laboratórios e projetos (conteúdo editorial), um formulário de contribuições com revisão humana antes de qualquer publicação, e um espaço pessoal guardado **apenas no browser do leitor** (favoritos, histórico e preferências), sem envio para servidor. As secções que descrevem contas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
 
 ---
 
@@ -40,7 +41,7 @@
 
 ## 1. Objeto e âmbito
 
-1. A presente Política aplica-se ao sítio, fórum e restantes áreas do **Camada Zero**, adiante designado por **Plataforma**.
+1. A presente Política aplica-se ao sítio, fórum e restantes áreas do **BitRaiz**, adiante designado por **Plataforma**.
 2. A Política abrange cookies, armazenamento local e outras tecnologias que guardem ou consultem informação no dispositivo do utilizador.
 3. Esta Política complementa a Política de Privacidade, o Regulamento e o Código de Conduta.
 4. A utilização destas tecnologias deve respeitar o Regulamento Geral sobre a Proteção de Dados, a Lei n.º 41/2004, de 18 de agosto, e demais legislação aplicável.
@@ -82,7 +83,7 @@ A Plataforma não deve utilizar técnicas ocultas de identificação persistente
 
 ## 4. Princípios adotados
 
-O Camada Zero deve:
+A BitRaiz deve:
 
 1. Utilizar apenas as tecnologias necessárias ao funcionamento da Plataforma;
 2. Minimizar a quantidade e duração dos dados guardados;
@@ -109,7 +110,7 @@ São indispensáveis para disponibilizar funcionalidades pedidas pelo utilizador
 
 Não podem ser desativados através do painel da Plataforma sem comprometer funções essenciais, mas podem ser bloqueados no navegador.
 
-Na v0.5.0, esta categoria inclui apenas o registo local da escolha de consentimento. Não existem cookies de sessão, autenticação ou proteção CSRF.
+Atualmente, esta categoria inclui apenas o registo local da escolha de consentimento. Não existem cookies de sessão, autenticação ou proteção CSRF.
 
 ### 5.2. Preferências
 
@@ -117,7 +118,7 @@ Guardam escolhas como idioma, tema, modo de alto contraste, tamanho de texto ou 
 
 Sempre que possível, estas preferências devem ser guardadas apenas no dispositivo e sem identificar a pessoa.
 
-Na v0.5.0, não existem cookies de preferências persistidas no servidor. O tema escuro é aplicado por omissão através de CSS e não é guardado.
+Não existem cookies de preferências persistidas no servidor. A escolha de tema (claro, escuro ou seguir o sistema) é guardada em armazenamento local do próprio browser, nunca em cookie nem em servidor.
 
 ### 5.3. Medição e análise
 
@@ -127,7 +128,7 @@ Esta categoria pode incluir o **Google Analytics 4**, exclusivamente após conse
 
 ### 5.4. Publicidade e rastreio
 
-O Camada Zero não utiliza cookies para publicidade comportamental, criação de perfis comerciais ou rastreio entre sítios.
+A BitRaiz não utiliza cookies para publicidade comportamental, criação de perfis comerciais ou rastreio entre sítios.
 
 [Voltar ao índice](#índice)
 
@@ -147,7 +148,7 @@ Podem ser usados para:
 
 Estes cookies têm como fundamento a necessidade de fornecer o serviço pedido e proteger a Plataforma e os membros.
 
-Na v0.5.0, apenas o registo local da escolha de consentimento se enquadra nesta categoria. Os restantes usos previstos dependem de funcionalidades a implementar em v0.6.0 ou posterior.
+Atualmente, apenas o registo local da escolha de consentimento se enquadra nesta categoria. Os restantes usos previstos dependem de funcionalidades ainda não implementadas.
 
 [Voltar ao índice](#índice)
 
@@ -166,7 +167,7 @@ Na v0.5.0, apenas o registo local da escolha de consentimento se enquadra nesta 
 3. Sempre que possível, serão guardadas localmente, sem envio para o servidor.
 4. Se uma preferência for associada à conta para sincronização entre dispositivos, o tratamento será explicado na Política de Privacidade.
 
-Na v0.5.0, não são guardadas preferências de utilizador.
+As preferências de utilizador (tema e dificuldade) são guardadas apenas no armazenamento local do browser, sob `bitraiz:theme` e `bitraiz:personal:v1`, e nunca são enviadas para servidor.
 
 [Voltar ao índice](#índice)
 
@@ -193,7 +194,7 @@ Na v0.5.0, não são guardadas preferências de utilizador.
 ## 9. Cookies de terceiros
 
 1. Serviços externos integrados podem tentar colocar cookies próprios.
-2. O Camada Zero deve evitar incorporações que instalem cookies antes de uma ação consciente do utilizador.
+2. A BitRaiz deve evitar incorporações que instalem cookies antes de uma ação consciente do utilizador.
 3. Vídeos, mapas, redes sociais ou outros conteúdos externos devem, sempre que possível, ser apresentados como ligação ou pré-visualização neutra.
 4. Quando uma incorporação exigir cookies opcionais, deve permanecer bloqueada até existir consentimento.
 5. O Google Analytics 4 constitui um serviço de terceiro. A configuração, localização do tratamento, subcontratantes e mecanismos aplicáveis a transferências internacionais devem ser confirmados antes do lançamento e descritos na Política de Privacidade.
@@ -204,15 +205,17 @@ Na v0.5.0, não são guardadas preferências de utilizador.
 
 ## 10. Lista de cookies
 
-A lista seguinte reflete o estado da v0.5.0. Os nomes do Google Analytics 4 devem ser confirmados após a primeira ativação em produção.
+A lista seguinte reflete o estado atual. Os nomes do Google Analytics 4 devem ser confirmados após a primeira ativação em produção.
 
-| Nome                                                | Entidade           | Finalidade                                         | Categoria               | Duração                                  |
-| --------------------------------------------------- | ------------------ | -------------------------------------------------- | ----------------------- | ---------------------------------------- |
-| Armazenamento local `camada-zero-cookie-consent-v1` | Camada Zero        | Guardar a versão e as escolhas de consentimento    | Estritamente necessário | Até nova escolha ou limpeza do navegador |
-| `_ga`                                               | Google Analytics 4 | Distinguir utilizadores para medição estatística   | Medição e análise       | Até 2 anos, sujeito à configuração final |
-| `_ga_<ID>`                                          | Google Analytics 4 | Manter o estado da sessão e medição da propriedade | Medição e análise       | Até 2 anos, sujeito à configuração final |
+| Nome                                            | Entidade           | Finalidade                                         | Categoria               | Duração                                   |
+| ----------------------------------------------- | ------------------ | -------------------------------------------------- | ----------------------- | ----------------------------------------- |
+| Armazenamento local `bitraiz-cookie-consent-v1` | BitRaiz            | Guardar a versão e as escolhas de consentimento    | Estritamente necessário | Até nova escolha ou limpeza do navegador  |
+| Armazenamento local `bitraiz:theme`             | BitRaiz            | Guardar a escolha de tema                          | Funcional               | Até nova escolha ou limpeza do navegador  |
+| Armazenamento local `bitraiz:personal:v1`       | BitRaiz            | Favoritos, histórico e preferências do leitor      | Funcional               | Até o leitor apagar ou limpar o navegador |
+| `_ga`                                           | Google Analytics 4 | Distinguir utilizadores para medição estatística   | Medição e análise       | Até 2 anos, sujeito à configuração final  |
+| `_ga_<ID>`                                      | Google Analytics 4 | Manter o estado da sessão e medição da propriedade | Medição e análise       | Até 2 anos, sujeito à configuração final  |
 
-Não existem, na v0.5.0, cookies de sessão, autenticação, preferências ou proteção CSRF. Estas linhas serão adicionadas quando as funcionalidades correspondentes forem implementadas.
+Não existem cookies de sessão, autenticação ou proteção CSRF. As preferências de utilizador não usam cookies: vivem em armazenamento local do browser. As linhas correspondentes serão adicionadas quando essas funcionalidades forem implementadas.
 
 O sufixo `<ID>` depende do identificador de medição GA4. A versão publicada deve indicar todos os cookies efetivamente observados, a duração configurada e quaisquer alterações introduzidas pelo fornecedor.
 
@@ -232,7 +235,7 @@ O sufixo `<ID>` depende do identificador de medição GA4. A versão publicada d
 5. As caixas de consentimento não devem estar previamente selecionadas.
 6. O silêncio, a continuação da navegação ou o encerramento do aviso não constituem consentimento.
 7. A recusa não deve limitar conteúdos ou funções que não dependam tecnicamente dos cookies recusados.
-8. A escolha é guardada em armazenamento local do navegador sob a chave `camada-zero-cookie-consent-v1`, até nova escolha ou limpeza do navegador. O consentimento é novamente solicitado quando a versão do aviso é alterada.
+8. A escolha é guardada em armazenamento local do navegador sob a chave `bitraiz-cookie-consent-v1`, até nova escolha ou limpeza do navegador. O consentimento é novamente solicitado quando a versão do aviso é alterada.
 
 [Voltar ao índice](#índice)
 
@@ -273,7 +276,7 @@ As instruções dependem do navegador utilizado. Documentação oficial atualiza
 4. A eliminação pode repor o tema, idioma, acessibilidade e outras preferências locais.
 5. Dados privados, palavras-passe e conteúdos completos de PM não devem ser guardados de forma persistente no armazenamento local.
 
-Na v0.5.0, o armazenamento local é utilizado exclusivamente para guardar a escolha de consentimento de cookies sob a chave `camada-zero-cookie-consent-v1`.
+O armazenamento local é utilizado para guardar a escolha de consentimento de cookies sob a chave `bitraiz-cookie-consent-v1`, a escolha de tema sob `bitraiz:theme` e o espaço pessoal sob `bitraiz:personal:v1`. Nada disto sai do browser.
 
 [Voltar ao índice](#índice)
 
@@ -282,7 +285,7 @@ Na v0.5.0, o armazenamento local é utilizado exclusivamente para guardar a esco
 ## 15. Dados pessoais e conservação
 
 1. Alguns cookies e identificadores podem constituir dados pessoais quando associados a uma conta, sessão, endereço IP ou dispositivo.
-2. O tratamento segue a Política de Privacidade do Camada Zero.
+2. O tratamento segue a Política de Privacidade da BitRaiz.
 3. A duração deve ser a menor possível para cada finalidade.
 4. Cookies de sessão devem expirar ao terminar a sessão ou dentro do período técnico necessário.
 5. Cookies persistentes devem indicar uma duração específica na lista de cookies.
@@ -338,10 +341,11 @@ Na v0.5.0, o armazenamento local é utilizado exclusivamente para guardar a esco
 | :----: | :--------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |  1.0   | 01/12/2026 | Primeira versão da Política de Cookies, incluindo Google Analytics 4 sujeito a consentimento                                                               |
 |  1.1   | 08/12/2026 | Resolve placeholders: canal de contacto por email, lista de cookies limitada ao estado real da v0.5.0, duração de consentimento e ligações dos navegadores |
+|  1.2   | 09/12/2026 | Identidade BitRaiz; lista de armazenamento local atualizada (tema e espaço pessoal); chave de consentimento renomeada com migração                         |
 
 ---
 
-**Política de Cookies do Camada Zero · Versão 1.1**  
+**Política de Cookies da BitRaiz · Versão 1.2**  
 **Entrada em vigor:** 08/12/2026  
 **Responsável:** Zubiaks  
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)
