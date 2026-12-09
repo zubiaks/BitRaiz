@@ -1,7 +1,19 @@
 # Roadmap
 
-Versão atual: **0.5.8** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.9** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.5.9 — concluído
+
+- **Módulo `/projetos` ativo**: loader (`lib/projects.ts`), listagem com cartões
+  e estado colorido, página de detalhe com JSON-LD `SoftwareSourceCode`.
+- Primeiro projeto publicado: a própria plataforma
+  (`/projetos/plataforma/camada-zero`), com o problema, as decisões técnicas e o
+  que ainda falta.
+- `/projetos` deixa de ter `noindex` e de estar bloqueado em `robots.txt`; entra
+  no sitemap com os projetos publicados.
+- `content/projetos/README.md` e `TEMPLATE-PROJETO.md.txt` documentam o schema.
+- `tests/projects-frontmatter.test.ts`: 16 testes novos (380 no total).
 
 ## 0.5.8 — concluído
 

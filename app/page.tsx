@@ -6,6 +6,7 @@ import pkg from "@/package.json";
 import { getWikiArticles } from "@/lib/wiki";
 import { getResources } from "@/lib/resources";
 import { getLabs } from "@/lib/labs";
+import { getProjects } from "@/lib/projects";
 import styles from "./page.module.css";
 
 // Hoisted — Intl formatters are relatively expensive to construct.
@@ -22,10 +23,11 @@ function formatDate(value: string) {
 }
 
 export default async function HomePage() {
-  const [articles, resources, labs] = await Promise.all([
+  const [articles, resources, labs, projects] = await Promise.all([
     getWikiArticles(),
     getResources(),
     getLabs(),
+    getProjects(),
   ]);
 
   const recentArticles = [...articles]
@@ -42,8 +44,9 @@ export default async function HomePage() {
 
   const featuredLab =
     publishedLabs.find((lab) => lab.featured) ?? publishedLabs[0] ?? null;
+  const projectCount = projects.length;
   const totalContent =
-    articles.length + resources.length + publishedLabs.length;
+    articles.length + resources.length + publishedLabs.length + projectCount;
 
   return (
     <>
@@ -170,8 +173,8 @@ export default async function HomePage() {
             mark="O"
             label="Oficina"
             title="Projetos"
-            description="O espaço futuro para aplicar competências e construir portefólio."
-            count="Em preparação"
+            description="Projetos com contexto: o problema, as decisões técnicas e o que ainda falta."
+            count={`${projectCount} ${projectCount === 1 ? "projeto" : "projetos"}`}
           />
         </div>
       </section>

@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/wiki", priority: 0.9, changeFrequency: "weekly" },
     { url: "/recursos", priority: 0.9, changeFrequency: "weekly" },
     { url: "/laboratorios", priority: 0.9, changeFrequency: "weekly" },
+    { url: "/projetos", priority: 0.7, changeFrequency: "weekly" },
     { url: "/regulamento", priority: 0.3, changeFrequency: "yearly" },
     { url: "/codigo-de-conduta", priority: 0.3, changeFrequency: "yearly" },
     { url: "/politica-de-cookies", priority: 0.2, changeFrequency: "yearly" },
@@ -99,6 +100,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: e.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...walkContent(join(process.cwd(), "content/projetos")).map((e) => ({
+      url: `${baseUrl}/projetos/${e.slug}`,
+      lastModified: e.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 

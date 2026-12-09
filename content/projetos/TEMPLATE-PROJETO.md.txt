@@ -1,0 +1,50 @@
+---
+id: exemplo-slug
+title: Nome do projeto
+description: Uma frase que diz o que o projeto faz e para quem — sem adjetivos.
+category: Educação
+status: Em desenvolvimento
+featured: false
+tags: tag-um, tag-dois
+stack: Next.js, TypeScript, PostgreSQL
+repository: https://github.com/utilizador/repositorio
+website: https://exemplo.pt
+license: MIT
+relatedArticles: redes/dns-explicado
+relatedResources: redes/wireshark
+relatedLabs: redes/laboratorio-002-dns
+publishedAt: 2026-01-01
+updatedAt: 2026-01-01
+---
+
+## O problema
+
+O que estava mal antes deste projeto existir. Um parágrafo concreto: quem
+sofria com isso, e como.
+
+## A ideia
+
+O que o projeto faz, e para quem. Se houver uma decisão de design que pareça
+estranha, é aqui que se explica.
+
+## Decisões
+
+| Decisão | Porquê | O que foi rejeitado |
+| ------- | ------ | ------------------- |
+|         |        |                     |
+
+## Estado atual
+
+| Área | Estado |
+| ---- | ------ |
+|      |        |
+
+## O que ainda não está feito
+
+Lista honesta. Um projeto sem limitações declaradas parece uma promessa.
+
+## Ligações
+
+- [Artigo relacionado](/wiki/redes/dns-explicado)
+- [Laboratório relacionado](/laboratorios/redes/laboratorio-002-dns)
+- [Recurso relacionado](/recursos/redes/wireshark)

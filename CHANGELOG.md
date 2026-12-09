@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 0.5.9 — 2026-12-09 · Módulo Projetos
+
+- `lib/projects.ts`: loader com validação de `id` único, estado, datas e
+  frontmatter obrigatório.
+- `/projetos` passa de placeholder a listagem real: cartões com categoria,
+  estado colorido, descrição e tecnologias.
+- `/projetos/[...slug]` com página de detalhe, JSON-LD e ligações para o
+  repositório e para o site em produção.
+- Primeiro projeto publicado: a própria Camada Zero, com o problema, as
+  decisões técnicas e o que falta.
+- `noindex` removido e `/projetos` retirado de `robots.txt`; entra no sitemap.
+- `tests/projects-frontmatter.test.ts` — 16 testes novos.
+
 ## 0.5.8 — 2026-12-09 · Recursos revistos
 
 - **20 recursos reescritos** (`content/recursos/`): tabela de características

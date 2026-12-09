@@ -1,72 +1,183 @@
-/** Entrada preparada do módulo Projetos. */
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import EmptyState from '@/components/ui/EmptyState';
-import styles from './page.module.css';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getProjects } from "@/lib/projects";
+import styles from "./ProjetosPage.module.css";
 
-// ··· "Em preparação" pages are exactly what triggers Soft-404 signals in
-// Search Console. Keep the page unindexed, but let crawlers follow the
-// "Consultar Recursos" link so /recursos doesn't lose equity. Remove
-// `robots` on the same commit you enable the first real project.
+// ··· ISR — o catálogo muda quando um projeto muda, não minuto a minuto.
+export const revalidate = 3600;
+
+const DESCRIPTION =
+  "Projetos com contexto e autoria: o problema que resolvem, as decisões " +
+  "técnicas, o estado atual e o que ainda falta.";
+
 export const metadata: Metadata = {
-  title: 'Projetos',
-  description:
-    'Projetos com contexto e autoria: objetivos, tecnologias, estado, ' +
-    'licença e contribuições. Área em preparação.',
-  alternates: { canonical: '/projetos' },
-  robots: { index: false, follow: true },
+  title: "Oficina — Projetos",
+  description: DESCRIPTION,
+  alternates: { canonical: "/projetos" },
   openGraph: {
-    type: 'website',
-    locale: 'pt_PT',
-    url: '/projetos',
-    title: 'Projetos · Camada Zero',
-    description:
-      'Projetos com contexto e autoria: objetivos, tecnologias, estado, ' +
-      'licença e contribuições. Área em preparação.',
+    type: "website",
+    locale: "pt_PT",
+    url: "/projetos",
+    title: "Oficina — Projetos · Camada Zero",
+    description: DESCRIPTION,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Projetos · Camada Zero',
-    description:
-      'Projetos com contexto e autoria: objetivos, tecnologias, estado, ' +
-      'licença e contribuições. Área em preparação.',
+    card: "summary_large_image",
+    title: "Oficina — Projetos · Camada Zero",
+    description: DESCRIPTION,
   },
 };
 
-export default function Page() {
+const STATUS_ORDER: Record<string, number> = {
+  "Em desenvolvimento": 0,
+  Concluído: 1,
+  "Em pausa": 2,
+  Arquivado: 3,
+};
+
+export default async function Page() {
+  const allProjects = await getProjects();
+
+  // ··· Featured first, depois por estado, depois alfabético.
+  const sortedProjects = [...allProjects].sort((a, b) => {
+    if (!!b.featured !== !!a.featured)
+      return Number(b.featured) - Number(a.featured);
+    const byStatus =
+      (STATUS_ORDER[a.status] ?? 9) - (STATUS_ORDER[b.status] ?? 9);
+    if (byStatus !== 0) return byStatus;
+    return a.title.localeCompare(b.title, "pt-PT");
+  });
+
+  const categoryCount = new Set(allProjects.map((p) => p.category)).size;
+  const activeCount = allProjects.filter(
+    (p) => p.status === "Em desenvolvimento" || p.status === "Concluído",
+  ).length;
+
   const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: '/' },
-      { '@type': 'ListItem', position: 2, name: 'Projetos', item: '/projetos' },
+      { "@type": "ListItem", position: 1, name: "Início", item: "/" },
+      { "@type": "ListItem", position: 2, name: "Projetos", item: "/projetos" },
     ],
+  };
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Projetos · Camada Zero",
+    description: DESCRIPTION,
+    inLanguage: "pt-PT",
+    ...(allProjects.length > 0 && {
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: allProjects.length,
+        itemListElement: sortedProjects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: project.title,
+          url: `/projetos/${project.slug.join("/")}`,
+        })),
+      },
+    }),
   };
 
   return (
     <div className={`container ${styles.page}`}>
       <script
         type="application/ld+json"
-         
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <header className={styles.hero}>
-        <p className="eyebrow">Oficina — Em preparação</p>
-        <h1>Projetos com contexto e autoria</h1>
+        <nav aria-label="Caminho" className={styles.breadcrumb}>
+          <ol>
+            <li>
+              <Link href="/">Início</Link>
+            </li>
+            <li aria-current="page">Projetos</li>
+          </ol>
+        </nav>
+
+        <p className="eyebrow">Oficina — Projetos</p>
+        <h1>O que foi construído, e o que se aprendeu</h1>
         <p className="lead">
-          Objetivos, tecnologias, estado, licença e contribuições.
+          Projetos com contexto: o problema que resolvem, as decisões técnicas,
+          o estado real e o que ainda falta. Sem contagens de estrelas.
         </p>
+
+        {allProjects.length > 0 && (
+          <ul className={styles.stats} aria-label="Estado da oficina">
+            <li>
+              <strong>{allProjects.length}</strong>
+              <span>{allProjects.length === 1 ? "projeto" : "projetos"}</span>
+            </li>
+            <li>
+              <strong>{activeCount}</strong>
+              <span>{activeCount === 1 ? "ativo" : "ativos"}</span>
+            </li>
+            <li>
+              <strong>{categoryCount}</strong>
+              <span>{categoryCount === 1 ? "categoria" : "categorias"}</span>
+            </li>
+          </ul>
+        )}
       </header>
 
-      <EmptyState
-        title="Ainda não existem conteúdos publicados"
-        description="A área será aberta apenas com conteúdos completos e testados."
-      >
-        <Link href="/recursos">
-          Consultar Recursos <span aria-hidden="true">→</span>
-        </Link>
-      </EmptyState>
+      {allProjects.length === 0 ? (
+        <p className={styles.emptyState}>
+          A oficina ainda não tem projetos publicados. Volta em breve.
+        </p>
+      ) : (
+        <ul className={styles.list}>
+          {sortedProjects.map((project) => {
+            const href = `/projetos/${project.slug.join("/")}`;
+            return (
+              <li key={project.id} className={styles.card}>
+                <article>
+                  <div className={styles.cardTop}>
+                    <p className={styles.category}>{project.category}</p>
+                    <p
+                      className={styles.status}
+                      data-status={project.status
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .replace(/\s+/g, "-")}
+                    >
+                      {project.status}
+                    </p>
+                  </div>
+
+                  <h2>
+                    <Link href={href}>{project.title}</Link>
+                  </h2>
+
+                  <p className={styles.description}>{project.description}</p>
+
+                  {project.stack.length > 0 && (
+                    <ul className={styles.stack} aria-label="Tecnologias">
+                      {project.stack.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <p className={styles.more}>
+                    <Link href={href}>
+                      Ver projeto <span aria-hidden="true">→</span>
+                    </Link>
+                  </p>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

@@ -47,7 +47,9 @@
 ./app/page.tsx
 ./app/politica-de-cookies/page.tsx
 ./app/politica-de-privacidade/page.tsx
-./app/projetos/page.module.css
+./app/projetos/ProjetosPage.module.css
+./app/projetos/[...slug]/ProjectDetail.module.css
+./app/projetos/[...slug]/page.tsx
 ./app/projetos/page.tsx
 ./app/recursos/ResourcesPage.module.css
 ./app/recursos/[...slug]/ResourceDetail.module.css
@@ -103,6 +105,8 @@
 ./content/laboratorios/redes/laboratorio-002-dns.md
 ./content/laboratorios/redes/laboratorio-003-dhcp.md
 ./content/projetos/README.md
+./content/projetos/TEMPLATE-PROJETO.md.txt
+./content/projetos/plataforma/camada-zero.md
 ./content/recursos/README.md
 ./content/recursos/TEMPLATE-RECURSO.md.txt
 ./content/recursos/desenvolvimento/git.md
@@ -163,6 +167,7 @@
 ./docs/atualizacoes/0.5.6-METADATA-E-ASSETS.md
 ./docs/atualizacoes/0.5.7-ACESSIBILIDADE.md
 ./docs/atualizacoes/0.5.8-RECURSOS.md
+./docs/atualizacoes/0.5.9-PROJETOS.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
@@ -181,6 +186,7 @@
 ./lib/loader-utils.test.ts
 ./lib/loader-utils.ts
 ./lib/markdown.test.ts
+./lib/projects.ts
 ./lib/resources.ts
 ./lib/site-url.ts
 ./lib/wiki.ts
@@ -225,6 +231,7 @@
 ./tests/content-fixtures.ts
 ./tests/internal-links.test.ts
 ./tests/labs-frontmatter.test.ts
+./tests/projects-frontmatter.test.ts
 ./tests/resources-frontmatter.test.ts
 ./tests/wiki-frontmatter.test.ts
 ./tsconfig.json

@@ -32,7 +32,7 @@ export type ContentFile = {
   raw: string;
 };
 
-export type ContentModule = "wiki" | "recursos" | "laboratorios";
+export type ContentModule = "wiki" | "recursos" | "laboratorios" | "projetos";
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/;
 
