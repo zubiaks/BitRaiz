@@ -24,7 +24,21 @@ function formatDate(value: string) {
   return Number.isNaN(parsed.getTime()) ? value : DATE_FMT.format(parsed);
 }
 
-export default async function Page() {
+/** Erros que vêm da rota de apagar conta, em linguagem de gente. */
+const ERROS: Record<string, string> = {
+  confirmacao:
+    "O nome não corresponde. Escreve o teu handle exatamente como aparece no perfil para confirmar que é mesmo isto que queres.",
+  apagar:
+    "Não consegui apagar a conta. Nada foi apagado — tenta outra vez, ou escreve para o contacto da Política de Privacidade.",
+};
+
+type Props = {
+  searchParams: Promise<{ erro?: string }>;
+};
+
+export default async function Page({ searchParams }: Props) {
+  const { erro } = await searchParams;
+  const erroTexto = erro ? (ERROS[erro] ?? null) : null;
   const user = await currentUser();
 
   if (!user) {
@@ -112,10 +126,51 @@ export default async function Page() {
         </div>
 
         <p className={styles.note}>
-          Os favoritos e o histórico continuam a viver no browser. Ligá-los à
-          conta é o passo seguinte — e será feito sem perder o que já tens,
-          porque o que está guardado são pares de tipo e identificador.
+          Os favoritos já viajam com a conta. O histórico e o progresso dos
+          laboratórios continuam no browser — e continuam a funcionar sem
+          conta nenhuma.
         </p>
+
+        <section className={styles.danger} aria-labelledby="apagar-title">
+          <h2 id="apagar-title" className={styles.dangerTitle}>
+            Apagar a conta
+          </h2>
+
+          <p className={styles.dangerText}>
+            Apaga a conta, as sessões, os favoritos e os projetos que tenhas
+            aqui. As contribuições que já foram revistas e publicadas ficam,
+            mas deixam de ter autor: passam a dizer «Membro eliminado» e o
+            e-mail é apagado. É imediato e não se desfaz.
+          </p>
+
+          {erroTexto ? (
+            <p className={styles.error} role="alert">
+              {erroTexto}
+            </p>
+          ) : null}
+
+          <form
+            action="/api/auth/apagar"
+            method="post"
+            className={styles.dangerForm}
+          >
+            <label className={styles.dangerLabel} htmlFor="confirmar-handle">
+              Escreve <strong>{user.handle}</strong> para confirmar
+            </label>
+            <input
+              className={styles.dangerInput}
+              id="confirmar-handle"
+              name="handle"
+              type="text"
+              autoComplete="off"
+              spellCheck={false}
+              required
+            />
+            <button className={styles.dangerButton} type="submit">
+              Apagar a minha conta
+            </button>
+          </form>
+        </section>
 
         <p className={styles.back}>
           <Link href="/">{SITE.name}</Link>

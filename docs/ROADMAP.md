@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.13.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.14.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -315,6 +315,18 @@ a escrever no browser e na conta, quando há sessão.
 
 A importação em `/meu-espaco` fica: é a rede de segurança para quem guardou
 favoritos antes de ter conta, ou enquanto a rede falhava.
+
+## 0.14.0 — Apagar a conta
+
+O direito que a Política de Privacidade já prometia, exercido por quem o tem.
+
+- **`eraseAccount`** — conta, sessões, favoritos e projetos pessoais saem;
+  contribuições publicadas ficam com «Membro eliminado» e sem e-mail.
+- **`/api/auth/apagar`** — `POST` com o handle escrito à mão, porque apagar
+  uma conta não pode ser um clique acidental.
+- **Zona de perigo em `/perfil`** — diz o que sai, o que fica e porquê, antes
+  do botão.
+- **Política de Privacidade v1.3** — a §16 passa a descrever o que existe.
 
 ## Próximo
 

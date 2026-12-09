@@ -1,17 +1,19 @@
 # Política de Privacidade da BitRaiz
 
-**Versão:** 1.2  
+**Versão:** 1.3  
 **Entrada em vigor:** 08/12/2026  
 **Última alteração:** 09/12/2026  
 **Responsável pelo tratamento:** Zubiaks
+
+> **Alteração v1.3 (2026-12-09):** as contas passaram a existir. O ponto 4.1 deixa de ser uma descrição futura e passa a ser o que acontece: nome, handle, avatar e um e-mail verificado do GitHub, guardados numa base de dados. A secção 16 deixa de dizer que não se aplica e passa a descrever a eliminação da conta tal como é feita — o que é apagado, o que fica anonimizado e porquê. O espaço pessoal continua a viver no browser; os favoritos passam a poder ser copiados para a conta, mas nunca saem do browser sem essa ação.
 
 > **Alteração v1.2 (2026-12-09):** apenas identidade. O projeto passou a chamar-se **BitRaiz**; o texto das regras, dos direitos e das obrigações não mudou. A chave de armazenamento local do consentimento passou a `bitraiz-cookie-consent-v1` (a anterior continua a ser lida, para ninguém voltar a ver o aviso).
 
 > Esta Política explica, em linguagem clara, que dados pessoais podem ser tratados pela BitRaiz, para que são utilizados, durante quanto tempo são conservados e como cada pessoa pode exercer os seus direitos.
 
-> **Nota de implementação (09/12/2026):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. **Não tem registo, autenticação, base de dados de utilizadores, mensagens privadas, espaços privados, recompensas nem email transacional** — é um sítio estático. As secções desta Política relativas a essas funcionalidades descrevem o regime que será aplicado quando forem implementadas e serão revistas antes dessa implementação. O que a Plataforma efetivamente trata hoje: a medição de utilização por Google Analytics 4 (após consentimento), os registos técnicos essenciais do alojamento, e — quando alguém submete uma contribuição — o texto submetido, o nome indicado (que pode ser vazio, ficando «Anónimo») e o email de contacto, que nunca é publicado e serve apenas para responder. O espaço pessoal (`/meu-espaco`) não é tratamento pela Plataforma: os dados ficam no browser do leitor e nunca são recebidos por nós.
+> **Nota de implementação (09/12/2026, v1.3):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. **Não tem mensagens privadas, espaços privados, recompensas nem email transacional.** Tem contas, desde que a entrada com GitHub foi aberta: o que é guardado é o nome, o handle, o avatar e um e-mail verificado do GitHub, e mais nada. Não há passwords, não há data de nascimento, não há perguntas de segurança. As secções desta Política relativas a mensagens privadas, espaços privados e recompensas descrevem o regime que será aplicado se forem implementados e serão revistas antes. O que a Plataforma efetivamente trata hoje: a medição de utilização por Google Analytics 4 (após consentimento); os registos técnicos essenciais do alojamento; os dados da conta, para quem a criar; — quando alguém submete uma contribuição — o texto submetido, o nome indicado (que pode ser vazio, ficando «Anónimo») e o email de contacto, que nunca é publicado e serve apenas para responder; e os favoritos, que continuam a viver no browser do leitor e só passam para a conta se ele carregar no botão para isso.
 
-> **Estado atual (09/12/2026):** a Plataforma é pública e estática. Não existem contas, perfis, mensagens privadas, fórum nem espaços privados. O que existe é: artigos, recursos, laboratórios e projetos (conteúdo editorial), um formulário de contribuições com revisão humana antes de qualquer publicação, e um espaço pessoal guardado **apenas no browser do leitor** (favoritos, histórico e preferências), sem envio para servidor. As secções que descrevem contas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
+> **Estado atual (09/12/2026, v1.3):** a Plataforma é pública. O conteúdo — artigos, recursos, laboratórios e projetos — continua estático e continua a ler-se sem conta nenhuma. O que mudou: existem **contas**, criadas com o GitHub e apagáveis pela própria pessoa em `/perfil`; existem **perfis**, visíveis apenas para o próprio; e os favoritos de quem tem conta podem ser copiados do browser para ela. O espaço pessoal continua a ser o principal: favoritos, histórico e preferências vivem **no browser do leitor** e nunca são enviados sem uma ação dele. As secções que descrevem mensagens privadas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
 
 ---
 
@@ -390,27 +392,20 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 
 ## 16. Eliminação da conta
 
-1. A eliminação da conta pode ser solicitada nas definições da conta ou por PM.
-2. O pedido deverá indicar previamente:
-   - Que dados serão eliminados;
-   - Que dados serão anonimizados;
-   - Que conteúdos colaborativos poderão ser mantidos;
-   - O prazo previsto;
-   - A permanência temporária em cópias de segurança.
-3. Após confirmação:
-   - O perfil deixa de estar acessível;
-   - O email, credenciais e dados não necessários são eliminados;
-   - O acesso a espaços privados é revogado;
-   - As publicações públicas podem passar a identificar o autor como **Membro eliminado**;
-   - Os dados em cópias de segurança desaparecem através da rotação normal;
-   - Um registo mínimo pode ser conservado quando necessário para cumprir a lei ou impedir evasão de sanção grave.
-4. O processo deverá ficar concluído, em regra, no prazo de 30 dias, sem prejuízo das exceções legalmente justificadas.
-
-Esta secção não se aplica, porque não existem contas.
-
-[Voltar ao índice](#índice)
-
----
+1. A eliminação da conta é feita pela própria pessoa, em `/perfil`, sem pedir autorização a ninguém e sem esperar por resposta.
+2. Antes do botão, a página diz o que é apagado e o que fica. É a informação que o ponto 2 desta secção exigia, dada antes e não depois.
+3. Para confirmar, é preciso escrever o handle da conta. Não é uma formalidade: é o que distingue uma decisão de um clique acidental.
+4. São **apagados imediatamente**:
+   - A conta e o perfil;
+   - Todas as sessões abertas, em todos os dispositivos;
+   - Os favoritos guardados na conta;
+   - Os projetos pessoais;
+   - O e-mail e o avatar.
+5. São **mantidos, sem autor**: as contribuições já revistas e publicadas passam a identificar o autor como **Membro eliminado**, e o e-mail de contacto é apagado na mesma operação. O texto fica porque é conteúdo editorial que outras pessoas leram, ligaram e citaram; apagá-lo deixaria buracos que não são do interesse de ninguém.
+6. **O que fica no browser não é apagado connosco.** O espaço pessoal (`/meu-espaco`) vive no dispositivo de quem o usa, e apagá-lo é uma ação à parte, no mesmo sítio, com o seu próprio botão.
+7. Não existem cópias de segurança próprias com dados de contas: a base de dados é gerida por um prestador que mantém as suas, sujeitas à rotação normal desse prestador.
+8. Não é conservado nenhum registo mínimo: não há sanções, não há litígios pendentes e não há obrigação legal que o exija. Se algum dia houver, será dito aqui e com prazo.
+9. A eliminação é imediata e não pode ser desfeita. Quem quiser voltar cria uma conta nova, vazia.
 
 ## 17. Menores
 
@@ -493,12 +488,13 @@ Não existem decisões automatizadas com efeitos sobre utilizadores.
 | Versão |    Data    | Alteração                                                                                                                                                                         |
 | :----: | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |  1.0   | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento                                                                                  |
+|  1.3   | 09/12/2026 | Contas reais (GitHub, sessões em base de dados); secção 16 reescrita com o que a eliminação faz hoje, incluindo o que fica anonimizado                                            |
 |  1.2   | 09/12/2026 | Identidade BitRaiz; notas de estado atualizadas (contribuições, espaço pessoal no browser, tema); chave de consentimento renomeada com migração                                   |
 |  1.1   | 08/12/2026 | Resolve placeholders: canal de contacto por email, retenção GA4 (14 meses), prestadores limitados ao estado real da v0.5.0, secções de conta/PM/privacidade marcadas como futuras |
 
 ---
 
-**Política de Privacidade da BitRaiz · Versão 1.2**  
+**Política de Privacidade da BitRaiz · Versão 1.3**  
 **Entrada em vigor:** 08/12/2026  
 **Responsável pelo tratamento:** Zubiaks  
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

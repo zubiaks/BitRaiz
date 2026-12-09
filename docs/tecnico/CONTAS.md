@@ -114,7 +114,13 @@ traduz cada falha num código curto (`troca`, `perfil`, `guardar`) e a página
 traduz esse código numa frase.
 
 **`POST` para sair, não `GET`.** Um link que termina sessão pode ser disparado
-por uma imagem numa página qualquer.
+por uma imagem numa página qualquer. Pela mesma razão, apagar a conta é um
+`POST` com o handle escrito à mão: um `GET` seria apagável por um `<img>`.
+
+**Apagar a conta não apaga contribuições.** São conteúdo editorial revisto e
+publicado; apagá-las deixaria buracos. O que se faz é tirar o autor — nome
+«Membro eliminado», e-mail a `null`. É o que a Política de Privacidade §16.5
+descreve, e é o que `eraseAccount` faz numa instrução só, contada.
 
 ---
 
@@ -122,9 +128,6 @@ por uma imagem numa página qualquer.
 
 - **O histórico e o progresso dos laboratórios na conta.** Os favoritos já
   viajam; o histórico e os passos marcados continuam só no browser.
-- **Apagar a conta.** A tabela tem `on delete cascade` em tudo o que depende do
-  utilizador, mas falta a interface. A Política de Privacidade promete-o, e por
-  isso é o próximo item depois dos favoritos.
 - **Um teste contra Postgres real no CI.** O motor em memória não tem tipos nem
   chaves estrangeiras a sério; um serviço `postgres` no CI fecha essa lacuna.
 - **Segunda via de entrada** (link mágico por e-mail) para quem não tem GitHub.

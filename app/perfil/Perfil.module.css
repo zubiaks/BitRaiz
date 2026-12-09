@@ -165,3 +165,83 @@
 .back a:hover {
   color: var(--text);
 }
+
+/* ── Apagar conta ──────────────────────────────────────────────────── */
+
+.danger {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--danger);
+}
+
+.dangerTitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--danger);
+}
+
+.dangerText {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+.dangerForm {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dangerLabel {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dangerLabel strong {
+  color: var(--text);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.dangerInput {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.dangerInput:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.dangerButton {
+  justify-self: start;
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dangerButton:hover {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}

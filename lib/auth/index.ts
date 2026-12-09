@@ -31,6 +31,7 @@ import {
 } from "@/lib/auth/tokens";
 import type { AuthStore } from "@/lib/auth/store";
 import type { FavouriteStore } from "@/lib/auth/favourites";
+import type { ErasedAccount } from "@/lib/auth/store";
 import type { AuthUser, StoredUser } from "@/lib/auth/types";
 import { toAuthUser } from "@/lib/auth/types";
 
@@ -124,6 +125,23 @@ export async function getFavouriteStore(): Promise<FavouriteStore> {
     })();
   }
   return cachedFavourites;
+}
+
+/**
+ * Apaga a conta e tudo o que só a ela pertence, e devolve o que apagou.
+ *
+ * A sessão é terminada antes: se o `delete` do utilizador falhar a meio, quem
+ * pediu não fica com uma sessão a apontar para uma conta que já não existe.
+ */
+export async function eraseCurrentAccount(
+  userId: string,
+): Promise<ErasedAccount> {
+  const [{ getPostgresDialect }, { eraseAccount }] = await Promise.all([
+    import("@/lib/db/postgres"),
+    import("@/lib/auth/stores/postgres-account"),
+  ]);
+
+  return eraseAccount(await getPostgresDialect(), userId);
 }
 
 /** Id para uma conta nova. `uuid` porque é o tipo da coluna desde a 0001. */

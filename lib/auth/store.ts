@@ -50,3 +50,26 @@ export interface AuthStore {
   /** Sessões de um utilizador — para o "terminar sessão em todo o lado". */
   deleteSessionsForUser(userId: string): Promise<number>;
 }
+
+/**
+ * Apagar uma conta é uma operação à parte do resto.
+ *
+ * Fica no mesmo contrato, mas num método só dela, por uma razão: o dia em que
+ * houver dados que não se apagam (um registo mínimo exigido por lei, uma
+ * contribuição que fica como «Membro eliminado») a decisão tem de estar num
+ * sítio visível, não espalhada por três `delete`.
+ */
+export type AccountEraser = {
+  /** Devolve o que apagou, para o relatório que o utilizador recebe. */
+  eraseAccount: (userId: string) => Promise<ErasedAccount>;
+};
+
+export type ErasedAccount = {
+  user: boolean;
+  sessions: number;
+  favourites: number;
+  /** Projetos pessoais: apagados. Os editoriais em `content/` não são disto. */
+  projects: number;
+  /** Contribuições ficam, mas deixam de ter autor. Ver `contributions`. */
+  contributionsAnonymised: number;
+};

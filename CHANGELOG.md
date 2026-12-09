@@ -13,6 +13,24 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.14.0] — 2026-12-09
+
+### Acrescentado
+
+- **Apagar a conta** em `/perfil`: apaga a conta, as sessões, os favoritos e
+  os projetos pessoais. As contribuições já publicadas ficam, mas passam a
+  dizer «Membro eliminado» e perdem o e-mail.
+- **`/api/auth/apagar`** — `POST` com o handle escrito à mão. Apagar uma conta
+  não pode ser um clique acidental, e a confirmação não pode ser um `confirm()`
+  do browser que se carrega sem ler.
+- **A zona de perigo diz o que sai e o que fica** antes do botão, não depois.
+
+### Mudado
+
+- **Política de Privacidade v1.3** — a secção 16 deixou de dizer que «não se
+  aplica, porque não existem contas» e passa a descrever o que acontece de
+  facto, incluindo o que fica e por quanto tempo.
+
 ## [0.13.0] — 2026-12-09
 
 ### Acrescentado
@@ -407,6 +425,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.14.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.14.0
 [0.13.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.13.0
 [0.12.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.12.0
 [0.11.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.11.0
