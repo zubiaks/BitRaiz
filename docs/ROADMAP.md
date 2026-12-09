@@ -392,23 +392,19 @@ Uma limpeza: nada de novo à vista, tudo menos para manter.
 
 **Conteúdo editorial:**
 
-- Revisão editorial dos 11 laboratórios atuais (ver `ESTADO-ATUAL.md`)
-- Publicar primeiro artigo revisto por pares
+- Revisão **humana por pares** dos 11 laboratórios — a v0.5.4 fez revisão técnica (rigor dos comandos, mensagens de erro); esta é outra leitura, por alguém que não escreveu o laboratório
+- Publicar o primeiro artigo revisto por pares
 
 **Domínio próprio:**
 
 - Apontar `bitraiz.pt` na Vercel e atualizar `NEXT_PUBLIC_SITE_URL`
+- Registar a propriedade no Search Console
 
-**Futuro (0.10.0):**
+**Futuro (sem data):**
 
-- Base de dados Postgres + contas (OAuth GitHub e link mágico)
-- Anel 2: favoritos na conta, perfil
-
-**Futuro (0.11.0+):**
-
-- Anel 3: espaço da turma (materiais e entregas)
-- Níveis e distintivos
+- Níveis e distintivos (o Regulamento, artigo 17, já os define)
 - Projetos de utilizador
+- Fórum / discussão, quando a condição de [`COMUNIDADE.md`](./COMUNIDADE.md) for atingida
 
 ## Histórico
 
