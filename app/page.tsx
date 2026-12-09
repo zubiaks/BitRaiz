@@ -173,7 +173,7 @@ export default async function HomePage() {
             mark="O"
             label="Oficina"
             title="Projetos"
-            description="Projetos com contexto: o problema, as decisões técnicas e o que ainda falta."
+            description="O problema, as decisões técnicas e o estado real de cada projeto."
             count={`${projectCount} ${projectCount === 1 ? "projeto" : "projetos"}`}
           />
         </div>
@@ -345,9 +345,9 @@ export default async function HomePage() {
           >
             <li className={styles.done}>Wiki</li>
             <li className={styles.done}>Recursos</li>
-            <li className={styles.active}>Laboratórios</li>
-            <li>Projetos</li>
-            <li>Fórum</li>
+            <li className={styles.done}>Laboratórios</li>
+            <li className={styles.done}>Projetos</li>
+            <li className={styles.active}>Fórum</li>
             <li>Espaços</li>
           </ul>
         </div>

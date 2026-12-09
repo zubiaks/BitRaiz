@@ -160,6 +160,7 @@
 ./docs/atualizacoes/0.4.1-LABORATORIOS.md
 ./docs/atualizacoes/0.5.0.md
 ./docs/atualizacoes/0.5.1-LABORATORIOS-COMPLETOS.md
+./docs/atualizacoes/0.5.10-COMUNIDADE.md
 ./docs/atualizacoes/0.5.2-TESTES-E-CI.md
 ./docs/atualizacoes/0.5.3-LINKS-E-LEGAL.md
 ./docs/atualizacoes/0.5.4-REVISAO-LABORATORIOS.md

@@ -1,7 +1,20 @@
 # Roadmap
 
-Versão atual: **0.5.9** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.10** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.5.10 — concluído
+
+- **Projetos deixa de estar «em preparação»**: o cartão do cabeçalho perde a
+  etiqueta «Brevemente» e o roadmap marca Projetos como concluído.
+- **Ficha do projeto repensada**: descreve o que a plataforma faz hoje (tabela
+  das quatro áreas) e explica a **decisão difícil** — porque é que a comunidade
+  saiu do roadmap e passou a condição.
+- **Documentos legais alinhados com o estado real**: o Regulamento (v1.1)
+  distingue o que existe do que está previsto; as referências a PM e a datas
+  «v0.6.0» saem do Código de Conduta, da Privacidade e dos Cookies.
+- Removidas as promessas de funcionalidades sem data e as linhas com `+` que
+  tinham ficado coladas dos documentos originais.
 
 ## 0.5.9 — concluído
 

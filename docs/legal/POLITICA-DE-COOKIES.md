@@ -324,7 +324,7 @@ Na v0.5.0, o armazenamento local é utilizado exclusivamente para guardar a esco
 
 ## 18. Comunicações
 
-1. Na v0.5.0, questões sobre cookies devem ser enviadas para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Quando o sistema de mensagens privadas entrar em funcionamento (v0.6.0), será também possível contactar Zubiaks ou a conta oficial de privacidade por PM.
+1. Questões sobre cookies devem ser enviadas para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Não existe atualmente sistema de mensagens privadas, nem data prevista para a sua criação.
 2. Pedidos relativos a dados pessoais são tratados nos termos da Política de Privacidade.
 3. Não devem ser enviadas palavras-passe, códigos de autenticação, chaves privadas ou outros segredos.
 

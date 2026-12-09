@@ -51,16 +51,14 @@
 ## Artigo 1 — Objeto
 
 1. O presente Regulamento estabelece as regras de utilização do **Camada Zero**, adiante designado por **Plataforma**.
-2. O Camada Zero é uma plataforma comunitária dedicada à aprendizagem, organização e partilha de conhecimento sobre informática.
-3. A Plataforma pode disponibilizar:
+2. O Camada Zero é uma plataforma dedicada à aprendizagem, organização e partilha de conhecimento sobre informática.
+3. A Plataforma disponibiliza atualmente:
    - Uma base de conhecimento;
-   - Discussões, perguntas e respostas;
    - Recursos e ferramentas;
    - Laboratórios e atividades;
-   - Projetos;
-   - Perfis e recompensas;
-   - Espaços privados para grupos autorizados.
-4. A utilização da Plataforma implica o cumprimento deste Regulamento e dos restantes documentos aplicáveis.
+   - Projetos.
+4. Os artigos que regulam discussões, perfis, recompensas e espaços privados aplicam-se apenas se e quando essas funcionalidades forem abertas, com aviso prévio. Não existe, à data, data prevista para a sua abertura, e nenhuma delas é necessária para utilizar a Plataforma.
+5. A utilização da Plataforma implica o cumprimento deste Regulamento e dos restantes documentos aplicáveis.
 
 [Voltar ao índice](#índice)
 
@@ -447,13 +445,14 @@ A aceitação deve ser apresentada de forma acessível, sem caixas previamente s
 
 ## Registo de versões
 
-| Versão |    Data    | Alteração                              |
-| :----: | :--------: | -------------------------------------- |
-|  1.0   | 01/12/2026 | Primeira versão pública do Regulamento |
+| Versão |    Data    | Alteração                                                                                                                   |
+| :----: | :--------: | --------------------------------------------------------------------------------------------------------------------------- |
+|  1.0   | 01/12/2026 | Primeira versão pública do Regulamento                                                                                      |
+|  1.1   | 09/12/2026 | Artigo 1 distingue o que existe do que está previsto; removidas as promessas de datas para contas, fórum e espaços privados |
 
 ---
 
-**Regulamento da Comunidade Camada Zero · Versão 1.0**  
+**Regulamento da Comunidade Camada Zero · Versão 1.1**  
 **Entrada em vigor:** 01/12/2026  
 **Responsável:** Zubiaks  
-+**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)
+**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

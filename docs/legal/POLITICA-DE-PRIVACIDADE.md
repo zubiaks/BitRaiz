@@ -8,7 +8,13 @@
 
 > **Nota de implementação (v0.5.0):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. A v0.5.0 **não tem registo, autenticação, base de dados de utilizadores, mensagens privadas, espaços privados, recompensas nem email transacional** — é um sítio estático. As secções desta Política relativas a essas funcionalidades descrevem o regime que será aplicado quando forem implementadas (v0.6.0 ou posterior) e serão revistas antes dessa implementação. A única recolha efetiva em v0.5.0 é a medição de utilização por Google Analytics 4, após consentimento, e os registos técnicos essenciais do alojamento.
 
-> **Estado em v0.5.0 (2026-12-08):** As referências a conta, perfil, espaços privados, mensagens privadas e recompensas aplicam-se a partir de v0.6.0. No estado atual, pedidos de privacidade devem ser dirigidos a **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+> **Estado atual (v0.5.9, 2026-12-09):** a Plataforma é pública e estática. Não
+> existem contas, perfis, mensagens privadas, fórum nem espaços privados. Os
+> artigos que os descrevem ficam como **regras para quando existirem** — não
+> como funcionalidades anunciadas. Nenhuma dessas funcionalidades tem data
+> prevista, e nenhuma será aberta sem um período de aviso prévio. Até lá,
+> qualquer questão deve ser dirigida a
+> **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
 
 ---
 
@@ -54,7 +60,7 @@
 ## 2. Responsável pelo tratamento
 
 1. O responsável pelo tratamento é **Zubiaks**.
-2. Na v0.5.0, as comunicações devem ser efetuadas para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. A partir de v0.6.0, será também possível contactar por mensagem privada (PM) dirigida a Zubiaks ou à conta oficial de privacidade indicada na Plataforma.
+2. As comunicações devem ser efetuadas para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Não existe atualmente sistema de mensagens privadas, nem data prevista para a sua criação.
 3. O canal alternativo por email está disponível para quem não consiga (ou ainda não possa) aceder a uma conta.
 4. O contacto alternativo não será usado para publicidade nem divulgado além do necessário para o exercício de direitos e a comunicação de incidentes.
 
@@ -374,7 +380,7 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 
 ### Como exercer os direitos
 
-1. Na v0.5.0, o pedido deve ser enviado para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. A partir de v0.6.0, será também possível enviar por PM a **Zubiaks** ou à conta oficial de privacidade.
+1. O pedido deve ser enviado para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Não existe atualmente sistema de mensagens privadas, nem data prevista para a sua criação.
 2. A identidade poderá ser confirmada através dos dados já associados à conta (quando existir) ou de prova razoável de titularidade, sem recolher informação excessiva.
 3. O pedido é gratuito, salvo se for manifestamente infundado ou excessivo nos termos legais.
 4. A resposta será prestada, em regra, no prazo de um mês. Em casos complexos, o prazo pode ser prolongado por mais dois meses, mediante informação e justificação dentro do primeiro mês.
@@ -444,7 +450,7 @@ Na v0.5.0 não existem decisões automatizadas com efeitos sobre utilizadores.
 
 1. A equipa deve avaliar e conter qualquer violação de dados pessoais sem demora injustificada.
 2. Quando exigido por lei, a violação será comunicada à CNPD no prazo aplicável e às pessoas afetadas quando exista elevado risco para os seus direitos e liberdades.
-3. Uma suspeita de exposição, perda ou acesso indevido deve ser comunicada para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)** com o assunto **URGENTE — Privacidade**. A partir de v0.6.0, será também possível comunicar por PM.
+3. Uma suspeita de exposição, perda ou acesso indevido deve ser comunicada para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)** com o assunto **URGENTE — Privacidade**.
 4. A comunicação não deve incluir palavras-passe, códigos de autenticação ou chaves privadas.
 
 [Voltar ao índice](#índice)

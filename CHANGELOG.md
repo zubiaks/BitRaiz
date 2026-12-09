@@ -1,5 +1,16 @@
 # Histórico de alterações
 
+## 0.5.10 — 2026-12-09 · Projetos sem «brevemente» e comunidade repensada
+
+- Etiqueta «Brevemente» removida do item Projetos na navegação; o roadmap marca
+  Projetos como concluído e o Fórum passa a ser o próximo passo — sem data.
+- Ficha do projeto reescrita: o que a plataforma faz hoje, as decisões técnicas
+  e a decisão de **não** abrir contas, perfis, fórum e espaços privados sem
+  tração que os justifique.
+- Regulamento v1.1: artigo 1 separa o que a plataforma disponibiliza do que está
+  previsto; as restantes referências a PM e a datas «v0.6.0» saem do Código de
+  Conduta, da Política de Privacidade e da Política de Cookies.
+
 ## 0.5.9 — 2026-12-09 · Módulo Projetos
 
 - `lib/projects.ts`: loader com validação de `id` único, estado, datas e

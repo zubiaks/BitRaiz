@@ -28,16 +28,17 @@ nenhum serve bem:
 O resultado é o mesmo de sempre: copiar comandos sem perceber, e parar quando
 algo falha.
 
-## A ideia
+## O que a plataforma faz hoje
 
-Uma plataforma que trata o leitor como alguém que quer **compreender**, não
-decorar. Três módulos, cada um com um papel:
+Quatro áreas, cada uma com uma pergunta própria. Nenhuma delas se chama
+«comunidade» — e isso é deliberado, como se explica mais abaixo.
 
-| Módulo       | Responde a                                                   |
-| ------------ | ------------------------------------------------------------ |
-| Wiki         | «Como é que isto funciona, e porquê?»                        |
-| Laboratórios | «Como é que eu faço isto, e o que é que acontece se falhar?» |
-| Recursos     | «Que ferramenta uso, e o que é que me vai custar?»           |
+| Área         | Responde a                                             | Estado        |
+| ------------ | ------------------------------------------------------ | ------------- |
+| Wiki         | «Como é que isto funciona, e porquê?»                  | 15 artigos    |
+| Laboratórios | «Como é que eu faço isto, e o que acontece se falhar?» | 11 publicados |
+| Recursos     | «Que ferramenta uso, e o que é que me vai custar?»     | 20 revistos   |
+| Projetos     | «O que foi construído, e o que se aprendeu?»           | esta página   |
 
 Cada artigo tem uma secção **Fonte** e cada laboratório tem **Fontes**. Não é
 formalismo: é a diferença entre uma explicação e uma opinião.
@@ -50,39 +51,47 @@ pessoais guardados. Uma página que não pode correr código de utilizador não
 pode ser atacada por ele.
 
 **Português europeu de referência.** Termos técnicos em inglês quando são os
-usados na prática (`commit`, `switch`, `kernel`), mas a explicação é em pt-PT —
-não em «brasileiro com sotaque».
+usados na prática (`commit`, `switch`, `kernel`), mas a explicação é em pt-PT.
 
-**Acessibilidade verificável.** `npm run check:a11y` analisa as 57 páginas do
-build: `lang`, `<main>` único, `<h1>`, ligação de salto, níveis de título,
-`alt`, rótulos de formulário. Corre dentro de `npm run check`, junto com lint,
-tipos, testes e build. O que não é verificado automaticamente está listado em
-`docs/tecnico/ACESSIBILIDADE.md`.
+**Acessibilidade verificável.** `npm run check:a11y` analisa as páginas do build
+— `lang`, `<main>` único, `<h1>`, ligação de salto, níveis de título, `alt`,
+rótulos de formulário — e corre dentro de `npm run check`, junto com lint,
+tipos, testes e build.
 
 **Imagens com regras.** Toda a imagem tem `alt`, é renderizada como linha
-isolada e transformada em `<figure>` com legenda. O peso máximo é 500 KB por
-ficheiro e 2 MB por artigo, validado por `check:images`. Os diagramas técnicos
-são gerados por código (`npm run diagrams`), não desenhados à mão — o que os
-torna reprodutíveis e fáceis de corrigir.
+isolada e transformada em `<figure>` com legenda. Máximo de 500 KB por ficheiro
+e 2 MB por artigo, validado por `check:images`. Os diagramas técnicos são
+gerados por código (`npm run diagrams`), não desenhados à mão.
 
-## Estado atual
+## A decisão difícil: comunidade
 
-| Área            | Estado                                       |
-| --------------- | -------------------------------------------- |
-| Wiki            | 15 artigos revistos, com 8 diagramas gerados |
-| Laboratórios    | 11 publicados, todos revistos                |
-| Recursos        | 20 revistos                                  |
-| Acessibilidade  | 57 páginas auditadas, 0 problemas            |
-| Testes          | 364, a correr em CI a cada commit            |
-| Domínio próprio | Pendente — ainda em `.vercel.app`            |
+O Regulamento e o Código de Conduta já descrevem contas, perfis, mensagens
+privadas, moderação e espaços privados. Nada disso existe — e o roadmap da
+plataforma anunciava «fórum» e «espaços» como próximos passos.
+
+Essa ordem estava errada, e o motivo não é técnico.
+
+Um fórum exige contas, o que muda a natureza do projeto: passa a haver dados
+pessoais a proteger, autenticação a manter, moderação a fazer todos os dias e
+uma superfície de ataque que hoje não existe. Um fórum vazio é pior do que
+nenhum: quem chega e não encontra resposta não volta, e o motor de busca
+registra isso.
+
+Por isso, a comunidade **saiu do roadmap** e passou a condição: só entra quando
+houver um motivo para alguém lá estar — tráfego, perguntas repetidas que valham
+arquivo, e uma pessoa com tempo para moderar. Até lá, o Regulamento descreve uma
+comunidade que ainda não existe, e isso está dito com clareza nas próprias
+páginas legais.
 
 ## O que ainda não está feito
 
-- Domínio próprio: `camada-zero.pt` não está registado.
-- Analytics: o código do GA4 está pronto e testado, mas a propriedade ainda não
-  está ativa em produção.
-- Módulo de projetos: é esta página que estás a ler.
-- Contacto: falta um endereço de correio para o formulário de acessibilidade.
+- **Domínio próprio**: `camada-zero.pt` não está registado.
+- **Analytics**: o código do GA4 está pronto e testado; falta ativar a
+  propriedade em produção.
+- **Contacto**: falta um endereço de correio para o formulário de acessibilidade.
+- **Comunidade**: contas, perfis, fórum e espaços privados — deliberadamente
+  fora do roadmap até haver tração.
+- **Pesquisa global**: hoje a pesquisa é por área, não no sítio inteiro.
 
 ## Ligações
 

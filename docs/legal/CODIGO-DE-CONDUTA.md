@@ -6,11 +6,13 @@
 
 > O Camada Zero é um espaço para aprender, experimentar e partilhar conhecimento sobre informática. Todas as pessoas devem poder participar com segurança, respeito e autonomia, independentemente da experiência, capacidade ou forma de comunicar.
 
-> **Estado em v0.5.0 (2026-12-08):** Este documento está redigido para a
-> versão 1.0 da Plataforma. No estado atual, ainda não existem contas,
-> PM ou fórum. As regras aplicam-se quando essas funcionalidades forem
-> implementadas (ver `ROADMAP.md` → "Próximo"). Até lá, dúvidas ou
-> problemas devem ser comunicados por **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
+> **Estado atual (v0.5.9, 2026-12-09):** a Plataforma é pública e estática. Não
+> existem contas, perfis, mensagens privadas, fórum nem espaços privados. Os
+> artigos que os descrevem ficam como **regras para quando existirem** — não
+> como funcionalidades anunciadas. Nenhuma dessas funcionalidades tem data
+> prevista, e nenhuma será aberta sem um período de aviso prévio. Até lá,
+> qualquer questão deve ser dirigida a
+> **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**.
 
 ---
 
@@ -381,4 +383,4 @@ Quando seja possível e adequado, um recurso deve ser analisado por pessoa difer
 **Código de Conduta da Comunidade Camada Zero · Versão 1.0**  
 **Entrada em vigor:** 01/12/2026  
 **Responsável:** Zubiaks  
-+**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)
+**Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

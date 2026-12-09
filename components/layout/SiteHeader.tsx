@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 /**
  * Camada Zero — Cabeçalho global.
@@ -13,54 +13,47 @@
  * - SiteHeader.module.css
  */
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import styles from './SiteHeader.module.css';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import styles from "./SiteHeader.module.css";
 
 type NavigationItem = {
   href: string;
   label: string;
   shortLabel: string;
-  tone: 'wiki' | 'resources' | 'labs' | 'projects';
+  tone: "wiki" | "resources" | "labs" | "projects";
   pending?: boolean;
 };
 
 const navigationItems: NavigationItem[] = [
   {
-    href: '/wiki',
-    label: 'Wiki',
-    shortLabel: 'Núcleo',
-    tone: 'wiki',
+    href: "/wiki",
+    label: "Wiki",
+    shortLabel: "Núcleo",
+    tone: "wiki",
   },
   {
-    href: '/recursos',
-    label: 'Recursos',
-    shortLabel: 'Arquivo',
-    tone: 'resources',
+    href: "/recursos",
+    label: "Recursos",
+    shortLabel: "Arquivo",
+    tone: "resources",
   },
   {
-    href: '/laboratorios',
-    label: 'Laboratórios',
-    shortLabel: 'Lab Zero',
-    tone: 'labs',
+    href: "/laboratorios",
+    label: "Laboratórios",
+    shortLabel: "Lab Zero",
+    tone: "labs",
   },
   {
-    href: '/projetos',
-    label: 'Projetos',
-    shortLabel: 'Oficina',
-    tone: 'projects',
-    pending: true,
+    href: "/projetos",
+    label: "Projetos",
+    shortLabel: "Oficina",
+    tone: "projects",
   },
 ];
 
-function isActiveRoute(
-  pathname: string,
-  href: string,
-): boolean {
-  return (
-    pathname === href
-    || pathname.startsWith(`${href}/`)
-  );
+function isActiveRoute(pathname: string, href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export default function SiteHeader() {
@@ -77,10 +70,7 @@ export default function SiteHeader() {
           href="/"
           aria-label="Camada Zero — Página inicial"
         >
-          <span
-            className={styles.brandMark}
-            aria-hidden="true"
-          >
+          <span className={styles.brandMark} aria-hidden="true">
             <span>C</span>
             <span>Z</span>
           </span>
@@ -93,10 +83,7 @@ export default function SiteHeader() {
 
         <ul className={styles.list}>
           {navigationItems.map((item) => {
-            const active = isActiveRoute(
-              pathname,
-              item.href,
-            );
+            const active = isActiveRoute(pathname, item.href);
 
             return (
               <li key={item.href}>
@@ -104,17 +91,12 @@ export default function SiteHeader() {
                   className={`
                     ${styles.navigationLink}
                     ${styles[item.tone]}
-                    ${active ? styles.active : ''}
+                    ${active ? styles.active : ""}
                   `}
                   href={item.href}
-                  aria-current={
-                    active ? 'page' : undefined
-                  }
+                  aria-current={active ? "page" : undefined}
                 >
-                  <span
-                    className={styles.linkSignal}
-                    aria-hidden="true"
-                  />
+                  <span className={styles.linkSignal} aria-hidden="true" />
 
                   <span className={styles.linkText}>
                     <small>{item.shortLabel}</small>
@@ -122,9 +104,7 @@ export default function SiteHeader() {
                   </span>
 
                   {item.pending && (
-                    <span className={styles.pending}>
-                      Brevemente
-                    </span>
+                    <span className={styles.pending}>Brevemente</span>
                   )}
                 </Link>
               </li>
