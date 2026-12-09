@@ -8,6 +8,7 @@ import MarkdownContent from "@/components/wiki/MarkdownContent";
 import { getLab, getLabs } from "@/lib/labs";
 import { getWikiArticles } from "@/lib/wiki";
 import { getResources } from "@/lib/resources";
+import FavouriteButton from "@/components/personal/FavouriteButton";
 import styles from "./LabDetail.module.css";
 
 type Props = {
@@ -203,6 +204,12 @@ export default async function LabDetailPage({ params }: Props) {
             <p className="eyebrow">Lab Zero · {lab.category}</p>
             <h1>{lab.title}</h1>
             <p className="lead">{lab.description}</p>
+
+            <FavouriteButton
+              kind="laboratorio"
+              slug={lab.slug.join("/")}
+              title={lab.title}
+            />
           </div>
 
           {/* ··· <dl> has no landmark role, so aria-label was ignored.

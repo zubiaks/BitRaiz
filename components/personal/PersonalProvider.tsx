@@ -34,6 +34,7 @@ import {
   toggleFavourite,
   writeState,
 } from "@/lib/personal/store";
+import { pushFavourite, removeFavourite } from "@/lib/personal/favourites-api";
 import {
   EMPTY_STATE,
   type PersonalKind,
@@ -46,6 +47,11 @@ type PersonalContextValue = {
   /** `false` até o estado real estar lido — evita piscar a interface. */
   ready: boolean;
   isFavourite: (kind: PersonalKind, slug: string) => boolean;
+  /**
+   * Guarda ou remove. Escreve **sempre** no browser e, em paralelo, tenta a
+   * conta. Falhar a conta não desfaz nada: o favorito local fica, e a
+   * importação em `/meu-espaco` volta a tentar.
+   */
   toggleFavourite: (kind: PersonalKind, slug: string) => void;
   visit: (kind: PersonalKind, slug: string) => void;
   setPreferences: (patch: Partial<PersonalPreferences>) => void;
@@ -102,8 +108,20 @@ export default function PersonalProvider({
       state,
       ready,
       isFavourite: (kind, slug) => isFavourite(state, kind, slug),
-      toggleFavourite: (kind, slug) =>
-        update((current) => toggleFavourite(current, kind, slug)),
+      toggleFavourite: (kind, slug) => {
+        // O estado anterior decide qual dos dois pedidos fazer: o
+        // `update` é assíncrono na renderização, mas o `isFavourite`
+        // de agora é a verdade do que o utilizador acabou de ver.
+        const wasFavourite = isFavourite(state, kind, slug);
+
+        update((current) => toggleFavourite(current, kind, slug));
+
+        // Sem sessão a rota responde 401 e não acontece nada — é o
+        // caminho de quem não tem conta, não um erro.
+        void (wasFavourite
+          ? removeFavourite(kind, slug)
+          : pushFavourite(kind, slug));
+      },
       visit: (kind, slug) =>
         update((current) => recordVisit(current, kind, slug)),
       setPreferences: (patch) =>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import { getWikiArticle, getWikiArticles } from "@/lib/wiki";
+import FavouriteButton from "@/components/personal/FavouriteButton";
 import styles from "./WikiArticle.module.css";
 
 type Props = {
@@ -142,6 +143,12 @@ export default async function Page({ params }: Props) {
             <p className="eyebrow">{a.category}</p>
             <h1>{a.title}</h1>
             <p className="lead">{a.description}</p>
+
+            <FavouriteButton
+              kind="artigo"
+              slug={a.slug.join("/")}
+              title={a.title}
+            />
 
             <dl className={styles.details}>
               <div>

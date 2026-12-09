@@ -13,6 +13,23 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.13.0] — 2026-12-09
+
+### Acrescentado
+
+- **O botão Guardar escreve na conta**, quando há sessão, e sempre no
+  browser. As duas escritas são independentes: falhar a conta não desfaz o
+  favorito local.
+- **O botão Guardar aparece nos artigos e nos laboratórios**, não só nos
+  recursos — eram os dois tipos que a página «O meu espaço» já sabia mostrar
+  mas onde não havia como guardar.
+
+### Mudado
+
+- A importação de favoritos em `/meu-espaco` passa a ser a rede de segurança
+  e não o caminho principal: para quem guardou antes de ter conta, ou
+  enquanto a rede falhava.
+
 ## [0.12.0] — 2026-12-09
 
 ### Acrescentado
@@ -390,6 +407,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.13.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.13.0
 [0.12.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.12.0
 [0.11.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.11.0
 [0.10.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.10.0

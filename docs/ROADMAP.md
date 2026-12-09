@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.12.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.13.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -301,6 +301,20 @@ browser passam a poder ir para a conta — e nada se perde no caminho.
 - **Motor em memória** — `on conflict do nothing` no `insert`.
 
 Sem sessão, nada muda: os favoritos continuam no browser.
+
+## 0.13.0 — Guardar escreve nos dois sítios
+
+O botão **Guardar** deixa de ser um favorito local que um dia se copia: passa
+a escrever no browser e na conta, quando há sessão.
+
+- **`lib/personal/favourites-api.ts`** — as duas chamadas a `/api/favoritos`,
+  num sítio só.
+- **`PersonalProvider`** — `toggleFavourite` escreve sempre no browser e
+  tenta a conta em paralelo. Falhar a conta não desfaz nada.
+- **O botão aparece nos artigos e nos laboratórios**, não só nos recursos.
+
+A importação em `/meu-espaco` fica: é a rede de segurança para quem guardou
+favoritos antes de ter conta, ou enquanto a rede falhava.
 
 ## Próximo
 
