@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.10.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.11.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -267,6 +267,23 @@ corre.
 
 Sem `COMMUNITY_DATABASE_URL` nada disto é preciso: a plataforma funciona por
 inteiro, como até aqui.
+
+## 0.11.0 — Contas: entrada com GitHub e perfil
+
+A primeira coisa que a tabela `users` estava à espera. Feita para que entrar
+seja seguro por construção, não por cuidado.
+
+- **`lib/auth/`** — tipos, tokens (PKCE S256, `state`, cookies), contrato de
+  armazenamento, cliente mínimo do GitHub e as funções que a aplicação usa.
+- **`/entrar`** e **`/perfil`** — entrada com GitHub, perfil, terminar sessão.
+- **`/api/auth/github`**, **`/api/auth/callback/github`**, **`/api/auth/sair`**.
+- **Migração `0002_contas`** — `provider` e `provider_id` em `users`; e-mail
+  passa a opcional, porque o GitHub tem contas sem e-mail público.
+- **Sessões em tabela**, não JWT: revogam-se.
+- **ADR-015** e **`docs/tecnico/CONTAS.md`** com o que fazer para ligar isto.
+
+Sem `COMMUNITY_DATABASE_URL` e sem as chaves do GitHub, `/entrar` diz que o
+início de sessão não está disponível e o resto da plataforma não muda.
 
 ## Próximo
 

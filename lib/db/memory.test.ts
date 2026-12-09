@@ -12,11 +12,11 @@ describe("MemoryDialect", () => {
     const db = new MemoryDialect();
 
     const first = await migrate(db);
-    expect(first.applied).toEqual(["0001_esquema_inicial"]);
+    expect(first.applied).toEqual(["0001_esquema_inicial", "0002_contas"]);
 
     const again = await migrate(db);
     expect(again.applied).toEqual([]);
-    expect(again.skipped).toEqual(["0001_esquema_inicial"]);
+    expect(again.skipped).toEqual(["0001_esquema_inicial", "0002_contas"]);
   });
 
   it("insere, filtra por where e ordena", async () => {

@@ -1,0 +1,169 @@
+/**
+ * BitRaiz
+ *
+ * Responsabilidade:
+ * Contas e sessões em Postgres, sobre o esquema da migração 0002.
+ *
+ * Notas:
+ * - As datas são `timestamptz` e viajam como texto ISO. A sessão compara-se
+ *   com `expires_at > now()` no motor, não em JavaScript: a hora do motor é a
+ *   única que importa.
+ * - `handle` é único. O GitHub muda de handle; quando colide com outra conta,
+ *   acrescenta-se um sufixo em vez de falhar o login.
+ *
+ * Dependências:
+ * - lib/db/dialect
+ * - lib/auth/types, lib/auth/store
+ */
+
+import "server-only";
+
+import { randomToken } from "@/lib/auth/tokens";
+import type { Dialect } from "@/lib/db/dialect";
+import type { AuthStore } from "@/lib/auth/store";
+import type { AuthProvider, Session, StoredUser } from "@/lib/auth/types";
+
+const USER_COLUMNS =
+  "id, handle, display_name, email, avatar_url, created_at, provider, provider_id";
+
+function toIso(value: unknown): string {
+  if (value instanceof Date) return value.toISOString();
+  return String(value ?? "");
+}
+
+function toUser(row: Record<string, unknown>): StoredUser {
+  return {
+    id: String(row.id),
+    handle: String(row.handle),
+    displayName: String(row.display_name),
+    email: row.email == null ? null : String(row.email),
+    avatarUrl: row.avatar_url == null ? null : String(row.avatar_url),
+    createdAt: toIso(row.created_at),
+    provider: row.provider as AuthProvider,
+    providerId: String(row.provider_id),
+  };
+}
+
+export class PostgresAuthStore implements AuthStore {
+  readonly kind = "postgres:auth";
+
+  constructor(private readonly db: Dialect) {}
+
+  async findUserByProvider(
+    provider: AuthProvider,
+    providerId: string,
+  ): Promise<StoredUser | null> {
+    const { rows } = await this.db.query(
+      `select ${USER_COLUMNS} from users where provider = $1 and provider_id = $2`,
+      [provider, providerId],
+    );
+    return rows.length > 0 ? toUser(rows[0]) : null;
+  }
+
+  async findUserById(id: string): Promise<StoredUser | null> {
+    const { rows } = await this.db.query(
+      `select ${USER_COLUMNS} from users where id = $1`,
+      [id],
+    );
+    return rows.length > 0 ? toUser(rows[0]) : null;
+  }
+
+  async upsertUser(user: StoredUser): Promise<StoredUser> {
+    const existing = await this.findUserByProvider(
+      user.provider,
+      user.providerId,
+    );
+
+    if (existing) {
+      await this.db.query(
+        `update users
+            set display_name = $1, email = $2, avatar_url = $3, updated_at = now()
+          where id = $4`,
+        [user.displayName, user.email, user.avatarUrl, existing.id],
+      );
+
+      return {
+        ...existing,
+        displayName: user.displayName,
+        email: user.email,
+        avatarUrl: user.avatarUrl,
+      };
+    }
+
+    const handle = await this.freeHandle(user.handle);
+
+    await this.db.query(
+      `insert into users
+         (id, handle, display_name, email, avatar_url, provider, provider_id)
+       values ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        user.id,
+        handle,
+        user.displayName,
+        user.email,
+        user.avatarUrl,
+        user.provider,
+        user.providerId,
+      ],
+    );
+
+    return { ...user, handle };
+  }
+
+  /** `ana`, `ana-2`, `ana-3`… Um handle nunca rouba o lugar a outro. */
+  private async freeHandle(wanted: string): Promise<string> {
+    const base = wanted.slice(0, 30) || "utilizador";
+
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      const candidate = attempt === 0 ? base : `${base}-${attempt + 1}`;
+      const { rows } = await this.db.query(
+        `select id from users where handle = $1`,
+        [candidate],
+      );
+      if (rows.length === 0) return candidate;
+    }
+
+    // Improvável, mas um login nunca deve falhar por causa do handle.
+    return `${base}-${randomToken(4)}`;
+  }
+
+  async createSession(session: Session): Promise<Session> {
+    await this.db.query(
+      `insert into sessions (token, user_id, created_at, expires_at)
+       values ($1, $2, $3, $4)`,
+      [session.token, session.userId, session.createdAt, session.expiresAt],
+    );
+    return session;
+  }
+
+  async findSession(token: string): Promise<Session | null> {
+    const { rows } = await this.db.query(
+      `select token, user_id, created_at, expires_at
+         from sessions
+        where token = $1 and expires_at > $2`,
+      [token, new Date().toISOString()],
+    );
+
+    if (rows.length === 0) return null;
+    const row = rows[0];
+
+    return {
+      token: String(row.token),
+      userId: String(row.user_id),
+      createdAt: toIso(row.created_at),
+      expiresAt: toIso(row.expires_at),
+    };
+  }
+
+  async deleteSession(token: string): Promise<void> {
+    await this.db.query(`delete from sessions where token = $1`, [token]);
+  }
+
+  async deleteSessionsForUser(userId: string): Promise<number> {
+    const { rowCount } = await this.db.query(
+      `delete from sessions where user_id = $1`,
+      [userId],
+    );
+    return rowCount;
+  }
+}

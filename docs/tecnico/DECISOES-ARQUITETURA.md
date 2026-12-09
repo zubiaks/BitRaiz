@@ -282,6 +282,36 @@ um teste contra Postgres real, que ainda falta.
 
 ---
 
+## ADR-015 · Sessões em tabela, PKCE e `state` com cookie de rascunho
+
+**Estado:** aceite · 2026-12-09
+
+**Decisão.** A entrada faz-se por OAuth do GitHub com PKCE (S256) e um `state`
+verificado contra uma cookie `httpOnly` que guarda também o `code_verifier`. A
+sessão é um token opaco de 32 bytes em tabela (`sessions`), não um JWT.
+
+**Porquê três coisas e não uma:**
+
+1. **PKCE mesmo com `client_secret`.** Um código de autorização interceptado
+   (logs, referrer, histórico) serviria para entrar. Com PKCE, o código só
+   troca por sessão se quem o troca tiver o `verifier` que originou o pedido.
+2. **`state` **e** cookie de rascunho.** O `state` sozinho não liga o callback
+   ao browser que o pediu. O rascunho na cookie é o que liga — e o que permite
+   guardar o `verifier` sem o pôr no URL.
+3. **Sessão em tabela.** Um JWT não se revoga. Com `sessions`, "terminar sessão
+   em todo o lado" é um `delete`, e um token roubado morre quando o dono o
+   apaga.
+
+**O que se aceita perder.** Cada pedido autenticado faz uma leitura à base de
+dados. Num sítio deste tamanho é irrelevante; num sítio grande seria um cache a
+acrescentar.
+
+**Como se reverte.** Trocar `PostgresAuthStore` por outra implementação de
+`AuthStore` (o contrato é de cinco métodos) e, se for essa a decisão, emitir um
+JWT em `startSession`. As rotas e as páginas não mudam.
+
+---
+
 ## Como se adiciona um ADR
 
 1. Numera a seguir ao último.

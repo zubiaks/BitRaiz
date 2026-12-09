@@ -67,7 +67,11 @@
 
   border-radius: 0.8rem;
 
-  background: linear-gradient(145deg, var(--surface-overlay), var(--surface-raised));
+  background: linear-gradient(
+    145deg,
+    var(--surface-overlay),
+    var(--surface-raised)
+  );
 
   box-shadow: 0 0 1.6rem rgb(39 211 255 / 12%);
 
@@ -313,6 +317,14 @@
 
 .community {
   --navigation-color: var(--community);
+}
+
+.personal {
+  --navigation-color: var(--spaces);
+}
+
+.account {
+  --navigation-color: var(--spaces);
 }
 
 /* =====================

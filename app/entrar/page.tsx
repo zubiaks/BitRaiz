@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+import { authEnabled, currentUser } from "@/lib/auth";
+import { githubConfig } from "@/lib/auth/github";
+import styles from "./Entrar.module.css";
+
+export const metadata: Metadata = {
+  title: "Entrar",
+  description:
+    "Entrar na BitRaiz com a conta do GitHub, para guardar favoritos e ver o teu perfil.",
+  // Uma página de login não tem o que fazer num motor de busca.
+  robots: { index: false, follow: false },
+};
+
+export const dynamic = "force-dynamic";
+
+/** Códigos de erro das rotas de autenticação, em linguagem de gente. */
+const ERROS: Record<string, string> = {
+  indisponivel:
+    "O início de sessão ainda não está configurado neste servidor. A plataforma funciona sem ele: o espaço pessoal fica guardado no teu browser.",
+  recusado:
+    "A autorização no GitHub foi cancelada. Não ficaste com sessão aberta.",
+  invalido:
+    "O pedido de início de sessão não era válido. Tenta outra vez a partir desta página.",
+  expirado:
+    "O pedido de início de sessão demorou demasiado. Um pedido destes vale dez minutos — tenta outra vez.",
+  troca: "O GitHub não confirmou o início de sessão. Tenta outra vez.",
+  perfil: "Não foi possível ler o teu perfil do GitHub. Tenta outra vez.",
+  guardar:
+    "Houve um problema ao guardar a conta. Tenta mais tarde — o problema não é do teu lado.",
+};
+
+type Props = {
+  searchParams: Promise<{ erro?: string; voltar?: string }>;
+};
+
+export default async function Page({ searchParams }: Props) {
+  const { erro, voltar } = await searchParams;
+
+  const user = await currentUser();
+  const pronto = authEnabled() && githubConfig() !== null;
+
+  const erroTexto = erro ? (ERROS[erro] ?? ERROS.invalido) : null;
+
+  return (
+    <main className={styles.page}>
+      <div className={styles.panel}>
+        <p className={styles.eyebrow}>Conta</p>
+        <h1 className={styles.title}>Entrar na {SITE.name}</h1>
+
+        {user ? (
+          <>
+            <p className={styles.lead}>
+              Já tens sessão aberta como <strong>{user.displayName}</strong>.
+            </p>
+            <div className={styles.actions}>
+              <Link className={styles.primary} href="/perfil">
+                Ver o meu perfil
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className={styles.lead}>
+              Uma conta serve para guardar favoritos e teres um perfil. Não
+              precisas de conta para ler nada — tudo o que é conteúdo está
+              aberto.
+            </p>
+
+            {erroTexto ? (
+              <p className={styles.error} role="alert">
+                {erroTexto}
+              </p>
+            ) : null}
+
+            {pronto ? (
+              <div className={styles.actions}>
+                <a
+                  className={styles.primary}
+                  href={`/api/auth/github${voltar ? `?voltar=${encodeURIComponent(voltar)}` : ""}`}
+                >
+                  Entrar com o GitHub
+                </a>
+              </div>
+            ) : (
+              <p className={styles.note} role="status">
+                O início de sessão ainda não está disponível neste servidor. O
+                espaço pessoal continua a funcionar no teu browser, sem conta.
+              </p>
+            )}
+
+            <p className={styles.fine}>
+              Guardamos apenas o nome, o handle, o avatar e um e-mail verificado
+              do GitHub. Sem passwords, sem data de nascimento, sem perguntas de
+              segurança. Podes apagar a conta quando quiseres.
+            </p>
+          </>
+        )}
+
+        <p className={styles.back}>
+          <Link href="/meu-espaco">Continuar sem conta</Link>
+        </p>
+      </div>
+    </main>
+  );
+}

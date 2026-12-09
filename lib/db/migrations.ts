@@ -132,6 +132,26 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0002_contas",
+    async up(db) {
+      // A 0001 exigia e-mail em `users`. O GitHub tem contas sem e-mail
+      // público e o perfil pode não trazer nenhum: exigir o campo tornaria o
+      // login impossível para essas pessoas. Passa a opcional.
+      await db.query(`alter table users alter column email drop not null`);
+
+      // O mesmo motivo para o `handle`: vem do GitHub, mas é só um nome de
+      // apresentação — nunca serve para autenticar.
+      await db.query(`alter table users add column if not exists provider text`);
+      await db.query(
+        `alter table users add column if not exists provider_id text`,
+      );
+      await db.query(
+        `create unique index if not exists users_provider_idx
+           on users (provider, provider_id)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

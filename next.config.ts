@@ -39,6 +39,9 @@ const csp = [
 
   "object-src 'none'",
   "base-uri 'self'",
+  // 'self' cobre o formulário de terminar sessão (POST /api/auth/sair). O
+  // login não é um formulário: é um redirect do servidor para o GitHub, por
+  // isso não precisa de form-action.
   "form-action 'self'",
   "frame-ancestors 'none'",
   "manifest-src 'self'",

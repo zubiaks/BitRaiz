@@ -1,0 +1,52 @@
+/**
+ * BitRaiz
+ *
+ * Responsabilidade:
+ * Contrato de armazenamento das contas e sessões, e as funções que a aplicação
+ * usa — procurar sessão, criar sessão, terminar sessão.
+ *
+ * Mesma ideia do contrato das contribuições: a interface existe para que a
+ * implementação possa ser outra. Hoje há uma (Postgres) e uma em memória para
+ * os testes; amanhã pode haver outra sem tocar em nenhuma página.
+ *
+ * Regra de segurança: o token de sessão só existe em dois sítios — na cookie
+ * `httpOnly` e na base de dados. Nunca em `localStorage`, nunca em HTML.
+ *
+ * Dependências:
+ * - lib/auth/types
+ * - lib/auth/tokens
+ *
+ * Utilizado por:
+ * - lib/auth/index.ts
+ * - app/api/auth/* (rotas)
+ */
+
+import type { AuthProvider, Session, StoredUser } from "@/lib/auth/types";
+
+export interface AuthStore {
+  readonly kind: string;
+
+  /** Conta ligada a um utilizador do provedor, ou `null`. */
+  findUserByProvider(
+    provider: AuthProvider,
+    providerId: string,
+  ): Promise<StoredUser | null>;
+
+  findUserById(id: string): Promise<StoredUser | null>;
+
+  /**
+   * Cria a conta ou atualiza o perfil de uma que já existe. Um login repetido
+   * atualiza nome e avatar — o GitHub é a fonte da verdade do perfil.
+   */
+  upsertUser(user: StoredUser): Promise<StoredUser>;
+
+  createSession(session: Session): Promise<Session>;
+
+  /** Devolve a sessão **só** se não estiver expirada. */
+  findSession(token: string): Promise<Session | null>;
+
+  deleteSession(token: string): Promise<void>;
+
+  /** Sessões de um utilizador — para o "terminar sessão em todo o lado". */
+  deleteSessionsForUser(userId: string): Promise<number>;
+}

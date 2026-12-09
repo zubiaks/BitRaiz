@@ -30,6 +30,8 @@ type Table = {
   columns: string[];
   /** Defaults declarados na criação: `null` ou uma função do momento. */
   defaults: Record<string, () => unknown>;
+  /** Colunas `not null` — o motor de teste recusa um insert sem elas. */
+  required: Record<string, true>;
   rows: Row[];
   primaryKey: string[];
 };
@@ -66,6 +68,7 @@ function parseCreateTable(sql: string): {
   name: string;
   columns: string[];
   defaults: Record<string, () => unknown>;
+  required: Record<string, true>;
   primaryKey: string[];
 } | null {
   const match = sql.match(
@@ -76,6 +79,7 @@ function parseCreateTable(sql: string): {
   const [, name, body] = match;
   const columns: string[] = [];
   const defaults: Record<string, () => unknown> = {};
+  const required: Record<string, true> = {};
   const primaryKey: string[] = [];
 
   for (const definition of splitTopLevel(body)) {
@@ -103,9 +107,12 @@ function parseCreateTable(sql: string): {
     if (/\bdefault\s+'\{\}'/i.test(rest)) {
       defaults[columnName] = () => [];
     }
+    if (/\bnot null\b/i.test(rest) && !(columnName in defaults)) {
+      required[columnName] = true;
+    }
   }
 
-  return { name, columns, defaults, primaryKey };
+  return { name, columns, defaults, required, primaryKey };
 }
 
 type Condition = (row: Row) => boolean;
@@ -133,6 +140,37 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
       return (row) =>
         String(row[column] ?? "").toLowerCase() ===
         String(value ?? "").toLowerCase();
+    }
+
+    const comparison = text.match(
+      /^(\w+)\s*(>=|<=|>|<|=)\s*(?:\$(\d+)|'([^']*)')$/i,
+    );
+    if (comparison) {
+      const [, column, operator, placeholder, literal] = comparison;
+      const value =
+        placeholder !== undefined ? params[Number(placeholder) - 1] : literal;
+
+      return (row) => {
+        const left = row[column];
+        const right = value;
+
+        // Datas comparam-se como datas, não como texto.
+        const a = left instanceof Date ? left.getTime() : left;
+        const b = right instanceof Date ? right.getTime() : right;
+
+        switch (operator) {
+          case ">":
+            return String(a) > String(b);
+          case ">=":
+            return String(a) >= String(b);
+          case "<":
+            return String(a) < String(b);
+          case "<=":
+            return String(a) <= String(b);
+          default:
+            return String(a) === String(b);
+        }
+      };
     }
 
     const equals = text.match(/^(\w+)\s*=\s*(?:\$(\d+)|'([^']*)')$/i);
@@ -186,6 +224,7 @@ export class MemoryDialect implements Dialect {
     }
 
     if (/^create (unique )?index/i.test(text)) return { rows: [], rowCount: 0 };
+    if (/^alter table /i.test(text)) return this.alter(text);
 
     if (/^insert into /i.test(text)) return this.insert(text, params);
     if (/^select /i.test(text)) return this.select(text, params);
@@ -193,6 +232,35 @@ export class MemoryDialect implements Dialect {
     if (/^delete from /i.test(text)) return this.delete(text, params);
 
     throw new UnsupportedSqlError(text);
+  }
+
+  /**
+   * O subconjunto de `alter table` que as migrações usam: acrescentar coluna e
+   * largar o `not null`. O resto é recusado — é uma migração a fazer algo que
+   * o motor de teste não sabe verificar.
+   */
+  private alter(sql: string): QueryResult {
+    const dropNotNull = sql.match(
+      /^alter table (\w+) alter column (\w+) drop not null$/i,
+    );
+    if (dropNotNull) {
+      const [, name, column] = dropNotNull;
+      const table = this.requireTable(name);
+      delete table.required[column];
+      return { rows: [], rowCount: 0 };
+    }
+
+    const addColumn = sql.match(
+      /^alter table (\w+) add column if not exists (\w+) (\w+)/i,
+    );
+    if (addColumn) {
+      const [, name, column] = addColumn;
+      const table = this.requireTable(name);
+      if (!table.columns.includes(column)) table.columns.push(column);
+      return { rows: [], rowCount: 0 };
+    }
+
+    throw new UnsupportedSqlError(sql);
   }
 
   private insert(sql: string, params: SqlValue[]): QueryResult {
@@ -231,6 +299,14 @@ export class MemoryDialect implements Dialect {
         `duplicate key value violates unique constraint "${name}_pkey"`,
       );
       throw error;
+    }
+
+    for (const column of Object.keys(table.required)) {
+      if (row[column] === undefined || row[column] === null) {
+        throw new Error(
+          `null value in column "${column}" of relation "${name}" violates not-null constraint`,
+        );
+      }
     }
 
     table.rows.push(row);
@@ -320,16 +396,20 @@ export class MemoryDialect implements Dialect {
     const table = this.requireTable(name);
     const changes = splitTopLevel(assignments).map((assignment) => {
       const parsed = assignment.match(
-        /^(\w+)\s*=\s*(?:\$(\d+)|'([^']*)'|null)$/i,
+        /^(\w+)\s*=\s*(?:\$(\d+)|'([^']*)'|null|now\(\)|current_date)$/i,
       );
       if (!parsed) throw new UnsupportedSqlError(`set: ${assignment}`);
+
       const [, column, placeholder, literal] = parsed;
-      const value =
-        placeholder !== undefined
-          ? (params[Number(placeholder) - 1] ?? null)
-          : literal !== undefined
-            ? literal
-            : null;
+      let value: unknown;
+
+      if (placeholder !== undefined) value = params[Number(placeholder) - 1] ?? null;
+      else if (literal !== undefined) value = literal;
+      else if (/current_date/i.test(assignment)) {
+        value = new Date().toISOString().slice(0, 10);
+      } else if (/now\(\)/i.test(assignment)) value = new Date();
+      else value = null;
+
       return { column, value };
     });
 

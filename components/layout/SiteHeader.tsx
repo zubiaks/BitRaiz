@@ -22,7 +22,14 @@ type NavigationItem = {
   href: string;
   label: string;
   shortLabel: string;
-  tone: "wiki" | "resources" | "labs" | "projects" | "community" | "personal";
+  tone:
+    | "wiki"
+    | "resources"
+    | "labs"
+    | "projects"
+    | "community"
+    | "personal"
+    | "account";
   pending?: boolean;
 };
 
@@ -62,6 +69,12 @@ const navigationItems: NavigationItem[] = [
     label: "O meu espaço",
     shortLabel: "Meu",
     tone: "personal",
+  },
+  {
+    href: "/perfil",
+    label: "Perfil",
+    shortLabel: "Entrar",
+    tone: "account",
   },
 ];
 

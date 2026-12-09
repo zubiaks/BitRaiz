@@ -13,6 +13,32 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.11.0] — 2026-12-09
+
+### Acrescentado
+
+- **Entrar com o GitHub** (`/entrar`), com perfil em `/perfil` e terminar
+  sessão. Sem passwords: a identidade vem do GitHub, como a ADR-012 decidiu.
+- **PKCE e `state` com cookie de rascunho** — um código de autorização
+  interceptado não serve para entrar, e o callback só é aceite no browser que o
+  pediu.
+- **Sessões em tabela** e não JWT: um token revoga-se, e «terminar sessão em
+  todo o lado» passa a ser possível.
+- **Item Perfil na navegação.**
+- **`docs/tecnico/CONTAS.md`** — o que criar no GitHub, que variáveis definir,
+  e porquê cada decisão de segurança.
+
+### Mudado
+
+- **O e-mail em `users` passa a opcional** (migração `0002_contas`). O GitHub
+  tem contas sem e-mail público e o perfil pode não trazer nenhum: exigi-lo
+  tornaria o login impossível para essas pessoas.
+
+### Corrigido
+
+- Um `returnTo` a apontar para fora é saneado ao descodificar, não ao usar — é
+  assim que um open redirect deixa de depender de alguém se lembrar.
+
 ## [0.10.0] — 2026-12-09
 
 ### Acrescentado
@@ -346,6 +372,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.11.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.11.0
 [0.10.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.10.0
 [0.9.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.9.0
 [0.8.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.8.1
