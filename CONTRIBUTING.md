@@ -13,7 +13,7 @@ npm run dev
 Requisitos: Node >=20.9.0 <27, npm >=10.0.0 <12.
 
 Antes de começar
-Lê docs/BOAS-PRATICAS.md e docs/BOAS-PRATICAS-DE-CODIGO.md.
+Lê docs/BOAS-PRATICAS-DE-CODIGO.md.
 
 Consulta docs/ESTADO-ATUAL.md e docs/ROADMAP.md.
 

@@ -101,8 +101,7 @@ Ver [`CONTRIBUTING.md`](./CONTRIBUTING.md) para o processo completo.
 
 Resumo:
 
-1. Ler [`docs/BOAS-PRATICAS.md`](./docs/BOAS-PRATICAS.md) e
-   [`docs/BOAS-PRATICAS-DE-CODIGO.md`](./docs/BOAS-PRATICAS-DE-CODIGO.md).
+1. Ler [`docs/BOAS-PRATICAS-DE-CODIGO.md`](./docs/BOAS-PRATICAS-DE-CODIGO.md).
 2. Abrir issue ou PR com Conventional Commits (`feat:`, `fix:`, `docs:`...).
 3. Correr `npm run check:fast` antes de commit, `npm run check` antes de push.
 4. Atualizar `CHANGELOG.md` para alterações visíveis.
