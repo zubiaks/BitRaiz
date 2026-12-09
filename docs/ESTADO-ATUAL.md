@@ -29,6 +29,10 @@
 
 Contagens exatas: `npm run manifest`.
 
+O que mudou em cada versão: [`CHANGELOG.md`](../CHANGELOG.md). Este ficheiro diz
+onde o projeto está; o CHANGELOG diz como aqui chegou. Contagens e números de
+testes não se repetem aqui — vivem no `output` do `npm run check`.
+
 ## Infraestrutura
 
 | Item                                                                                               | Estado                                                          |

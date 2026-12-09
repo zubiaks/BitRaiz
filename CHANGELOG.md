@@ -1,235 +1,336 @@
 # Histórico de alterações
 
-## 0.9.0 — 2026-12-09 · Identidade BitRaiz e importação
+Todas as versões publicadas, da mais recente para a mais antiga. O formato segue
+[Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e a versão segue
+[SemVer](https://semver.org/lang/pt/).
 
-- **Mudança de nome: Camada Zero → BitRaiz.** 67 ficheiros de código e
-  documentação, 3 ficheiros renomeados, identidade visual redesenhada.
-- **`lib/site.ts`** — nome, sigla, descrição e chaves de armazenamento num só
-  sítio; a próxima mudança de identidade é uma edição de um ficheiro.
-- **Migração de chaves** — favoritos, tema e consentimento guardados sob o nome
-  antigo continuam a ser lidos. A chave antiga nunca é apagada pelo código.
+**Regra de escrita:** uma entrada descreve o que mudou para quem usa a
+plataforma e para quem a mantém — não quantos ficheiros foram tocados. Números
+de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
+desatualizados.
+
+## [Não publicado]
+
+Nada por publicar.
+
+## [0.9.0] — 2026-12-09
+
+### Mudado
+
+- **O projeto passa a chamar-se BitRaiz.** O nome vivia em 84 ficheiros; agora
+  vive em `lib/site.ts` e o resto lê daí. Uma mudança de identidade passa a ser
+  uma edição de um ficheiro.
+- **Marca no menu e no rodapé** passam a ler `lib/site.ts`. Antes estava escrita
+  à mão, partida em duas tags, e sobreviveu a uma substituição global inteira.
+- **Repositório renomeado** para `github.com/zubiaks/BitRaiz` (o GitHub mantém o
+  nome antigo a redirecionar).
+- **Documentos legais na v1.2**: identidade atualizada nos quatro, notas de
+  estado corrigidas e registo de versões em cada um. Nenhuma regra, direito ou
+  obrigação mudou.
+
+### Acrescentado
+
 - **Importação do estado pessoal** em `/meu-espaco` («Recuperar de um
-  ficheiro»), com limite de 1 MB, confirmação e mensagens de erro claras.
-- **Cartão de partilha e ícone novos** — raiz binária, legível a 32 px.
-- **14 testes novos** (9 de identidade, 6 de importação).
-- **Marca no menu e no rodapé** passam a ler `lib/site.ts`: o cabeçalho ainda
-  tinha «Camada Zero» escrito à mão, em duas tags separadas.
-- **Repositório renomeado** para `zubiaks/BitRaiz`.
-- **Documentos legais na v1.2** — identidade atualizada e notas de estado
-  corrigidas: diziam «na v0.5.0 não existe tema nem preferências», o que já não
-  é verdade. Registo de versões em cada um dos quatro documentos.
+  ficheiro»), com limite de 1 MB, confirmação antes de substituir e mensagens de
+  erro que dizem o que fazer.
+- **`lib/site.ts`** — nome, sigla, descrição, autor e chaves de armazenamento num
+  só sítio.
+- **Migração de chaves de armazenamento**: favoritos, tema e consentimento
+  guardados sob o nome antigo continuam a ser lidos, para ninguém perder o que
+  tinha. A chave antiga nunca é apagada pelo código.
+- **Cartão de partilha e ícone novos** — uma raiz binária, legível a 32 px.
 
-## 0.8.1 — 2026-12-09 · Temas e acessibilidade
+### Corrigido
 
-- **Tema claro e escuro** com opção «seguir o sistema». A escolha é aplicada
-  antes do primeiro pintar, sem flash escuro.
-- **`app/temas.css`** — o tema claro é um bloco de variáveis; 62 cores fixas
-  passaram a variáveis em 14 ficheiros, para um tema ser mesmo uma troca de
-  paleta.
-- **Contraste medido em teste** — `lib/personal/contrast.test.ts` verifica
-  12 pares texto/fundo do tema claro contra o mínimo AA (4.5:1).
-- **`prefers-contrast: more`** e **`forced-colors: active`** respeitados.
-- Seletor de tema com `fieldset`/`legend` e botões de rádio: teclado e leitor
-  de ecrã incluídos.
+- O export não tinha import: exportar sem importar é uma cópia de segurança que
+  nunca se restaura.
+- Notas de estado nos documentos legais presas à v0.5.0, a afirmar que não
+  existia tema nem preferências guardadas — deixara de ser verdade na 0.8.1.
 
-## 0.8.0 — 2026-12-09 · Personalização sem contas
+## [0.8.1] — 2026-12-09
 
-- **`/meu-espaco`** — favoritos, visto recentemente, progresso de laboratórios
-  e preferências, guardados no browser. Com exportação para JSON e botão para
-  apagar tudo.
-- **`lib/personal/`** — contrato de estado e armazenamento de browser. Chaves
-  `(kind, slug)` em vez de ids de base de dados: migrar para conta é copiar.
-- **`PersonalProvider`** — estado pessoal distribuído pela aplicação, sem
-  erros de hidratação e sem renders em cascata.
-- **`FavouriteButton`** — botão Guardar com `aria-pressed` e anúncio a
-  leitores de ecrã; presente nas fichas de recurso.
-- Novo item de navegação **O meu espaço**.
+### Acrescentado
 
-## 0.7.0 — 2026-12-09 · Contrato de armazenamento e visão da comunidade
+- **Tema claro, escuro e «seguir o sistema»**, escolhido em `/meu-espaco` e
+  aplicado antes do primeiro pintar — sem flash escuro a quem escolheu claro.
+- **Contraste verificado por teste** (`lib/personal/contrast.test.ts`): 12 pares
+  texto/fundo do tema claro, com mínimo AA de 4.5:1.
+
+### Mudado
+
+- **`app/temas.css`**: o tema claro é um bloco de variáveis, não uma cópia do
+  CSS. 62 cores fixas passaram a variáveis em 14 ficheiros, para um tema ser
+  mesmo uma troca de paleta.
+- **`prefers-contrast: more`** e **`forced-colors: active`** passam a ser
+  respeitados: o alto contraste do sistema deixa de ser ignorado.
+
+### Corrigido
+
+- Duas cores do tema claro abaixo do mínimo AA: `--subtle` (3.78:1) e
+  `--brand`/`--wiki` (4.32:1). Ambas corrigidas para mais de 5:1.
+
+## [0.8.0] — 2026-12-09
+
+### Acrescentado
+
+- **`/meu-espaco`** — favoritos, visto recentemente, progresso de laboratórios,
+  preferências, exportação para JSON e botão para apagar tudo. Sem conta.
+- **`lib/personal/`** — contrato do estado pessoal e armazenamento de browser.
+  Guarda pares `(kind, slug)`, nunca ids de base de dados: migrar para uma conta
+  é copiar pares.
+- **`FavouriteButton`** com `aria-pressed` e anúncio a leitores de ecrã, já nas
+  fichas de recurso.
+- Item de navegação **O meu espaço**.
+
+### Mudado
+
+- **`PersonalProvider`** — o estado real é lido depois da hidratação, por evento
+  do browser; o primeiro render é sempre vazio para não divergir do HTML
+  estático.
+
+## [0.7.0] — 2026-12-09
+
+### Acrescentado
 
 - **`docs/tecnico/VISAO-COMUNIDADE.md`** — plano da comunidade: base de dados,
-  esquema inicial, autenticação, favoritos, projetos de utilizadores e os
-  critérios de aceitação de cada passo.
+  esquema inicial, autenticação, favoritos, projetos de utilizadores e critérios
+  de aceitação de cada passo.
 - **`lib/community/`** — interface `ContributionStore`, implementação de
-  ficheiro, fábrica e funções públicas. Mudar de armazenamento é um ficheiro
-  novo e uma linha na fábrica.
-- **`lib/contributions.ts`** — passa a ter só tipos e validação, sem
-  `server-only`, e por isso testável diretamente.
-- **`npm run revisao`** — usa a camada de dados em vez de regras próprias.
-- **8 testes de contrato** — correm contra a fábrica; servem de garantia para o
-  Postgres futuro.
-- ADRs 009 a 013.
+  ficheiro, fábrica e funções públicas. Mudar de armazenamento passa a ser um
+  ficheiro novo e uma linha na fábrica.
+- **8 testes de contrato** contra a fábrica: são a garantia para o Postgres
+  futuro.
 
-## 0.6.1 — 2026-12-09 · Preparado para o futuro
+### Mudado
 
-- **`docs/tecnico/DECISOES-ARQUITETURA.md`** — oito ADRs que registam o que se
-  decidiu, porquê e como se reverte.
+- **`lib/contributions.ts`** passa a ter só tipos e validação, sem `server-only`,
+  e por isso testável diretamente.
+
+## [0.6.1] — 2026-12-09
+
+### Acrescentado
+
 - **`npm run check:futuro`** — verificador de dívida técnica: promessas sem
-  data, placeholders mortos, contagens à mão e TODO esquecidos. Entra em
+  data, placeholders mortos, contagens à mão e TODO esquecidos. Corre dentro de
   `check:fast`.
 - **`npm run revisao`** — fila de revisão local para aceitar, arquivar ou
   reabrir contribuições.
-- As quatro áreas deixam de dizer «volta em breve» no estado vazio.
-- Ficha do projeto: fora as contagens escritas à mão; a comunidade passa a
-  área ativa.
+- **`docs/tecnico/DECISOES-ARQUITETURA.md`** — ADRs que registam o que se
+  decidiu, porquê e como se reverte.
 
-## 0.6.0 — 2026-12-09 · Comunidade
+### Corrigido
+
+- As quatro áreas deixam de dizer «volta em breve» no estado vazio.
+
+## [0.6.0] — 2026-12-09
+
+### Acrescentado
 
 - **`/contribuir`** — formulário sem contas para erros, correções, sugestões e
-  propostas de artigo; honeypot, rate limit e validação dupla.
-- **`/contribuir/mural`** — as contribuições aceites, com nome do autor e sem
-  e-mail.
-- **`POST /api/contribuicoes`** — valida e regista envios. Em desenvolvimento
-  escreve em `content/contribuicoes.json`; em produção responde
-  `persisted: false` e pede para enviar também por e-mail.
-- Novo item **Comunidade** no cabeçalho; rodapé passa a apontar para páginas
-  reais em vez de «Brevemente».
-- Home: roadmap marca Comunidade como ativa e a secção final explica o modelo.
-- `docs/COMUNIDADE.md` — modelo, regras de validação, privacidade e a condição
-  para abrir contas e fórum.
-- `vitest.config.ts` ganha um stub de `server-only`, para os loaders poderem ser
-  testados diretamente.
+  propostas de artigo, com honeypot, limite de frequência e validação dupla.
+- **`/contribuir/mural`** — as contribuições aceites, com o nome indicado e sem
+  email.
+- **`POST /api/contribuicoes`** — valida e regista envios. Em produção responde
+  `persisted: false` e pede para enviar também por email.
+- Item **Comunidade** no cabeçalho.
+- **`docs/COMUNIDADE.md`** — modelo, regras de validação, privacidade e a
+  condição para abrir contas e fórum.
 
-## 0.5.10 — 2026-12-09 · Projetos sem «brevemente» e comunidade repensada
+## [0.5.10] — 2026-12-09
 
-- Etiqueta «Brevemente» removida do item Projetos na navegação; o roadmap marca
-  Projetos como concluído e o Fórum passa a ser o próximo passo — sem data.
+### Mudado
+
+- Etiqueta «Brevemente» removida do item Projetos: um item de navegação que
+  promete o futuro é uma promessa sem data.
 - Ficha do projeto reescrita: o que a plataforma faz hoje, as decisões técnicas
   e a decisão de **não** abrir contas, perfis, fórum e espaços privados sem
   tração que os justifique.
-- Regulamento v1.1: artigo 1 separa o que a plataforma disponibiliza do que está
-  previsto; as restantes referências a PM e a datas «v0.6.0» saem do Código de
-  Conduta, da Política de Privacidade e da Política de Cookies.
+- **Regulamento v1.1**: o artigo 1 separa o que a plataforma disponibiliza do
+  que está previsto; as referências a datas futuras saem dos restantes
+  documentos legais.
 
-## 0.5.9 — 2026-12-09 · Módulo Projetos
+## [0.5.9] — 2026-12-09
 
-- `lib/projects.ts`: loader com validação de `id` único, estado, datas e
+### Acrescentado
+
+- **`lib/projects.ts`** — loader com validação de `id` único, estado, datas e
   frontmatter obrigatório.
-- `/projetos` passa de placeholder a listagem real: cartões com categoria,
-  estado colorido, descrição e tecnologias.
-- `/projetos/[...slug]` com página de detalhe, JSON-LD e ligações para o
-  repositório e para o site em produção.
-- Primeiro projeto publicado: a própria BitRaiz, com o problema, as
-  decisões técnicas e o que falta.
+- **`/projetos`** passa de placeholder a listagem real, e
+  **`/projetos/[...slug]`** ganha página de detalhe com JSON-LD.
+- Primeiro projeto publicado: a própria plataforma.
+
+### Mudado
+
 - `noindex` removido e `/projetos` retirado de `robots.txt`; entra no sitemap.
-- `tests/projects-frontmatter.test.ts` — 16 testes novos.
 
-## 0.5.8 — 2026-12-09 · Recursos revistos
+## [0.5.8] — 2026-12-09
 
-- **20 recursos reescritos** (`content/recursos/`): tabela de características
-  (licença, sistemas, formato), «Para quem é útil» com quem **não** é para quem,
-  pontos fortes com consequência prática, limitações com mitigação, alternativas
-  com critério e instalação com comandos verificáveis.
+### Mudado
+
+- **20 recursos reescritos**: tabela de características, «para quem é útil» (com
+  quem **não** é), pontos fortes com consequência prática, limitações com
+  mitigação, alternativas com critério e instalação com comandos verificáveis.
 - Conteúdo concreto em vez de genérico: o `.ppk` do PuTTY, o `^M` que quebra
   scripts, a licença do Docker Desktop, o Snap no Ubuntu, o SELinux no Fedora.
-- Ligações a laboratórios e artigos da wiki a partir dos recursos relevantes.
 
-## 0.5.7 — 2026-12-09 · Acessibilidade verificável
+## [0.5.7] — 2026-12-09
 
-- `npm run check:a11y` audita 57 páginas do build e corre dentro de `npm run check`.
-- `app/global-error.tsx` criado: fronteira de erro com `lang="pt-PT"` e tema.
-- Corrigidos dois `<main>` nas páginas 404 e de erro.
-- `docs/tecnico/ACESSIBILIDADE.md` e checklist §6 atualizado.
+### Acrescentado
 
-## 0.5.6 — 2026-12-09 · Metadata e assets
+- **`npm run check:a11y`** audita as páginas do build e corre dentro de
+  `npm run check`.
+- **`app/global-error.tsx`** — fronteira de erro com `lang="pt-PT"` e tema.
 
-- Removido o handle `@camadazero` da metadata do X (a conta não existe).
-- `og/bitraiz.png`, `apple-touch-icon.png`, `icon-192/512` e `favicon.ico`
-  regenerados a partir dos SVG de origem e verificados.
-- `public/README.md` e `docs/ESTADO-ATUAL.md` atualizados.
-- **Checklist de lançamento revisto (v2.1)**: 21 itens verificados e marcados,
-  com o que falta e porque falta (GA4, Search Console).
-- `docs/atualizacoes/0.5.0.md` e `ESTADO-ATUAL.md` deixam de sugerir
-  `next/font/google`: a pilha do sistema é a decisão assumida.
+### Corrigido
 
-## 0.5.5 — 2026-12-09 · Wiki revista e diagramas
+- Dois `<main>` nas páginas 404 e de erro.
 
-- 15 artigos da wiki revistos: tabelas com critério, consequência e alternativa
-  em vez de listas vagas.
-- `scripts/gen-diagrams.mjs` (`npm run diagrams`): 8 diagramas técnicos gerados
-  em SVG + PNG na paleta do site.
+## [0.5.6] — 2026-12-09
+
+### Corrigido
+
+- Handle `@camadazero` removido da metadata do X: a conta não existia.
+
+### Mudado
+
+- Ícones e cartão de partilha regenerados a partir dos SVG de origem.
+- Checklist de lançamento revisto, com o que falta e porque falta (GA4, Search
+  Console).
+
+## [0.5.5] — 2026-12-09
+
+### Acrescentado
+
+- **`npm run diagrams`** (`scripts/gen-diagrams.mjs`) — 8 diagramas técnicos
+  gerados em SVG e PNG na paleta do site.
+
+### Mudado
+
+- **15 artigos da wiki revistos**: tabelas com critério, consequência e
+  alternativa em vez de listas vagas.
 - Imagens antigas recomprimidas de ~1,7 MB para ~0,4 MB cada.
-- Guia de imagens atualizado com o fluxo de geração.
-- Exercícios com resposta em `<details>` e ligações artigo ↔ laboratório.
 
-## 0.5.4 — 2026-12-09 · Revisão dos laboratórios
+## [0.5.4] — 2026-12-09
 
-- Os 11 laboratórios publicados revistos: sai o texto genérico partilhado,
-  entra conteúdo específico de cada um.
-- Cada comando acompanha explicação e resultado esperado, com mensagens de
-  erro reais (`Author identity unknown`, `CONFLICT (content)`,
-  `Could not get lock /var/lib/dpkg/lock-frontend`).
-- Novas secções `## O que aprendeste` e `## Fontes` em todos os laboratórios.
-- Correções de rigor: `Set-Content -Encoding utf8` no Git 001; `apt remove`
-  mantém ficheiros de configuração; `git branch -d` como proteção;
-  `ipconfig /all` com a linha real de cada parâmetro.
-- 364 testes.
+### Mudado
 
-## 0.5.3 — 2026-12-08 · Links internos, páginas legais e sitemap
+- **11 laboratórios revistos**: sai o texto genérico partilhado, entra conteúdo
+  específico de cada um, com explicação e resultado esperado por comando e
+  mensagens de erro reais.
+- Novas secções `## O que aprendeste` e `## Fontes` em todos.
 
-- 21 links internos partidos corrigidos em 9 artigos da wiki (slug com
-  categoria).
-- `tests/internal-links.test.ts`: links, imagens, artigos órfãos e âncoras.
-- Wiki interligada: os 6 artigos sem ligações de entrada passam a ter.
-- Rotas legais renderizam `docs/legal/*.md` em vez de um aviso.
+### Corrigido
+
+- Rigor técnico: `Set-Content -Encoding utf8` no Git 001, `apt remove` mantém
+  ficheiros de configuração, `git branch -d` como proteção, `ipconfig /all` com
+  a linha real de cada parâmetro.
+
+## [0.5.3] — 2026-12-08
+
+### Acrescentado
+
+- **`tests/internal-links.test.ts`** — links, imagens, artigos órfãos e âncoras.
+
+### Corrigido
+
+- 21 links internos partidos em 9 artigos da wiki (slug com categoria).
 - Sitemap sem `README`/`TEMPLATE-*`/laboratórios não publicados; `robots.txt`
   sem `Host`.
-- Âncoras com hífen (`artigo-1-objeto`) e índices do Regulamento corrigidos.
-- Homepage lê a versão de `package.json`.
-- 364 testes.
+- Âncoras com hífen e índices do Regulamento.
 
-## 0.5.2 — 2026-12-08 · Testes de conteúdo, CI e utilitários dos loaders
+### Mudado
 
-- `lib/loader-utils.ts`: `shouldIgnoreFile` e `matchesReference` partilhados
-  por wiki, recursos e laboratórios.
-- `lib/resources.ts` passa a ignorar templates e ficheiros com `_`.
-- Testes de frontmatter sobre `content/` (wiki, recursos, laboratórios):
-  campos obrigatórios, datas, IDs, referências cruzadas e ciclos.
-- Testes unitários de `matchesReference` (regressão `lab-1` → `lab-11`).
-- `.github/workflows/ci.yml` a correr `npm run check` em `main` e PRs.
-- 351 testes; build com 59 páginas SSG.
+- As rotas legais renderizam `docs/legal/*.md` em vez de um aviso: uma só fonte.
+- A homepage lê a versão de `package.json`.
 
-## 0.5.1 — 2026-12-06 · Módulo de laboratórios completo (código)
+## [0.5.2] — 2026-12-08
 
-- Listagem com pesquisa, filtros e percursos por categoria.
-- Rota de detalhe com pré-requisitos, conteúdo relacionado e próximo lab.
-- JSON-LD `LearningResource`.
-- 11 laboratórios publicados (git: 3, linux: 5, redes: 3).
+### Acrescentado
 
-## 0.5.0 — 2026-12-06 · Homepage temática e fundações técnicas
+- **`lib/loader-utils.ts`** — `shouldIgnoreFile` e `matchesReference`
+  partilhados por wiki, recursos e laboratórios.
+- Testes de frontmatter sobre `content/`: campos obrigatórios, datas, IDs,
+  referências cruzadas e ciclos.
+- **CI no GitHub Actions** a correr `npm run check` em `main` e em PRs.
 
-- Homepage redesenhada com dados reais.
-- Sistema de tokens em `globals.css`, identidade por módulo.
-- SEO por página (canonical, OpenGraph, Twitter).
-- JSON-LD em rotas dinâmicas e de listagem.
-- ISR (`revalidate`) em listagens, `cache()` em loaders.
-- Correções: `formatDate` timezone-safe, `makeMatcher`, filtro de publicados.
-- Acessibilidade: landmarks, `<ol>` breadcrumbs, listas semânticas.
+### Corrigido
 
-## 0.4.1 — 2026-12-05 · Laboratórios (código)
+- Falsos positivos de `matchesReference` (`lab-1` a apanhar `lab-11`).
 
-- `lib/labs.ts`, páginas de listagem e detalhe.
-- 5 laboratórios iniciais (cresceu para 11 em 0.5.1).
+## [0.5.1] — 2026-12-06
 
-## 0.4.0 — 2026-12-04 · Fundação
+### Acrescentado
 
-- 5 componentes UI (`Badge`, `Card`, `EmptyState`, `SectionHeader`, `StatCard`).
+- Listagem de laboratórios com pesquisa, filtros e percursos por categoria.
+- Rota de detalhe com pré-requisitos, conteúdo relacionado e próximo
+  laboratório, com JSON-LD `LearningResource`.
+
+## [0.5.0] — 2026-12-06
+
+### Mudado
+
+- Homepage redesenhada com dados reais e identidade por módulo.
+- Sistema de tokens em `globals.css`: um só sítio para as cores.
+- SEO por página (canonical, OpenGraph, Twitter) e JSON-LD nas rotas dinâmicas e
+  de listagem.
+- ISR nas listagens, `cache()` nos loaders de detalhe.
+
+### Corrigido
+
+- `formatDate` timezone-safe, `makeMatcher` e o filtro de publicados.
+
+## [0.4.1] — 2026-12-05
+
+### Acrescentado
+
+- **`lib/labs.ts`** com páginas de listagem e de detalhe.
+
+## [0.4.0] — 2026-12-04
+
+### Acrescentado
+
+- Cinco componentes UI: `Badge`, `Card`, `EmptyState`, `SectionHeader`,
+  `StatCard`.
 - Estrutura preparada para Laboratórios e Projetos.
-- CSS Modules completos.
 
-## 0.3.1 — 2026-12-04 · Refatoração CSS Modules
+## [0.3.1] — 2026-12-04
 
-- Migração de estilos globais para CSS Modules por componente/página.
-- `globals.css` reduzido ao essencial.
+### Mudado
 
-## 0.1.4 — 2026-12-03 · Fundação modular
+- Estilos globais migrados para CSS Modules por componente e página;
+  `globals.css` reduzido ao essencial.
 
-- Criação da aplicação Next.js modular.
-- Página inicial responsiva e acessível.
+## [0.1.4] — 2026-12-03
+
+### Acrescentado
+
+- Aplicação Next.js modular, com página inicial responsiva e acessível.
 - Regulamento, Código de Conduta e políticas.
-- Consentimento de cookies com escolha granular.
-- Google Analytics 4 opcional, após consentimento.
+- Consentimento de cookies com escolha granular e Google Analytics 4 opcional.
 
 ## Antes de 0.1.4
 
 Histórico anterior não versionado no git. Ver `git log --reverse`.
+
+[Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.9.0
+[0.8.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.8.1
+[0.8.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.8.0
+[0.7.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.7.0
+[0.6.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.6.1
+[0.6.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.6.0
+[0.5.10]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.10
+[0.5.9]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.9
+[0.5.8]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.8
+[0.5.7]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.7
+[0.5.6]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.6
+[0.5.5]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.5
+[0.5.4]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.4
+[0.5.3]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.3
+[0.5.2]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.2
+[0.5.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.1
+[0.5.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.5.0
+[0.4.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.4.1
+[0.4.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.4.0
+[0.3.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.3.1
+[0.1.4]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.1.4
