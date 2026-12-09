@@ -1,7 +1,18 @@
 # Roadmap
 
-Versão atual: **0.5.7** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.8** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.5.8 — concluído
+
+- **20 recursos revistos**: o texto de catálogo («O que é» de uma linha, «Pontos
+  fortes» genéricos) passa a tabela de características com licença e sistemas,
+  pontos fortes com consequência prática, limitações com mitigação concreta e
+  alternativas com critério de escolha.
+- Cada recurso ganhou passos de instalação reais (comandos por sistema,
+  verificação posterior) e o que **não** fazer — o erro que custa tempo.
+- Ligações a laboratórios e artigos da wiki a partir dos recursos que os usam.
+- `updatedAt` de todos os 20 recursos atualizado para 2026-12-09.
 
 ## 0.5.7 — concluído
 

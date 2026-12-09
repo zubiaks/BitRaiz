@@ -1,5 +1,15 @@
 # Histórico de alterações
 
+## 0.5.8 — 2026-12-09 · Recursos revistos
+
+- **20 recursos reescritos** (`content/recursos/`): tabela de características
+  (licença, sistemas, formato), «Para quem é útil» com quem **não** é para quem,
+  pontos fortes com consequência prática, limitações com mitigação, alternativas
+  com critério e instalação com comandos verificáveis.
+- Conteúdo concreto em vez de genérico: o `.ppk` do PuTTY, o `^M` que quebra
+  scripts, a licença do Docker Desktop, o Snap no Ubuntu, o SELinux no Fedora.
+- Ligações a laboratórios e artigos da wiki a partir dos recursos relevantes.
+
 ## 0.5.7 — 2026-12-09 · Acessibilidade verificável
 
 - `npm run check:a11y` audita 57 páginas do build e corre dentro de `npm run check`.
