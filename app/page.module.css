@@ -49,7 +49,7 @@
 .heroCopy h1 span {
   display: block;
   color: transparent;
-  background: linear-gradient(90deg, #27d3ff, #4c8cff 65%, #a855f7);
+  background: linear-gradient(90deg, var(--wiki), var(--brand-secondary) 65%, var(--projects));
   background-clip: text;
   -webkit-background-clip: text;
 }
@@ -72,7 +72,7 @@
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--resources);
   box-shadow: 0 0 0 0.28rem rgb(34 197 94 / 13%);
 }
 
@@ -101,7 +101,7 @@
 }
 
 .primaryAction {
-  background: linear-gradient(135deg, #27d3ff, #4c8cff);
+  background: linear-gradient(135deg, var(--wiki), var(--brand-secondary));
   color: #03101d;
   box-shadow: 0 0.8rem 2rem rgb(39 211 255 / 16%);
 }
@@ -173,17 +173,17 @@
 }
 
 .commandBar > span:nth-child(2) {
-  background: #f59e0b;
+  background: var(--labs);
 }
 .commandBar > span:nth-child(3) {
-  background: #22c55e;
+  background: var(--resources);
 }
 
 .commandBar code {
   margin-left: 0.5rem;
   padding: 0;
   background: transparent;
-  color: #8299ae;
+  color: var(--subtle);
   font-size: 0.75rem;
   /* ··· Inherit the same monospace stack as the body for visual consistency. */
   font-family: inherit;
@@ -200,7 +200,7 @@
 }
 
 .commandBody > p > span {
-  color: #22c55e;
+  color: var(--resources);
 }
 
 .commandBody dl {
@@ -216,16 +216,16 @@
 }
 
 .commandBody dt {
-  color: #8299ae;
+  color: var(--subtle);
 }
 .commandBody dd {
   margin: 0;
-  color: #27d3ff;
+  color: var(--wiki);
   font-weight: 800;
 }
 .commandReady {
   margin: 1.25rem 0 0 !important;
-  color: #8df0aa !important;
+  color: var(--success) !important;
 }
 
 .moduleSection,
@@ -317,19 +317,19 @@
 }
 
 .wikiCard {
-  --module-color: #27d3ff;
+  --module-color: var(--wiki);
   --module-glow: rgb(39 211 255 / 17%);
 }
 .resourceCard {
-  --module-color: #22c55e;
+  --module-color: var(--resources);
   --module-glow: rgb(34 197 94 / 15%);
 }
 .labCard {
-  --module-color: #f59e0b;
+  --module-color: var(--labs);
   --module-glow: rgb(245 158 11 / 17%);
 }
 .projectCard {
-  --module-color: #a855f7;
+  --module-color: var(--projects);
   --module-glow: rgb(168 85 247 / 17%);
 }
 
@@ -437,7 +437,7 @@
   height: 2.5rem;
   place-items: center;
   border-radius: 0.6rem;
-  background: #153657;
+  background: var(--surface-overlay);
   color: var(--cyan);
   font-family: ui-monospace, monospace;
   font-size: 0.78rem;
@@ -493,7 +493,7 @@
   position: absolute;
   top: 3.7rem;
   right: 1.2rem;
-  color: #29445d;
+  color: var(--border);
   font-size: 2.8rem;
   font-weight: 900;
 }
@@ -542,7 +542,7 @@
   gap: 0.8rem;
   align-items: center;
   padding: 0.75rem;
-  border: 1px solid #29445d;
+  border: 1px solid var(--border);
   border-radius: 0.7rem;
   color: var(--text);
   text-decoration: none;
@@ -553,7 +553,7 @@
 }
 
 .resourceList > a:hover {
-  border-color: #22c55e;
+  border-color: var(--resources);
   background: rgb(34 197 94 / 6%);
   transform: translateX(0.2rem);
 }
@@ -574,7 +574,7 @@
   color: var(--muted);
 }
 .resourceList i {
-  color: #22c55e;
+  color: var(--resources);
   font-style: normal;
 }
 
@@ -588,7 +588,7 @@
 .labMeta {
   display: inline-block;
   margin: 2rem 0 0.5rem;
-  color: #ffc65c;
+  color: var(--labs);
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -602,13 +602,13 @@
 }
 .featuredLab a {
   font-weight: 800;
-  color: #ffc65c;
+  color: var(--labs);
 }
 
 .futureSection {
   margin-top: clamp(5rem, 10vw, 8rem);
   border-top: 1px solid var(--border);
-  background: #050d18;
+  background: var(--bg-deep);
 }
 
 .futureInner {
@@ -666,7 +666,7 @@
 
 .futureRail li {
   padding: 0.5rem 0.75rem;
-  border: 1px solid #29445d;
+  border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--muted);
   font-size: 0.85rem;
@@ -674,12 +674,12 @@
 
 .futureRail .done {
   border-color: rgb(34 197 94 / 45%);
-  color: #8df0aa;
+  color: var(--success);
 }
 .futureRail .active {
   border-color: rgb(244 63 140 / 55%);
   background: rgb(244 63 140 / 10%);
-  color: #ff8fc0;
+  color: var(--community);
 }
 
 /* ··· Shared empty-state fallback used by articles + resources. */

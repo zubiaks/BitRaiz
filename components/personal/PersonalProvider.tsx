@@ -75,11 +75,11 @@ export default function PersonalProvider({
     // O evento `storage` não dispara no separador que escreve, por isso o
     // primeiro carregamento precisa de um empurrão.
     const frame = window.requestAnimationFrame(sync);
-    window.addEventListener('storage', sync);
+    window.addEventListener("storage", sync);
 
     return () => {
       window.cancelAnimationFrame(frame);
-      window.removeEventListener('storage', sync);
+      window.removeEventListener("storage", sync);
     };
   }, []);
 

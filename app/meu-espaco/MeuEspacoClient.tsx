@@ -11,6 +11,7 @@
  */
 
 import Link from "next/link";
+import ThemeToggle from "@/components/personal/ThemeToggle";
 import { usePersonal } from "@/components/personal/PersonalProvider";
 import { clearState, exportState } from "@/lib/personal/store";
 import type { PersonalKind, SavedItem } from "@/lib/personal/types";
@@ -153,21 +154,7 @@ export default function MeuEspacoClient() {
         <h2 id="preferencias-title">Preferências</h2>
 
         <div className={styles.prefs}>
-          <label className={styles.field}>
-            <span>Tema</span>
-            <select
-              value={preferences.theme}
-              onChange={(event) =>
-                setPreferences({
-                  theme: event.target.value as typeof preferences.theme,
-                })
-              }
-            >
-              <option value="auto">Seguir o sistema</option>
-              <option value="dark">Escuro</option>
-              <option value="light">Claro</option>
-            </select>
-          </label>
+          <ThemeToggle />
 
           <label className={styles.field}>
             <span>Dificuldade preferida</span>

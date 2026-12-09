@@ -7,10 +7,10 @@
   max-width: 64rem;
   margin-inline: auto;
   padding: 1.25rem;
-  border: 1px solid #42617d;
+  border: 1px solid var(--border);
   border-radius: 1rem;
-  background: #07111f;
-  color: #f2f7fc;
+  background: var(--bg);
+  color: var(--text);
   box-shadow: 0 18px 48px rgb(0 0 0 / 35%);
 }
 
@@ -21,7 +21,7 @@
 
 .eyebrow {
   margin: 0 0 .35rem;
-  color: #20d9d2;
+  color: var(--cyan);
   font-size: .86rem;
   font-weight: 750;
   letter-spacing: .04em;
@@ -45,7 +45,7 @@
 }
 
 .description a {
-  color: #8edfff;
+  color: var(--link);
   font-weight: 650;
 }
 
@@ -74,31 +74,31 @@
 .button:focus-visible,
 .description a:focus-visible,
 .dialogPanel input:focus-visible {
-  outline: 3px solid #ffd166;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 .primary {
-  background: #2596ff;
-  color: #06121e;
+  background: var(--blue);
+  color: var(--bg-deep);
 }
 
 .secondary {
   border-color: #8aa6bd;
   background: transparent;
-  color: #f2f7fc;
+  color: var(--text);
 }
 
 .quiet {
-  border-color: #42617d;
+  border-color: var(--border);
   background: #14263a;
-  color: #f2f7fc;
+  color: var(--text);
 }
 
 .feedback {
   min-height: 1.5rem;
   margin: .75rem 0 0;
-  color: #20d9d2;
+  color: var(--cyan);
   font-weight: 700;
 }
 
@@ -124,10 +124,10 @@
   max-height: min(86vh, 48rem);
   overflow: auto;
   padding: 1.25rem;
-  border: 1px solid #42617d;
+  border: 1px solid var(--border);
   border-radius: 1rem;
-  background: #07111f;
-  color: #f2f7fc;
+  background: var(--bg);
+  color: var(--text);
   box-shadow: 0 18px 48px rgb(0 0 0 / 35%);
 }
 
@@ -138,7 +138,7 @@
 .category {
   margin-block: .75rem;
   padding: 1rem;
-  border: 1px solid #42617d;
+  border: 1px solid var(--border);
   border-radius: .75rem;
   background: #0f1d2e;
 }
@@ -161,7 +161,7 @@
 }
 
 .status {
-  color: #20d9d2;
+  color: var(--cyan);
   font-weight: 750;
   white-space: nowrap;
 }
@@ -176,7 +176,7 @@
 .switchLabel input {
   width: 1.35rem;
   height: 1.35rem;
-  accent-color: #2596ff;
+  accent-color: var(--blue);
 }
 
 .dialogActions {
@@ -184,8 +184,8 @@
   bottom: -1.25rem;
   margin: 1rem -1.25rem -1.25rem;
   padding: 1rem 1.25rem;
-  border-top: 1px solid #42617d;
-  background: #07111f;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
 }
 
 @media (min-width: 52rem) {

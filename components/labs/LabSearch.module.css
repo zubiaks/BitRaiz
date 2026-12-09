@@ -47,11 +47,11 @@
   padding: 1.2rem;
   border: 1px solid #2c4a62;
   border-radius: .8rem;
-  background: #050d18;
+  background: var(--bg-deep);
   font-family: var(--font-mono);
 }
 
-.featuredTerminal span { color: #8df0aa; }
+.featuredTerminal span { color: var(--success); }
 .featuredTerminal strong { overflow-wrap: anywhere; color: var(--tone); }
 .featuredTerminal small { color: var(--subtle); }
 
@@ -81,7 +81,7 @@
   padding: .85rem 1rem;
   border: 2px solid #4a6b86;
   border-radius: .75rem;
-  background: #050d18;
+  background: var(--bg-deep);
   color: var(--text);
 }
 .searchField input::placeholder { color: #7890a7; }
@@ -183,8 +183,8 @@
 .emptyState p { color: var(--muted); }
 
 .git { --tone: #f05033; }
-.linux { --tone: #22c55e; }
-.network { --tone: #27d3ff; }
+.linux { --tone: var(--resources); }
+.network { --tone: var(--wiki); }
 .defaultTone { --tone: var(--labs); }
 
 @media (max-width: 58rem) {

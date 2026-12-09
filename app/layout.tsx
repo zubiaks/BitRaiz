@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./temas.css";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import PersonalProvider from "@/components/personal/PersonalProvider";
 import { getSiteUrl } from "@/lib/site-url";
+import { THEME_SCRIPT } from "@/lib/personal/theme";
 
 const siteUrl = new URL(getSiteUrl());
 
@@ -98,6 +100,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-PT" suppressHydrationWarning>
+      <head>
+        {/* Aplica o tema antes do primeiro pintar. Sem isto, quem escolheu o
+            tema claro vê um flash escuro em cada navegação. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <a className="skip-link" href="#conteudo">
           Saltar para o conteúdo principal

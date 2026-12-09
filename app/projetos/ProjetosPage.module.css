@@ -150,7 +150,7 @@
 
 .status[data-status="em-pausa"] {
   border-color: rgb(250 204 21 / 45%);
-  color: #facc15;
+  color: var(--focus);
 }
 
 .status[data-status="arquivado"] {

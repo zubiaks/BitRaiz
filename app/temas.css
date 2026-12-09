@@ -1,0 +1,151 @@
+/* ============================================================
+   TEMA CLARO
+
+   Como funciona: as cores do projeto estão todas em variáveis CSS em
+   `:root`. Este bloco redefine-as para o tema claro, e todo o resto do
+   site adapta-se sem saber que o tema mudou.
+
+   O atributo `data-theme` é posto no <html> pelo script em lib/personal/
+   theme.ts, antes do primeiro pintar — é o que evita o flash escuro.
+
+   Regra: aqui só entram variáveis. Se for preciso uma cor nova, acrescenta-
+   se a `:root` e redefine-se aqui. Nunca uma cor fixa num componente.
+   ============================================================ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f6f8fb;
+  --bg-deep: #eef2f7;
+  --surface-low: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #f1f5f9;
+  --surface-overlay: #e8eef5;
+
+  --text: #0d1b2a;
+  --muted: #4a5f73;
+  --subtle: #556a80;
+
+  /* Cores de marca escurecidas o suficiente para contraste AA sobre
+     branco. O ciano #27d3ff original dá 1.7:1 — ilegível como texto. */
+  --brand: #086b90;
+  --brand-secondary: #2f6fd0;
+  --blue: #1565c0;
+  --cyan: #0f7d76;
+
+  --wiki: #086b90;
+  --resources: #15803d;
+  --labs: #a35a00;
+  --projects: #7c3aed;
+  --community: #b81d63;
+  --spaces: #0f766e;
+
+  --border: #cbd6e2;
+  --border-soft: #dde5ee;
+  --focus: #8a5a00;
+  --danger: #b42318;
+  --success: #15803d;
+
+  --link: #0b5fa5;
+  --link-hover: #084680;
+
+  --shadow-sm: 0 0.75rem 2rem rgb(15 23 42 / 8%);
+  --shadow: 0 1.25rem 3.5rem rgb(15 23 42 / 12%);
+}
+
+/* ··· Preferência do sistema: quem nunca escolheu nada fica com o tema que
+   o sistema pede. O atributo `data-theme` ganha sempre, por isso uma
+   escolha explícita do utilizador não é sobreposta. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --bg: #f6f8fb;
+    --bg-deep: #eef2f7;
+    --surface-low: #ffffff;
+    --surface: #ffffff;
+    --surface-raised: #f1f5f9;
+    --surface-overlay: #e8eef5;
+
+    --text: #0d1b2a;
+    --muted: #4a5f73;
+    --subtle: #556a80;
+
+    --brand: #086b90;
+    --brand-secondary: #2f6fd0;
+    --blue: #1565c0;
+    --cyan: #0f7d76;
+
+    --wiki: #086b90;
+    --resources: #15803d;
+    --labs: #a35a00;
+    --projects: #7c3aed;
+    --community: #b81d63;
+    --spaces: #0f766e;
+
+    --border: #cbd6e2;
+    --border-soft: #dde5ee;
+    --focus: #8a5a00;
+    --danger: #b42318;
+    --success: #15803d;
+
+    --link: #0b5fa5;
+    --link-hover: #084680;
+
+    --shadow-sm: 0 0.75rem 2rem rgb(15 23 42 / 8%);
+    --shadow: 0 1.25rem 3.5rem rgb(15 23 42 / 12%);
+  }
+}
+
+/* ============================================================
+   AJUSTES DE ACESSIBILIDADE
+
+   Não são um tema: são regras que valem em ambos os temas e existem
+   porque há leitores que precisam delas.
+   ============================================================ */
+
+/* ··· Contraste reforçado: quem ativa esta definição no sistema está a
+   dizer que o contraste normal não chega. Escurece o texto secundário e
+   os limites, sem tocar nas cores de marca. */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #ffffff;
+    --subtle: #dbe6f1;
+    --border: #ffffff;
+    --border-soft: #b8c9da;
+  }
+
+  :root[data-theme="light"] {
+    --muted: #06121e;
+    --subtle: #1d3348;
+    --border: #06121e;
+    --border-soft: #6b8199;
+  }
+}
+
+/* ··· Texto sempre com espaçamento legível: há leitores que alargam as
+   linhas por conta própria, mas quem escreve com dislexia beneficia de
+   mais espaço entre palavras e linhas. */
+@media (prefers-contrast: more) {
+  body {
+    line-height: 1.75;
+  }
+}
+
+/* ··· Forçar cores do sistema: quando o leitor escolhe isto no sistema
+   operativo, a paleta da plataforma deixa de contar. É o modo de quem usa
+   alto contraste do Windows. */
+@media (forced-colors: active) {
+  .skip-link,
+  a,
+  button {
+    forced-color-adjust: auto;
+  }
+
+  /* ··· Bordas desenhadas com sombra desaparecem neste modo. */
+  .container,
+  article,
+  section {
+    border-color: ButtonBorder;
+  }
+}

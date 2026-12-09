@@ -67,7 +67,7 @@
 
 .status[data-status="em-pausa"] {
   border-color: rgb(250 204 21 / 45%);
-  color: #facc15;
+  color: var(--focus);
 }
 
 .status[data-status="arquivado"] {
@@ -142,12 +142,12 @@
 
 .primary {
   background: var(--blue);
-  color: #06121e;
+  color: var(--bg-deep);
 }
 
 .primary:hover {
   background: #4aa8ff;
-  color: #06121e;
+  color: var(--bg-deep);
   transform: translateY(-1px);
 }
 

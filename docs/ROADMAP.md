@@ -1,7 +1,19 @@
 # Roadmap
 
-Versão atual: **0.8.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.8.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.8.1 — concluído · Temas e acessibilidade
+
+- **Tema claro, escuro e «seguir o sistema»**, escolhido em `/meu-espaco`.
+  Aplicado antes do primeiro pintar por um script mínimo no `<head>` — sem
+  flash escuro a quem escolheu claro.
+- **`app/temas.css`**: o tema claro é um bloco de variáveis, não uma cópia do
+  CSS. **62 cores fixas** substituídas por variáveis em 14 ficheiros.
+- **Contraste verificado por teste**: `lib/personal/contrast.test.ts` lê as
+  variáveis e falha se algum par texto/fundo do tema claro descer de 4.5:1.
+- **`prefers-contrast: more`** e **`forced-colors: active`**: o alto contraste
+  do sistema deixa de ser ignorado.
 
 ## 0.8.0 — concluído · Personalização sem contas
 

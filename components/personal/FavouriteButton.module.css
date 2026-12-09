@@ -31,7 +31,7 @@
 .button[data-active="true"] {
   border-color: rgb(244 63 140 / 55%);
   background: rgb(244 63 140 / 10%);
-  color: #ff8fc0;
+  color: var(--community);
 }
 
 .button:focus-visible {

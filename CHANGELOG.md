@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 0.8.1 — 2026-12-09 · Temas e acessibilidade
+
+- **Tema claro e escuro** com opção «seguir o sistema». A escolha é aplicada
+  antes do primeiro pintar, sem flash escuro.
+- **`app/temas.css`** — o tema claro é um bloco de variáveis; 62 cores fixas
+  passaram a variáveis em 14 ficheiros, para um tema ser mesmo uma troca de
+  paleta.
+- **Contraste medido em teste** — `lib/personal/contrast.test.ts` verifica
+  12 pares texto/fundo do tema claro contra o mínimo AA (4.5:1).
+- **`prefers-contrast: more`** e **`forced-colors: active`** respeitados.
+- Seletor de tema com `fieldset`/`legend` e botões de rádio: teclado e leitor
+  de ecrã incluídos.
+
 ## 0.8.0 — 2026-12-09 · Personalização sem contas
 
 - **`/meu-espaco`** — favoritos, visto recentemente, progresso de laboratórios

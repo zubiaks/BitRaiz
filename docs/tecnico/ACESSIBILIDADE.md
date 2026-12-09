@@ -81,16 +81,17 @@ fingir que passou.
 Estes itens não se fecham por código e estão por marcar no
 `docs/planeamento/CHECKLIST-DE-LANCAMENTO.md`:
 
-| Teste                         | Como fazer                                                                 |
-| ----------------------------- | -------------------------------------------------------------------------- |
-| Navegação por teclado         | `Tab` em cada página: ordem lógica, foco sempre visível, nada inalcançável |
-| Contraste                     | axe DevTools ou Lighthouse sobre o site publicado                          |
-| Zoom a 200%                   | `Ctrl` + `+` até 200%: nada desaparece nem fica cortado                    |
-| 320 px de largura             | DevTools em 320 px: sem deslocamento horizontal                            |
-| Leitor de ecrã                | NVDA + Edge: título, salto, navegação, pesquisas                           |
-| Banner de cookies por teclado | `Tab` até ao banner, `Esc` fecha, o foco regressa                          |
-| Alto contraste do sistema     | modo de contraste do Windows/macOS                                         |
-| Comunicar barreiras           | falta uma página ou `mailto:` de contacto                                  |
+| Teste                         | Como fazer                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| Navegação por teclado         | `Tab` em cada página: ordem lógica, foco sempre visível, nada inalcançável        |
+| Contraste                     | Automático nos dois temas (`lib/personal/contrast.test.ts`); axe confirma o resto |
+| Zoom a 200%                   | `Ctrl` + `+` até 200%: nada desaparece nem fica cortado                           |
+| 320 px de largura             | DevTools em 320 px: sem deslocamento horizontal                                   |
+| Leitor de ecrã                | NVDA + Edge: título, salto, navegação, pesquisas                                  |
+| Banner de cookies por teclado | `Tab` até ao banner, `Esc` fecha, o foco regressa                                 |
+| Alto contraste do sistema     | modo de contraste do Windows/macOS — `prefers-contrast: more` em `app/temas.css`  |
+| Cores forçadas do sistema     | modo de alto contraste do Windows — `forced-colors: active` em `app/temas.css`    |
+| Comunicar barreiras           | falta uma página ou `mailto:` de contacto                                         |
 
 ---
 
