@@ -11,17 +11,19 @@ verificados e laboratórios práticos — sem conta, sem bloqueios, ao teu ritmo
 
 ## O que existe hoje
 
-| Módulo              | Rota                                                                                     | Estado                                          |
-| ------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| **Wiki**            | `/wiki`                                                                                  | 15 artigos publicados, com pesquisa             |
-| **Recursos**        | `/recursos`                                                                              | 20 recursos verificados, com pesquisa           |
-| **Laboratórios**    | `/laboratorios`                                                                          | 11 laboratórios publicados (git, linux, redes)  |
-| **Projetos**        | `/projetos`                                                                              | 1 publicado (a própria plataforma)              |
-| **Legal**           | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                    |
-| **Consentimento**   | banner global                                                                            | GA4 só após consentimento expresso              |
-| **O meu espaço**    | `/meu-espaco`                                                                            | Favoritos, histórico, preferências no browser   |
-| **Entrar / Perfil** | `/entrar`, `/perfil`                                                                     | OAuth GitHub — opcional, sem chaves fica oculto |
-| **Espaços fechados**| `/espacos`                                                                               | Anel 3: grupos por convite — opcional           |
+| Módulo               | Rota                                                                                     | Estado                                          |
+| -------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **Wiki**             | `/wiki`                                                                                  | Artigos publicados, com pesquisa                |
+| **Recursos**         | `/recursos`                                                                              | Recursos verificados, com pesquisa              |
+| **Laboratórios**     | `/laboratorios`                                                                          | Laboratórios práticos (git, linux, redes)       |
+| **Projetos**         | `/projetos`                                                                              | 1 publicado (a própria plataforma)              |
+| **Legal**            | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                    |
+| **Consentimento**    | banner global                                                                            | GA4 só após consentimento expresso              |
+| **O meu espaço**     | `/meu-espaco`                                                                            | Favoritos, histórico, preferências no browser   |
+| **Entrar / Perfil**  | `/entrar`, `/perfil`                                                                     | OAuth GitHub — opcional, sem chaves fica oculto |
+| **Espaços fechados** | `/espacos`                                                                               | Anel 3: grupos por convite — opcional           |
+
+Contagens exatas de artigos, recursos e laboratórios: `npm run manifest`.
 
 **Ainda não existe:** fórum, mensagens privadas, níveis e recompensas. Ver
 [`ROADMAP.md`](./docs/ROADMAP.md) para o que vem a seguir.
@@ -185,19 +187,19 @@ Resumo em [`LICENSE`](./LICENSE).
 
 ## Stack
 
-| Tecnologia        | Versão                                           |
-| ----------------- | ------------------------------------------------ |
-| Next.js           | 16.4.6 (App Router, Turbopack)                   |
-| React / React DOM | 19.3.1                                           |
-| TypeScript        | 5.9.2 (estrito)                                  |
-| Node.js           | `>=20.9.0 <27` (`.nvmrc` fixa 24.14.0)           |
-| npm               | `>=10.0.0 <12`                                   |
-| ESLint            | 9.39.4 com `eslint-config-next` 16.4.6           |
-| Markdown          | `react-markdown` + `remark-gfm`                  |
-| Frontmatter       | `js-yaml` 4.1.x                                  |
-| Testes            | `vitest` 2.1.x                                   |
-| CSS               | CSS Modules por componente                       |
-| Base de dados     | `pg` 8.23.x (opcional, via `COMMUNITY_DATABASE_URL`) |
+| Tecnologia        | Versão                                              |
+| ----------------- | --------------------------------------------------- |
+| Next.js           | 16.4.6 (App Router, Turbopack)                      |
+| React / React DOM | 19.3.1                                              |
+| TypeScript        | 5.9.2 (estrito)                                     |
+| Node.js           | `>=20.9.0 <27` (`.nvmrc` fixa 24.14.0)              |
+| npm               | `>=10.0.0 <12`                                      |
+| ESLint            | 9.39.4 com `eslint-config-next` 16.4.6              |
+| Markdown          | `react-markdown` + `remark-gfm`                     |
+| Frontmatter       | `js-yaml` 4.1.x                                     |
+| Testes            | `vitest` 2.1.x                                      |
+| CSS               | CSS Modules por componente                          |
+| Base de dados     | `pg` 8.23.x (opcional, via `COMMUNITY_DATABASE_URL`)|
 
 Detalhes e justificação em
 [`docs/tecnico/VERSOES-TECNICAS.md`](./docs/tecnico/VERSOES-TECNICAS.md).
