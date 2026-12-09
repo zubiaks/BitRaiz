@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 0.8.0 — 2026-12-09 · Personalização sem contas
+
+- **`/meu-espaco`** — favoritos, visto recentemente, progresso de laboratórios
+  e preferências, guardados no browser. Com exportação para JSON e botão para
+  apagar tudo.
+- **`lib/personal/`** — contrato de estado e armazenamento de browser. Chaves
+  `(kind, slug)` em vez de ids de base de dados: migrar para conta é copiar.
+- **`PersonalProvider`** — estado pessoal distribuído pela aplicação, sem
+  erros de hidratação e sem renders em cascata.
+- **`FavouriteButton`** — botão Guardar com `aria-pressed` e anúncio a
+  leitores de ecrã; presente nas fichas de recurso.
+- Novo item de navegação **O meu espaço**.
+
 ## 0.7.0 — 2026-12-09 · Contrato de armazenamento e visão da comunidade
 
 - **`docs/tecnico/VISAO-COMUNIDADE.md`** — plano da comunidade: base de dados,

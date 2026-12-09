@@ -46,6 +46,9 @@
 ./app/laboratorios/page.module.css
 ./app/laboratorios/page.tsx
 ./app/layout.tsx
+./app/meu-espaco/MeuEspaco.module.css
+./app/meu-espaco/MeuEspacoClient.tsx
+./app/meu-espaco/page.tsx
 ./app/not-found.module.css
 ./app/not-found.tsx
 ./app/page.module.css
@@ -81,6 +84,9 @@
 ./components/layout/SiteHeader.tsx
 ./components/legal/LegalPage.module.css
 ./components/legal/LegalPage.tsx
+./components/personal/FavouriteButton.module.css
+./components/personal/FavouriteButton.tsx
+./components/personal/PersonalProvider.tsx
 ./components/resources/ResourceSearch.module.css
 ./components/resources/ResourceSearch.tsx
 ./components/ui/Badge.module.css
@@ -181,6 +187,9 @@
 ./docs/atualizacoes/0.6.0-COMUNIDADE.md
 ./docs/atualizacoes/0.6.1-FUTURO.md
 ./docs/atualizacoes/0.7.0-CONTRATO-DADOS.md
+./docs/atualizacoes/0.8.0-PERSONALIZACAO.md
+./docs/atualizacoes/BRAINSTORM-0.8.0.md
+./docs/atualizacoes/PROPOSTA-CET.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
@@ -207,6 +216,9 @@
 ./lib/loader-utils.test.ts
 ./lib/loader-utils.ts
 ./lib/markdown.test.ts
+./lib/personal/store.ts
+./lib/personal/types.test.ts
+./lib/personal/types.ts
 ./lib/projects.ts
 ./lib/resources.ts
 ./lib/site-url.ts

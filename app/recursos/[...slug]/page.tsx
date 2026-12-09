@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
+import FavouriteButton from "@/components/personal/FavouriteButton";
 import { getResource, getResources } from "@/lib/resources";
 import styles from "./ResourceDetail.module.css";
 
@@ -134,6 +135,14 @@ export default async function Page({ params }: Props) {
           <p className="eyebrow">{resource.category}</p>
           <h1>{resource.title}</h1>
           <p className="lead">{resource.description}</p>
+
+          {/* Guardar não exige conta: o estado vive no browser e migra para
+              a conta quando ela existir (docs/tecnico/VISAO-COMUNIDADE.md). */}
+          <FavouriteButton
+            kind="recurso"
+            slug={resource.slug.join("/")}
+            title={resource.title}
+          />
 
           {/* ··· <dl> has no landmark role — wrap for the accessible name. */}
           <section aria-labelledby="resource-facts-title">

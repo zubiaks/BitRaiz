@@ -3,6 +3,7 @@ import "./globals.css";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
+import PersonalProvider from "@/components/personal/PersonalProvider";
 import { getSiteUrl } from "@/lib/site-url";
 
 const siteUrl = new URL(getSiteUrl());
@@ -101,9 +102,13 @@ export default function RootLayout({
         <a className="skip-link" href="#conteudo">
           Saltar para o conteúdo principal
         </a>
-        <SiteHeader />
-        <main id="conteudo">{children}</main>
-        <SiteFooter />
+        {/* O estado pessoal envolve tudo: cabeçalho, conteúdo e rodapé.
+            Fica fora do <main> para não alterar a estrutura semântica. */}
+        <PersonalProvider>
+          <SiteHeader />
+          <main id="conteudo">{children}</main>
+          <SiteFooter />
+        </PersonalProvider>
         <AnalyticsConsentProvider />
       </body>
     </html>

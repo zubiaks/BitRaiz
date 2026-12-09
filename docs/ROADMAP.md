@@ -1,7 +1,22 @@
 # Roadmap
 
-Versão atual: **0.7.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.8.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.8.0 — concluído · Personalização sem contas
+
+- **`/meu-espaco`**: favoritos, visto recentemente, progresso de laboratórios e
+  preferências — tudo no browser, sem conta, com exportação e apagar.
+- **`lib/personal/`**: contrato (`types.ts`) e armazenamento de browser
+  (`store.ts`). O que se guarda é sempre `(kind, slug)`, para migrar para uma
+  conta ser copiar pares, não transformar dados.
+- **`PersonalProvider`**: um só sítio de escrita, um só de leitura; primeiro
+  render sempre vazio para não divergir do HTML estático.
+- **`FavouriteButton`**: `aria-pressed`, rótulo que diz o que faz agora, e
+  anúncio do novo estado a leitores de ecrã.
+- Botão **Guardar** em cada ficha de recurso.
+- Novo item **O meu espaço** no cabeçalho; `/meu-espaco` fora do sitemap
+  (`noindex`), porque é uma página pessoal.
 
 ## 0.7.0 — concluído · Contrato de armazenamento e visão da comunidade
 
