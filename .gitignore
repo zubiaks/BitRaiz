@@ -42,3 +42,12 @@ docs/SHA256SUMS.txt
 
 # Manifesto em docs/ (fonte única é a raiz)
 docs/MANIFESTO-DE-FICHEIROS.txt
+
+# Editor swap files
+*.swp
+*.swo
+*~
+# Editor swap files
+*.swp
+*.swo
+*~
