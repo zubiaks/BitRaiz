@@ -1,17 +1,22 @@
 # Política de Cookies da BitRaiz
 
-**Versão:** 1.2  
-**Entrada em vigor:** 08/12/2026  
-**Última alteração:** 09/12/2026  
+**Versão:** 1.3
+
+**Entrada em vigor:** 08/12/2026
+
+**Última alteração:** 09/12/2026
+
 **Responsável:** Zubiaks
+
+> **Alteração v1.3 (2026-12-09):** a nota de estado estava errada e foi corrigida. Dizia que não existiam contas nem espaços privados, quando ambos existem desde a v0.11.0 e a v0.15.0. Passa a listar as duas cookies de sessão que só existem quando a camada de contas está configurada. Nenhuma regra, direito ou obrigação mudou.
 
 > **Alteração v1.2 (2026-12-09):** apenas identidade. O projeto passou a chamar-se **BitRaiz**; o texto das regras, dos direitos e das obrigações não mudou. A chave de armazenamento local do consentimento passou a `bitraiz-cookie-consent-v1` (a anterior continua a ser lida, para ninguém voltar a ver o aviso).
 
 > Esta Política explica de forma clara como a BitRaiz utiliza cookies e tecnologias semelhantes, para que servem e como podem ser geridos.
 
-> **Nota de implementação (09/12/2026):** o Google Analytics 4 só carrega após consentimento expresso para a categoria de medição e análise. A Plataforma não utiliza cookies de sessão, autenticação, preferências persistidas no servidor ou proteção CSRF — é integralmente estática. O que existe em armazenamento local, sempre no browser do leitor: a escolha de consentimento (`bitraiz-cookie-consent-v1`), o tema (`bitraiz:theme`) e o espaço pessoal (`bitraiz:personal:v1` — favoritos, histórico e preferências). Nenhum destes dados é enviado para servidor. Os nomes finais dos cookies do Google Analytics 4 e as respetivas durações devem ser confirmados após a primeira ativação em produção.
+> **Nota de implementação (09/12/2026):** o Google Analytics 4 só carrega após consentimento expresso para a categoria de medição e análise. A Plataforma só usa cookies de sessão e autenticação **quando a camada de contas está configurada** — e nesse caso são estritamente necessários e não dependem de consentimento. As preferências continuam a viver em armazenamento local do browser, nunca no servidor. O que existe em armazenamento local, sempre no browser do leitor: a escolha de consentimento (`bitraiz-cookie-consent-v1`), o tema (`bitraiz:theme`) e o espaço pessoal (`bitraiz:personal:v1` — favoritos, histórico e preferências). Nenhum destes dados é enviado para servidor. Os nomes finais dos cookies do Google Analytics 4 e as respetivas durações devem ser confirmados após a primeira ativação em produção.
 
-> **Estado atual (09/12/2026):** a Plataforma é pública e estática. Não existem contas, perfis, mensagens privadas, fórum nem espaços privados. O que existe é: artigos, recursos, laboratórios e projetos (conteúdo editorial), um formulário de contribuições com revisão humana antes de qualquer publicação, e um espaço pessoal guardado **apenas no browser do leitor** (favoritos, histórico e preferências), sem envio para servidor. As secções que descrevem contas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
+> **Estado atual (09/12/2026, v1.3):** a Plataforma é pública. Tem uma **camada opcional de contas**: entrada com o GitHub por OAuth, sessões guardadas em base de dados, disponível apenas quando `COMMUNITY_DATABASE_URL` e as chaves OAuth estão configuradas no servidor. Quando não estão, `/entrar` diz «não disponível» e todo o resto do sítio continua exatamente igual. Favoritos, histórico e preferências vivem **por omissão no browser do leitor**; quem entra pode copiar os favoritos para a conta, e só então saem do browser. Existem também **espaços fechados**, por convite, para turmas — o que se escreve lá dentro não é público. **Não existem mensagens privadas, fórum, níveis nem recompensas.** O conteúdo editorial — artigos, recursos, laboratórios e projetos — continua estático e lê-se sem conta nenhuma. As secções que descrevem mensagens privadas, níveis e recompensas ficam como **regras para quando existirem**, sem data e sem aviso de funcionalidade.
 
 ---
 
@@ -110,7 +115,7 @@ São indispensáveis para disponibilizar funcionalidades pedidas pelo utilizador
 
 Não podem ser desativados através do painel da Plataforma sem comprometer funções essenciais, mas podem ser bloqueados no navegador.
 
-Atualmente, esta categoria inclui apenas o registo local da escolha de consentimento. Não existem cookies de sessão, autenticação ou proteção CSRF.
+Atualmente, esta categoria inclui o registo local da escolha de consentimento e, **quando a camada de contas está configurada**, as duas cookies de sessão e de entrada descritas no ponto 10. Não dependem de consentimento: sem elas não há início de sessão.
 
 ### 5.2. Preferências
 
@@ -212,10 +217,12 @@ A lista seguinte reflete o estado atual. Os nomes do Google Analytics 4 devem se
 | Armazenamento local `bitraiz-cookie-consent-v1` | BitRaiz            | Guardar a versão e as escolhas de consentimento    | Estritamente necessário | Até nova escolha ou limpeza do navegador  |
 | Armazenamento local `bitraiz:theme`             | BitRaiz            | Guardar a escolha de tema                          | Funcional               | Até nova escolha ou limpeza do navegador  |
 | Armazenamento local `bitraiz:personal:v1`       | BitRaiz            | Favoritos, histórico e preferências do leitor      | Funcional               | Até o leitor apagar ou limpar o navegador |
+| `bitraiz_sessao`                                | BitRaiz            | Identificar a sessão de quem entrou com o GitHub   | Estritamente necessário | 30 dias, renovada a cada utilização       |
+| `bitraiz_oauth`                                 | BitRaiz            | Rascunho do início de sessão (`state` e PKCE)      | Estritamente necessário | 10 minutos                                |
 | `_ga`                                           | Google Analytics 4 | Distinguir utilizadores para medição estatística   | Medição e análise       | Até 2 anos, sujeito à configuração final  |
 | `_ga_<ID>`                                      | Google Analytics 4 | Manter o estado da sessão e medição da propriedade | Medição e análise       | Até 2 anos, sujeito à configuração final  |
 
-Não existem cookies de sessão, autenticação ou proteção CSRF. As preferências de utilizador não usam cookies: vivem em armazenamento local do browser. As linhas correspondentes serão adicionadas quando essas funcionalidades forem implementadas.
+As duas últimas linhas só existem **quando a camada de contas está configurada**; sem ela, o servidor nunca as define. Ambas são `HttpOnly`, `Secure` e `SameSite=Lax`, e nenhuma é usada para medição. As preferências de utilizador não usam cookies: vivem em armazenamento local do browser.
 
 O sufixo `<ID>` depende do identificador de medição GA4. A versão publicada deve indicar todos os cookies efetivamente observados, a duração configurada e quaisquer alterações introduzidas pelo fornecedor.
 
@@ -342,10 +349,12 @@ O armazenamento local é utilizado para guardar a escolha de consentimento de co
 |  1.0   | 01/12/2026 | Primeira versão da Política de Cookies, incluindo Google Analytics 4 sujeito a consentimento                                                               |
 |  1.1   | 08/12/2026 | Resolve placeholders: canal de contacto por email, lista de cookies limitada ao estado real da v0.5.0, duração de consentimento e ligações dos navegadores |
 |  1.2   | 09/12/2026 | Identidade BitRaiz; lista de armazenamento local atualizada (tema e espaço pessoal); chave de consentimento renomeada com migração                         |
+|  1.3   | 09/12/2026 | Nota de estado corrigida; cookies de sessão (`bitraiz_sessao`, `bitraiz_oauth`) listadas no ponto 10                                                       |
 
 ---
 
-**Política de Cookies da BitRaiz · Versão 1.2**  
+**Política de Cookies da BitRaiz · Versão 1.3**  
 **Entrada em vigor:** 08/12/2026  
-**Responsável:** Zubiaks  
+**Responsável:** Zubiaks
+
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

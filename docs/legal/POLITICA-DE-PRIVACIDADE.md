@@ -1,8 +1,11 @@
 # Política de Privacidade da BitRaiz
 
-**Versão:** 1.3  
-**Entrada em vigor:** 08/12/2026  
-**Última alteração:** 09/12/2026  
+**Versão:** 1.3
+
+**Entrada em vigor:** 08/12/2026
+
+**Última alteração:** 09/12/2026
+
 **Responsável pelo tratamento:** Zubiaks
 
 > **Alteração v1.3 (2026-12-09):** as contas passaram a existir. O ponto 4.1 deixa de ser uma descrição futura e passa a ser o que acontece: nome, handle, avatar e um e-mail verificado do GitHub, guardados numa base de dados. A secção 16 deixa de dizer que não se aplica e passa a descrever a eliminação da conta tal como é feita — o que é apagado, o que fica anonimizado e porquê. O espaço pessoal continua a viver no browser; os favoritos passam a poder ser copiados para a conta, mas nunca saem do browser sem essa ação.
@@ -488,13 +491,14 @@ Não existem decisões automatizadas com efeitos sobre utilizadores.
 | Versão |    Data    | Alteração                                                                                                                                                                         |
 | :----: | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |  1.0   | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento                                                                                  |
-|  1.3   | 09/12/2026 | Contas reais (GitHub, sessões em base de dados); secção 16 reescrita com o que a eliminação faz hoje, incluindo o que fica anonimizado                                            |
 |  1.2   | 09/12/2026 | Identidade BitRaiz; notas de estado atualizadas (contribuições, espaço pessoal no browser, tema); chave de consentimento renomeada com migração                                   |
+|  1.3   | 09/12/2026 | Contas reais (GitHub, sessões em base de dados); secção 16 reescrita com o que a eliminação faz hoje, incluindo o que fica anonimizado                                            |
 |  1.1   | 08/12/2026 | Resolve placeholders: canal de contacto por email, retenção GA4 (14 meses), prestadores limitados ao estado real da v0.5.0, secções de conta/PM/privacidade marcadas como futuras |
 
 ---
 
 **Política de Privacidade da BitRaiz · Versão 1.3**  
 **Entrada em vigor:** 08/12/2026  
-**Responsável pelo tratamento:** Zubiaks  
+**Responsável pelo tratamento:** Zubiaks
+
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

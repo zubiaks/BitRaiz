@@ -1,15 +1,20 @@
 # Código de Conduta da Comunidade BitRaiz
 
-**Versão:** 1.2  
-**Entrada em vigor:** 01/12/2026  
-**Última alteração:** 09/12/2026  
+**Versão:** 1.3
+
+**Entrada em vigor:** 09/12/2026
+
+**Última alteração:** 09/12/2026
+
 **Responsável:** Zubiaks
+
+> **Alteração v1.3 (2026-12-09):** a nota de estado estava errada e foi corrigida. Dizia que não existiam contas nem espaços privados, quando ambos existem desde a v0.11.0 e a v0.15.0. O Código aplica-se, desde já, ao que se escreve dentro de um espaço fechado. Nenhuma regra, direito ou obrigação mudou.
 
 > **Alteração v1.2 (2026-12-09):** apenas identidade. O projeto passou a chamar-se **BitRaiz**; o texto das regras, dos direitos e das obrigações não mudou. A chave de armazenamento local do consentimento passou a `bitraiz-cookie-consent-v1` (a anterior continua a ser lida, para ninguém voltar a ver o aviso).
 
 > A BitRaiz é um espaço para aprender, experimentar e partilhar conhecimento sobre informática. Todas as pessoas devem poder participar com segurança, respeito e autonomia, independentemente da experiência, capacidade ou forma de comunicar.
 
-> **Estado atual (09/12/2026):** a Plataforma é pública e estática. Não existem contas, perfis, mensagens privadas, fórum nem espaços privados. O que existe é: artigos, recursos, laboratórios e projetos (conteúdo editorial), um formulário de contribuições com revisão humana antes de qualquer publicação, e um espaço pessoal guardado **apenas no browser do leitor** (favoritos, histórico e preferências), sem envio para servidor. As secções que descrevem contas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
+> **Estado atual (09/12/2026, v1.3):** a Plataforma é pública. Tem uma **camada opcional de contas**: entrada com o GitHub por OAuth, sessões guardadas em base de dados, disponível apenas quando `COMMUNITY_DATABASE_URL` e as chaves OAuth estão configuradas no servidor. Quando não estão, `/entrar` diz «não disponível» e todo o resto do sítio continua exatamente igual. Favoritos, histórico e preferências vivem **por omissão no browser do leitor**; quem entra pode copiar os favoritos para a conta, e só então saem do browser. Existem também **espaços fechados**, por convite, para turmas — o que se escreve lá dentro não é público. **Não existem mensagens privadas, fórum, níveis nem recompensas.** O conteúdo editorial — artigos, recursos, laboratórios e projetos — continua estático e lê-se sem conta nenhuma. As secções que descrevem mensagens privadas, níveis e recompensas ficam como **regras para quando existirem**, sem data e sem aviso de funcionalidade.
 
 ---
 
@@ -371,15 +376,17 @@ Quando seja possível e adequado, um recurso deve ser analisado por pessoa difer
 
 ## Registo de versões
 
-| Versão |    Data    | Alteração                                                              |
-| :----: | :--------: | ---------------------------------------------------------------------- |
-|  1.0   | 01/12/2026 | Primeira versão pública do Código de Conduta                           |
-|  1.1   | 09/12/2026 | Nota de estado: regras para quando existirem contas e espaços privados |
-|  1.2   | 09/12/2026 | Apenas identidade: Camada Zero passa a BitRaiz. Regras inalteradas     |
+| Versão |    Data    | Alteração                                                                                  |
+| :----: | :--------: | ------------------------------------------------------------------------------------------ |
+|  1.0   | 01/12/2026 | Primeira versão pública do Código de Conduta                                               |
+|  1.1   | 09/12/2026 | Nota de estado: regras para quando existirem contas e espaços privados                     |
+|  1.2   | 09/12/2026 | Apenas identidade: Camada Zero passa a BitRaiz. Regras inalteradas                         |
+|  1.3   | 09/12/2026 | Nota de estado corrigida: existem contas e espaços fechados por convite; o Código cobre-os |
 
 ---
 
-**Código de Conduta da Comunidade BitRaiz · Versão 1.2**  
-**Entrada em vigor:** 01/12/2026  
-**Responsável:** Zubiaks  
+**Código de Conduta da Comunidade BitRaiz · Versão 1.3**  
+**Entrada em vigor:** 09/12/2026  
+**Responsável:** Zubiaks
+
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

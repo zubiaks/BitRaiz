@@ -313,9 +313,9 @@
    RESPONSIVO
 ===================== */
 
-/* ··· 62rem é onde os cinco módulos + conta + tema começam a não caber
+/* ··· 72rem é onde os cinco módulos + conta + tema começam a não caber
    sem apertar. Abaixo disto, um botão em vez de uma barra espremida. */
-@media (max-width: 62rem) {
+@media (max-width: 72rem) {
   .primary,
   .secondary {
     display: none;
@@ -330,7 +330,7 @@
   }
 }
 
-@media (min-width: 62.0625rem) {
+@media (min-width: 72.0625rem) {
   .panel {
     display: none;
   }
