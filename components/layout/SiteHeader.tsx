@@ -21,7 +21,7 @@ type NavigationItem = {
   href: string;
   label: string;
   shortLabel: string;
-  tone: "wiki" | "resources" | "labs" | "projects";
+  tone: "wiki" | "resources" | "labs" | "projects" | "community";
   pending?: boolean;
 };
 
@@ -49,6 +49,12 @@ const navigationItems: NavigationItem[] = [
     label: "Projetos",
     shortLabel: "Oficina",
     tone: "projects",
+  },
+  {
+    href: "/contribuir",
+    label: "Comunidade",
+    shortLabel: "Mural",
+    tone: "community",
   },
 ];
 

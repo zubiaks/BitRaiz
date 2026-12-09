@@ -1,7 +1,23 @@
 # Roadmap
 
-Versão atual: **0.5.10** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.6.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.6.0 — concluído · Comunidade
+
+- **`/contribuir`**: formulário sem contas para erros, correções, sugestões e
+  propostas de artigo. Validação no cliente e na API, honeypot, rate limit.
+- **`/contribuir/mural`**: só as contribuições com estado `Aceite`, sem e-mail.
+- **`lib/contributions.ts`**: validação estrita — entradas malformadas são
+  descartadas, não corrigidas; o e-mail nunca sai desta camada.
+- **`POST /api/contribuicoes`**: recebe e valida envios; em desenvolvimento
+  escreve em `content/contribuicoes.json`, em produção responde com
+  `persisted: false` e diz ao utilizador para enviar também por e-mail.
+- Navegação: novo item **Comunidade**; rodapé deixa de anunciar «Brevemente» e
+  passa a apontar para o que existe.
+- Home: secção final reescrita — a quinta camada é a comunidade, sem contas.
+- `docs/COMUNIDADE.md` documenta o modelo, as regras e a condição para abrir
+  contas e fórum.
 
 ## 0.5.10 — concluído
 

@@ -3,23 +3,15 @@
   top: 0;
   z-index: 50;
 
-  border-bottom: 1px solid
-    rgb(53 83 109 / 75%);
+  border-bottom: 1px solid rgb(53 83 109 / 75%);
 
-  background:
-    rgb(4 10 18 / 88%);
+  background: rgb(4 10 18 / 88%);
 
-  box-shadow:
-    0 0.6rem 2rem
-    rgb(0 0 0 / 14%);
+  box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 14%);
 
-  backdrop-filter:
-    blur(18px)
-    saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
 
-  -webkit-backdrop-filter:
-    blur(18px)
-    saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
 }
 
 .nav {
@@ -34,7 +26,6 @@
 
   padding-block: 0.65rem;
 }
-
 
 /* =====================
    MARCA
@@ -66,28 +57,19 @@
   width: 2.8rem;
   height: 2.8rem;
 
-  grid-template-columns:
-    1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 
   place-items: center;
 
   overflow: hidden;
 
-  border: 1px solid
-    rgb(39 211 255 / 55%);
+  border: 1px solid rgb(39 211 255 / 55%);
 
   border-radius: 0.8rem;
 
-  background:
-    linear-gradient(
-      145deg,
-      #153657,
-      #0d2236
-    );
+  background: linear-gradient(145deg, #153657, #0d2236);
 
-  box-shadow:
-    0 0 1.6rem
-    rgb(39 211 255 / 12%);
+  box-shadow: 0 0 1.6rem rgb(39 211 255 / 12%);
 
   color: var(--brand);
 
@@ -107,14 +89,13 @@
 
   inset: 0;
 
-  background:
-    linear-gradient(
-      135deg,
-      transparent 48%,
-      rgb(39 211 255 / 22%) 49%,
-      rgb(39 211 255 / 22%) 51%,
-      transparent 52%
-    );
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    rgb(39 211 255 / 22%) 49%,
+    rgb(39 211 255 / 22%) 51%,
+    transparent 52%
+  );
 }
 
 .brandMark span {
@@ -129,8 +110,7 @@
 }
 
 .brandText strong {
-  font-family:
-    var(--font-heading);
+  font-family: var(--font-heading);
 
   font-size: 1rem;
 
@@ -142,8 +122,7 @@
 
   color: var(--brand);
 
-  font-family:
-    var(--font-mono);
+  font-family: var(--font-mono);
 
   font-size: 0.68rem;
 
@@ -153,7 +132,6 @@
 
   text-transform: uppercase;
 }
-
 
 /* =====================
    NAVEGAÇÃO
@@ -177,8 +155,7 @@
 }
 
 .navigationLink {
-  --navigation-color:
-    var(--brand);
+  --navigation-color: var(--brand);
 
   position: relative;
 
@@ -190,8 +167,7 @@
 
   gap: 0.6rem;
 
-  padding:
-    0.55rem 0.7rem;
+  padding: 0.55rem 0.7rem;
 
   overflow: hidden;
 
@@ -211,24 +187,13 @@
 }
 
 .navigationLink:hover {
-  border-color:
-    color-mix(
-      in srgb,
-      var(--navigation-color) 35%,
-      transparent
-    );
+  border-color: color-mix(in srgb, var(--navigation-color) 35%, transparent);
 
-  background:
-    color-mix(
-      in srgb,
-      var(--navigation-color) 7%,
-      transparent
-    );
+  background: color-mix(in srgb, var(--navigation-color) 7%, transparent);
 
   color: var(--text);
 
-  transform:
-    translateY(-1px);
+  transform: translateY(-1px);
 }
 
 .navigationLink::after {
@@ -245,13 +210,11 @@
 
   border-radius: 999px;
 
-  background:
-    var(--navigation-color);
+  background: var(--navigation-color);
 
   opacity: 0;
 
-  transform:
-    scaleX(0.35);
+  transform: scaleX(0.35);
 
   transition:
     opacity 0.2s ease,
@@ -262,24 +225,13 @@
 .navigationLink.active::after {
   opacity: 1;
 
-  transform:
-    scaleX(1);
+  transform: scaleX(1);
 }
 
 .active {
-  border-color:
-    color-mix(
-      in srgb,
-      var(--navigation-color) 45%,
-      transparent
-    );
+  border-color: color-mix(in srgb, var(--navigation-color) 45%, transparent);
 
-  background:
-    color-mix(
-      in srgb,
-      var(--navigation-color) 9%,
-      transparent
-    );
+  background: color-mix(in srgb, var(--navigation-color) 9%, transparent);
 
   color: var(--text);
 }
@@ -292,16 +244,10 @@
 
   border-radius: 50%;
 
-  background:
-    var(--navigation-color);
+  background: var(--navigation-color);
 
-  box-shadow:
-    0 0 0.8rem
-    color-mix(
-      in srgb,
-      var(--navigation-color) 60%,
-      transparent
-    );
+  box-shadow: 0 0 0.8rem
+    color-mix(in srgb, var(--navigation-color) 60%, transparent);
 }
 
 .linkText {
@@ -334,8 +280,7 @@
   top: 0.22rem;
   right: 0.3rem;
 
-  color:
-    var(--navigation-color);
+  color: var(--navigation-color);
 
   font-size: 0.48rem;
 
@@ -346,31 +291,29 @@
   text-transform: uppercase;
 }
 
-
 /* =====================
    CORES DOS MÓDULOS
 ===================== */
 
 .wiki {
-  --navigation-color:
-    var(--wiki);
+  --navigation-color: var(--wiki);
 }
 
 .resources {
-  --navigation-color:
-    var(--resources);
+  --navigation-color: var(--resources);
 }
 
 .labs {
-  --navigation-color:
-    var(--labs);
+  --navigation-color: var(--labs);
 }
 
 .projects {
-  --navigation-color:
-    var(--projects);
+  --navigation-color: var(--projects);
 }
 
+.community {
+  --navigation-color: var(--community);
+}
 
 /* =====================
    RESPONSIVO
@@ -410,8 +353,7 @@
   .navigationLink {
     min-width: auto;
 
-    padding:
-      0.5rem 0.65rem;
+    padding: 0.5rem 0.65rem;
   }
 
   .linkText small,
@@ -424,10 +366,7 @@
   }
 }
 
-@media (
-  prefers-reduced-motion:
-  reduce
-) {
+@media (prefers-reduced-motion: reduce) {
   .navigationLink,
   .navigationLink::after {
     transition: none;

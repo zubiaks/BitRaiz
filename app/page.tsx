@@ -283,7 +283,9 @@ export default async function HomePage() {
             <h2>Ferramentas em destaque</h2>
           </header>
           {featuredResources.length === 0 ? (
-            <p className={styles.emptyState}>Ferramentas em preparação.</p>
+            <p className={styles.emptyState}>
+              Sem ferramentas em destaque nesta semana.
+            </p>
           ) : (
             <div className={styles.resourceList}>
               {featuredResources.map((resource) => (
@@ -317,11 +319,8 @@ export default async function HomePage() {
             </>
           ) : (
             <>
-              <h2>Laboratórios em preparação</h2>
-              <p>
-                A área prática será disponibilizada quando os conteúdos
-                estiverem validados.
-              </p>
+              <h2>Sem laboratório em destaque</h2>
+              <p>Escolhe um pela dificuldade ou pelo tema na lista completa.</p>
             </>
           )}
         </div>
@@ -330,12 +329,17 @@ export default async function HomePage() {
       <section className={styles.futureSection} aria-labelledby="future-title">
         <div className={`container ${styles.futureInner}`}>
           <div>
-            <p className="eyebrow">A seguir</p>
-            <h2 id="future-title">Uma comunidade construída por camadas</h2>
+            <p className="eyebrow">Estado do projeto</p>
+            <h2 id="future-title">Uma plataforma construída por camadas</h2>
             <p>
-              Projetos, fórum técnico, perfis e espaços privados chegarão depois
-              da base de conhecimento e prática estar consolidada.
+              Quatro camadas estão de pé. A quinta é a comunidade — e começa sem
+              contas: escreves, é revisto, e o que é aceite fica no mural com o
+              teu nome. Contas, fórum e espaços privados só entram quando houver
+              um motivo para alguém lá estar.
             </p>
+            <Link href="/contribuir" className={styles.futureLink}>
+              Contribuir para a Camada Zero <span aria-hidden="true">→</span>
+            </Link>
           </div>
           {/* Real list semantics + explicit role for Safari (list-style: none strips semantics). */}
           <ul
@@ -347,8 +351,8 @@ export default async function HomePage() {
             <li className={styles.done}>Recursos</li>
             <li className={styles.done}>Laboratórios</li>
             <li className={styles.done}>Projetos</li>
-            <li className={styles.active}>Fórum</li>
-            <li>Espaços</li>
+            <li className={styles.active}>Comunidade</li>
+            <li>Contas e espaços</li>
           </ul>
         </div>
       </section>

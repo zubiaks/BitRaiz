@@ -31,7 +31,12 @@
 ./MANIFESTO-DE-FICHEIROS.txt
 ./README.md
 ./SECURITY.md
+./app/api/contribuicoes/route.ts
 ./app/codigo-de-conduta/page.tsx
+./app/contribuir/ContribuirPage.module.css
+./app/contribuir/mural/MuralPage.module.css
+./app/contribuir/mural/page.tsx
+./app/contribuir/page.tsx
 ./app/error.module.css
 ./app/error.tsx
 ./app/global-error.tsx
@@ -64,6 +69,8 @@
 ./app/wiki/page.tsx
 ./components/analytics/AnalyticsConsentProvider.tsx
 ./components/analytics/GoogleAnalytics.tsx
+./components/community/ContributionForm.module.css
+./components/community/ContributionForm.tsx
 ./components/cookies/CookieConsentBanner.module.css
 ./components/cookies/CookieConsentBanner.tsx
 ./components/labs/LabSearch.module.css
@@ -91,6 +98,7 @@
 ./components/wiki/WikiSearch.module.css
 ./components/wiki/WikiSearch.tsx
 ./content/README.md
+./content/contribuicoes.json
 ./content/laboratorios/README.md
 ./content/laboratorios/_templates/LABORATORIO.md
 ./content/laboratorios/git/laboratorio-001-primeiro-repositorio.md
@@ -149,6 +157,7 @@
 ./docs/ARQUITETURA.md
 ./docs/BOAS-PRATICAS-DE-CODIGO.md
 ./docs/BOAS-PRATICAS.md
+./docs/COMUNIDADE.md
 ./docs/DECISOES-TECNICAS.md
 ./docs/ESTADO-ATUAL.md
 ./docs/GUIA-ESTRUTURA-DE-PASTAS.md
@@ -169,6 +178,7 @@
 ./docs/atualizacoes/0.5.7-ACESSIBILIDADE.md
 ./docs/atualizacoes/0.5.8-RECURSOS.md
 ./docs/atualizacoes/0.5.9-PROJETOS.md
+./docs/atualizacoes/0.6.0-COMUNIDADE.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
@@ -180,6 +190,8 @@
 ./docs/tecnico/VERSOES-TECNICAS.md
 ./eslint.config.mjs
 ./lib/README.md
+./lib/contributions.test.ts
+./lib/contributions.ts
 ./lib/cookieConsent.ts
 ./lib/date.ts
 ./lib/labs.ts
@@ -234,6 +246,7 @@
 ./tests/labs-frontmatter.test.ts
 ./tests/projects-frontmatter.test.ts
 ./tests/resources-frontmatter.test.ts
+./tests/stubs/server-only.ts
 ./tests/wiki-frontmatter.test.ts
 ./tsconfig.json
 ./tsconfig.tsbuildinfo

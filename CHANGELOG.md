@@ -1,5 +1,22 @@
 # Histórico de alterações
 
+## 0.6.0 — 2026-12-09 · Comunidade
+
+- **`/contribuir`** — formulário sem contas para erros, correções, sugestões e
+  propostas de artigo; honeypot, rate limit e validação dupla.
+- **`/contribuir/mural`** — as contribuições aceites, com nome do autor e sem
+  e-mail.
+- **`POST /api/contribuicoes`** — valida e regista envios. Em desenvolvimento
+  escreve em `content/contribuicoes.json`; em produção responde
+  `persisted: false` e pede para enviar também por e-mail.
+- Novo item **Comunidade** no cabeçalho; rodapé passa a apontar para páginas
+  reais em vez de «Brevemente».
+- Home: roadmap marca Comunidade como ativa e a secção final explica o modelo.
+- `docs/COMUNIDADE.md` — modelo, regras de validação, privacidade e a condição
+  para abrir contas e fórum.
+- `vitest.config.ts` ganha um stub de `server-only`, para os loaders poderem ser
+  testados diretamente.
+
 ## 0.5.10 — 2026-12-09 · Projetos sem «brevemente» e comunidade repensada
 
 - Etiqueta «Brevemente» removida do item Projetos na navegação; o roadmap marca

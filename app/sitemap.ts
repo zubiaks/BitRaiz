@@ -71,6 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/recursos", priority: 0.9, changeFrequency: "weekly" },
     { url: "/laboratorios", priority: 0.9, changeFrequency: "weekly" },
     { url: "/projetos", priority: 0.7, changeFrequency: "weekly" },
+    { url: "/contribuir", priority: 0.8, changeFrequency: "weekly" },
+    { url: "/contribuir/mural", priority: 0.6, changeFrequency: "weekly" },
     { url: "/regulamento", priority: 0.3, changeFrequency: "yearly" },
     { url: "/codigo-de-conduta", priority: 0.3, changeFrequency: "yearly" },
     { url: "/politica-de-cookies", priority: 0.2, changeFrequency: "yearly" },
