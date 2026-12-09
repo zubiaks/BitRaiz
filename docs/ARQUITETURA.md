@@ -14,20 +14,26 @@ Reduzir o risco de uma alteração numa área afetar outras partes da Plataforma
 6. Analytics nunca recebe eventos ou rotas privadas.
 7. Integrações opcionais podem ser removidas sem impedir a aplicação pública.
 
-## Módulos previstos
+## Módulos
+
+### Implementados
 
 - `identity`: marca, navegação e layout.
 - `knowledge`: wiki e pesquisa.
 - `resources`: biblioteca.
-- `community`: fórum e perguntas.
+- `community`: contribuições (canal sem conta, mural).
 - `labs`: missões práticas.
 - `projects`: portefólios e projetos.
-- `spaces`: grupos privados.
-- `auth`: contas, sessões e funções.
+- `spaces`: grupos fechados por convite (Anel 3, v0.15.0).
+- `auth`: contas OAuth GitHub, sessões e funções (v0.11.0).
+- `privacy`: consentimento, exportação do estado pessoal, eliminação de conta (v0.14.0).
+- `analytics`: GA4, só após consentimento.
+
+### Previstos (sem data)
+
 - `messaging`: PM e denúncias.
 - `rewards`: XP e distintivos.
-- `privacy`: consentimento, exportação e eliminação.
-- `analytics`: métricas públicas opcionais.
+- Fórum e discussão — condição em `COMUNIDADE.md`.
 
 ## Estratégia de alterações
 
