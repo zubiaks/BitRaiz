@@ -43,22 +43,22 @@ export default async function Page({ searchParams }: Props) {
 
   if (!user) {
     return (
-      <main className={styles.page}>
-        <div className={styles.panel}>
-          <p className={styles.eyebrow}>Perfil</p>
+      <main className="pageNarrow">
+        <div className="stack">
+          <p className="eyebrow">Perfil</p>
           <h1 className={styles.title}>Ainda não tens sessão aberta</h1>
-          <p className={styles.lead}>
+          <p className="lede">
             Um perfil precisa de conta, e uma conta precisa de sessão. Podes
             continuar a usar a plataforma sem nenhuma das duas — o espaço
             pessoal funciona no teu browser.
           </p>
-          <div className={styles.actions}>
+          <div className="cluster">
             {authEnabled() ? (
-              <Link className={styles.primary} href="/entrar?voltar=/perfil">
+              <Link className="actionPrimary" href="/entrar?voltar=/perfil">
                 Entrar com o GitHub
               </Link>
             ) : null}
-            <Link className={styles.secondary} href="/meu-espaco">
+            <Link className="actionSecondary" href="/meu-espaco">
               Ir para o meu espaço
             </Link>
           </div>
@@ -68,9 +68,9 @@ export default async function Page({ searchParams }: Props) {
   }
 
   return (
-    <main className={styles.page}>
-      <div className={styles.panel}>
-        <p className={styles.eyebrow}>Perfil</p>
+    <main className="pageNarrow">
+      <div className="stack">
+        <p className="eyebrow">Perfil</p>
 
         <div className={styles.identity}>
           {user.avatarUrl ? (
@@ -114,12 +114,12 @@ export default async function Page({ searchParams }: Props) {
           contactar sobre uma contribuição, se for preciso.
         </p>
 
-        <div className={styles.actions}>
-          <Link className={styles.secondary} href="/meu-espaco">
+        <div className="cluster">
+          <Link className="actionSecondary" href="/meu-espaco">
             O meu espaço
           </Link>
           <form action="/api/auth/sair" method="post">
-            <button className={styles.secondary} type="submit">
+            <button className="actionSecondary" type="submit">
               Terminar sessão
             </button>
           </form>

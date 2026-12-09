@@ -1,12 +1,6 @@
-.page {
-  max-width: 54rem;
-  padding-bottom: 5rem;
-}
 
-.breadcrumbs {
-  padding-top: 3rem;
-  font-size: 0.85rem;
-}
+
+
 
 .breadcrumbs ol {
   display: flex;
@@ -218,10 +212,7 @@
   opacity: 0.45;
 }
 
-.back {
-  margin-top: 2rem;
-  font-size: 0.85rem;
-}
+
 
 .back a {
   color: var(--link);

@@ -1,30 +1,28 @@
+/* ============================================================
+   CABEÇALHO
+
+   Uma linha: marca · módulos · (conta + tema + menu).
+   Abaixo de 62rem a barra de módulos esconde-se e o botão de menu passa a
+   ser a entrada para a mesma navegação.
+   ============================================================ */
+
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-
-  border-bottom: 1px solid rgb(53 83 109 / 75%);
-
-  background: rgb(4 10 18 / 88%);
-
-  box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 14%);
-
+  border-bottom: 1px solid var(--border-soft);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  box-shadow: 0 0.4rem 1.5rem rgb(0 0 0 / 12%);
   backdrop-filter: blur(18px) saturate(135%);
-
   -webkit-backdrop-filter: blur(18px) saturate(135%);
 }
 
-.nav {
+.bar {
   display: flex;
-
-  min-height: 4.7rem;
-
+  min-height: 4.25rem;
   align-items: center;
-  justify-content: space-between;
-
-  gap: 1.5rem;
-
-  padding-block: 0.65rem;
+  gap: 1.25rem;
+  padding-block: 0.55rem;
 }
 
 /* =====================
@@ -33,15 +31,10 @@
 
 .brand {
   display: inline-flex;
-
   flex: 0 0 auto;
-
   align-items: center;
-
-  gap: 0.75rem;
-
+  gap: 0.7rem;
   color: var(--text);
-
   text-decoration: none;
 }
 
@@ -51,53 +44,37 @@
 
 .brandMark {
   position: relative;
-
   display: grid;
-
-  width: 2.8rem;
-  height: 2.8rem;
-
+  width: 2.5rem;
+  height: 2.5rem;
   grid-template-columns: 1fr 1fr;
-
   place-items: center;
-
   overflow: hidden;
-
-  border: 1px solid rgb(39 211 255 / 55%);
-
-  border-radius: 0.8rem;
-
+  border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  border-radius: 0.7rem;
   background: linear-gradient(
     145deg,
     var(--surface-overlay),
     var(--surface-raised)
   );
-
-  box-shadow: 0 0 1.6rem rgb(39 211 255 / 12%);
-
   color: var(--brand);
-
   font-family: var(--font-mono);
-
-  font-size: 0.72rem;
-
+  font-size: 0.7rem;
   font-weight: 900;
-
   letter-spacing: -0.08em;
 }
 
+/* ··· A diagonal é o que faz o "B|R" ler como marca e não como duas
+   letras esquecidas lado a lado. */
 .brandMark::before {
   content: "";
-
   position: absolute;
-
   inset: 0;
-
   background: linear-gradient(
     135deg,
     transparent 48%,
-    rgb(39 211 255 / 22%) 49%,
-    rgb(39 211 255 / 22%) 51%,
+    color-mix(in srgb, var(--brand) 22%, transparent) 49%,
+    color-mix(in srgb, var(--brand) 22%, transparent) 51%,
     transparent 52%
   );
 }
@@ -109,31 +86,21 @@
 
 .brandText {
   display: grid;
-
   line-height: 1;
 }
 
 .brandText strong {
   font-family: var(--font-heading);
-
-  font-size: 1rem;
-
+  font-size: 0.98rem;
   letter-spacing: -0.025em;
 }
 
 .brandText small {
-  margin-top: 0.22rem;
-
-  color: var(--brand);
-
-  font-family: var(--font-mono);
-
-  font-size: 0.68rem;
-
-  font-weight: 800;
-
-  letter-spacing: 0.16em;
-
+  margin-top: 0.25rem;
+  color: var(--subtle);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -141,16 +108,17 @@
    NAVEGAÇÃO
 ===================== */
 
+.primary {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .list {
   display: flex;
-
-  align-items: stretch;
-
-  gap: 0.25rem;
-
+  align-items: center;
+  gap: 0.15rem;
   margin: 0;
   padding: 0;
-
   list-style: none;
 }
 
@@ -158,141 +126,61 @@
   display: flex;
 }
 
-.navigationLink {
-  --navigation-color: var(--brand);
+/* ··· `--tone` vem de cada módulo abaixo; o valor por omissão cobre
+   qualquer link que um dia não tenha cor própria. */
+.link {
+  --tone: var(--muted);
 
   position: relative;
-
-  display: flex;
-
-  min-width: 7rem;
-
+  display: inline-flex;
+  min-height: 2.4rem;
   align-items: center;
-
-  gap: 0.6rem;
-
-  padding: 0.55rem 0.7rem;
-
-  overflow: hidden;
-
-  border: 1px solid transparent;
-
-  border-radius: 0.7rem;
-
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
   color: var(--muted);
-
+  font-size: 0.88rem;
+  font-weight: 650;
   text-decoration: none;
-
+  white-space: nowrap;
   transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s ease;
+    color 0.18s ease,
+    background 0.18s ease;
 }
 
-.navigationLink:hover {
-  border-color: color-mix(in srgb, var(--navigation-color) 35%, transparent);
-
-  background: color-mix(in srgb, var(--navigation-color) 7%, transparent);
-
-  color: var(--text);
-
-  transform: translateY(-1px);
-}
-
-.navigationLink::after {
-  content: "";
-
-  position: absolute;
-
-  right: 0.75rem;
-  bottom: 0;
-
-  left: 0.75rem;
-
-  height: 2px;
-
-  border-radius: 999px;
-
-  background: var(--navigation-color);
-
-  opacity: 0;
-
-  transform: scaleX(0.35);
-
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.navigationLink:hover::after,
-.navigationLink.active::after {
-  opacity: 1;
-
-  transform: scaleX(1);
-}
-
-.active {
-  border-color: color-mix(in srgb, var(--navigation-color) 45%, transparent);
-
-  background: color-mix(in srgb, var(--navigation-color) 9%, transparent);
-
+.link:hover {
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
   color: var(--text);
 }
 
-.linkSignal {
-  width: 0.48rem;
-  height: 0.48rem;
-
+/* ··· O ponto colorido é o que distingue os módulos sem precisar de oito
+   cores de texto. É decorativo: a etiqueta já diz o nome. */
+.dot {
+  width: 0.38rem;
+  height: 0.38rem;
   flex: 0 0 auto;
-
   border-radius: 50%;
-
-  background: var(--navigation-color);
-
-  box-shadow: 0 0 0.8rem
-    color-mix(in srgb, var(--navigation-color) 60%, transparent);
+  background: var(--tone);
 }
 
 .linkText {
-  display: grid;
-
-  line-height: 1.12;
+  line-height: 1;
 }
 
-.linkText small {
-  color: var(--subtle);
-
-  font-size: 0.62rem;
-
-  font-weight: 750;
-
-  letter-spacing: 0.08em;
-
-  text-transform: uppercase;
+.active {
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--text);
 }
 
-.linkText strong {
-  font-size: 0.82rem;
-
-  font-weight: 750;
-}
-
-.pending {
+.active::after {
+  content: "";
   position: absolute;
-
-  top: 0.22rem;
-  right: 0.3rem;
-
-  color: var(--navigation-color);
-
-  font-size: 0.48rem;
-
-  font-weight: 850;
-
-  letter-spacing: 0.04em;
-
-  text-transform: uppercase;
+  right: 0.55rem;
+  bottom: 0.1rem;
+  left: 0.55rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--tone);
 }
 
 /* =====================
@@ -300,91 +188,171 @@
 ===================== */
 
 .wiki {
-  --navigation-color: var(--wiki);
+  --tone: var(--wiki);
 }
-
 .resources {
-  --navigation-color: var(--resources);
+  --tone: var(--resources);
 }
-
 .labs {
-  --navigation-color: var(--labs);
+  --tone: var(--labs);
 }
-
 .projects {
-  --navigation-color: var(--projects);
+  --tone: var(--projects);
 }
-
 .community {
-  --navigation-color: var(--community);
+  --tone: var(--community);
 }
-
 .personal {
-  --navigation-color: var(--spaces);
+  --tone: var(--spaces);
+}
+.account {
+  --tone: var(--spaces);
 }
 
-.account {
-  --navigation-color: var(--spaces);
+/* =====================
+   DIREITA
+===================== */
+
+.trailing {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ··· Uma linha fina separa o que é conteúdo do que é conta. Sem ela,
+   "Contribuir" e "Espaços" pareciam a mesma lista. */
+.secondary {
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border-soft);
+}
+
+.menuButton {
+  display: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  border-color: var(--muted);
+}
+
+/* ··· Três riscos desenhados com gradientes: sem SVG, sem ícone extra. */
+.menuIcon {
+  width: 1.05rem;
+  height: 0.75rem;
+  background:
+    linear-gradient(var(--text), var(--text)) top / 100% 2px no-repeat,
+    linear-gradient(var(--text), var(--text)) center / 100% 2px no-repeat,
+    linear-gradient(var(--text), var(--text)) bottom / 100% 2px no-repeat;
+}
+
+.menuIcon[data-open="true"] {
+  background:
+    linear-gradient(var(--text), var(--text)) center / 100% 2px no-repeat;
+  transform: rotate(45deg);
+  box-shadow: none;
+}
+
+/* =====================
+   PAINEL PEQUENO
+===================== */
+
+.panel {
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-deep);
+}
+
+.panelInner {
+  padding-block: 0.75rem 1rem;
+}
+
+.panelList {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panelList .link {
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.panelDivider {
+  margin-block: 0.6rem;
+}
+
+/* ··· O selector de tema dentro do painel. A barra larga esconde esta
+   cópia por CSS; o painel esconde-se por inteiro acima de 62rem. */
+.panelTheme {
+  padding: 0.25rem 0.6rem 0.5rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* =====================
    RESPONSIVO
 ===================== */
 
-@media (max-width: 64rem) {
-  .nav {
-    align-items: flex-start;
-    flex-direction: column;
-
-    gap: 0.65rem;
-
-    padding-block: 0.7rem;
-  }
-
-  .list {
-    width: 100%;
-
-    overflow-x: auto;
-
-    padding-bottom: 0.25rem;
-
-    scrollbar-width: thin;
-  }
-
-  .navigationLink {
-    min-width: max-content;
-  }
-}
-
-@media (max-width: 38rem) {
-  .brandMark {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .navigationLink {
-    min-width: auto;
-
-    padding: 0.5rem 0.65rem;
-  }
-
-  .linkText small,
-  .pending {
+/* ··· 62rem é onde os cinco módulos + conta + tema começam a não caber
+   sem apertar. Abaixo disto, um botão em vez de uma barra espremida. */
+@media (max-width: 62rem) {
+  .primary,
+  .secondary {
     display: none;
   }
 
-  .linkText strong {
-    font-size: 0.8rem;
+  .trailing {
+    margin-left: auto;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 62.0625rem) {
+  .panel {
+    display: none;
+  }
+}
+
+/* ··· O selector de tema não cabe na barra de um telemóvel: os três botões
+   somam ~15rem e empurram a marca e o menu para fora. Fica no painel — que
+   é onde a pessoa o procura — e o menu ganha o espaço todo. */
+@media (max-width: 46rem) {
+  .trailing > fieldset {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .brandText small {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navigationLink,
-  .navigationLink::after {
+  .link {
     transition: none;
-  }
-
-  .navigationLink:hover {
-    transform: none;
   }
 }

@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * BitRaiz — Cabeçalho global.
  *
@@ -7,15 +5,25 @@
  * - Apresentar a identidade da plataforma;
  * - Disponibilizar a navegação principal;
  * - Indicar visualmente a rota ativa;
- * - Adaptar a navegação a ecrãs pequenos.
+ * - Adaptar a navegação a ecrãs pequenos;
+ * - Manter as acções de conta (espaços, perfil, tema) à direita.
+ *
+ * Porque mudou: com oito itens a barra esticava até `min-width: 7rem` por
+ * item e o último saía do ecrã em 1280px. Os cinco módulos de conteúdo
+ * ficam na barra; o resto fica à direita, atrás de um botão quando o ecrã
+ * não chega.
  *
  * Estilos:
  * - SiteHeader.module.css
  */
 
+"use client";
+
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import ThemeToggle from "@/components/personal/ThemeToggle";
 import styles from "./SiteHeader.module.css";
 
 type NavigationItem = {
@@ -30,58 +38,46 @@ type NavigationItem = {
     | "community"
     | "personal"
     | "account";
-  pending?: boolean;
 };
 
-const navigationItems: NavigationItem[] = [
-  {
-    href: "/wiki",
-    label: "Wiki",
-    shortLabel: "Núcleo",
-    tone: "wiki",
-  },
+/** Os módulos de conteúdo: os que aparecem sempre. */
+const moduleItems: NavigationItem[] = [
+  { href: "/wiki", label: "Wiki", shortLabel: "Wiki", tone: "wiki" },
   {
     href: "/recursos",
     label: "Recursos",
-    shortLabel: "Arquivo",
+    shortLabel: "Recursos",
     tone: "resources",
   },
   {
     href: "/laboratorios",
     label: "Laboratórios",
-    shortLabel: "Lab Zero",
+    shortLabel: "Labs",
     tone: "labs",
   },
   {
     href: "/projetos",
     label: "Projetos",
-    shortLabel: "Oficina",
+    shortLabel: "Projetos",
     tone: "projects",
   },
   {
     href: "/contribuir",
-    label: "Comunidade",
-    shortLabel: "Mural",
+    label: "Contribuir",
+    shortLabel: "Contribuir",
     tone: "community",
   },
-  {
-    href: "/meu-espaco",
-    label: "O meu espaço",
-    shortLabel: "Meu",
-    tone: "personal",
-  },
+];
+
+/** O que depende de haver alguém: à direita, depois de uma linha. */
+const accountItems: NavigationItem[] = [
   {
     href: "/espacos",
     label: "Espaços",
-    shortLabel: "Turma",
-    tone: "account",
+    shortLabel: "Espaços",
+    tone: "personal",
   },
-  {
-    href: "/perfil",
-    label: "Perfil",
-    shortLabel: "Entrar",
-    tone: "account",
-  },
+  { href: "/perfil", label: "Perfil", shortLabel: "Perfil", tone: "account" },
 ];
 
 function isActiveRoute(pathname: string, href: string): boolean {
@@ -90,13 +86,52 @@ function isActiveRoute(pathname: string, href: string): boolean {
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Mudar de página fecha o painel. Não num efeito — o lint (e o React)
+  // têm razão em recusar `setState` síncrono num efeito: provoca renders em
+  // cascata. Guarda-se a rota em que o painel foi aberto; se a rota mudou,
+  // o painel está fechado por definição, sem estado a corrigir depois.
+  const [openedOn, setOpenedOn] = useState(pathname);
+  const isOpen = open && openedOn === pathname;
+
+  // Escape fecha e devolve o foco ao botão — quem navega por teclado não
+  // pode ficar preso num painel aberto.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
+  const renderLink = (item: NavigationItem) => {
+    const active = isActiveRoute(pathname, item.href);
+
+    return (
+      <li key={item.href}>
+        <Link
+          className={`${styles.link} ${styles[item.tone]} ${active ? styles.active : ""}`}
+          href={item.href}
+          aria-current={active ? "page" : undefined}
+        >
+          <span className={styles.dot} aria-hidden="true" />
+          <span className={styles.linkText}>{item.label}</span>
+        </Link>
+      </li>
+    );
+  };
 
   return (
     <header className={styles.header}>
-      <nav
-        className={`container ${styles.nav}`}
-        aria-label="Navegação principal"
-      >
+      <div className={`container ${styles.bar}`}>
         <Link
           className={styles.brand}
           href="/"
@@ -115,40 +150,63 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <ul className={styles.list}>
-          {navigationItems.map((item) => {
-            const active = isActiveRoute(pathname, item.href);
+        <nav className={styles.primary} aria-label="Navegação principal">
+          <ul className={styles.list}>
+            {moduleItems.map((item) => renderLink(item))}
+          </ul>
+        </nav>
 
-            return (
-              <li key={item.href}>
-                <Link
-                  className={`
-                    ${styles.navigationLink}
-                    ${styles[item.tone]}
-                    ${active ? styles.active : ""}
-                  `}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                >
-                  <span className={styles.linkSignal} aria-hidden="true" />
+        <div className={styles.trailing}>
+          <nav className={styles.secondary} aria-label="Conta e espaços">
+            <ul className={styles.list}>
+              {accountItems.map((item) => renderLink(item))}
+            </ul>
+          </nav>
 
-                  <span className={styles.linkText}>
-                    <small>{item.shortLabel}</small>
-                    <strong>{item.label}</strong>
-                  </span>
+          <ThemeToggle compact />
 
-                  {/* `pending` ficou sem uso quando Projetos entrou. Uma
-                      etiqueta a prometer o futuro é uma promessa sem data: se
-                      voltar a ser precisa, usa antes um estado real. */}
-                  {item.pending && (
-                    <span className={styles.pending}>Sem data</span>
-                  )}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={styles.menuButton}
+            aria-expanded={isOpen}
+            aria-controls={menuId}
+            onClick={() => {
+              setOpenedOn(pathname);
+              setOpen((value) => !value);
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className={styles.menuIcon}
+              data-open={isOpen}
+            />
+            <span className={styles.srOnly}>
+              {isOpen ? "Fechar menu" : "Abrir menu"}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Ecrãs médios e pequenos: a mesma navegação, num painel. */}
+      <div id={menuId} className={styles.panel} hidden={!isOpen}>
+        <nav
+          aria-label="Navegação principal (menu)"
+          className={`container ${styles.panelInner}`}
+        >
+          <ul className={styles.panelList}>
+            {moduleItems.map((item) => renderLink(item))}
+          </ul>
+          <hr className={styles.panelDivider} />
+          <ul className={styles.panelList}>
+            {accountItems.map((item) => renderLink(item))}
+          </ul>
+          <hr className={styles.panelDivider} />
+          <div className={styles.panelTheme}>
+            <ThemeToggle compact />
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

@@ -4,8 +4,11 @@
  * Responsabilidade:
  * - Encerrar visualmente a plataforma;
  * - Disponibilizar atalhos para módulos e páginas legais;
- * - Comunicar o estado e licenciamento do projeto;
- * - Preparar a navegação futura para Fórum e Espaços.
+ * - Comunicar o estado e licenciamento do projeto.
+ *
+ * Porque mudou: a coluna "Comunidade" prometia «Contas e fórum — sem
+ * data» quando as contas já existem. Uma promessa sem data é uma promessa
+ * que ninguém cumpre; agora estão os três sítios reais.
  *
  * Estilos:
  * - SiteFooter.module.css
@@ -20,7 +23,7 @@ const currentYear = new Date().getFullYear();
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <div className={`container ${styles.footerInner}`}>
+      <div className={`container ${styles.inner}`}>
         <section className={styles.brandSection} aria-labelledby="footer-brand">
           <Link
             className={styles.brand}
@@ -35,7 +38,7 @@ export default function SiteFooter() {
 
             <span className={styles.brandText}>
               <strong>{SITE.name}</strong>
-              <small>Conhecimento técnico sem ruído</small>
+              <small>{SITE.tagline}</small>
             </span>
           </Link>
 
@@ -44,113 +47,82 @@ export default function SiteFooter() {
             reais em informática.
           </p>
 
-          <div className={styles.projectStatus} aria-label="Estado do projeto">
-            <span className={styles.statusIndicator} aria-hidden="true" />
-
-            <span>Plataforma em desenvolvimento ativo</span>
-          </div>
+          <p className={styles.status}>
+            <span className={styles.statusDot} aria-hidden="true" />
+            Plataforma em desenvolvimento ativo
+          </p>
         </section>
 
-        <div className={styles.linkColumns}>
-          <nav className={styles.linkColumn} aria-labelledby="footer-explore">
-            <h2 id="footer-explore">Explorar</h2>
+        <nav className={styles.column} aria-labelledby="footer-explore">
+          <h2 id="footer-explore">Explorar</h2>
+          <ul>
+            <li>
+              <Link href="/wiki">Wiki</Link>
+            </li>
+            <li>
+              <Link href="/recursos">Recursos</Link>
+            </li>
+            <li>
+              <Link href="/laboratorios">Laboratórios</Link>
+            </li>
+            <li>
+              <Link href="/projetos">Projetos</Link>
+            </li>
+          </ul>
+        </nav>
 
-            <ul>
-              <li>
-                <Link className={styles.wikiLink} href="/wiki">
-                  <span aria-hidden="true" />
-                  Wiki
-                </Link>
-              </li>
+        <nav className={styles.column} aria-labelledby="footer-community">
+          <h2 id="footer-community">Comunidade</h2>
+          <ul>
+            <li>
+              <Link href="/contribuir">Contribuir</Link>
+            </li>
+            <li>
+              <Link href="/contribuir/mural">Mural</Link>
+            </li>
+            <li>
+              <Link href="/espacos">Espaços</Link>
+            </li>
+            <li>
+              <Link href="/perfil">Conta</Link>
+            </li>
+          </ul>
+        </nav>
 
-              <li>
-                <Link className={styles.resourcesLink} href="/recursos">
-                  <span aria-hidden="true" />
-                  Recursos
-                </Link>
-              </li>
-
-              <li>
-                <Link className={styles.labsLink} href="/laboratorios">
-                  <span aria-hidden="true" />
-                  Laboratórios
-                </Link>
-              </li>
-
-              <li>
-                <Link className={styles.projectsLink} href="/projetos">
-                  <span aria-hidden="true" />
-                  Projetos
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav className={styles.linkColumn} aria-labelledby="footer-community">
-            <h2 id="footer-community">Comunidade</h2>
-
-            <ul>
-              <li>
-                <Link href="/contribuir">Contribuir</Link>
-              </li>
-
-              <li>
-                <Link href="/contribuir/mural">Mural</Link>
-              </li>
-
-              <li>
-                <Link href="/projetos">Projetos</Link>
-              </li>
-
-              <li>
-                <span className={styles.pendingLink}>
-                  Contas e fórum
-                  <small>Sem data</small>
-                </span>
-              </li>
-            </ul>
-          </nav>
-
-          <nav className={styles.linkColumn} aria-labelledby="footer-legal">
-            <h2 id="footer-legal">Projeto e legal</h2>
-
-            <ul>
-              <li>
-                <Link href="/regulamento">Regulamento</Link>
-              </li>
-
-              <li>
-                <Link href="/codigo-de-conduta">Código de Conduta</Link>
-              </li>
-
-              <li>
-                <Link href="/politica-de-privacidade">Privacidade</Link>
-              </li>
-
-              <li>
-                <Link href="/politica-de-cookies">Cookies</Link>
-              </li>
-            </ul>
-          </nav>
-        </div>
+        <nav className={styles.column} aria-labelledby="footer-legal">
+          <h2 id="footer-legal">Projeto e legal</h2>
+          <ul>
+            <li>
+              <Link href="/regulamento">Regulamento</Link>
+            </li>
+            <li>
+              <Link href="/codigo-de-conduta">Código de Conduta</Link>
+            </li>
+            <li>
+              <Link href="/politica-de-privacidade">Privacidade</Link>
+            </li>
+            <li>
+              <Link href="/politica-de-cookies">Cookies</Link>
+            </li>
+          </ul>
+        </nav>
       </div>
 
-      <div className={`container ${styles.bottomBar}`}>
+      <div className={`container ${styles.base}`}>
         <p>
           © {currentYear} {SITE.name}. Desenvolvido por {SITE.author}.
         </p>
 
-        <div className={styles.licenseList} aria-label="Licenciamento">
-          <span>
-            Código
-            <strong>MIT</strong>
-          </span>
-
-          <span>
-            Conteúdo
-            <strong>CC BY-NC-SA 4.0</strong>
-          </span>
-        </div>
+        <nav aria-label="Licenciamento">
+          <ul>
+            <li>
+              Código <strong>MIT</strong>
+            </li>
+            <li>
+              Conteúdo <strong>CC BY-NC-SA 4.0</strong>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
   );

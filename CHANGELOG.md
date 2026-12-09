@@ -13,6 +13,35 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.16.0] — 2026-12-09
+
+### Mudado
+
+- **Uma linguagem visual só.** O `globals.css` passou a ter primitivas
+  (`.page`, `.panel`, `.field`, `.actionPrimary`, `.display`) e uma escala de
+  títulos para todo o site. Antes, o `h1` global era um título de cartaz
+  (`clamp(2.7rem, 8vw, 5.4rem)`) aplicado também a `/entrar` e `/perfil`.
+- **Cabeçalho em três zonas.** Os oito itens esticavam a barra até o último
+  sair do ecrã em 1280px. Os cinco módulos ficam na barra; conta, tema e menu
+  ficam à direita. Abaixo de 62rem, um painel desdobrável com a mesma
+  navegação, Escape a fechar e o tema lá dentro.
+- **Rodapé de quatro colunas**, com espaços e conta em vez de «Contas e fórum
+  — sem data» (as contas existem desde a 0.11.0).
+- **Aviso de cookies discreto**: 26rem no canto, botões empilhados, em vez de
+  uma faixa de 64rem a tapar o conteúdo.
+- **Homepage**: cinco cartões de módulo (entra Contribuir), grelha `auto-fit`,
+  e a secção final deixou de prometer a comunidade como futura.
+
+### Corrigido
+
+- **`--on-brand`** — a tinta por cima da cor de marca. Faltava: no tema claro,
+  um botão `var(--brand)` ficava com texto quase invisível.
+- **Telemóvel**: `overflow-x: clip` na raiz e `100dvw` nas larguras. O aviso de
+  cookies e a barra de navegação empurravam a página para fora do ecrã.
+- **Menu sem efeito de sincronização**: fechar o painel ao mudar de rota deixou
+  de ser um `setState` num `useEffect` (renders em cascata) e passou a ser
+  estado derivado da rota em que o painel foi aberto.
+
 ## [0.15.0] — 2026-12-09
 
 ### Acrescentado
@@ -445,6 +474,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.16.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.16.0
 [0.15.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.15.0
 [0.14.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.14.0
 [0.13.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.13.0

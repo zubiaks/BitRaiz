@@ -18,9 +18,9 @@ export default async function Page() {
 
   if (!user) {
     return (
-      <main className={`container ${styles.page}`}>
+      <main className="page">
         <h1>Espaços</h1>
-        <p className={styles.lead}>
+        <p className="lede">
           Os espaços são grupos fechados — uma turma, um curso, um clube. Não
           aparecem em nenhum motor de busca e não se veem de fora.
         </p>
@@ -34,9 +34,9 @@ export default async function Page() {
 
   if (!spacesEnabled()) {
     return (
-      <main className={`container ${styles.page}`}>
+      <main className="page">
         <h1>Espaços</h1>
-        <p className={styles.note} role="status">
+        <p className="note" role="status">
           Os espaços ainda não estão disponíveis neste servidor.
         </p>
       </main>
@@ -48,18 +48,18 @@ export default async function Page() {
   );
 
   return (
-    <main className={`container ${styles.page}`}>
+    <main className="page">
       <header className={styles.hero}>
         <p className="eyebrow">Grupos fechados</p>
         <h1>Espaços</h1>
-        <p className={styles.lead}>
+        <p className="lede">
           Só vês os espaços de que fazes parte. Não aparecem em motores de busca
           nem são visíveis de fora.
         </p>
       </header>
 
       {spaces.length === 0 ? (
-        <p className={styles.empty}>
+        <p className="note">
           Ainda não fazes parte de nenhum espaço. Um convite abre a porta — o
           endereço começa por <code>/espacos/entrar?codigo=</code>.
         </p>

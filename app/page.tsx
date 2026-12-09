@@ -58,7 +58,7 @@ export default async function HomePage() {
               Plataforma em expansão · v{pkg.version}
             </div>
             <p className="eyebrow">Conhecimento técnico sem ruído</p>
-            <h1>
+            <h1 className={`display ${styles.heroTitle}`}>
               Aprende a base.<span>Constrói o resto.</span>
             </h1>
             <p className="lead">
@@ -66,10 +66,10 @@ export default async function HomePage() {
               transformar conceitos de informática em competências reais.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.primaryAction} href="/wiki">
+              <Link className="actionPrimary" href="/wiki">
                 Começar pela Wiki <span aria-hidden="true">→</span>
               </Link>
-              <Link className={styles.secondaryAction} href="/laboratorios">
+              <Link className="actionSecondary" href="/laboratorios">
                 Abrir Laboratórios
               </Link>
             </div>
@@ -175,6 +175,16 @@ export default async function HomePage() {
             title="Projetos"
             description="O problema, as decisões técnicas e o estado real de cada projeto."
             count={`${projectCount} ${projectCount === 1 ? "projeto" : "projetos"}`}
+          />
+          <Module
+            href="/contribuir"
+            className={styles.communityCard}
+            index="05"
+            mark="C"
+            label="Mural"
+            title="Contribuir"
+            description="Escreves, é revisto, e o que é aceite fica no mural com o teu nome."
+            count="Aberto a todos"
           />
         </div>
       </section>
@@ -326,33 +336,33 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className={styles.futureSection} aria-labelledby="future-title">
-        <div className={`container ${styles.futureInner}`}>
+      <section className={styles.closingSection} aria-labelledby="closing-title">
+        <div className={`container ${styles.closingInner}`}>
           <div>
             <p className="eyebrow">Estado do projeto</p>
-            <h2 id="future-title">Uma plataforma construída por camadas</h2>
+            <h2 id="closing-title">Construída por camadas, aberta por dentro</h2>
             <p>
-              Quatro camadas estão de pé. A quinta é a comunidade — e começa sem
-              contas: escreves, é revisto, e o que é aceite fica no mural com o
-              teu nome. Contas, fórum e espaços privados só entram quando houver
-              um motivo para alguém lá estar.
+              Wiki, recursos, laboratórios, projetos e mural estão de pé. As
+              contas existem para quem quer guardar o que lê, e os espaços
+              fechados servem turmas que precisam de um sítio só delas.
             </p>
-            <Link href="/contribuir" className={styles.futureLink}>
-              Contribuir para a BitRaiz <span aria-hidden="true">→</span>
-            </Link>
+            <div className="cluster">
+              <Link href="/contribuir" className="actionPrimary">
+                Contribuir para a BitRaiz
+              </Link>
+              <Link href="/espacos" className="actionSecondary">
+                Ver os meus espaços
+              </Link>
+            </div>
           </div>
-          {/* Real list semantics + explicit role for Safari (list-style: none strips semantics). */}
-          <ul
-            className={styles.futureRail}
-            role="list"
-            aria-label="Roadmap público"
-          >
-            <li className={styles.done}>Wiki</li>
-            <li className={styles.done}>Recursos</li>
-            <li className={styles.done}>Laboratórios</li>
-            <li className={styles.done}>Projetos</li>
-            <li className={styles.active}>Comunidade</li>
-            <li>Contas e espaços</li>
+          <ul className={styles.rail} role="list" aria-label="Camadas da plataforma">
+            <li className={styles.railDone}>Wiki</li>
+            <li className={styles.railDone}>Recursos</li>
+            <li className={styles.railDone}>Laboratórios</li>
+            <li className={styles.railDone}>Projetos</li>
+            <li className={styles.railDone}>Mural</li>
+            <li className={styles.railDone}>Contas</li>
+            <li className={styles.railActive}>Espaços</li>
           </ul>
         </div>
       </section>

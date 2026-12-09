@@ -75,12 +75,12 @@ export default function MaterialForm({ spaceId }: { spaceId: string }) {
         (desmarca para guardar como rascunho)
       </label>
 
-      <button type="submit" disabled={busy}>
+      <button type="submit" className="actionPrimary" disabled={busy}>
         {busy ? "A publicar…" : "Publicar"}
       </button>
 
       {message ? (
-        <p role="status" className={styles.note}>
+        <p role="status" className="note">
           {message}
         </p>
       ) : null}

@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
   if (!view) notFound();
 
   return (
-    <main className={`container ${styles.page}`}>
+    <main className="page">
       <nav aria-label="Navegação estrutural">
         <Link href="/espacos">Espaços</Link>
       </nav>
@@ -41,14 +41,14 @@ export default async function Page({ params }: Props) {
         </p>
         <h1>{view.space.name}</h1>
         {view.space.description ? (
-          <p className={styles.lead}>{view.space.description}</p>
+          <p className="lede">{view.space.description}</p>
         ) : null}
       </header>
 
       <h2>Materiais</h2>
 
       {view.materials.length === 0 ? (
-        <p className={styles.empty}>
+        <p className="note">
           Ainda não há materiais publicados neste espaço.
         </p>
       ) : (

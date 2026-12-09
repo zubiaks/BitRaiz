@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className={`container ${styles.page}`}>
+    <div className="page">
       <nav aria-label="Navegação estrutural" className={styles.breadcrumbs}>
         <ol>
           <li>
@@ -38,7 +38,7 @@ export default function Page() {
 
       <MeuEspacoClient />
 
-      <p className={styles.back}>
+      <p className="cluster">
         <Link href="/">Voltar ao início</Link>
       </p>
     </div>

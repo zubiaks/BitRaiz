@@ -1,17 +1,24 @@
+/* ··· Aviso discreto no canto, não uma faixa de 64rem a tapar a página.
+   Um aviso que tapa o conteúdo que a pessoa veio ler é um aviso que ela
+   fecha sem ler. */
 .banner {
   position: fixed;
   z-index: 1000;
   right: 1rem;
   bottom: 1rem;
-  left: 1rem;
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: 1.25rem;
+  /* ··· `min()` com `100% - 2rem` não conta com a calha do scrollbar nem
+     com o zoom de texto: num telemóvel de 390px o aviso saía do ecrã.
+     `100dvw` é a largura visível real. */
+  width: min(26rem, calc(100dvw - 1.5rem));
+  padding: 1rem 1.1rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--bg);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   color: var(--text);
-  box-shadow: 0 18px 48px rgb(0 0 0 / 35%);
+  box-shadow: var(--shadow);
+  /* ··· A grelha interior tem uma coluna `auto` com os botões; sem isto, a
+     coluna do texto é esmagada até uma letra por linha. */
+  overflow: hidden;
 }
 
 .bannerLayout {
@@ -37,7 +44,7 @@
 .description,
 .dialogIntro,
 .category p {
-  color: #b7c5d5;
+  color: var(--muted);
 }
 
 .description {
@@ -58,12 +65,13 @@
 }
 
 .button {
-  min-height: 2.75rem;
-  padding: 0.65rem 1rem;
+  min-height: var(--control-height);
+  padding: 0.55rem 0.9rem;
   border: 2px solid transparent;
-  border-radius: 0.7rem;
+  border-radius: var(--radius);
   cursor: pointer;
   font: inherit;
+  font-size: 0.9rem;
   font-weight: 750;
 }
 
@@ -79,19 +87,19 @@
 }
 
 .primary {
-  background: var(--blue);
-  color: var(--bg-deep);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .secondary {
-  border-color: #8aa6bd;
-  background: transparent;
+  border-color: var(--border);
+  background: var(--surface-raised);
   color: var(--text);
 }
 
 .quiet {
   border-color: var(--border);
-  background: #14263a;
+  background: transparent;
   color: var(--text);
 }
 
@@ -139,8 +147,8 @@
   margin-block: 0.75rem;
   padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: #0f1d2e;
+  border-radius: var(--radius);
+  background: var(--surface-low);
 }
 
 .categoryHead {
@@ -188,16 +196,22 @@
   background: var(--bg);
 }
 
-@media (min-width: 52rem) {
-  .bannerLayout {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-  }
+/* ··· O aviso é estreito por natureza (26rem), por isso o layout de duas
+   colunas deixou de fazer sentido: empilha-se sempre. */
+.bannerLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
 
-  .actions {
-    justify-content: flex-end;
-    max-width: 31rem;
-  }
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.actions > * {
+  width: 100%;
 }
 
 @media (max-width: 34rem) {

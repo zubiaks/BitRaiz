@@ -1,49 +1,22 @@
+/* ============================================================
+   RODAPÉ
+
+   Quatro colunas em ecrã grande, duas em médio, uma em pequeno. Só a
+   marca leva a "mancha" de fundo; o resto é texto alinhado — um rodapé
+   com gradientes em todas as colunas lê-se como um segundo site.
+   ============================================================ */
+
 .footer {
-  position: relative;
-
-  overflow: hidden;
-
-  border-top: 1px solid var(--border);
-
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 36%);
-
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-deep);
   color: var(--muted);
 }
 
-.footer::before {
-  content: "";
-
-  position: absolute;
-
-  top: -18rem;
-  left: 50%;
-
-  width: 42rem;
-  height: 24rem;
-
-  border-radius: 50%;
-
-  background: rgb(39 211 255 / 5%);
-
-  filter: blur(6rem);
-
-  transform: translateX(-50%);
-
-  pointer-events: none;
-}
-
-.footerInner {
-  position: relative;
-
+.inner {
   display: grid;
-
-  grid-template-columns:
-    minmax(17rem, 0.75fr)
-    minmax(0, 1.25fr);
-
-  gap: clamp(3rem, 8vw, 7rem);
-
-  padding-block: clamp(4rem, 8vw, 6rem);
+  grid-template-columns: minmax(16rem, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
 }
 
 /* =====================
@@ -51,388 +24,155 @@
 ===================== */
 
 .brandSection {
-  max-width: 26rem;
+  max-width: 24rem;
 }
 
 .brand {
   display: inline-flex;
-
   align-items: center;
-
-  gap: 0.8rem;
-
+  gap: 0.6rem;
   color: var(--text);
-
   text-decoration: none;
 }
 
-.brand:hover {
-  color: var(--text);
-}
-
 .brandMark {
-  position: relative;
-
   display: grid;
-
-  width: 3rem;
-  height: 3rem;
-
-  grid-template-columns: repeat(2, 1fr);
-
+  width: 2.2rem;
+  height: 2.2rem;
+  grid-template-columns: 1fr 1fr;
   place-items: center;
-
-  overflow: hidden;
-
-  border: 1px solid rgb(39 211 255 / 55%);
-
-  border-radius: 0.85rem;
-
-  background: linear-gradient(
-    145deg,
-    var(--surface-overlay),
-    var(--surface-raised)
-  );
-
-  box-shadow: 0 0 1.8rem rgb(39 211 255 / 11%);
-
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  border-radius: 0.6rem;
   color: var(--brand);
-
   font-family: var(--font-mono);
-
-  font-size: 0.76rem;
-
+  font-size: 0.64rem;
   font-weight: 900;
-
   letter-spacing: -0.08em;
-}
-
-.brandMark::before {
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  background: linear-gradient(
-    135deg,
-    transparent 48%,
-    rgb(39 211 255 / 22%) 49%,
-    rgb(39 211 255 / 22%) 51%,
-    transparent 52%
-  );
-}
-
-.brandMark span {
-  position: relative;
-  z-index: 1;
 }
 
 .brandText {
   display: grid;
-
   line-height: 1.1;
 }
 
 .brandText strong {
   font-family: var(--font-heading);
-
-  font-size: 1.15rem;
-
-  letter-spacing: -0.03em;
+  font-size: 0.95rem;
 }
 
 .brandText small {
-  margin-top: 0.25rem;
-
-  color: var(--brand);
-
-  font-family: var(--font-mono);
-
-  font-size: 0.65rem;
-
-  font-weight: 750;
-
-  letter-spacing: 0.04em;
+  color: var(--subtle);
+  font-size: 0.72rem;
 }
 
-.brandSection > p {
-  margin: 1.25rem 0 0;
-
-  color: var(--muted);
+.brandSection p {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-.projectStatus {
+.status {
   display: inline-flex;
-
   align-items: center;
-
-  gap: 0.55rem;
-
-  margin-top: 1.4rem;
-
-  padding: 0.4rem 0.7rem;
-
-  border: 1px solid rgb(34 197 94 / 28%);
-
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-soft);
   border-radius: 999px;
-
-  background: rgb(34 197 94 / 6%);
-
-  color: var(--success);
-
   font-size: 0.75rem;
-
-  font-weight: 750;
 }
 
-.statusIndicator {
-  width: 0.5rem;
-  height: 0.5rem;
-
-  flex: 0 0 auto;
-
+.statusDot {
+  width: 0.4rem;
+  height: 0.4rem;
   border-radius: 50%;
-
-  background: var(--resources);
-
-  box-shadow: 0 0 0 0.25rem rgb(34 197 94 / 12%);
+  background: var(--success);
 }
 
 /* =====================
-   COLUNAS
+   COLUNAS DE LINKS
 ===================== */
 
-.linkColumns {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 2rem;
-}
-
-.linkColumn h2 {
-  margin: 0 0 1rem;
-
+.column h2 {
+  margin: 0 0 0.6rem;
   color: var(--text);
-
-  font-family: var(--font-heading);
-
-  font-size: 0.78rem;
-
-  font-weight: 850;
-
-  letter-spacing: 0.09em;
-
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.linkColumn ul {
+.column ul {
   display: grid;
-
-  gap: 0.65rem;
-
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
-
   list-style: none;
 }
 
-.linkColumn a {
-  display: inline-flex;
-
-  align-items: center;
-
-  gap: 0.55rem;
-
+.column a {
   color: var(--muted);
-
-  font-size: 0.88rem;
-
+  font-size: 0.9rem;
   text-decoration: none;
-
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
 }
 
-.linkColumn a:hover {
+.column a:hover {
   color: var(--text);
-
-  transform: translateX(0.2rem);
-}
-
-.linkColumn a > span {
-  width: 0.42rem;
-  height: 0.42rem;
-
-  flex: 0 0 auto;
-
-  border-radius: 50%;
-
-  background: currentColor;
-}
-
-.wikiLink {
-  color: color-mix(in srgb, var(--wiki) 78%, var(--muted)) !important;
-}
-
-.resourcesLink {
-  color: color-mix(in srgb, var(--resources) 78%, var(--muted)) !important;
-}
-
-.labsLink {
-  color: color-mix(in srgb, var(--labs) 78%, var(--muted)) !important;
-}
-
-.projectsLink {
-  color: color-mix(in srgb, var(--projects) 78%, var(--muted)) !important;
-}
-
-.wikiLink:hover,
-.resourcesLink:hover,
-.labsLink:hover,
-.projectsLink:hover {
-  color: var(--text) !important;
+  text-decoration: underline;
 }
 
 /* =====================
-   FUNÇÕES FUTURAS
+   BASE
 ===================== */
 
-.pendingLink {
+.base {
   display: flex;
-
   flex-wrap: wrap;
-
   align-items: center;
-
-  gap: 0.5rem;
-
-  color: var(--subtle);
-
-  font-size: 0.88rem;
-}
-
-.pendingLink small {
-  padding: 0.1rem 0.35rem;
-
-  border: 1px solid var(--border-soft);
-
-  border-radius: 999px;
-
-  color: var(--subtle);
-
-  font-size: 0.52rem;
-
-  font-weight: 850;
-
-  letter-spacing: 0.05em;
-
-  text-transform: uppercase;
-}
-
-/* =====================
-   BARRA INFERIOR
-===================== */
-
-.bottomBar {
-  position: relative;
-
-  display: flex;
-
   justify-content: space-between;
-
-  align-items: center;
-
-  gap: 1.5rem;
-
-  padding-block: 1.4rem 3rem;
-
+  gap: 0.75rem;
+  padding-block: 1rem 1.5rem;
   border-top: 1px solid var(--border-soft);
-
-  font-size: 0.78rem;
+  font-size: 0.8rem;
 }
 
-.bottomBar p {
+.base p {
   margin: 0;
 }
 
-.licenseList {
+.base nav ul {
   display: flex;
-
   flex-wrap: wrap;
-
-  justify-content: flex-end;
-
-  gap: 0.6rem;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.licenseList span {
-  display: inline-flex;
-
-  align-items: center;
-
-  gap: 0.4rem;
-
-  padding: 0.25rem 0.5rem;
-
-  border: 1px solid var(--border-soft);
-
-  border-radius: 999px;
-
-  color: var(--subtle);
-}
-
-.licenseList strong {
+.base a {
   color: var(--muted);
-
-  font-size: 0.7rem;
+  text-decoration: none;
 }
 
-/* =====================
-   RESPONSIVO
-===================== */
-
-@media (max-width: 64rem) {
-  .footerInner {
-    grid-template-columns: 1fr;
-
-    gap: 3rem;
-  }
-
-  .brandSection {
-    max-width: 38rem;
-  }
+.base a:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 
-@media (max-width: 44rem) {
-  .linkColumns {
+@media (max-width: 62rem) {
+  .inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bottomBar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .licenseList {
-    justify-content: flex-start;
+  .brandSection {
+    grid-column: 1 / -1;
+    max-width: none;
   }
 }
 
-@media (max-width: 30rem) {
-  .linkColumns {
+@media (max-width: 34rem) {
+  .inner {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .linkColumn a {
-    transition: none;
-  }
-
-  .linkColumn a:hover {
-    transform: none;
   }
 }

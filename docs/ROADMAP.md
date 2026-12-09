@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.15.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.16.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -345,6 +345,24 @@ clube: invisível por omissão, verificado em cada pedido.
   em vez de uma página de administração que é superfície de ataque permanente
   para uma tarefa que acontece duas vezes por semestre.
 - **`robots.ts`** — `Disallow` em `/espacos`, `/perfil` e `/api/`.
+
+## 0.16.0 — Uma linguagem visual, não sete
+
+Oito secções na barra não cabiam: em 1280px a última saía do ecrã. E cada
+página tinha inventado a sua própria escala de títulos, altura de botão e
+largura de leitura.
+
+- **`globals.css` com primitivas**: `.page`, `.pageNarrow`, `.panel`, `.stack`,
+  `.field`, `.actionPrimary`, `.actionSecondary`, `.note`, `.display`. Uma
+  escala de títulos para o site todo.
+- **Cabeçalho em três zonas** — marca, módulos, conta + tema + menu — e um
+  painel desdobrável abaixo de 62rem. Os oito itens continuam acessíveis.
+- **Rodapé de quatro colunas**, com os sítios que existem (espaços, conta) em
+  vez de «Contas e fórum — sem data».
+- **Aviso de cookies discreto** (26rem no canto) em vez de uma faixa de 64rem.
+- **`--on-brand`**: a tinta por cima da cor de marca, que faltava ao tema claro.
+- **`overflow-x: clip`** na raiz e `100dvw` nas larguras: o telemóvel deixa de
+  deslizar para o lado.
 
 ## Próximo
 

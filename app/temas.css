@@ -49,6 +49,11 @@
   --link: #0b5fa5;
   --link-hover: #084680;
 
+  /* ··· A marca é escura no tema claro, por isso a tinta por cima é
+     branca. Sem isto, um botão `background: var(--brand)` ficava com
+     texto #03101d sobre #086b90 — contraste 1.9:1. */
+  --on-brand: #ffffff;
+
   --shadow-sm: 0 0.75rem 2rem rgb(15 23 42 / 8%);
   --shadow: 0 1.25rem 3.5rem rgb(15 23 42 / 12%);
 }

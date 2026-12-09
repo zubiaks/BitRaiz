@@ -58,7 +58,12 @@ function readChoice(): ThemeChoice {
   }
 }
 
-export default function ThemeToggle() {
+/**
+ * `compact` é a variante do cabeçalho: sem legenda visível (o espaço é
+ * escasso e o rótulo repete-se em cada botão) e com os três botões mais
+ * estreitos. A legenda continua no DOM para leitores de ecrã.
+ */
+export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const [choice, setChoice] = useState<ThemeChoice>("auto");
   const [ready, setReady] = useState(false);
 
@@ -77,8 +82,11 @@ export default function ThemeToggle() {
   }
 
   return (
-    <fieldset className={styles.group} disabled={!ready}>
-      <legend className={styles.legend}>Tema</legend>
+    <fieldset
+      className={`${styles.group} ${compact ? styles.compact : ""}`}
+      disabled={!ready}
+    >
+      <legend className={compact ? styles.srOnly : styles.legend}>Tema</legend>
 
       <div className={styles.options}>
         {OPTIONS.map((option) => (

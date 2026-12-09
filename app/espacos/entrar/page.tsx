@@ -27,18 +27,18 @@ export default async function Page({ searchParams }: Props) {
   const erroTexto = erro ? (ERROS[erro] ?? ERROS.invalido) : null;
 
   return (
-    <main className={`container ${styles.page}`}>
+    <main className="pageNarrow">
       <header className={styles.hero}>
         <p className="eyebrow">Convite</p>
         <h1>Entrar num espaço</h1>
-        <p className={styles.lead}>
+        <p className="lede">
           Um espaço é um grupo fechado. Para entrares, precisas de um código de
           convite de quem já lá está.
         </p>
       </header>
 
       {erroTexto ? (
-        <p className={styles.note} role="alert">
+        <p className="error" role="alert">
           {erroTexto}
         </p>
       ) : null}

@@ -44,47 +44,47 @@ export default async function Page({ searchParams }: Props) {
   const erroTexto = erro ? (ERROS[erro] ?? ERROS.invalido) : null;
 
   return (
-    <main className={styles.page}>
-      <div className={styles.panel}>
-        <p className={styles.eyebrow}>Conta</p>
+    <main className="pageNarrow">
+      <div className="stack">
+        <p className="eyebrow">Conta</p>
         <h1 className={styles.title}>Entrar na {SITE.name}</h1>
 
         {user ? (
           <>
-            <p className={styles.lead}>
+            <p className="lede">
               Já tens sessão aberta como <strong>{user.displayName}</strong>.
             </p>
-            <div className={styles.actions}>
-              <Link className={styles.primary} href="/perfil">
+            <div className="cluster">
+              <Link className="actionPrimary" href="/perfil">
                 Ver o meu perfil
               </Link>
             </div>
           </>
         ) : (
           <>
-            <p className={styles.lead}>
+            <p className="lede">
               Uma conta serve para guardar favoritos e teres um perfil. Não
               precisas de conta para ler nada — tudo o que é conteúdo está
               aberto.
             </p>
 
             {erroTexto ? (
-              <p className={styles.error} role="alert">
+              <p className="error" role="alert">
                 {erroTexto}
               </p>
             ) : null}
 
             {pronto ? (
-              <div className={styles.actions}>
+              <div className="cluster">
                 <a
-                  className={styles.primary}
+                  className="actionPrimary"
                   href={`/api/auth/github${voltar ? `?voltar=${encodeURIComponent(voltar)}` : ""}`}
                 >
                   Entrar com o GitHub
                 </a>
               </div>
             ) : (
-              <p className={styles.note} role="status">
+              <p className="note" role="status">
                 O início de sessão ainda não está disponível neste servidor. O
                 espaço pessoal continua a funcionar no teu browser, sem conta.
               </p>

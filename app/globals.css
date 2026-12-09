@@ -35,6 +35,26 @@
   --link: #8edfff;
   --link-hover: #c1efff;
 
+  /* ··· Tinta para texto por cima de uma cor de marca cheia. A marca é
+     clara no tema escuro e escura no claro, por isso a tinta tem de ser
+     variável: `#03101d` fixo dava texto invisível no tema claro. */
+  --on-brand: #03101d;
+
+  /* ··· Medida de leitura: sem isto os parágrafos esticam até à largura
+     toda do `container` (74rem) e ninguém lê 160 caracteres por linha. */
+  --measure: 68ch;
+
+  /* ··· Uma escala de espaçamento entre secções, e não sete valores
+     diferentes, um por ficheiro. */
+  --section-gap: clamp(3.5rem, 7vw, 6rem);
+
+  /* ··· Raio e altura de controlo: um botão e um campo de texto têm de ter
+     a mesma altura, senão um formulário parece montado por duas pessoas. */
+  --radius-sm: 0.5rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --control-height: 2.75rem;
+
   --shadow-sm: 0 .75rem 2rem rgb(0 0 0 / 16%);
   --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 26%);
 
@@ -124,15 +144,36 @@ h1, h2, h3, h4 {
   line-height: 1.12;
   text-wrap: balance;
 }
+/* ··· UMA escala para todo o site. A versão anterior punha
+   `clamp(2.7rem, 8vw, 5.4rem)` no `h1` global — um título de cartaz em
+   todas as páginas, incluindo /entrar e /perfil. Quem quer um cartaz pede
+   `.display`. */
 h1 {
-  margin: .4rem 0 1rem;
-  font-size: clamp(2.7rem, 8vw, 5.4rem);
-  letter-spacing: -.055em;
+  margin: .35rem 0 .85rem;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  letter-spacing: -.04em;
 }
-h2 { letter-spacing: -.035em; }
-h3 { letter-spacing: -.02em; }
-p { text-wrap: pretty; }
-hr { height: 1px; border: 0; background: var(--border-soft); }
+h2 {
+  margin: 1.6rem 0 .7rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -.028em;
+}
+h3 {
+  margin: 1.2rem 0 .5rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+  letter-spacing: -.015em;
+}
+h4 { margin: 1rem 0 .4rem; font-size: 1rem; letter-spacing: -.01em; }
+p { margin: 0 0 .85rem; text-wrap: pretty; }
+blockquote {
+  margin: 1.2rem 0;
+  padding: .2rem 0 .2rem 1rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+code { padding: .1em .35em; border-radius: .3rem; background: var(--surface-overlay); font-size: .9em; }
+pre code { padding: 0; background: none; font-size: inherit; }
+hr { height: 1px; margin: 2rem 0; border: 0; background: var(--border-soft); }
 code, pre, kbd, samp { font-family: var(--font-mono); }
 
 .skip-link {
@@ -149,9 +190,130 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 .skip-link:focus { left: 1rem; top: 1rem; }
 
 .container {
-  width: min(74rem, calc(100% - 2rem));
+  width: min(74rem, calc(100dvw - 2rem));
   margin-inline: auto;
 }
+
+/* ··· Página interior: uma largura e um respiro, em vez de cada página
+   repetir `padding: 3rem 1.25rem 6rem` com valores ligeiramente diferentes. */
+.page {
+  /* ··· `calc(100% - 2rem)` sobre o `body` inclui a calha do scrollbar;
+     num ecrã de 390px isso empurra o conteúdo 8px para fora. `100dvw` é a
+     largura visível. */
+  width: min(64rem, calc(100dvw - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+.pageNarrow {
+  width: min(34rem, calc(100dvw - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.stack { display: grid; gap: 1rem; }
+.stackLoose { display: grid; gap: 1.75rem; }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+
+/* ··· Cartaz: só a homepage e o topo de um módulo o pedem. */
+.display {
+  margin: .4rem 0 1.1rem;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+.prose { max-width: var(--measure); }
+.prose p { margin: 0 0 1rem; }
+.muted { color: var(--muted); }
+
+/* ··· A superfície de que tudo é feito. Os cartões deixaram de inventar o
+   seu próprio fundo, borda e raio em cada módulo. */
+.panel {
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.panelRaised {
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+}
+.divider { height: 1px; margin-block: 1.5rem; border: 0; background: var(--border-soft); }
+
+/* ··· Acções: `a.action` e `button.action` partilham altura, raio e peso.
+   Antes isto estava repetido em sete módulos, com sete valores. */
+.action, .actionPrimary, .actionSecondary, .actionGhost {
+  display: inline-flex;
+  min-height: var(--control-height);
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.actionPrimary { border-color: transparent; background: var(--brand); color: var(--on-brand); }
+.actionPrimary:hover { background: var(--brand); color: var(--on-brand); filter: brightness(1.08); transform: translateY(-1px); }
+.actionSecondary { background: var(--surface-raised); color: var(--text); }
+.actionSecondary:hover { border-color: var(--muted); background: var(--surface-overlay); color: var(--text); transform: translateY(-1px); }
+.actionGhost { border-color: transparent; background: none; color: var(--link); padding-inline: .35rem; }
+.actionGhost:hover { color: var(--link-hover); text-decoration: underline; }
+.action:disabled, .actionPrimary:disabled, .actionSecondary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+/* ··· Campos: o mesmo aspecto em /contribuir, em /entrar e dentro de um
+   espaço. O `min-height` é o que faltava — um `input` e um `select` lado a
+   lado tinham alturas diferentes. */
+.field { display: grid; gap: .35rem; }
+.field > label { color: var(--muted); font-size: .85rem; font-weight: 650; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-low);
+  color: var(--text);
+  font-size: .95rem;
+}
+.field textarea { min-height: 8rem; padding-block: .6rem; resize: vertical; line-height: 1.55; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--muted); }
+.field small { color: var(--subtle); font-size: .78rem; }
+
+/* ··· Avisos: uma forma só. */
+.note, .warning, .error {
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-overlay);
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.error { border-color: var(--danger); color: var(--text); }
+
+/* ··· Tabelas de conteúdo: uma largura e scroll quando não cabem. */
+.tableWrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.tableWrap table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tableWrap th, .tableWrap td { padding: .65rem .85rem; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+.tableWrap th {
+  background: var(--surface-raised);
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.tableWrap tr:last-child td { border-bottom: 0; }
 
 .eyebrow {
   margin: 0 0 .4rem;
@@ -165,13 +327,17 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   font-size: .78rem;
 }
 
+/* ··· `.lead` continua a existir porque sete páginas a usam — mas agora é
+   uma medida de leitura, não `50rem`, que num ecrã grande dava 90
+   caracteres por linha. */
 .lead {
-  max-width: 50rem;
+  max-width: var(--measure);
   color: var(--muted);
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+  line-height: 1.6;
 }
 
-.doc { max-width: 56rem; padding: 3rem 0 6rem; }
+.doc { width: min(56rem, 100%); padding-block: clamp(2rem, 5vw, 3rem) clamp(3.5rem, 7vw, 5.5rem); }
 
 .sr-only {
   position: absolute;
@@ -188,8 +354,15 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
   border: 0;
 }
 
-@media (max-width: 36rem) {
-  .container { width: min(100% - 1.25rem, 74rem); }
+@media (max-width: 40rem) {
+  .container { width: min(100dvw - 1.5rem, 74rem); }
+  .page, .pageNarrow { width: calc(100dvw - 1.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .action, .actionPrimary, .actionSecondary { transition: none; }
+  .actionPrimary:hover, .actionSecondary:hover { transform: none; }
 }
 
 /* ··· Print — by default browsers drop most of the dark theme, so force
