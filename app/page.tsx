@@ -3,24 +3,12 @@
  */
 import Link from "next/link";
 import pkg from "@/package.json";
+import { formatDate } from "@/lib/date";
 import { getWikiArticles } from "@/lib/wiki";
 import { getResources } from "@/lib/resources";
 import { getLabs } from "@/lib/labs";
 import { getProjects } from "@/lib/projects";
 import styles from "./page.module.css";
-
-// Hoisted — Intl formatters are relatively expensive to construct.
-const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
-  day: "2-digit",
-  month: "short",
-  year: "numeric",
-});
-
-function formatDate(value: string) {
-  const d = new Date(`${value}T00:00:00`);
-  // Guard against missing/invalid dates — otherwise RangeError crashes SSR.
-  return Number.isNaN(d.getTime()) ? value || "—" : DATE_FMT.format(d);
-}
 
 export default async function HomePage() {
   const [articles, resources, labs, projects] = await Promise.all([

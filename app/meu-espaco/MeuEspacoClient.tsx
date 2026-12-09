@@ -15,6 +15,7 @@ import { useState, type ChangeEvent } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import { useAccountFavourites } from "@/components/personal/useAccountFavourites";
 import { usePersonal } from "@/components/personal/PersonalProvider";
+import { formatDate } from "@/lib/date";
 import { SITE } from "@/lib/site";
 import { clearState, exportState, importState } from "@/lib/personal/store";
 import type { PersonalKind, SavedItem } from "@/lib/personal/types";
@@ -39,16 +40,6 @@ const KIND_HREF: Record<PersonalKind, string> = {
 
 function hrefFor(item: SavedItem): string {
   return `${KIND_HREF[item.kind]}/${item.slug}`;
-}
-
-function formatDate(value: string): string {
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return "";
-  return new Intl.DateTimeFormat("pt-PT", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(parsed);
 }
 
 export default function MeuEspacoClient() {

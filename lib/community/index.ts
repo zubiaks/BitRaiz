@@ -27,7 +27,6 @@ import type {
   StoredContribution,
 } from "@/lib/contributions";
 import type {
-  ContributionQuery,
   ContributionStats,
   ContributionStore,
 } from "@/lib/community/store";
@@ -59,19 +58,12 @@ export async function getContributionStore(): Promise<ContributionStore> {
   return new PostgresContributionStore(await getPostgresDialect());
 }
 
-// ── Funções públicas. As assinaturas já existiam na 0.6.0 e mantêm-se.
+// ── Funções públicas. Só as que alguém usa: `list`, `find` e `setStatus`
+//    do contrato continuam a existir para quem precisar deles, mas um
+//    invólucro por cada método do armazenamento era código a manter sem
+//    ninguém do outro lado. Os scripts de revisão falam com a fábrica.
 
-export async function getContributions(
-  query?: ContributionQuery,
-): Promise<StoredContribution[]> {
-  return (await getContributionStore()).list(query);
-}
 
-export async function getContribution(
-  id: string,
-): Promise<StoredContribution | null> {
-  return (await getContributionStore()).find(id);
-}
 
 export async function getAcceptedContributions(): Promise<
   PublicContribution[]
@@ -89,10 +81,3 @@ export async function addContribution(
   return (await getContributionStore()).add(entry);
 }
 
-export async function setContributionStatus(
-  id: string,
-  status: StoredContribution["status"],
-  reviewedAt: string,
-): Promise<StoredContribution | null> {
-  return (await getContributionStore()).setStatus(id, status, reviewedAt);
-}

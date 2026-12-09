@@ -1,5 +1,6 @@
 /** BitRaiz — Página individual de laboratório no App Router. */
 
+import { formatDateLong } from "@/lib/date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,22 +18,6 @@ type Props = {
 
 // ··· Dedupe between generateMetadata and the page render.
 const getLabCached = cache(getLab);
-
-// ··· Timezone-safe formatter — date-only strings ("2024-01-15") are
-// parsed as UTC midnight so the calendar date survives the server's TZ.
-const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Europe/Lisbon",
-});
-
-function formatDate(value: string): string {
-  if (!value) return "—";
-  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? value : DATE_FMT.format(d);
-}
 
 /**
  * Matches a reference string from the lab content against a candidate.
@@ -186,8 +171,8 @@ export default async function LabDetailPage({ params }: Props) {
       />
 
       {/* ··· Site navigation — outside <article>, proper <ol>. */}
-      <nav aria-label="Navegação estrutural">
-        <ol className={styles.breadcrumbs}>
+      <nav aria-label="Navegação estrutural" className="breadcrumb">
+        <ol>
           <li>
             <Link href="/">Início</Link>
           </li>
@@ -235,7 +220,7 @@ export default async function LabDetailPage({ params }: Props) {
                 <dt>Atualizado</dt>
                 <dd>
                   <time dateTime={lab.updatedAt}>
-                    {formatDate(lab.updatedAt)}
+                    {formatDateLong(lab.updatedAt)}
                   </time>
                 </dd>
               </div>

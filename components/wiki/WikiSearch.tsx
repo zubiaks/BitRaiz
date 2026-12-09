@@ -2,6 +2,7 @@
 /** Pesquisa, descoberta e filtros do Núcleo — Wiki. */
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { normalise } from "@/lib/search";
 import styles from "./WikiSearch.module.css";
 export type WikiSearchArticle = {
   title: string;
@@ -12,11 +13,6 @@ export type WikiSearchArticle = {
   updatedAt: string;
   href: string;
 };
-const normalise = (v: string) =>
-  v
-    .toLocaleLowerCase("pt-PT")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
 export default function WikiSearch({
   articles,
 }: {

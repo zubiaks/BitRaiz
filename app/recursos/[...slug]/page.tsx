@@ -118,8 +118,8 @@ export default async function Page({ params }: Props) {
       />
 
       {/* ··· Site navigation — outside <article>, proper <ol>. */}
-      <nav aria-label="Navegação estrutural">
-        <ol className={styles.breadcrumbs}>
+      <nav aria-label="Navegação estrutural" className="breadcrumb">
+        <ol>
           <li>
             <Link href="/">Início</Link>
           </li>

@@ -68,7 +68,7 @@ export default async function Page() {
       />
 
       <header className={styles.hero}>
-        <nav aria-label="Caminho" className={styles.breadcrumb}>
+        <nav aria-label="Caminho" className="breadcrumb">
           <ol>
             <li>
               <Link href="/">Início</Link>

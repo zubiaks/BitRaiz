@@ -71,7 +71,7 @@ export default async function LegalPage({ documentKey }: Props) {
       />
 
       <div className={`container ${styles.page}`}>
-        <nav aria-label="Navegação estrutural" className={styles.breadcrumbs}>
+        <nav aria-label="Navegação estrutural" className="breadcrumb">
           <ol>
             <li>
               <Link href="/">Início</Link>

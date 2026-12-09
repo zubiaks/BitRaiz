@@ -72,7 +72,7 @@ export default async function WikiPage() {
 
       <header className={styles.hero}>
         {/* ··· Landmark + list gives AT users a clear "where am I" cue. */}
-        <nav aria-label="Caminho" className={styles.breadcrumb}>
+        <nav aria-label="Caminho" className="breadcrumb">
           <ol>
             <li>
               <Link href="/">Início</Link>

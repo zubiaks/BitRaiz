@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="page">
-      <nav aria-label="Navegação estrutural" className={styles.breadcrumbs}>
+      <nav aria-label="Navegação estrutural" className="breadcrumb">
         <ol>
           <li>
             <Link href="/">Início</Link>

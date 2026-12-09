@@ -7,41 +7,6 @@
 }
 
 /* ··· Breadcrumb — inherits colour/typography from globals. */
-.breadcrumb {
-  margin-bottom: 1.5rem;
-  font-size: 0.85rem;
-}
-
-.breadcrumb ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
-}
-
-.breadcrumb li + li::before {
-  content: "/";
-  margin-right: 0.35rem;
-  color: var(--border);
-}
-
-.breadcrumb a {
-  color: var(--muted);
-  text-decoration: none;
-}
-.breadcrumb a:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
-.breadcrumb li[aria-current="page"] {
-  color: var(--text);
-  font-weight: 600;
-}
 
 /* ··· Stats — "N artigos · M áreas". */
 .stats {

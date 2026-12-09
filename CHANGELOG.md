@@ -13,6 +13,41 @@ desatualizados.
 
 Nada por publicar.
 
+## [0.17.0] — 2026-12-09
+
+### Mudado
+
+- **Datas: uma função, não sete.** `formatDate` e `formatDateLong` em
+  `lib/date.ts`. As sete cópias locais usavam três fusos horários e tratavam
+  uma data inválida de três maneiras.
+- **Pesquisa: uma normalização.** `lib/search.ts` com `normalise` e
+  `matchesTerms`; a mesma função de sete linhas estava copiada em três
+  componentes.
+- **Migalhas: uma primitiva.** `.breadcrumb` no `globals.css`, no lugar de
+  onze cópias em duas variantes.
+- **`components/ui/` apagado.** Card, Badge, StatCard, EmptyState e
+  SectionHeader: 76 linhas que nenhuma página importou.
+- **`.prose` e `.mdFigure`**: o CSS minificado de uma linha do
+  `MarkdownContent` passou a viver no `globals.css`, onde se encontra.
+- **`npm run assets`** — o gerador de ícones e da imagem OG tinha nome mas
+  nenhum comando.
+
+### Corrigido
+
+- **Aviso de cookies fora do sítio.** `overflow-x: clip` no `<html>` cria um
+  contentor de contenção para `position: fixed`; o aviso passou a ser
+  posicionado em relação ao documento. O corte horizontal ficou no `<body>`.
+- **Figuras sem altura.** `img` do Markdown sem `height: auto` abria uma caixa
+  alta e vazia antes de o browser calcular o SVG.
+- **`--text-muted`** era usada em três sítios e não existia; passou a
+  `--muted`.
+
+### Removido
+
+- Invólucros de `lib/community` (`getContributions`, `getContribution`,
+  `setContributionStatus`), `getLabById`, `getWikiArticleById` e sete classes
+  CSS sem uso.
+
 ## [0.16.0] — 2026-12-09
 
 ### Mudado
@@ -474,6 +509,7 @@ dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
 [Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.9.0...HEAD
+[0.17.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.0
 [0.16.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.16.0
 [0.15.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.15.0
 [0.14.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.14.0

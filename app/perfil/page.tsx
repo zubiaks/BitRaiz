@@ -1,3 +1,4 @@
+import { formatDateLong } from "@/lib/date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
@@ -12,17 +13,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-
-const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
-  day: "2-digit",
-  month: "long",
-  year: "numeric",
-});
-
-function formatDate(value: string) {
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? value : DATE_FMT.format(parsed);
-}
 
 /** Erros que vêm da rota de apagar conta, em linguagem de gente. */
 const ERROS: Record<string, string> = {
@@ -98,7 +88,7 @@ export default async function Page({ searchParams }: Props) {
         <dl className={styles.details}>
           <div>
             <dt>Conta criada</dt>
-            <dd>{formatDate(user.createdAt)}</dd>
+            <dd>{formatDateLong(user.createdAt)}</dd>
           </div>
           <div>
             <dt>E-mail</dt>

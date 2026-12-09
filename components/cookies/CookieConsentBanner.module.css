@@ -2,7 +2,10 @@
    Um aviso que tapa o conteúdo que a pessoa veio ler é um aviso que ela
    fecha sem ler. */
 .banner {
+  /* ··· `fixed` aqui é relativo à janela, não ao <footer> que o contém —
+     desde que o <footer> não crie um contentor de contenção. */
   position: fixed;
+  inset: auto 1rem 1rem auto;
   z-index: 1000;
   right: 1rem;
   bottom: 1rem;
@@ -16,14 +19,23 @@
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow);
-  /* ··· A grelha interior tem uma coluna `auto` com os botões; sem isto, a
-     coluna do texto é esmagada até uma letra por linha. */
   overflow: hidden;
+  /* ··· Um item de grelha tem `min-width: auto` — o cartão nunca fica mais
+     estreito do que o seu conteúdo mais largo, mesmo com `width` menor.
+     `min-width: 0` devolve ao `width` a última palavra. */
+  min-width: 0;
+  max-width: calc(100dvw - 1.5rem);
 }
 
 .bannerLayout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
+}
+
+.bannerLayout > * {
+  min-width: 0;
 }
 
 .eyebrow {
@@ -45,6 +57,7 @@
 .dialogIntro,
 .category p {
   color: var(--muted);
+  overflow-wrap: break-word;
 }
 
 .description {
@@ -56,7 +69,6 @@
   font-weight: 650;
 }
 
-.actions,
 .dialogActions {
   display: flex;
   flex-wrap: wrap;
@@ -204,9 +216,12 @@
   gap: 0.75rem;
 }
 
+/* ··· Três botões lado a lado não cabem num cartão de 26rem: os rótulos
+   partiam em duas linhas e o "Aceitar" saía pela borda. Empilhados, cada um
+   ocupa a largura toda e o alvo do toque é o que se espera num telemóvel. */
 .actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
 }
 
@@ -215,6 +230,16 @@
 }
 
 @media (max-width: 34rem) {
+  /* ··· Num telemóvel o cartão usa a largura toda. Encostado à direita de um
+     ecrã de 390px, sobram 8px de gutter à esquerda e o resto fica cortado. */
+  .banner {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    max-width: none;
+  }
+
   .categoryHead {
     flex-direction: column;
   }

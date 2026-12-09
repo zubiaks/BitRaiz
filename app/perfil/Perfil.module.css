@@ -89,41 +89,6 @@
 
 
 
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0 1.15rem;
-  border-radius: 0.6rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.primary {
-  border: 1px solid var(--spaces);
-  background: var(--spaces);
-  color: var(--surface);
-}
-
-.secondary {
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-}
-
-.secondary:hover {
-  border-color: var(--muted);
-}
-
-.primary:focus-visible,
-.secondary:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
-}
 
 .back {
   margin: 0;

@@ -1,6 +1,7 @@
 "use client";
 /** Pesquisa e filtragem local do catálogo de Recursos. */
 import Link from "next/link";
+import { normalise } from "@/lib/search";
 import { useMemo, useState } from "react";
 import styles from "./ResourceSearch.module.css";
 
@@ -16,12 +17,6 @@ export type SearchableResource = {
   updatedAt: string;
   href: string;
 };
-const normalise = (value: string) =>
-  value
-    .toLocaleLowerCase("pt-PT")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
 export default function ResourceSearch({
   resources,
 }: {

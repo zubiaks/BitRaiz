@@ -344,8 +344,3 @@ export async function getLab(slug: string[]): Promise<Lab | null> {
   }
 }
 
-export async function getLabById(id: string): Promise<Lab | null> {
-  const labs = await getLabs();
-
-  return labs.find((lab) => lab.id === id) ?? null;
-}

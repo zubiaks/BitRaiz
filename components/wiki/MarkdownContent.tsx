@@ -26,7 +26,6 @@
 
 import type { ReactNode } from "react";
 
-import styles from "./MarkdownContent.module.css";
 
 // -----------------------------------------------------------------------------
 // Helpers
@@ -127,7 +126,7 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
     if (image) {
       const [, alt, src] = image;
       nodes.push(
-        <figure className={styles.figure} key={index}>
+        <figure className="mdFigure" key={index}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} loading="lazy" decoding="async" />
           <figcaption>{alt}</figcaption>
@@ -179,7 +178,7 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
 
         nodes.push(
           <div
-            className={styles.tableWrap}
+            className="tableWrap"
             tabIndex={0}
             role="region"
             aria-label={`Tabela: ${header.join(", ")}`}
@@ -290,5 +289,5 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
     nodes.push(<p key={index}>{renderInline(paragraph.join(" "))}</p>);
   }
 
-  return <div className={styles.content}>{nodes}</div>;
+  return <div className="prose">{nodes}</div>;
 }

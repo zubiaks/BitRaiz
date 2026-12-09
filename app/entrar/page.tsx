@@ -3,7 +3,6 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { authEnabled, currentUser } from "@/lib/auth";
 import { githubConfig } from "@/lib/auth/github";
-import styles from "./Entrar.module.css";
 
 export const metadata: Metadata = {
   title: "Entrar",
@@ -47,7 +46,7 @@ export default async function Page({ searchParams }: Props) {
     <main className="pageNarrow">
       <div className="stack">
         <p className="eyebrow">Conta</p>
-        <h1 className={styles.title}>Entrar na {SITE.name}</h1>
+        <h1>Entrar na {SITE.name}</h1>
 
         {user ? (
           <>
@@ -90,7 +89,7 @@ export default async function Page({ searchParams }: Props) {
               </p>
             )}
 
-            <p className={styles.fine}>
+            <p>
               Guardamos apenas o nome, o handle, o avatar e um e-mail verificado
               do GitHub. Sem passwords, sem data de nascimento, sem perguntas de
               segurança. Podes apagar a conta quando quiseres.
@@ -98,7 +97,7 @@ export default async function Page({ searchParams }: Props) {
           </>
         )}
 
-        <p className={styles.back}>
+        <p>
           <Link href="/meu-espaco">Continuar sem conta</Link>
         </p>
       </div>

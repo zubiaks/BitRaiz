@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.16.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.17.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -363,6 +363,30 @@ largura de leitura.
 - **`--on-brand`**: a tinta por cima da cor de marca, que faltava ao tema claro.
 - **`overflow-x: clip`** na raiz e `100dvw` nas larguras: o telemóvel deixa de
   deslizar para o lado.
+
+## 0.17.0 — Tirar o que não se usa, juntar o que estava partido
+
+Uma limpeza: nada de novo à vista, tudo menos para manter.
+
+- **Uma função de datas** (`formatDate` / `formatDateLong` em `lib/date.ts`).
+  Estava reimplementada em sete sítios, com três fusos diferentes e três
+  maneiras de tratar uma data inválida.
+- **Uma normalização de pesquisa** (`lib/search.ts`): minúsculas e sem
+  acentos, em três componentes.
+- **Uma primitiva de migalhas** (`.breadcrumb`): estava copiada em onze
+  folhas de estilo, em duas variantes.
+- **`components/ui/` apagado** — 76 linhas de cartões e etiquetas que
+  ninguém importou desde a primeira versão.
+- **CSS minificado de uma linha** (`MarkdownContent`) dissolvido em
+  `.prose` e `.mdFigure`, onde se consegue encontrar.
+- **Código morto fora**: três invólucros em `lib/community`, dois
+  `getBy…` e sete classes CSS que nenhum componente usava.
+- **`--text-muted`** não existia (três usos); passou a `--muted`.
+- **`html { overflow-x: clip }` criava um contentor de contenção** e o aviso
+  de cookies passou a ser posicionado em relação ao documento em vez da
+  janela. O corte foi para o `body`.
+- **Figuras do Markdown** com `height: auto`: sem ele o diagrama abria uma
+  caixa alta e vazia.
 
 ## Próximo
 

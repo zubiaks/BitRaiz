@@ -81,7 +81,7 @@ export default async function Page() {
 
       <header className={styles.hero}>
         {/* ··· Site navigation, before the h1 — mirrors the other listing pages. */}
-        <nav aria-label="Caminho" className={styles.breadcrumb}>
+        <nav aria-label="Caminho" className="breadcrumb">
           <ol>
             <li>
               <Link href="/">Início</Link>

@@ -124,8 +124,8 @@ export default async function Page({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
       />
 
-      <nav aria-label="Navegação estrutural">
-        <ol className={styles.breadcrumbs}>
+      <nav aria-label="Navegação estrutural" className="breadcrumb">
+        <ol>
           <li>
             <Link href="/">Início</Link>
           </li>

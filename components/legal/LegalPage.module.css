@@ -3,43 +3,6 @@
   padding: 2.5rem 0 6rem;
 }
 
-.breadcrumbs {
-  margin-bottom: 2rem;
-  font-size: 0.9rem;
-}
-
-.breadcrumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--muted);
-}
-
-.breadcrumbs li + li::before {
-  content: "/";
-  margin-right: 0.5rem;
-  color: var(--border);
-}
-
-.breadcrumbs a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.breadcrumbs a:hover {
-  color: var(--text);
-  text-decoration: underline;
-}
-
-.breadcrumbs li[aria-current="page"] {
-  color: var(--text);
-  font-weight: 600;
-}
-
 .document {
   padding: 0;
 }

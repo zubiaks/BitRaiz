@@ -1,3 +1,4 @@
+import { formatDateLong } from "@/lib/date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,24 +16,6 @@ type Props = {
 // Next.js render passes share a React cache — this makes the DB/FS hit once
 // per request instead of twice.
 const getArticle = cache(getWikiArticle);
-
-// ··· Fixed timezone so a date-only string like "2024-01-15" renders as
-// "15 de janeiro de 2024" on every server, regardless of its TZ.
-const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Europe/Lisbon",
-});
-
-function formatDate(value: string): string {
-  if (!value) return "—";
-  // Date-only (YYYY-MM-DD) → interpret as UTC midnight so the calendar
-  // date in the string is preserved under any formatter TZ.
-  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? value : DATE_FMT.format(d);
-}
 
 export async function generateStaticParams() {
   const articles = await getWikiArticles();
@@ -126,7 +109,7 @@ export default async function Page({ params }: Props) {
       <div className={`container ${styles.article}`}>
         {/* ··· Breadcrumb is site navigation, not article content — moved
             outside <article> and converted to a proper <ol>. */}
-        <nav aria-label="Navegação estrutural" className={styles.breadcrumbs}>
+        <nav aria-label="Navegação estrutural" className="breadcrumb">
           <ol>
             <li>
               <Link href="/">Início</Link>
@@ -158,7 +141,7 @@ export default async function Page({ params }: Props) {
               <div>
                 <dt>Atualizado</dt>
                 <dd>
-                  <time dateTime={a.updatedAt}>{formatDate(a.updatedAt)}</time>
+                  <time dateTime={a.updatedAt}>{formatDateLong(a.updatedAt)}</time>
                 </dd>
               </div>
               <div>

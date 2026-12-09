@@ -12,6 +12,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { normalise } from "@/lib/search";
 import { formatDate } from "@/lib/date";
 import styles from "./LabSearch.module.css";
 
@@ -45,13 +46,6 @@ const categoryTone: Record<string, string> = {
   Linux: styles.linux,
   Redes: styles.network,
 };
-
-function normalise(value: string) {
-  return value
-    .toLocaleLowerCase("pt-PT")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
 
 function matchesDuration(lab: SearchableLab, duration: DurationFilter) {
   if (duration === "Até 30 min") return lab.estimatedTime <= 30;

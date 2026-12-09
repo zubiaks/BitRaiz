@@ -1,3 +1,4 @@
+import { formatDateLong } from "@/lib/date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -30,17 +31,6 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
 };
-
-const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
-  day: "2-digit",
-  month: "long",
-  year: "numeric",
-});
-
-function formatDate(value: string) {
-  const parsed = new Date(`${value}T00:00:00`);
-  return Number.isNaN(parsed.getTime()) ? value : DATE_FMT.format(parsed);
-}
 
 export default async function Page() {
   const [accepted, stats] = await Promise.all([
@@ -76,7 +66,7 @@ export default async function Page() {
       />
 
       <header className={styles.hero}>
-        <nav aria-label="Caminho" className={styles.breadcrumb}>
+        <nav aria-label="Caminho" className="breadcrumb">
           <ol>
             <li>
               <Link href="/">Início</Link>
@@ -130,7 +120,7 @@ export default async function Page() {
                   <footer className={styles.meta}>
                     <span>{entry.author}</span>
                     <time dateTime={entry.createdAt}>
-                      {formatDate(entry.createdAt)}
+                      {formatDateLong(entry.createdAt)}
                     </time>
                     {entry.target && (
                       <span className={styles.target}>{entry.target}</span>

@@ -385,14 +385,3 @@ export async function getWikiArticle(
   }
 }
 
-export async function getWikiArticleById(
-  id: string,
-): Promise<WikiArticle | null> {
-  if (!/^article-[a-z0-9-]+$/.test(id)) {
-    return null;
-  }
-
-  const articles = await getWikiArticles();
-
-  return articles.find((article) => article.id === id) ?? null;
-}
