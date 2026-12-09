@@ -4,6 +4,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import { getSiteUrl } from "@/lib/site-url";
+import { Analytics } from "@vercel/analytics/next";
 
 const siteUrl = new URL(getSiteUrl());
 
@@ -105,6 +106,7 @@ export default function RootLayout({
         <main id="conteudo">{children}</main>
         <SiteFooter />
         <AnalyticsConsentProvider />
+        <Analytics />
       </body>
     </html>
   );
