@@ -11,7 +11,10 @@
 - **Importação do estado pessoal** em `/meu-espaco` («Recuperar de um
   ficheiro»), com limite de 1 MB, confirmação e mensagens de erro claras.
 - **Cartão de partilha e ícone novos** — raiz binária, legível a 32 px.
-- **14 testes novos** (8 de identidade, 6 de importação).
+- **14 testes novos** (9 de identidade, 6 de importação).
+- **Marca no menu e no rodapé** passam a ler `lib/site.ts`: o cabeçalho ainda
+  tinha «Camada Zero» escrito à mão, em duas tags separadas.
+- **Repositório renomeado** para `zubiaks/BitRaiz`.
 
 ## 0.8.1 — 2026-12-09 · Temas e acessibilidade
 

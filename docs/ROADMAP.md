@@ -15,6 +15,11 @@ Versão atual: **0.9.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
   ícone, em vez de letras.
 - **14 testes novos** para o nome não voltar atrás nem para a importação
   quebrar em silêncio.
+- **A marca no menu e no rodapé lê de `lib/site.ts`** — a versão anterior
+  deixou «Camada Zero» escrito à mão no cabeçalho, e é isso que um teste novo
+  impede de repetir.
+- **Repositório renomeado** para `github.com/zubiaks/BitRaiz` (o GitHub
+  redireciona o nome antigo).
 
 ## 0.8.1 — concluído · Temas e acessibilidade
 

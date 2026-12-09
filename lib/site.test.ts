@@ -64,6 +64,24 @@ describe("identidade na interface", () => {
     }
   });
 
+  it("a marca no menu e no rodapé vem de lib/site.ts, não de strings à mão", () => {
+    for (const file of [
+      "components/layout/SiteHeader.tsx",
+      "components/layout/SiteFooter.tsx",
+    ]) {
+      const text = readFileSync(join(ROOT, file), "utf8");
+      expect(text, `${file} não importa SITE`).toContain("@/lib/site");
+      // O nome escrito à mão na interface é o que deixou a marca antiga
+      // meio trocada durante uma versão inteira. O comentário do topo não
+      // conta: o que interessa é o JSX.
+      const jsx = text.slice(text.indexOf("export default"));
+      expect(jsx, `${file} tem o nome escrito no JSX`).not.toContain(SITE.name);
+      expect(jsx, `${file} tem as iniciais escritas no JSX`).not.toMatch(
+        /<span>[A-Z]<\/span>/,
+      );
+    }
+  });
+
   it("o package.json acompanha o nome", () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
     expect(pkg.name).toBe(SITE.slug);

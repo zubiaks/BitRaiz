@@ -158,7 +158,7 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
       >
         <div className={styles.searchIntro}>
           <div>
-            <p className={styles.kicker}>Explorar o Lab Zero</p>
+            <p className={styles.kicker}>Explorar os laboratórios</p>
             <h2 id="lab-search-title">Encontra a próxima experiência</h2>
           </div>
           <p>Pesquisa por tema, ferramenta, categoria ou competência.</p>

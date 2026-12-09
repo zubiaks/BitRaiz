@@ -14,6 +14,7 @@
  */
 
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 import { usePathname } from "next/navigation";
 import styles from "./SiteHeader.module.css";
 
@@ -80,16 +81,18 @@ export default function SiteHeader() {
         <Link
           className={styles.brand}
           href="/"
-          aria-label="BitRaiz — Página inicial"
+          aria-label={`${SITE.name} — Página inicial`}
         >
           <span className={styles.brandMark} aria-hidden="true">
-            <span>C</span>
-            <span>Z</span>
+            <span>{SITE.initials.charAt(0)}</span>
+            <span>{SITE.initials.charAt(1)}</span>
           </span>
 
+          {/* O nome lê-se de lib/site.ts: uma mudança de identidade não pode
+              voltar a ficar meio feita por causa de uma string escrita à mão. */}
           <span className={styles.brandText}>
-            <strong>Camada</strong>
-            <small>Zero</small>
+            <strong>{SITE.name}</strong>
+            <small>{SITE.tagline}</small>
           </span>
         </Link>
 

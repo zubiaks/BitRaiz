@@ -12,6 +12,7 @@
  */
 
 import Link from "next/link";
+import { SITE } from "@/lib/site";
 import styles from "./SiteFooter.module.css";
 
 const currentYear = new Date().getFullYear();
@@ -25,15 +26,15 @@ export default function SiteFooter() {
             className={styles.brand}
             href="/"
             id="footer-brand"
-            aria-label="BitRaiz — Página inicial"
+            aria-label={`${SITE.name} — Página inicial`}
           >
             <span className={styles.brandMark} aria-hidden="true">
-              <span>C</span>
-              <span>Z</span>
+              <span>{SITE.initials.charAt(0)}</span>
+              <span>{SITE.initials.charAt(1)}</span>
             </span>
 
             <span className={styles.brandText}>
-              <strong>BitRaiz</strong>
+              <strong>{SITE.name}</strong>
               <small>Conhecimento técnico sem ruído</small>
             </span>
           </Link>
@@ -135,7 +136,9 @@ export default function SiteFooter() {
       </div>
 
       <div className={`container ${styles.bottomBar}`}>
-        <p>© {currentYear} BitRaiz. Desenvolvido por Zubiaks.</p>
+        <p>
+          © {currentYear} {SITE.name}. Desenvolvido por {SITE.author}.
+        </p>
 
         <div className={styles.licenseList} aria-label="Licenciamento">
           <span>

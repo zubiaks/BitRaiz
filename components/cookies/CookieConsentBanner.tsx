@@ -161,7 +161,7 @@ export default function CookieConsentBanner({
         >
           <div className={styles.bannerLayout}>
             <div>
-              <p className={styles.eyebrow}>Privacidade no BitRaiz</p>
+              <p className={styles.eyebrow}>Privacidade na BitRaiz</p>
               <h2 id="cookie-title">Escolhe como utilizamos cookies</h2>
               <p id="cookie-description" className={styles.description}>
                 Usamos cookies necessários para a sessão, segurança e
