@@ -17,17 +17,19 @@
 - **Componentes pequenos e compostos.** Heurística: se renderiza mais de
   2 secções visuais distintas **ou** recebe mais de 6 props, considera dividir.
 - **Sem código morto.** Componentes sem uso após uma versão completa → remover.
-  (Ex: `Badge`, `Card`, `SectionHeader`, `StatCard` — se sem uso em 0.6.0,
-  remover.)
+  A v0.17.0 aplicou esta regra a `Badge`, `Card`, `SectionHeader` e `StatCard`.
+- **Nada de ficheiros vazios.** Um ficheiro de 0 bytes referenciado noutro
+  sítio é pior que um apagado: o link funciona e a página fica vazia.
+  Apagar o ficheiro e as referências na mesma alteração.
 - **Tipos derivados de dados** (`typeof`, `z.infer`, etc.) em vez de reescritos
   à mão quando possível.
 
 ## 2. Conteúdo e versionamento
 
 - **Documentos oficiais** (em `docs/`) têm cabeçalho com versão, data, responsável.
-- **Versão do projeto:** `package.json` é a fonte única. `PROJETO-CAMADA-ZERO.md`
-  e `ESTADO-ATUAL.md` **referenciam**, não duplicam. `scripts/check-docs.mjs`
-  falha se detetar número fixo.
+- **Versão do projeto:** `package.json` é a fonte única. `ESTADO-ATUAL.md`
+  **referencia**, não duplica. `scripts/check-docs.mjs` falha se detetar
+  número fixo.
 - **Notas de release:** toda a versão minor ou major tem
   `docs/atualizacoes/<versao>.md`. Ver [`DECISOES-TECNICAS.md`](./DECISOES-TECNICAS.md) §7.
 - **CHANGELOG.md** lista alterações relevantes por versão.
