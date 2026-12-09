@@ -1,14 +1,14 @@
 ---
-id: camada-zero
-title: Camada Zero
+id: bitraiz
+title: BitRaiz
 description: Plataforma estática de conhecimento de informática em português europeu, com wiki, laboratórios e recursos revistos.
 category: Educação
 status: Em desenvolvimento
 featured: true
 tags: Next.js, TypeScript, acessibilidade, conteúdo técnico
 stack: Next.js 16, React 19, TypeScript, CSS Modules, Markdown
-repository: https://github.com/zubiaks/Camada-Zero
-website: https://camada-zero-one.vercel.app
+repository: https://github.com/zubiaks/BitRaiz
+website: https://bitraiz-one.vercel.app
 license: Código aberto
 publishedAt: 2026-12-09
 updatedAt: 2026-12-09
@@ -94,7 +94,7 @@ arquivo e alguém com tempo para moderar. Os limiares estão em
 
 ## O que ainda não está feito
 
-- **Domínio próprio**: `camada-zero.pt` não está registado.
+- **Domínio próprio**: `bitraiz.pt` não está registado.
 - **Analytics**: o código do GA4 está pronto e testado; falta ativar a
   propriedade em produção.
 - **Contacto**: falta um endereço de correio para o formulário de acessibilidade.

@@ -31,7 +31,7 @@ export default function Page() {
         <p className="eyebrow">Personalização</p>
         <h1>O meu espaço</h1>
         <p className="lead">
-          A Camada Zero personaliza-se sem te pedir uma conta. Guarda o que te
+          A BitRaiz personaliza-se sem te pedir uma conta. Guarda o que te
           interessa e volta quando precisares.
         </p>
       </header>

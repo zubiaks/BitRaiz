@@ -1,4 +1,4 @@
-# Camada Zero
+# BitRaiz
 
 **Versão:** ver [`package.json`](./package.json) → `version`
 **Mantenedor atual:** Zubiaks

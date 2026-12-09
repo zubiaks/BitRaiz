@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Contrato de armazenamento das contribuições da comunidade.

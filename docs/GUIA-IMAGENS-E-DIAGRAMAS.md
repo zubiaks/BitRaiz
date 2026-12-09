@@ -1,4 +1,4 @@
-# Guia de Gestão de Imagens e Diagramas — Camada Zero
+# Guia de Gestão de Imagens e Diagramas — BitRaiz
 
 **Versão:** 2.0
 **Responsável:** Zubiaks

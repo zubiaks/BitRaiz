@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Módulo: utilitários partilhados dos loaders de conteúdo.
  *

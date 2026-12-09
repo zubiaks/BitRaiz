@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Tipos e validação das contribuições da comunidade. Não lê nem escreve

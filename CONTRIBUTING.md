@@ -5,8 +5,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/zubiaks/Camada-Zero
-cd Camada-Zero
+git clone https://github.com/zubiaks/BitRaiz
+cd BitRaiz
 npm install
 cp .env.example .env.local
 npm run dev

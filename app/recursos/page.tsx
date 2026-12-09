@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_PT",
     url: "/recursos",
-    title: "Arquivo — Recursos · Camada Zero",
+    title: "Arquivo — Recursos · BitRaiz",
     description:
       "Catálogo verificado de ferramentas, software, sistemas e serviços.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arquivo — Recursos · Camada Zero",
+    title: "Arquivo — Recursos · BitRaiz",
     description:
       "Catálogo verificado de ferramentas, software, sistemas e serviços.",
   },

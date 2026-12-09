@@ -71,7 +71,7 @@ como assinar um contrato sem o abrir.
 
 ```bash
 tree --version
-tree ~/camada-zero
+tree ~/bitraiz
 ```
 
 A segunda linha mostra a árvore de pastas criada nos laboratórios anteriores —

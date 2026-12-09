@@ -28,19 +28,19 @@ export function legalMetadata(key: string): Metadata {
 
   return {
     title: meta.title,
-    description: `${meta.title} do Camada Zero — regras, privacidade e cookies da plataforma, em português europeu.`,
+    description: `${meta.title} do BitRaiz — regras, privacidade e cookies da plataforma, em português europeu.`,
     alternates: { canonical: meta.route },
     openGraph: {
       type: "article",
       locale: "pt_PT",
       url: meta.route,
-      title: `${meta.title} · Camada Zero`,
-      description: `${meta.title} do Camada Zero, em português europeu.`,
+      title: `${meta.title} · BitRaiz`,
+      description: `${meta.title} do BitRaiz, em português europeu.`,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${meta.title} · Camada Zero`,
-      description: `${meta.title} do Camada Zero, em português europeu.`,
+      title: `${meta.title} · BitRaiz`,
+      description: `${meta.title} do BitRaiz, em português europeu.`,
     },
   };
 }

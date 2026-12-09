@@ -226,3 +226,62 @@
 .back a {
   color: var(--link);
 }
+
+.subheading {
+  margin: 2rem 0 0.75rem;
+  font-size: 1rem;
+}
+
+/* Input de ficheiro: escondido mas focável, com o botão visível a receber
+   o foco visual. Sem isto, o controlo nativo quebra o tema. */
+.fileLabel {
+  position: relative;
+  display: inline-flex;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.fileButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.7rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface-low);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fileButton:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.fileInput:focus-visible + .fileButton {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.feedback {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.feedback[data-tone="success"] {
+  color: var(--success);
+}
+
+.feedback[data-tone="error"] {
+  color: var(--danger);
+}

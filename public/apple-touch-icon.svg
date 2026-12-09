@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
   <rect width="180" height="180" fill="#0a0e1a"/>
-  <text x="90" y="122"
-        font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
-        font-size="84" font-weight="700" fill="#3b82f6"
-        text-anchor="middle" letter-spacing="-3">CZ</text>
+  <!-- Raiz binária: um tronco, dois ramos, dois nós terminais.
+       Tem de ser legível a 32 px, por isso nada de detalhe a mais. -->
+  <g fill="none" stroke="#3b82f6" stroke-width="9" stroke-linecap="round">
+    <path d="M90 150 L90 82"/>
+    <path d="M90 106 L60 72"/>
+    <path d="M90 106 L120 72"/>
+  </g>
+  <g fill="#3b82f6">
+    <circle cx="60" cy="72" r="14"/>
+    <circle cx="120" cy="72" r="14"/>
+  </g>
 </svg>

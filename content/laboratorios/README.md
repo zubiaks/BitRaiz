@@ -1,6 +1,6 @@
 # Laboratórios
 
-Esta pasta contém atividades práticas do Camada Zero.
+Esta pasta contém atividades práticas do BitRaiz.
 
 ## Regras
 

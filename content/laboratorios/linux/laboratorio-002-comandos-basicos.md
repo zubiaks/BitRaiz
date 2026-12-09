@@ -55,8 +55,8 @@ desfazer.
 ### 2. Criar a área de trabalho
 
 ```bash
-mkdir -p ~/camada-zero/lab-linux-002
-cd ~/camada-zero/lab-linux-002
+mkdir -p ~/bitraiz/lab-linux-002
+cd ~/bitraiz/lab-linux-002
 pwd
 ```
 
@@ -67,7 +67,7 @@ quando a pasta anterior não existe.
 ### 3. Criar e consultar um ficheiro
 
 ```bash
-echo "Camada Zero" > notas.txt
+echo "BitRaiz" > notas.txt
 cat notas.txt
 file notas.txt
 ls -l notas.txt
@@ -115,13 +115,13 @@ Depois regressa à pasta pessoal e elimina o laboratório:
 
 ```bash
 cd ~
-rm -r ~/camada-zero/lab-linux-002
+rm -r ~/bitraiz/lab-linux-002
 ```
 
 `rm` não move para a reciclagem: apaga. `-r` é obrigatório para pastas (recursivo).
 Duas precauções que evitam desastres:
 
-- Escreve o caminho **absoluto** (`~/camada-zero/lab-linux-002`) em vez de `.`;
+- Escreve o caminho **absoluto** (`~/bitraiz/lab-linux-002`) em vez de `.`;
 - Nunca corras `rm -rf` com uma variável vazia (`rm -rf $PASTA/`) — se a variável
   não estiver definida, o comando aponta para a raiz.
 

@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Ponto de entrada único para a comunidade. Escolhe a implementação do

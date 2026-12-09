@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Distribuir o estado pessoal por toda a aplicação, sem repetir leituras do
@@ -50,6 +50,8 @@ type PersonalContextValue = {
   visit: (kind: PersonalKind, slug: string) => void;
   setPreferences: (patch: Partial<PersonalPreferences>) => void;
   setLabStep: (slug: string, step: number, done: boolean) => void;
+  /** Substitui o estado inteiro — usado pela importação de um ficheiro. */
+  replaceState: (next: PersonalState) => void;
 };
 
 const PersonalContext = createContext<PersonalContextValue | null>(null);
@@ -106,6 +108,7 @@ export default function PersonalProvider({
         update((current) => recordVisit(current, kind, slug)),
       setPreferences: (patch) =>
         update((current) => setPreferences(current, patch)),
+      replaceState: (next) => update(() => next),
       setLabStep: (slug, step, done) =>
         update((current) => setLabStep(current, slug, step, done)),
     }),
@@ -130,6 +133,7 @@ export function usePersonal(): PersonalContextValue {
     ready: false,
     isFavourite: () => false,
     toggleFavourite: () => {},
+    replaceState: () => {},
     visit: () => {},
     setPreferences: () => {},
     setLabStep: () => {},

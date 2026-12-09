@@ -13,25 +13,25 @@ export const revalidate = 3600;
 
 // ··· Per-page OG/Twitter is mandatory: Next only inherits `openGraph`
 // from the root layout, so without this a shared /wiki link previews
-// as "Camada Zero" regardless of the page title.
+// as "BitRaiz" regardless of the page title.
 export const metadata: Metadata = {
   title: "Núcleo — Wiki pública",
   description:
-    "Pesquisa e explora a base pública de conhecimento informático do Camada Zero.",
+    "Pesquisa e explora a base pública de conhecimento informático do BitRaiz.",
   alternates: { canonical: "/wiki" },
   openGraph: {
     type: "website",
     locale: "pt_PT",
     url: "/wiki",
-    title: "Núcleo — Wiki pública · Camada Zero",
+    title: "Núcleo — Wiki pública · BitRaiz",
     description:
-      "Pesquisa e explora a base pública de conhecimento informático do Camada Zero.",
+      "Pesquisa e explora a base pública de conhecimento informático do BitRaiz.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Núcleo — Wiki pública · Camada Zero",
+    title: "Núcleo — Wiki pública · BitRaiz",
     description:
-      "Pesquisa e explora a base pública de conhecimento informático do Camada Zero.",
+      "Pesquisa e explora a base pública de conhecimento informático do BitRaiz.",
   },
 };
 

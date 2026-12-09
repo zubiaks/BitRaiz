@@ -1,5 +1,5 @@
 /**
- * Camada Zero — Página principal dos Laboratórios.
+ * BitRaiz — Página principal dos Laboratórios.
  *
  * Responsabilidade:
  * - Carregar laboratórios publicados;
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_PT",
     url: "/laboratorios",
-    title: "Laboratórios · Camada Zero",
+    title: "Laboratórios · BitRaiz",
     description:
       "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Laboratórios · Camada Zero",
+    title: "Laboratórios · BitRaiz",
     description:
       "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
   },
@@ -86,7 +86,7 @@ export default async function LabsPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Laboratórios · Camada Zero",
+    name: "Laboratórios · BitRaiz",
     description:
       "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
     inLanguage: "pt-PT",

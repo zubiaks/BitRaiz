@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Módulo: helpers partilhados pelos testes de frontmatter.
  *

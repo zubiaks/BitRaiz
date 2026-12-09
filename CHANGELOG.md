@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 0.9.0 — 2026-12-09 · Identidade BitRaiz e importação
+
+- **Mudança de nome: Camada Zero → BitRaiz.** 67 ficheiros de código e
+  documentação, 3 ficheiros renomeados, identidade visual redesenhada.
+- **`lib/site.ts`** — nome, sigla, descrição e chaves de armazenamento num só
+  sítio; a próxima mudança de identidade é uma edição de um ficheiro.
+- **Migração de chaves** — favoritos, tema e consentimento guardados sob o nome
+  antigo continuam a ser lidos. A chave antiga nunca é apagada pelo código.
+- **Importação do estado pessoal** em `/meu-espaco` («Recuperar de um
+  ficheiro»), com limite de 1 MB, confirmação e mensagens de erro claras.
+- **Cartão de partilha e ícone novos** — raiz binária, legível a 32 px.
+- **14 testes novos** (8 de identidade, 6 de importação).
+
 ## 0.8.1 — 2026-12-09 · Temas e acessibilidade
 
 - **Tema claro e escuro** com opção «seguir o sistema». A escolha é aplicada
@@ -90,7 +103,7 @@
   estado colorido, descrição e tecnologias.
 - `/projetos/[...slug]` com página de detalhe, JSON-LD e ligações para o
   repositório e para o site em produção.
-- Primeiro projeto publicado: a própria Camada Zero, com o problema, as
+- Primeiro projeto publicado: a própria BitRaiz, com o problema, as
   decisões técnicas e o que falta.
 - `noindex` removido e `/projetos` retirado de `robots.txt`; entra no sitemap.
 - `tests/projects-frontmatter.test.ts` — 16 testes novos.
@@ -115,7 +128,7 @@
 ## 0.5.6 — 2026-12-09 · Metadata e assets
 
 - Removido o handle `@camadazero` da metadata do X (a conta não existe).
-- `og/camada-zero.png`, `apple-touch-icon.png`, `icon-192/512` e `favicon.ico`
+- `og/bitraiz.png`, `apple-touch-icon.png`, `icon-192/512` e `favicon.ico`
   regenerados a partir dos SVG de origem e verificados.
 - `public/README.md` e `docs/ESTADO-ATUAL.md` atualizados.
 - **Checklist de lançamento revisto (v2.1)**: 21 itens verificados e marcados,

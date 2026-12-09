@@ -13,7 +13,7 @@ content/projetos/
 ```
 
 O `slug` do projeto é o caminho relativo sem a extensão:
-`content/projetos/plataforma/camada-zero.md` → `/projetos/plataforma/camada-zero`.
+`content/projetos/plataforma/bitraiz.md` → `/projetos/plataforma/bitraiz`.
 
 ## Frontmatter
 

@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Carregar, validar e disponibilizar laboratórios

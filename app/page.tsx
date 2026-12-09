@@ -1,5 +1,5 @@
 /**
- * Camada Zero — Homepage temática.
+ * BitRaiz — Homepage temática.
  */
 import Link from "next/link";
 import pkg from "@/package.json";
@@ -92,7 +92,7 @@ export default async function HomePage() {
               <span aria-hidden="true" />
               <span aria-hidden="true" />
               <span aria-hidden="true" />
-              <code>camada-zero://status</code>
+              <code>bitraiz://status</code>
             </div>
             <div className={styles.commandBody}>
               <p>
@@ -338,7 +338,7 @@ export default async function HomePage() {
               um motivo para alguém lá estar.
             </p>
             <Link href="/contribuir" className={styles.futureLink}>
-              Contribuir para a Camada Zero <span aria-hidden="true">→</span>
+              Contribuir para a BitRaiz <span aria-hidden="true">→</span>
             </Link>
           </div>
           {/* Real list semantics + explicit role for Safari (list-style: none strips semantics). */}

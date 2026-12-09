@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0a0e1a"/>
+
+  <!-- Raiz: o tronco desce, os ramos abrem. Desenhado, não decorativo. -->
+  <g fill="none" stroke="#3b82f6" stroke-width="6" opacity="0.9" stroke-linecap="round">
+    <path d="M960 470 L960 330"/>
+    <path d="M960 380 L890 300"/>
+    <path d="M960 380 L1030 300"/>
+    <path d="M890 300 L850 250"/>
+    <path d="M890 300 L912 240"/>
+    <path d="M1030 300 L1008 240"/>
+    <path d="M1030 300 L1070 250"/>
+  </g>
+  <!-- Bits: os nós terminais da raiz. -->
+  <g fill="#3b82f6">
+    <circle cx="850" cy="250" r="12"/>
+    <circle cx="912" cy="240" r="12"/>
+    <circle cx="1008" cy="240" r="12"/>
+    <circle cx="1070" cy="250" r="12"/>
+  </g>
+
+  <g fill="#f1f5f9" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="80" y="300" font-size="110" font-weight="700" letter-spacing="-4">BitRaiz</text>
+    <text x="82" y="380" font-size="36" fill="#94a3b8" font-weight="400">
+      Conhecimento informático em português
+    </text>
+  </g>
+
+  <g transform="translate(80, 460)">
+    <rect width="80" height="6" rx="3" fill="#3b82f6"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 
 **Última revisão:** 2026-12-09 · versão 0.6.0
 
-A Camada Zero é estática: não há base de dados, não há contas, não há
+A BitRaiz é estática: não há base de dados, não há contas, não há
 sessões. Isso não impede a comunidade — obriga é a desenhá-la de outra forma.
 Este documento explica o modelo escolhido, o que ele permite e onde é que
 falha.

@@ -1,5 +1,5 @@
 /**
- * Camada Zero — Rodapé global.
+ * BitRaiz — Rodapé global.
  *
  * Responsabilidade:
  * - Encerrar visualmente a plataforma;
@@ -25,7 +25,7 @@ export default function SiteFooter() {
             className={styles.brand}
             href="/"
             id="footer-brand"
-            aria-label="Camada Zero — Página inicial"
+            aria-label="BitRaiz — Página inicial"
           >
             <span className={styles.brandMark} aria-hidden="true">
               <span>C</span>
@@ -33,7 +33,7 @@ export default function SiteFooter() {
             </span>
 
             <span className={styles.brandText}>
-              <strong>Camada Zero</strong>
+              <strong>BitRaiz</strong>
               <small>Conhecimento técnico sem ruído</small>
             </span>
           </Link>
@@ -135,7 +135,7 @@ export default function SiteFooter() {
       </div>
 
       <div className={`container ${styles.bottomBar}`}>
-        <p>© {currentYear} Camada Zero. Desenvolvido por Zubiaks.</p>
+        <p>© {currentYear} BitRaiz. Desenvolvido por Zubiaks.</p>
 
         <div className={styles.licenseList} aria-label="Licenciamento">
           <span>

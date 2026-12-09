@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Página «O meu espaço»: o que este leitor guardou, viu e prefere.
@@ -11,11 +11,16 @@
  */
 
 import Link from "next/link";
+import { useState, type ChangeEvent } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import { usePersonal } from "@/components/personal/PersonalProvider";
-import { clearState, exportState } from "@/lib/personal/store";
+import { SITE } from "@/lib/site";
+import { clearState, exportState, importState } from "@/lib/personal/store";
 import type { PersonalKind, SavedItem } from "@/lib/personal/types";
 import styles from "./MeuEspaco.module.css";
+
+/** Um estado pessoal real tem alguns KB. 1 MB é margem com folga. */
+const MAX_IMPORT_BYTES = 1024 * 1024;
 
 const KIND_LABEL: Record<PersonalKind, string> = {
   recurso: "Recurso",
@@ -46,7 +51,12 @@ function formatDate(value: string): string {
 }
 
 export default function MeuEspacoClient() {
-  const { state, ready, toggleFavourite, setPreferences } = usePersonal();
+  const { state, ready, toggleFavourite, setPreferences, replaceState } =
+    usePersonal();
+  const [feedback, setFeedback] = useState<{
+    tone: "success" | "error";
+    text: string;
+  } | null>(null);
 
   if (!ready) {
     return (
@@ -64,7 +74,7 @@ export default function MeuEspacoClient() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "camada-zero-meu-espaco.json";
+    anchor.download = `${SITE.slug}-meu-espaco.json`;
     anchor.click();
     URL.revokeObjectURL(url);
   }
@@ -76,6 +86,48 @@ export default function MeuEspacoClient() {
     if (!confirmed) return;
     clearState();
     window.location.reload();
+  }
+
+  async function handleImport(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    // O input é reutilizável: sem isto, importar o mesmo ficheiro duas vezes
+    // seguidas não dispara o evento.
+    event.target.value = "";
+    if (!file) return;
+
+    if (file.size > MAX_IMPORT_BYTES) {
+      setFeedback({
+        tone: "error",
+        text: "O ficheiro é demasiado grande para ser um estado pessoal. Verifica se escolheste o ficheiro certo.",
+      });
+      return;
+    }
+
+    const text = await file.text();
+    const imported = importState(text);
+
+    if (!imported) {
+      setFeedback({
+        tone: "error",
+        text: "Não consegui ler este ficheiro. Tem de ser um JSON exportado daqui.",
+      });
+      return;
+    }
+
+    // Importar substitui: é a única leitura honesta de «recuperar o que tinha».
+    if (
+      !window.confirm(
+        "Importar substitui o que está guardado neste browser. Continuar?",
+      )
+    ) {
+      return;
+    }
+
+    replaceState(imported);
+    setFeedback({
+      tone: "success",
+      text: "Importado. Os teus favoritos e histórico estão de volta.",
+    });
   }
 
   return (
@@ -201,6 +253,36 @@ export default function MeuEspacoClient() {
             Apagar tudo
           </button>
         </div>
+
+        {/* Importar é a outra metade: exportar sem importar é uma cópia de
+            segurança que nunca se restaura. */}
+        <h3 className={styles.subheading}>Recuperar de um ficheiro</h3>
+        <p className={styles.note}>
+          Se limpaste o browser, mudaste de computador ou guardaste um ficheiro
+          exportado antes, podes trazê-lo de volta aqui. A importação{" "}
+          <strong>substitui</strong> o que está guardado neste browser.
+        </p>
+
+        <label className={styles.fileLabel}>
+          <span className={styles.fileButton}>Escolher ficheiro JSON</span>
+          <input
+            type="file"
+            accept="application/json,.json"
+            className={styles.fileInput}
+            onChange={handleImport}
+          />
+        </label>
+
+        {feedback && (
+          <p
+            className={styles.feedback}
+            data-tone={feedback.tone}
+            role="status"
+            aria-live="polite"
+          >
+            {feedback.text}
+          </p>
+        )}
       </section>
     </div>
   );

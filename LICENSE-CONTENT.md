@@ -1,6 +1,6 @@
 # Conteúdo da Plataforma
 
-Os conteúdos editoriais do Camada Zero (Wiki, Recursos, Laboratórios, Projetos e documentação própria) são distribuídos sob:
+Os conteúdos editoriais do BitRaiz (Wiki, Recursos, Laboratórios, Projetos e documentação própria) são distribuídos sob:
 
 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**
 

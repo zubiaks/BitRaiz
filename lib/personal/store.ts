@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Guardar o estado pessoal do leitor no browser (localStorage), para que a
@@ -18,6 +18,7 @@
  * - components/personal/PersonalProvider.tsx
  */
 
+import { LEGACY_STORAGE_KEYS, STORAGE_KEYS } from "@/lib/site";
 import {
   DEFAULT_PREFERENCES,
   EMPTY_STATE,
@@ -30,7 +31,7 @@ import {
 } from "@/lib/personal/types";
 
 /** Muda quando o formato mudar de forma incompatível. */
-export const STORAGE_KEY = "camada-zero:personal:v1";
+export const STORAGE_KEY = STORAGE_KEYS.personal;
 
 function canStore(): boolean {
   try {
@@ -41,16 +42,55 @@ function canStore(): boolean {
   }
 }
 
+/**
+ * Lê o estado guardado.
+ *
+ * Migração: se a chave nova estiver vazia, procura a chave da identidade
+ * anterior (quando o projeto se chamava Camada Zero). Quem guardou favoritos
+ * antes da mudança de nome não os perde — e a chave antiga fica onde está,
+ * porque apagar dados de outra pessoa não é decisão de um getter.
+ */
 export function readState(): PersonalState {
   if (!canStore()) return { ...EMPTY_STATE };
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEYS.personal);
     if (!raw) return { ...EMPTY_STATE };
     return normaliseState(JSON.parse(raw));
   } catch {
     return { ...EMPTY_STATE };
   }
+}
+
+/**
+ * Importa um estado exportado (JSON).
+ *
+ * Devolve o estado normalizado, ou `null` se o texto não for um estado
+ * válido. Nunca lança: um ficheiro errado é um erro do utilizador a corrigir,
+ * não uma página quebrada.
+ */
+export function importState(text: string): PersonalState | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return null;
+  }
+
+  if (typeof parsed !== "object" || parsed === null) return null;
+
+  const state = normaliseState(parsed);
+  const empty =
+    state.favourites.length === 0 &&
+    state.history.length === 0 &&
+    state.labs.length === 0;
+
+  // Um JSON válido mas sem nada dentro não é uma importação — é um engano.
+  if (empty) return null;
+
+  return state;
 }
 
 export function writeState(state: PersonalState): void {

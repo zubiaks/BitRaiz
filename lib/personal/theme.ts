@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Gestão do tema (escuro / claro / sistema) com persistência e respeito
@@ -13,10 +13,12 @@
  * abre exceções de CSP para mais nada.
  *
  * Dependências:
- * - nenhuma
+ * - lib/site (chaves de armazenamento)
  */
 
-export const THEME_KEY = "camada-zero:theme";
+import { LEGACY_STORAGE_KEYS, STORAGE_KEYS } from "@/lib/site";
+
+export const THEME_KEY = STORAGE_KEYS.theme;
 
 export type ThemeChoice = "auto" | "dark" | "light";
 
@@ -41,7 +43,7 @@ export function resolveTheme(
  * fica o tema escuro por omissão do CSS.
  */
 export const THEME_SCRIPT = `(function(){try{
-var raw=localStorage.getItem('${THEME_KEY}');
+var raw=localStorage.getItem('${THEME_KEY}')||localStorage.getItem('${LEGACY_STORAGE_KEYS.theme}');
 var choice=raw==='light'||raw==='dark'||raw==='auto'?raw:'auto';
 var light=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;
 var theme=choice==='auto'?(light?'light':'dark'):choice;

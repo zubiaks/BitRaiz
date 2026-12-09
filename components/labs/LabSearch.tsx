@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Camada Zero — Pesquisa e descoberta de laboratórios.
+ * BitRaiz — Pesquisa e descoberta de laboratórios.
  *
  * Responsabilidade:
  * - Pesquisar por texto;

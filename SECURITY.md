@@ -78,13 +78,13 @@ Se não receberes resposta em 14 dias, envia seguimento — pode ter ido para sp
 
 ## O que **não** fazer
 
-- Não testar em produção (`camada-zero.vercel.app` ou domínio final)
+- Não testar em produção (`bitraiz.vercel.app` ou domínio final)
 - Não aceder a dados de outros utilizadores
 - Não fazer engenharia social contra a equipa
 - Não publicar detalhes antes do prazo de divulgação coordenada
 - Não explorar a vulnerabilidade para além do mínimo necessário para a confirmar
 
-**Safe harbor:** investigadores que sigam estas regras **não serão alvo de ação legal** nem de restrições de conta por parte do Camada Zero. Esta proteção aplica-se exclusivamente ao projeto Camada Zero, não a serviços externos.
+**Safe harbor:** investigadores que sigam estas regras **não serão alvo de ação legal** nem de restrições de conta por parte do BitRaiz. Esta proteção aplica-se exclusivamente ao projeto BitRaiz, não a serviços externos.
 
 ---
 

@@ -59,8 +59,8 @@ Os valores somam-se: `chmod 750` é `rwx` para o dono (4+2+1), `r-x` para o grup
 ### 1. Preparar um script
 
 ```bash
-mkdir -p ~/camada-zero/lab-linux-003
-cd ~/camada-zero/lab-linux-003
+mkdir -p ~/bitraiz/lab-linux-003
+cd ~/bitraiz/lab-linux-003
 printf '#!/usr/bin/env bash
 echo "Olá"
 ' > ola.sh

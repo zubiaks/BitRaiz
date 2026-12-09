@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Camada Zero — revisão de contribuições.
+ * BitRaiz — revisão de contribuições.
  *
  * Uso:
  *   npm run revisao                 lista as contribuições pendentes

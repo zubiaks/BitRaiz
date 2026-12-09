@@ -5,8 +5,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 const jobs = [
   // OG image
   {
-    src: "public/og/camada-zero.svg",
-    dest: "public/og/camada-zero.png",
+    src: "public/og/bitraiz.svg",
+    dest: "public/og/bitraiz.png",
     width: 1200,
     height: 630,
   },

@@ -22,7 +22,7 @@ describe("lib/personal/theme", () => {
 
   it("o script usa a mesma chave que o seletor", () => {
     expect(THEME_SCRIPT).toContain(THEME_KEY);
-    expect(THEME_KEY).toBe("camada-zero:theme");
+    expect(THEME_KEY).toBe("bitraiz:theme");
   });
 
   it("o script define data-theme e color-scheme", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Camada Zero — Cabeçalho global.
+ * BitRaiz — Cabeçalho global.
  *
  * Responsabilidade:
  * - Apresentar a identidade da plataforma;
@@ -80,7 +80,7 @@ export default function SiteHeader() {
         <Link
           className={styles.brand}
           href="/"
-          aria-label="Camada Zero — Página inicial"
+          aria-label="BitRaiz — Página inicial"
         >
           <span className={styles.brandMark} aria-hidden="true">
             <span>C</span>

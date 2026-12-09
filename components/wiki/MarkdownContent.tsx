@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  *   Renderizador Markdown restrito para conteúdos internos da Wiki, Recursos,

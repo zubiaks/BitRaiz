@@ -12,6 +12,7 @@ import {
   parseCookieConsent,
   type CookieConsent,
 } from "@/lib/cookieConsent";
+import { LEGACY_STORAGE_KEYS } from "@/lib/site";
 
 type Props = {
   policyHref?: string;
@@ -35,7 +36,12 @@ function subscribeToConsent(callback: () => void) {
 }
 
 function getConsentSnapshot() {
-  return window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ?? "";
+  // A chave antiga conta: uma decisão já tomada não se repete.
+  return (
+    window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ??
+    window.localStorage.getItem(LEGACY_STORAGE_KEYS.cookieConsent) ??
+    ""
+  );
 }
 
 function getServerConsentSnapshot() {
@@ -155,7 +161,7 @@ export default function CookieConsentBanner({
         >
           <div className={styles.bannerLayout}>
             <div>
-              <p className={styles.eyebrow}>Privacidade no Camada Zero</p>
+              <p className={styles.eyebrow}>Privacidade no BitRaiz</p>
               <h2 id="cookie-title">Escolhe como utilizamos cookies</h2>
               <p id="cookie-description" className={styles.description}>
                 Usamos cookies necessários para a sessão, segurança e

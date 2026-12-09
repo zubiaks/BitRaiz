@@ -1,4 +1,4 @@
-# Guia de Estrutura de Pastas — Camada Zero
+# Guia de Estrutura de Pastas — BitRaiz
 
 **Versão:** 1.4
 **Responsável:** Zubiaks
@@ -10,7 +10,7 @@
 ## 1. Visão Geral do Repositório
 
 ```text
-Camada-Zero/
+BitRaiz/
 ├── app/                  # Rotas Next.js (App Router)
 ├── components/           # Componentes React
 ├── content/              # Conteúdo editorial (Markdown + frontmatter)
@@ -279,7 +279,7 @@ Nome.module.css    → estilos por componente/módulo
 
 ```ts
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Dependências:

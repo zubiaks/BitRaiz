@@ -1,5 +1,5 @@
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Contrato do armazenamento pessoal — favoritos, histórico, preferências e

@@ -1,7 +1,20 @@
 # Roadmap
 
-Versão atual: **0.8.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.9.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.9.0 — concluído · Identidade BitRaiz e importação
+
+- **O projeto passa a chamar-se BitRaiz.** O nome vivia em 84 ficheiros; agora
+  vive em `lib/site.ts` e o resto lê daí.
+- **Importação do estado pessoal** em `/meu-espaco`: exportar sem importar era
+  uma cópia de segurança que nunca se restaurava.
+- **Migração de chaves**: favoritos, tema e consentimento guardados com o nome
+  antigo continuam a ser lidos — ninguém perde o que tinha.
+- **Identidade visual redesenhada**: raiz binária no cartão de partilha e no
+  ícone, em vez de letras.
+- **14 testes novos** para o nome não voltar atrás nem para a importação
+  quebrar em silêncio.
 
 ## 0.8.1 — concluído · Temas e acessibilidade
 
@@ -92,7 +105,7 @@ Versão atual: **0.8.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 - **Módulo `/projetos` ativo**: loader (`lib/projects.ts`), listagem com cartões
   e estado colorido, página de detalhe com JSON-LD `SoftwareSourceCode`.
 - Primeiro projeto publicado: a própria plataforma
-  (`/projetos/plataforma/camada-zero`), com o problema, as decisões técnicas e o
+  (`/projetos/plataforma/bitraiz`), com o problema, as decisões técnicas e o
   que ainda falta.
 - `/projetos` deixa de ter `noindex` e de estar bloqueado em `robots.txt`; entra
   no sitemap com os projetos publicados.
@@ -127,7 +140,7 @@ Versão atual: **0.8.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 - **Handle do X removido**: `app/layout.tsx` declarava `@camadazero`, que não
   existe. O cartão do Twitter/X continua a funcionar sem `site`/`creator`.
 - **Assets regenerados e verificados** com `node scripts/generate-assets.mjs`:
-  `og/camada-zero.png` (1200×630), `apple-touch-icon.png`, `icon-192`,
+  `og/bitraiz.png` (1200×630), `apple-touch-icon.png`, `icon-192`,
   `icon-512` e `favicon.ico` (16/32/48).
 - `public/README.md` documenta a origem de cada asset; `ESTADO-ATUAL.md` deixa
   de os listar como "a criar".
@@ -229,16 +242,18 @@ Versão atual: **0.8.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 
 **Domínio próprio:**
 
-- Apontar `camada-zero.pt` na Vercel e atualizar `NEXT_PUBLIC_SITE_URL`
+- Apontar `bitraiz.pt` na Vercel e atualizar `NEXT_PUBLIC_SITE_URL`
 
-**Futuro (0.6.0):**
+**Futuro (0.10.0):**
 
-- Autenticação e perfis de utilizador
-- Fórum técnico
+- Base de dados Postgres + contas (OAuth GitHub e link mágico)
+- Anel 2: favoritos na conta, perfil
 
-**Futuro (0.7.0+):**
+**Futuro (0.11.0+):**
 
-- Espaços privados, mensagens, recompensas
+- Anel 3: espaço da turma (materiais e entregas)
+- Níveis e distintivos
+- Projetos de utilizador
 
 ## Histórico
 

@@ -207,8 +207,8 @@ A regra que evita quase todos estes casos: **ver antes de agir**. `pwd`, `ls` e
 ## Laboratório seguro
 
 ```bash
-mkdir -p ~/laboratorio-camada-zero/origem
-cd ~/laboratorio-camada-zero
+mkdir -p ~/laboratorio-bitraiz/origem
+cd ~/laboratorio-bitraiz
 pwd
 echo "teste" > origem/nota.txt
 cp -r origem copia
@@ -230,7 +230,7 @@ Depois de confirmar o caminho com `pwd`:
 
 ```bash
 cd ~
-rm -r ~/laboratorio-camada-zero
+rm -r ~/laboratorio-bitraiz
 ```
 
 O procedimento completo está no [Laboratório Linux 002](/laboratorios/linux/laboratorio-002-comandos-basicos).

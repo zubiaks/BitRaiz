@@ -10,7 +10,7 @@ import styles from "./MuralPage.module.css";
 export const revalidate = 600;
 
 const DESCRIPTION =
-  "Contribuições aceites na Camada Zero: correções, sugestões e propostas " +
+  "Contribuições aceites na BitRaiz: correções, sugestões e propostas " +
   "de artigos, com o nome de quem as enviou.";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_PT",
     url: "/contribuir/mural",
-    title: "Comunidade — Mural · Camada Zero",
+    title: "Comunidade — Mural · BitRaiz",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Comunidade — Mural · Camada Zero",
+    title: "Comunidade — Mural · BitRaiz",
     description: DESCRIPTION,
   },
 };

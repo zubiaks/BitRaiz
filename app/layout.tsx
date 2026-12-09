@@ -13,12 +13,12 @@ const siteUrl = new URL(getSiteUrl());
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "Camada Zero",
-    template: "%s · Camada Zero",
+    default: "BitRaiz",
+    template: "%s · BitRaiz",
   },
   description:
     "Plataforma comunitária de informática com artigos, recursos e laboratórios práticos em português europeu.",
-  applicationName: "Camada Zero",
+  applicationName: "BitRaiz",
   authors: [{ name: "Zubiaks", url: siteUrl.toString() }],
   creator: "Zubiaks",
   publisher: "Zubiaks",
@@ -56,17 +56,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_PT",
-    siteName: "Camada Zero",
+    siteName: "BitRaiz",
     url: "/",
-    title: "Camada Zero",
+    title: "BitRaiz",
     description:
       "Conhecimento técnico, ferramentas verificadas e laboratórios práticos.",
     images: [
       {
-        url: "/og/camada-zero.png",
+        url: "/og/bitraiz.png",
         width: 1200,
         height: 630,
-        alt: "Camada Zero — conhecimento técnico sem ruído",
+        alt: "BitRaiz — conhecimento técnico sem ruído",
       },
     ],
   },
@@ -74,10 +74,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     // Sem conta no X: omitir `site`/`creator` evita declarar um handle que não
     // existe (o cartão continua a funcionar, sem atribuição).
-    title: "Camada Zero",
+    title: "BitRaiz",
     description:
       "Conhecimento técnico, ferramentas verificadas e laboratórios práticos.",
-    images: ["/og/camada-zero.png"],
+    images: ["/og/bitraiz.png"],
   },
   icons: {
     icon: "/favicon.ico",

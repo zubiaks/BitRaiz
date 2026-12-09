@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_PT",
     url: "/projetos",
-    title: "Oficina — Projetos · Camada Zero",
+    title: "Oficina — Projetos · BitRaiz",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oficina — Projetos · Camada Zero",
+    title: "Oficina — Projetos · BitRaiz",
     description: DESCRIPTION,
   },
 };
@@ -65,7 +65,7 @@ export default async function Page() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Projetos · Camada Zero",
+    name: "Projetos · BitRaiz",
     description: DESCRIPTION,
     inLanguage: "pt-PT",
     ...(allProjects.length > 0 && {

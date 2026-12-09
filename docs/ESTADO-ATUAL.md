@@ -9,15 +9,17 @@
 
 ## Módulos
 
-| Módulo              | Rota                | Conteúdo                                                                                             | Estado                 |
-| ------------------- | ------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------- |
-| Homepage            | `app/page.tsx`      | —                                                                                                    | ✅ operacional         |
-| Wiki                | `app/wiki/`         | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5), todos revistos                                 | ✅ ativo               |
-| Recursos            | `app/recursos/`     | 20 recursos (desenvolvimento: 5, redes: 4, sistemas-operativos: 4, utilitarios: 4, virtualizacao: 3), todos revistos | ✅ ativo               |
-| Laboratórios        | `app/laboratorios/` | 11 publicados (git: 3, linux: 5, redes: 3), todos revistos                                           | ✅ ativo               |
-| Projetos            | `app/projetos/`     | 1 publicado (plataforma)                                                                             | ✅ ativo               |
-| Legal               | `app/*/page.tsx`    | 4 páginas                                                                                            | ✅ operacional         |
-| Cookies / Analytics | `app/layout.tsx`    | —                                                                                                    | ✅ operacional         |
+| Módulo              | Rota                | Conteúdo                                                                                                             | Estado         |
+| ------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Homepage            | `app/page.tsx`      | —                                                                                                                    | ✅ operacional |
+| Wiki                | `app/wiki/`         | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5), todos revistos                                                 | ✅ ativo       |
+| Recursos            | `app/recursos/`     | 20 recursos (desenvolvimento: 5, redes: 4, sistemas-operativos: 4, utilitarios: 4, virtualizacao: 3), todos revistos | ✅ ativo       |
+| Laboratórios        | `app/laboratorios/` | 11 publicados (git: 3, linux: 5, redes: 3), todos revistos                                                           | ✅ ativo       |
+| Projetos            | `app/projetos/`     | 1 publicado (plataforma)                                                                                             | ✅ ativo       |
+| Legal               | `app/*/page.tsx`    | 4 páginas                                                                                                            | ✅ operacional |
+| Cookies / Analytics | `app/layout.tsx`    | —                                                                                                                    | ✅ operacional |
+| Contribuições       | `app/contribuir/`   | Formulário + mural; revisão humana, nada publica sem `Aceite`                                                        | ✅ ativo       |
+| O meu espaço        | `app/meu-espaco/`   | Favoritos, histórico, preferências; exportar e importar JSON                                                         | ✅ ativo       |
 
 **Legenda**
 
@@ -29,35 +31,42 @@ Contagens exatas: `npm run manifest`.
 
 ## Infraestrutura
 
-| Item                                                                                               | Estado                                                                |
-| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Next.js App Router + TypeScript estrito                                                            | ✅                                                                    |
-| CSS Modules                                                                                        | ✅                                                                    |
-| Markdown + frontmatter YAML                                                                        | ✅                                                                    |
-| Pesquisa em wiki / recursos                                                                        | ✅                                                                    |
-| Metadata SEO por página (canonical, OG, Twitter)                                                   | ✅                                                                    |
-| JSON-LD (`Article`, `LearningResource`, `BreadcrumbList`, `SoftwareApplication`, `CollectionPage`) | ✅                                                                    |
-| ISR (`revalidate`) em rotas de listagem                                                            | ✅                                                                    |
-| `cache()` em loaders de detalhe                                                                    | ✅                                                                    |
-| Timezone-safe dates (`lib/date.ts`)                                                                | ✅                                                                    |
-| Acessibilidade (landmarks, `<ol>` breadcrumbs, listas de tags)                                     | ✅                                                                    |
-| `scripts/check-docs.mjs`                                                                           | ✅                                                                    |
-| `scripts/check-images.mjs`                                                                         | ✅                                                                    |
-| `scripts/generate-manifest.mjs`                                                                    | ✅                                                                    |
-| `scripts/gen-diagrams.mjs` (8 diagramas SVG + PNG)                                                 | ✅                                                                    |
-| `lib/loader-utils.ts` (regras de ficheiros e referências partilhadas)                              | ✅                                                                    |
-| `react-markdown` / `remark-gfm` em `deps`                                                          | ✅                                                                    |
-| `favicon.ico`                                                                                      | ✅                                                                    |
-| Fontes: pilha do sistema (Inter / Space Grotesk se instaladas, sem webfont)                        | ✅ assumido — zero pedidos a fontes externas                          |
-| Google Search Console: meta `google-site-verification` em `app/layout.tsx`                         | ✅ no ar — falta confirmar a propriedade na conta Google              |
-| GA4: `NEXT_PUBLIC_GA_MEASUREMENT_ID` (código pronto, carrega só com consentimento)                 | ⏳ falta criar a propriedade GA4 e definir a variável na Vercel       |
-| `app/not-found.tsx`                                                                                | ❌ a criar                                                            |
-| `app/error.tsx`                                                                                    | ❌ a criar                                                            |
-| `app/sitemap.ts`                                                                                   | ❌ a criar                                                            |
-| `app/robots.ts`                                                                                    | ❌ a criar                                                            |
-| `apple-touch-icon.png`, `manifest.webmanifest`, `og/camada-zero.png`                               | ✅ gerados por `scripts/generate-assets.mjs`                          |
-| Testes                                                                                             | ✅ 380 testes (markdown, frontmatter, links internos, `loader-utils`) |
-| CI (GitHub Actions)                                                                                | ✅ `.github/workflows/ci.yml` — `npm run check`                       |
+| Item                                                                                               | Estado                                                          |
+| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Next.js App Router + TypeScript estrito                                                            | ✅                                                              |
+| CSS Modules                                                                                        | ✅                                                              |
+| Markdown + frontmatter YAML                                                                        | ✅                                                              |
+| Pesquisa em wiki / recursos                                                                        | ✅                                                              |
+| Metadata SEO por página (canonical, OG, Twitter)                                                   | ✅                                                              |
+| JSON-LD (`Article`, `LearningResource`, `BreadcrumbList`, `SoftwareApplication`, `CollectionPage`) | ✅                                                              |
+| ISR (`revalidate`) em rotas de listagem                                                            | ✅                                                              |
+| `cache()` em loaders de detalhe                                                                    | ✅                                                              |
+| Timezone-safe dates (`lib/date.ts`)                                                                | ✅                                                              |
+| Acessibilidade (landmarks, `<ol>` breadcrumbs, listas de tags)                                     | ✅                                                              |
+| `scripts/check-docs.mjs`                                                                           | ✅                                                              |
+| `scripts/check-images.mjs`                                                                         | ✅                                                              |
+| `scripts/generate-manifest.mjs`                                                                    | ✅                                                              |
+| `scripts/gen-diagrams.mjs` (8 diagramas SVG + PNG)                                                 | ✅                                                              |
+| `lib/loader-utils.ts` (regras de ficheiros e referências partilhadas)                              | ✅                                                              |
+| `react-markdown` / `remark-gfm` em `deps`                                                          | ✅                                                              |
+| `favicon.ico`                                                                                      | ✅                                                              |
+| `lib/site.ts` — identidade (nome, sigla, chaves) num só sítio                                      | ✅                                                              |
+| Temas claro / escuro / sistema (`app/temas.css`, `lib/personal/theme.ts`)                          | ✅                                                              |
+| `prefers-contrast`, `forced-colors` e contraste medido por teste                                   | ✅                                                              |
+| `scripts/check-futuro.mjs`                                                                         | ✅ no `check:fast`                                              |
+| `scripts/revisao.mjs` (fila de revisão local)                                                      | ✅                                                              |
+| `lib/community/` — contrato de armazenamento de contribuições                                      | ✅                                                              |
+| `lib/personal/` — favoritos, histórico, preferências (browser, sem conta)                          | ✅                                                              |
+| Fontes: pilha do sistema (Inter / Space Grotesk se instaladas, sem webfont)                        | ✅ assumido — zero pedidos a fontes externas                    |
+| Google Search Console: meta `google-site-verification` em `app/layout.tsx`                         | ✅ no ar — falta confirmar a propriedade na conta Google        |
+| GA4: `NEXT_PUBLIC_GA_MEASUREMENT_ID` (código pronto, carrega só com consentimento)                 | ⏳ falta criar a propriedade GA4 e definir a variável na Vercel |
+| `app/not-found.tsx`                                                                                | ✅                                                              |
+| `app/error.tsx`                                                                                    | ✅                                                              |
+| `app/sitemap.ts`                                                                                   | ✅                                                              |
+| `app/robots.ts`                                                                                    | ✅                                                              |
+| `apple-touch-icon.png`, `manifest.webmanifest`, `og/bitraiz.png`                                   | ✅ gerados por `scripts/generate-assets.mjs`                    |
+| Testes                                                                                             | ✅ `npm test` — contagem no output; nunca escrita à mão         |
+| CI (GitHub Actions)                                                                                | ✅ `.github/workflows/ci.yml` — `npm run check`                 |
 
 ## Convenções
 

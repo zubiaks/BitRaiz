@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Botão de favorito. Guarda no browser (lib/personal) e anuncia o novo estado

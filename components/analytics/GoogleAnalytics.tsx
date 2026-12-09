@@ -7,6 +7,7 @@ import {
   COOKIE_CONSENT_STORAGE_KEY,
   parseCookieConsent,
 } from "@/lib/cookieConsent";
+import { LEGACY_STORAGE_KEYS } from "@/lib/site";
 
 function subscribeToConsent(callback: () => void) {
   const handleChange = () => callback();
@@ -19,7 +20,12 @@ function subscribeToConsent(callback: () => void) {
 }
 
 function getConsentSnapshot() {
-  return window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ?? "";
+  // A chave antiga conta: uma decisão já tomada não se repete.
+  return (
+    window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ??
+    window.localStorage.getItem(LEGACY_STORAGE_KEYS.cookieConsent) ??
+    ""
+  );
 }
 
 function getServerConsentSnapshot() {

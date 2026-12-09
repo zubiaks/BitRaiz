@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_PT",
     url: "/contribuir",
-    title: "Comunidade — Contribuir · Camada Zero",
+    title: "Comunidade — Contribuir · BitRaiz",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Comunidade — Contribuir · Camada Zero",
+    title: "Comunidade — Contribuir · BitRaiz",
     description: DESCRIPTION,
   },
 };

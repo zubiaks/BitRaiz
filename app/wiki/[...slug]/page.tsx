@@ -61,9 +61,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       locale: "pt_PT",
       url: canonical,
-      title: `${a.title} · Camada Zero`,
+      title: `${a.title} · BitRaiz`,
       description: a.description,
-      siteName: "Camada Zero",
+      siteName: "BitRaiz",
       // ··· `article:modified_time` is what social platforms surface as
       // "updated X ago" on the card.
       modifiedTime: a.updatedAt,
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${a.title} · Camada Zero`,
+      title: `${a.title} · BitRaiz`,
       description: a.description,
     },
   };
@@ -95,7 +95,7 @@ export default async function Page({ params }: Props) {
     articleSection: a.category,
     keywords: a.tags.join(", "),
     author: { "@type": "Person", name: "Zubiaks" },
-    publisher: { "@type": "Organization", name: "Camada Zero" },
+    publisher: { "@type": "Organization", name: "BitRaiz" },
     mainEntityOfPage: { "@type": "WebPage", "@id": href },
   };
 

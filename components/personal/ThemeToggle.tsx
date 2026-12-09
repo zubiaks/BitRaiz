@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Camada Zero
+ * BitRaiz
  *
  * Responsabilidade:
  * Seletor de tema (escuro / claro / sistema). Escreve a escolha em
@@ -20,6 +20,7 @@ import {
   resolveTheme,
   type ThemeChoice,
 } from "@/lib/personal/theme";
+import { LEGACY_STORAGE_KEYS } from "@/lib/site";
 import styles from "./ThemeToggle.module.css";
 
 const OPTIONS: Array<{ value: ThemeChoice; label: string; hint: string }> = [
@@ -46,7 +47,11 @@ function applyTheme(choice: ThemeChoice) {
 
 function readChoice(): ThemeChoice {
   try {
-    const raw = window.localStorage.getItem(THEME_KEY);
+    // A chave antiga conta: quem escolheu tema antes da mudança de nome
+    // não volta a ver o tema por omissão.
+    const raw =
+      window.localStorage.getItem(THEME_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEYS.theme);
     return raw === "light" || raw === "dark" || raw === "auto" ? raw : "auto";
   } catch {
     return "auto";

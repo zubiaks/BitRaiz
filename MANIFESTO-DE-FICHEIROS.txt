@@ -66,6 +66,7 @@
 ./app/regulamento/page.tsx
 ./app/robots.ts
 ./app/sitemap.ts
+./app/temas.css
 ./app/wiki/WikiPage.module.css
 ./app/wiki/[...slug]/WikiArticle.module.css
 ./app/wiki/[...slug]/page.tsx
@@ -87,6 +88,8 @@
 ./components/personal/FavouriteButton.module.css
 ./components/personal/FavouriteButton.tsx
 ./components/personal/PersonalProvider.tsx
+./components/personal/ThemeToggle.module.css
+./components/personal/ThemeToggle.tsx
 ./components/resources/ResourceSearch.module.css
 ./components/resources/ResourceSearch.tsx
 ./components/ui/Badge.module.css
@@ -120,7 +123,7 @@
 ./content/laboratorios/redes/laboratorio-003-dhcp.md
 ./content/projetos/README.md
 ./content/projetos/TEMPLATE-PROJETO.md.txt
-./content/projetos/plataforma/camada-zero.md
+./content/projetos/plataforma/bitraiz.md
 ./content/recursos/README.md
 ./content/recursos/TEMPLATE-RECURSO.md.txt
 ./content/recursos/desenvolvimento/git.md
@@ -188,6 +191,8 @@
 ./docs/atualizacoes/0.6.1-FUTURO.md
 ./docs/atualizacoes/0.7.0-CONTRATO-DADOS.md
 ./docs/atualizacoes/0.8.0-PERSONALIZACAO.md
+./docs/atualizacoes/0.8.1-TEMAS.md
+./docs/atualizacoes/0.9.0-BITRAIZ.md
 ./docs/atualizacoes/BRAINSTORM-0.8.0.md
 ./docs/atualizacoes/PROPOSTA-CET.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
@@ -216,12 +221,18 @@
 ./lib/loader-utils.test.ts
 ./lib/loader-utils.ts
 ./lib/markdown.test.ts
+./lib/personal/contrast.test.ts
+./lib/personal/import.test.ts
 ./lib/personal/store.ts
+./lib/personal/theme.test.ts
+./lib/personal/theme.ts
 ./lib/personal/types.test.ts
 ./lib/personal/types.ts
 ./lib/projects.ts
 ./lib/resources.ts
 ./lib/site-url.ts
+./lib/site.test.ts
+./lib/site.ts
 ./lib/wiki.ts
 ./next-env.d.ts
 ./next.config.ts
@@ -253,8 +264,8 @@
 ./public/icon-192.png
 ./public/icon-512.png
 ./public/manifest.webmanifest
-./public/og/camada-zero.png
-./public/og/camada-zero.svg
+./public/og/bitraiz.png
+./public/og/bitraiz.svg
 ./scripts/check-a11y.mjs
 ./scripts/check-docs.mjs
 ./scripts/check-futuro.mjs

@@ -1,4 +1,4 @@
-/** Camada Zero — Página individual de laboratório no App Router. */
+/** BitRaiz — Página individual de laboratório no App Router. */
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -89,16 +89,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       locale: "pt_PT",
       url: canonical,
-      title: `${lab.title} · Camada Zero`,
+      title: `${lab.title} · BitRaiz`,
       description: lab.description,
-      siteName: "Camada Zero",
+      siteName: "BitRaiz",
       modifiedTime: lab.updatedAt,
       section: lab.category,
       tags: lab.tags,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${lab.title} · Camada Zero`,
+      title: `${lab.title} · BitRaiz`,
       description: lab.description,
     },
   };

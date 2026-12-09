@@ -1,4 +1,4 @@
-/** Camada Zero — componente UI StatCard. */
+/** BitRaiz — componente UI StatCard. */
 import styles from "./StatCard.module.css";
 export default function StatCard({
   value,

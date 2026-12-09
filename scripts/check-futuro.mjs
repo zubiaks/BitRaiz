@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Camada Zero — verificador de dívida técnica.
+ * BitRaiz — verificador de dívida técnica.
  *
  * Procura sinais que envelhecem mal: promessas sem data, funcionalidades
  * anunciadas que não existem, números escritos à mão que deviam ser

@@ -1,4 +1,4 @@
-/** Camada Zero — componente UI Badge. */
+/** BitRaiz — componente UI Badge. */
 import type { ReactNode } from "react";
 import styles from "./Badge.module.css";
 export default function Badge({ children }: { children: ReactNode }) {

@@ -1,4 +1,4 @@
-# Checklist de Lançamento do Camada Zero
+# Checklist de Lançamento do BitRaiz
 
 **Versão do checklist:** 2.1  
 **Última atualização:** 2026-12-09  
@@ -65,7 +65,7 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
 - [x] Nenhum segredo no histórico Git — `git log -p --all` revisto: só documentação
       sobre não commitar segredos e o token público `google-site-verification`
       (que é, por desenho, público).
-- [x] Nenhum link de partilha social quebrado: `og/camada-zero.png` (1200×630) existe e responde 200
+- [x] Nenhum link de partilha social quebrado: `og/bitraiz.png` (1200×630) existe e responde 200
 - [ ] Acessibilidade: zero violações "serious" ou "critical" em axe DevTools — **teste manual**
 - [x] Nenhuma página responde com erro 500 em navegação normal (59 páginas SSG, todas 200)
 
@@ -76,7 +76,7 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
 - [x] `app/sitemap.ts` — sitemap XML automático
 - [x] `app/robots.ts` — robots.txt com regras corretas
 - [x] `favicon.ico`, `apple-touch-icon.png`, `manifest.webmanifest` em `public/`
-- [x] `og/camada-zero.png` (1200×630)
+- [x] `og/bitraiz.png` (1200×630)
 - [x] `react-markdown` + `remark-gfm` em `dependencies`
 - [x] Tipografia: as fontes do sistema estão assumidas (`Inter`/`Space Grotesk` como
       primeira escolha da pilha, sem download). `0.5.0.md` descreve a pilha real.
@@ -92,7 +92,7 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
       público está em `app/layout.tsx` (`verification.google`) e é emitido como
       `<meta name="google-site-verification">`. Falta **confirmar a propriedade
       em search.google.com/search-console** (exige a tua conta Google) e submeter
-      `https://camada-zero-one.vercel.app/sitemap.xml`. Passo a passo em
+      `https://bitraiz-one.vercel.app/sitemap.xml`. Passo a passo em
       [`docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md`](../tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md).
 
 ### Não aplicável ainda
@@ -146,7 +146,7 @@ A primeira versão tem um objetivo limitado, compreensível e executável. Nenhu
 
 ## 2. Identidade e conteúdo
 
-- [ ] Nome **Camada Zero** aplicado de forma consistente.
+- [ ] Nome **BitRaiz** aplicado de forma consistente.
 - [ ] Nome do responsável apresentado como **Zubiaks**.
 - [ ] Lema e descrição curta revistos.
 - [ ] Logótipo temporário ou definitivo preparado em versões clara e escura.
@@ -219,7 +219,7 @@ O lançamento público não deve avançar se a Política de Privacidade mantiver
 - [ ] Aceitar e recusar têm facilidade e destaque equivalentes.
 - [ ] Nenhuma caixa opcional está selecionada por defeito.
 - [ ] Fechar ou ignorar o banner não é interpretado como consentimento.
-- [ ] Escolha guardada em `camada-zero-cookie-consent-v1`.
+- [ ] Escolha guardada em `bitraiz-cookie-consent-v1`.
 - [ ] Botão permanente **Definições de cookies** disponível após a escolha.
 - [ ] Retirada do consentimento é tão simples como a autorização.
 - [ ] Google Analytics 4 não carrega antes do consentimento.
@@ -528,7 +528,7 @@ Todos os comandos acima existem e passam na v0.5.6.
 
 ## 18. Preparação da comunidade
 
-- [ ] Página de boas-vindas explica o objetivo do Camada Zero.
+- [ ] Página de boas-vindas explica o objetivo do BitRaiz.
 - [ ] Primeiros passos apresentam como explorar, perguntar e contribuir.
 - [ ] Existe conteúdo suficiente para a Plataforma não parecer vazia.
 - [ ] Pelo menos uma página de cada área pública inicial foi revista.
@@ -607,5 +607,5 @@ ____________________________________________________________________
 
 ---
 
-**Checklist de Lançamento do Camada Zero · Versão 2.0**  
+**Checklist de Lançamento do BitRaiz · Versão 2.0**  
 **Responsável:** Zubiaks
