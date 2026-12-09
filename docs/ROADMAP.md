@@ -1,7 +1,17 @@
 # Roadmap
 
-Versão atual: **0.5.5** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.5.6** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.5.6 — concluído
+
+- **Handle do X removido**: `app/layout.tsx` declarava `@camadazero`, que não
+  existe. O cartão do Twitter/X continua a funcionar sem `site`/`creator`.
+- **Assets regenerados e verificados** com `node scripts/generate-assets.mjs`:
+  `og/camada-zero.png` (1200×630), `apple-touch-icon.png`, `icon-192`,
+  `icon-512` e `favicon.ico` (16/32/48).
+- `public/README.md` documenta a origem de cada asset; `ESTADO-ATUAL.md` deixa
+  de os listar como "a criar".
 
 ## 0.5.5 — concluído
 

@@ -69,9 +69,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    // ··· Update to your handle once you have one.
-    site: "@camadazero",
-    creator: "@camadazero",
+    // Sem conta no X: omitir `site`/`creator` evita declarar um handle que não
+    // existe (o cartão continua a funcionar, sem atribuição).
     title: "Camada Zero",
     description:
       "Conhecimento técnico, ferramentas verificadas e laboratórios práticos.",

@@ -53,7 +53,7 @@ Contagens exatas: `npm run manifest`.
 | `app/error.tsx`                                                                                    | ❌ a criar                                                            |
 | `app/sitemap.ts`                                                                                   | ❌ a criar                                                            |
 | `app/robots.ts`                                                                                    | ❌ a criar                                                            |
-| `apple-touch-icon.png`, `manifest.webmanifest`, `og/camada-zero.png`                               | ❌ a criar                                                            |
+| `apple-touch-icon.png`, `manifest.webmanifest`, `og/camada-zero.png`                               | ✅ gerados por `scripts/generate-assets.mjs`                          |
 | Testes                                                                                             | ✅ 364 testes (markdown, frontmatter, links internos, `loader-utils`) |
 | CI (GitHub Actions)                                                                                | ✅ `.github/workflows/ci.yml` — `npm run check`                       |
 

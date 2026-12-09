@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.5.6 — 2026-12-09 · Metadata e assets
+
+- Removido o handle `@camadazero` da metadata do X (a conta não existe).
+- `og/camada-zero.png`, `apple-touch-icon.png`, `icon-192/512` e `favicon.ico`
+  regenerados a partir dos SVG de origem e verificados.
+- `public/README.md` e `docs/ESTADO-ATUAL.md` atualizados.
+
 ## 0.5.5 — 2026-12-09 · Wiki revista e diagramas
 
 - 15 artigos da wiki revistos: tabelas com critério, consequência e alternativa

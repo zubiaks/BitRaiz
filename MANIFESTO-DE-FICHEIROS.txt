@@ -159,6 +159,7 @@
 ./docs/atualizacoes/0.5.3-LINKS-E-LEGAL.md
 ./docs/atualizacoes/0.5.4-REVISAO-LABORATORIOS.md
 ./docs/atualizacoes/0.5.5-WIKI-E-DIAGRAMAS.md
+./docs/atualizacoes/0.5.6-METADATA-E-ASSETS.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
