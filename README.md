@@ -11,18 +11,26 @@ verificados e laboratórios práticos — sem conta, sem bloqueios, ao teu ritmo
 
 ## O que existe hoje
 
-| Módulo            | Rota                                                                                     | Estado                                         |
-| ----------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| **Wiki**          | `/wiki`                                                                                  | 15 artigos publicados, com pesquisa            |
-| **Recursos**      | `/recursos`                                                                              | 20 recursos verificados, com pesquisa          |
-| **Laboratórios**  | `/laboratorios`                                                                          | 11 laboratórios publicados (git, linux, redes) |
-| **Projetos**      | `/projetos`                                                                              | Placeholder (`robots: noindex`)                |
-| **Legal**         | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                   |
-| **Consentimento** | banner global                                                                            | GA4 só após consentimento expresso             |
+| Módulo              | Rota                                                                                     | Estado                                          |
+| ------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **Wiki**            | `/wiki`                                                                                  | 15 artigos publicados, com pesquisa             |
+| **Recursos**        | `/recursos`                                                                              | 20 recursos verificados, com pesquisa           |
+| **Laboratórios**    | `/laboratorios`                                                                          | 11 laboratórios publicados (git, linux, redes)  |
+| **Projetos**        | `/projetos`                                                                              | 1 publicado (a própria plataforma)              |
+| **Legal**           | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                    |
+| **Consentimento**   | banner global                                                                            | GA4 só após consentimento expresso              |
+| **O meu espaço**    | `/meu-espaco`                                                                            | Favoritos, histórico, preferências no browser   |
+| **Entrar / Perfil** | `/entrar`, `/perfil`                                                                     | OAuth GitHub — opcional, sem chaves fica oculto |
+| **Espaços fechados**| `/espacos`                                                                               | Anel 3: grupos por convite — opcional           |
 
-**Ainda não existe:** fórum, autenticação, base de dados, mensagens privadas,
-espaços privados, sistema de recompensas. Ver
-[`ROADMAP.md`](./docs/ROADMAP.md) para quando entram.
+**Ainda não existe:** fórum, mensagens privadas, níveis e recompensas. Ver
+[`ROADMAP.md`](./docs/ROADMAP.md) para o que vem a seguir.
+
+**Funcionalidades opcionais:** OAuth GitHub, base de dados PostgreSQL e
+espaços fechados ficam **desligados** se as variáveis de ambiente
+correspondentes não estiverem definidas. Sem elas, `/entrar` diz «não
+disponível», `/espacos` devolve 404 e todo o resto da plataforma funciona
+como sempre. Ver [`docs/ESTADO-ATUAL.md`](./docs/ESTADO-ATUAL.md).
 
 ---
 
@@ -39,51 +47,91 @@ npm --version    # confirmar npm 10+
 npm install
 cp .env.example .env.local
 npm run dev
+```
 
 Abrir http://localhost:3000.
 
-Sem NEXT_PUBLIC_GA_MEASUREMENT_ID configurado, o Google Analytics não
+Sem `NEXT_PUBLIC_GA_MEASUREMENT_ID` configurado, o Google Analytics não
 carrega — o site funciona normalmente, o banner aparece mas nenhum dado é
 enviado. Para ativar o GA4 e o Search Console, seguir
 [docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md](docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md).
 
-Comandos
-Comando	Duração	O que faz
-npm run dev	—	Servidor de desenvolvimento
-npm run build	~15s	Build de produção (59 páginas SSG)
-npm run start	—	Servir o build
-npm run lint	~3s	ESLint
-npm run typecheck	~5s	TypeScript estrito
-npm run format	~5s	Prettier
-npm run test	~3s	Vitest (364 testes)
-npm run manifest	~1s	Regenerar manifesto
-npm run check:docs	~1s	Validar versões nos docs
-npm run check:images	~1s	Validar referências de imagens
-npm run check:a11y	~5s	Acessibilidade do build (57 páginas)
-npm run check:fast	~10s	lint + typecheck + checks (pré-commit)
-npm run check	~30s	check:fast + test + build (CI)
-Antes de commit: npm run check:fast
-Antes de push: npm run check
+Para ativar as funcionalidades opcionais (contas, espaços), ver
+[`docs/tecnico/CONTAS.md`](docs/tecnico/CONTAS.md) e
+[`docs/tecnico/ESPACOS.md`](docs/tecnico/ESPACOS.md).
+
+## Comandos
+
+| Comando                | Duração | O que faz                                          |
+| ---------------------- | ------- | -------------------------------------------------- |
+| `npm run dev`          | —       | Servidor de desenvolvimento                        |
+| `npm run build`        | ~15s    | Build de produção                                  |
+| `npm run start`        | —       | Servir o build                                     |
+| `npm run lint`         | ~3s     | ESLint                                             |
+| `npm run typecheck`    | ~5s     | TypeScript estrito                                 |
+| `npm run format`       | ~5s     | Prettier                                           |
+| `npm run test`         | ~3s     | Vitest — contagem no output, nunca escrita à mão   |
+| `npm run manifest`     | ~1s     | Regenerar manifesto                                |
+| `npm run diagrams`     | ~1s     | Gerar diagramas técnicos (SVG + PNG)               |
+| `npm run check:docs`   | ~1s     | Validar versões nos docs                           |
+| `npm run check:images` | ~1s     | Validar referências de imagens                     |
+| `npm run check:a11y`   | ~5s     | Acessibilidade do build — contagem no output       |
+| `npm run check:fast`   | ~10s    | lint + typecheck + checks (pré-commit)             |
+| `npm run check`        | ~30s    | check:fast + test + build + check:a11y (CI)        |
+| `npm run db:migrate`   | —       | Aplicar migrações (só com `COMMUNITY_DATABASE_URL`)|
+| `npm run db:status`    | —       | Ver o estado do esquema                            |
+
+Antes de commit: `npm run check:fast`
+Antes de push: `npm run check`
 
 ---
 
 ## Estrutura
-app/ Rotas Next.js (App Router)
-components/ Componentes React por domínio
-layout/ navegação global
-wiki/ domínio wiki
-resources/ domínio recursos
-labs/ domínio laboratórios
-ui/ genéricos
-analytics/ consentimento GA4
-cookies/ banner
-content/ Conteúdo editorial (Markdown + frontmatter)
-docs/ Documentação interna
-lib/ Lógica de negócio
-public/ Assets públicos
-scripts/ Verificação (check-docs, check-images, manifest)
-types/ Tipos partilhados
 
+```text
+app/                    Rotas Next.js (App Router)
+  api/                  Rotas API server-side
+    auth/               OAuth callback, terminar sessão, apagar conta
+    contribuicoes/      Receber contribuições
+    espacos/            Entrar num espaço, submeter materiais
+    favoritos/          Favoritos ligados à conta
+  contribuir/           Formulário + mural
+  entrar/               OAuth GitHub
+  espacos/              Anel 3: grupos fechados
+  meu-espaco/           Favoritos, histórico, preferências
+  perfil/               Perfil da conta
+  wiki/  recursos/  laboratorios/  projetos/
+
+components/             Componentes React por domínio
+  analytics/            consentimento GA4
+  community/            formulário de contribuições
+  cookies/              banner
+  labs/                 pesquisa de laboratórios
+  layout/               cabeçalho e rodapé
+  legal/                renderização de documentos legais
+  personal/             favoritos, tema, estado pessoal
+  resources/            pesquisa de recursos
+  wiki/                 conteúdo Markdown, pesquisa
+
+content/                Conteúdo editorial (Markdown + frontmatter)
+docs/                   Documentação interna
+  tecnico/              ADRs, guias técnicos, planos
+  legal/                Documentos legais (fonte única)
+  planeamento/          Checklist de lançamento
+  atualizacoes/         Notas de cada versão
+
+lib/                    Lógica de negócio
+  auth/                 OAuth GitHub, PKCE, sessões
+  community/            contrato de contribuições
+  db/                   camada SQL, migrações
+  personal/             estado do browser, favoritos-api
+  spaces/               Anel 3: contrato e implementação
+
+public/                 Assets públicos
+  assets/               imagens organizadas por domínio
+scripts/                Verificação e geração
+types/                  Tipos partilhados
+```
 
 Documentos de referência:
 
@@ -92,6 +140,9 @@ Documentos de referência:
 - [`docs/ARQUITETURA.md`](./docs/ARQUITETURA.md) — princípios estruturais
 - [`docs/DECISOES-TECNICAS.md`](./docs/DECISOES-TECNICAS.md) — decisões concretas
 - [`docs/ROADMAP.md`](./docs/ROADMAP.md) — o que vem a seguir
+- [`docs/tecnico/BASE-DE-DADOS.md`](./docs/tecnico/BASE-DE-DADOS.md) — esquema SQL e migrações
+- [`docs/tecnico/CONTAS.md`](./docs/tecnico/CONTAS.md) — OAuth GitHub e sessões
+- [`docs/tecnico/ESPACOS.md`](./docs/tecnico/ESPACOS.md) — Anel 3, convites e materiais
 
 ---
 
@@ -134,19 +185,19 @@ Resumo em [`LICENSE`](./LICENSE).
 
 ## Stack
 
-| Tecnologia | Versão |
-|---|---|
-| Next.js | 16.4.6 (App Router, Turbopack) |
-| React / React DOM | 19.3.1 |
-| TypeScript | 5.9.2 (estrito) |
-| Node.js | `>=20.9.0 <27` (`.nvmrc` fixa 24.14.0) |
-| npm | `>=10.0.0 <12` |
-| ESLint | 9.39.4 com `eslint-config-next` 16.4.6 |
-| Markdown | `react-markdown` + `remark-gfm` |
-| Frontmatter | `js-yaml` 4.1.x |
-| Testes | `vitest` 2.1.x |
-| CSS | CSS Modules por componente |
+| Tecnologia        | Versão                                           |
+| ----------------- | ------------------------------------------------ |
+| Next.js           | 16.4.6 (App Router, Turbopack)                   |
+| React / React DOM | 19.3.1                                           |
+| TypeScript        | 5.9.2 (estrito)                                  |
+| Node.js           | `>=20.9.0 <27` (`.nvmrc` fixa 24.14.0)           |
+| npm               | `>=10.0.0 <12`                                   |
+| ESLint            | 9.39.4 com `eslint-config-next` 16.4.6           |
+| Markdown          | `react-markdown` + `remark-gfm`                  |
+| Frontmatter       | `js-yaml` 4.1.x                                  |
+| Testes            | `vitest` 2.1.x                                   |
+| CSS               | CSS Modules por componente                       |
+| Base de dados     | `pg` 8.23.x (opcional, via `COMMUNITY_DATABASE_URL`) |
 
 Detalhes e justificação em
 [`docs/tecnico/VERSOES-TECNICAS.md`](./docs/tecnico/VERSOES-TECNICAS.md).
-```
