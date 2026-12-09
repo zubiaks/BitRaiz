@@ -1,25 +1,252 @@
-'use client';
+"use client";
 /** Pesquisa e filtragem local do catálogo de Recursos. */
-import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import styles from './ResourceSearch.module.css';
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import styles from "./ResourceSearch.module.css";
 
-export type SearchableResource = { title:string; description:string; category:string; license:string; platforms:string[]; difficulty:'Iniciação'|'Intermédio'|'Avançado'; tags:string[]; featured:boolean; updatedAt:string; href:string; };
-const normalise=(value:string)=>value.toLocaleLowerCase('pt-PT').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+export type SearchableResource = {
+  title: string;
+  description: string;
+  category: string;
+  license: string;
+  platforms: string[];
+  difficulty: "Iniciação" | "Intermédio" | "Avançado";
+  tags: string[];
+  featured: boolean;
+  updatedAt: string;
+  href: string;
+};
+const normalise = (value: string) =>
+  value
+    .toLocaleLowerCase("pt-PT")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
-export default function ResourceSearch({resources}:{resources:SearchableResource[]}) {
- const [query,setQuery]=useState(''); const [category,setCategory]=useState('Todas'); const [platform,setPlatform]=useState('Todas');
- const categories=useMemo(()=>[...new Set(resources.map(i=>i.category))].sort((a,b)=>a.localeCompare(b,'pt-PT')),[resources]);
- const platforms=useMemo(()=>[...new Set(resources.flatMap(i=>i.platforms))].sort((a,b)=>a.localeCompare(b,'pt-PT')),[resources]);
- const featured=useMemo(()=>resources.filter(i=>i.featured).slice(0,6),[resources]);
- const filtered=useMemo(()=>{const term=normalise(query.trim());return resources.filter(i=>(!term||normalise([i.title,i.description,i.category,i.license,...i.platforms,...i.tags].join(' ')).includes(term))&&(category==='Todas'||i.category===category)&&(platform==='Todas'||i.platforms.includes(platform)));},[resources,query,category,platform]);
- const clear=()=>{setQuery('');setCategory('Todas');setPlatform('Todas');}; const active=Boolean(query||category!=='Todas'||platform!=='Todas');
- return <>
-  <section className={styles.searchPanel} aria-labelledby="resource-search-title"><div><p className="eyebrow">Arquivo — Recursos</p><h2 id="resource-search-title">Encontra a ferramenta certa</h2><p>Pesquisa por nome, finalidade, sistema, licença ou etiqueta.</p></div><label className={styles.searchField}><span>Pesquisar recursos</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ex.: redes, Linux, editor..." /></label><div className={styles.filters}><label><span>Categoria</span><select value={category} onChange={e=>setCategory(e.target.value)}><option>Todas</option>{categories.map(i=><option key={i}>{i}</option>)}</select></label><label><span>Plataforma</span><select value={platform} onChange={e=>setPlatform(e.target.value)}><option>Todas</option>{platforms.map(i=><option key={i}>{i}</option>)}</select></label><button className={styles.clearButton} type="button" onClick={clear} disabled={!active}>Limpar filtros</button></div><p className={styles.status} role="status" aria-live="polite">{filtered.length} {filtered.length===1?'recurso encontrado':'recursos encontrados'}.</p></section>
-  <section className={styles.stats} aria-label="Estatísticas"><div><strong>{resources.length}</strong><span>Recursos</span></div><div><strong>{categories.length}</strong><span>Categorias</span></div><div><strong>{platforms.length}</strong><span>Plataformas</span></div></section>
-  {!active&&featured.length>0&&<ResourceSection title="Recursos destacados" eyebrow="Seleção inicial" items={featured}/>} 
-  <section className={styles.section} aria-labelledby="all-resources"><div className={styles.heading}><div><p className="eyebrow">Catálogo</p><h2 id="all-resources">{active?'Resultados':'Todos os recursos'}</h2></div>{active&&<button className={styles.textButton} type="button" onClick={clear}>Mostrar tudo</button>}</div>{filtered.length?<div className={styles.grid}>{filtered.map(i=><ResourceCard item={i} key={i.href}/>)}</div>:<div className={styles.empty}><span aria-hidden="true">?</span><h3>Nenhum recurso encontrado</h3><p>Experimenta outras palavras ou limpa os filtros.</p><button className={styles.clearButton} type="button" onClick={clear}>Limpar filtros</button></div>}</section>
- </>;
+export default function ResourceSearch({
+  resources,
+}: {
+  resources: SearchableResource[];
+}) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("Todas");
+  const [platform, setPlatform] = useState("Todas");
+  const categories = useMemo(
+    () =>
+      [...new Set(resources.map((i) => i.category))].sort((a, b) =>
+        a.localeCompare(b, "pt-PT"),
+      ),
+    [resources],
+  );
+  const platforms = useMemo(
+    () =>
+      [...new Set(resources.flatMap((i) => i.platforms))].sort((a, b) =>
+        a.localeCompare(b, "pt-PT"),
+      ),
+    [resources],
+  );
+  const featured = useMemo(
+    () => resources.filter((i) => i.featured).slice(0, 6),
+    [resources],
+  );
+  const filtered = useMemo(() => {
+    const term = normalise(query.trim());
+    return resources.filter(
+      (i) =>
+        (!term ||
+          normalise(
+            [
+              i.title,
+              i.description,
+              i.category,
+              i.license,
+              ...i.platforms,
+              ...i.tags,
+            ].join(" "),
+          ).includes(term)) &&
+        (category === "Todas" || i.category === category) &&
+        (platform === "Todas" || i.platforms.includes(platform)),
+    );
+  }, [resources, query, category, platform]);
+  const clear = () => {
+    setQuery("");
+    setCategory("Todas");
+    setPlatform("Todas");
+  };
+  const active = Boolean(query || category !== "Todas" || platform !== "Todas");
+  return (
+    <>
+      <section
+        className={styles.searchPanel}
+        aria-labelledby="resource-search-title"
+      >
+        <div>
+          <p className="eyebrow">Arquivo — Recursos</p>
+          <h2 id="resource-search-title">Encontra a ferramenta certa</h2>
+          <p>Pesquisa por nome, finalidade, sistema, licença ou etiqueta.</p>
+        </div>
+        <label className={styles.searchField}>
+          <span>Pesquisar recursos</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Ex.: redes, Linux, editor..."
+          />
+        </label>
+        <div className={styles.filters}>
+          <label>
+            <span>Categoria</span>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              <option>Todas</option>
+              {categories.map((i) => (
+                <option key={i}>{i}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Plataforma</span>
+            <select
+              value={platform}
+              onChange={(e) => setPlatform(e.target.value)}
+            >
+              <option>Todas</option>
+              {platforms.map((i) => (
+                <option key={i}>{i}</option>
+              ))}
+            </select>
+          </label>
+          <button
+            className={styles.clearButton}
+            type="button"
+            onClick={clear}
+            disabled={!active}
+          >
+            Limpar filtros
+          </button>
+        </div>
+        <p className={styles.status} role="status" aria-live="polite">
+          {filtered.length}{" "}
+          {filtered.length === 1
+            ? "recurso encontrado"
+            : "recursos encontrados"}
+          .
+        </p>
+      </section>
+      <section className={styles.stats} aria-label="Estatísticas">
+        <div>
+          <strong>{resources.length}</strong>
+          <span>Recursos</span>
+        </div>
+        <div>
+          <strong>{categories.length}</strong>
+          <span>Categorias</span>
+        </div>
+        <div>
+          <strong>{platforms.length}</strong>
+          <span>Plataformas</span>
+        </div>
+      </section>
+      {!active && featured.length > 0 && (
+        <ResourceSection
+          title="Recursos destacados"
+          eyebrow="Seleção inicial"
+          items={featured}
+        />
+      )}
+      <section className={styles.section} aria-labelledby="all-resources">
+        <div className={styles.heading}>
+          <div>
+            <p className="eyebrow">Catálogo</p>
+            <h2 id="all-resources">
+              {active ? "Resultados" : "Todos os recursos"}
+            </h2>
+          </div>
+          {active && (
+            <button className={styles.textButton} type="button" onClick={clear}>
+              Mostrar tudo
+            </button>
+          )}
+        </div>
+        {filtered.length ? (
+          <div className={styles.grid}>
+            {filtered.map((i) => (
+              <ResourceCard item={i} key={i.href} />
+            ))}
+          </div>
+        ) : (
+          <div className={styles.empty}>
+            <span aria-hidden="true">?</span>
+            <h3>Nenhum recurso encontrado</h3>
+            <p>Experimenta outras palavras ou limpa os filtros.</p>
+            <button
+              className={styles.clearButton}
+              type="button"
+              onClick={clear}
+            >
+              Limpar filtros
+            </button>
+          </div>
+        )}
+      </section>
+    </>
+  );
 }
-function ResourceSection({title,eyebrow,items}:{title:string;eyebrow:string;items:SearchableResource[]}){return <section className={styles.section}><div className={styles.heading}><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div></div><div className={styles.grid}>{items.map(i=><ResourceCard item={i} key={i.href}/>)}</div></section>}
-function ResourceCard({item}:{item:SearchableResource}){return <article className={styles.card}><div className={styles.cardTop}><span className={styles.symbol} aria-hidden="true">{item.title.slice(0,1)}</span><div><span className={styles.category}>{item.category}</span><h3><Link href={item.href}>{item.title}</Link></h3></div></div><p>{item.description}</p><dl className={styles.facts}><div><dt>Licença</dt><dd>{item.license}</dd></div><div><dt>Plataformas</dt><dd>{item.platforms.join(', ')}</dd></div></dl><Link className={styles.cardLink} href={item.href}>Consultar recurso →</Link></article>}
+function ResourceSection({
+  title,
+  eyebrow,
+  items,
+}: {
+  title: string;
+  eyebrow: string;
+  items: SearchableResource[];
+}) {
+  return (
+    <section className={styles.section}>
+      <div className={styles.heading}>
+        <div>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2>{title}</h2>
+        </div>
+      </div>
+      <div className={styles.grid}>
+        {items.map((i) => (
+          <ResourceCard item={i} key={i.href} />
+        ))}
+      </div>
+    </section>
+  );
+}
+function ResourceCard({ item }: { item: SearchableResource }) {
+  return (
+    <article className={styles.card}>
+      <div className={styles.cardTop}>
+        <span className={styles.symbol} aria-hidden="true">
+          {item.title.slice(0, 1)}
+        </span>
+        <div>
+          <span className={styles.category}>{item.category}</span>
+          <h3>
+            <Link href={item.href}>{item.title}</Link>
+          </h3>
+        </div>
+      </div>
+      <p>{item.description}</p>
+      <dl className={styles.facts}>
+        <div>
+          <dt>Licença</dt>
+          <dd>{item.license}</dd>
+        </div>
+        <div>
+          <dt>Plataformas</dt>
+          <dd>{item.platforms.join(", ")}</dd>
+        </div>
+      </dl>
+      <Link className={styles.cardLink} href={item.href}>
+        Consultar recurso →
+      </Link>
+    </article>
+  );
+}

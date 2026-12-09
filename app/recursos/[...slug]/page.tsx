@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { cache } from 'react';
-import MarkdownContent from '@/components/wiki/MarkdownContent';
-import { getResource, getResources } from '@/lib/resources';
-import styles from './ResourceDetail.module.css';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+import MarkdownContent from "@/components/wiki/MarkdownContent";
+import { getResource, getResources } from "@/lib/resources";
+import styles from "./ResourceDetail.module.css";
 
 type Props = {
   params: Promise<{ slug: string[] }>;
@@ -21,7 +21,7 @@ function isValidHttpUrl(value: string | undefined): value is string {
   if (!value) return false;
   try {
     const url = new URL(value);
-    return url.protocol === 'http:' || url.protocol === 'https:';
+    return url.protocol === "http:" || url.protocol === "https:";
   } catch {
     return false;
   }
@@ -38,13 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!resource) {
     return {
-      title: 'Recurso não encontrado',
+      title: "Recurso não encontrado",
       // ··· Don't let Google index the 404 slug.
       robots: { index: false, follow: false },
     };
   }
 
-  const canonical = `/recursos/${slug.join('/')}`;
+  const canonical = `/recursos/${slug.join("/")}`;
 
   return {
     title: resource.title,
@@ -52,18 +52,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: resource.tags,
     alternates: { canonical },
     openGraph: {
-      type: 'article',
-      locale: 'pt_PT',
+      type: "article",
+      locale: "pt_PT",
       url: canonical,
       title: `${resource.title} · Camada Zero`,
       description: resource.description,
-      siteName: 'Camada Zero',
+      siteName: "Camada Zero",
       modifiedTime: resource.updatedAt,
       section: resource.category,
       tags: resource.tags,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: `${resource.title} · Camada Zero`,
       description: resource.description,
     },
@@ -75,28 +75,28 @@ export default async function Page({ params }: Props) {
   const resource = await getResourceCached(slug);
   if (!resource) notFound();
 
-  const href = `/recursos/${slug.join('/')}`;
+  const href = `/recursos/${slug.join("/")}`;
   const hasValidWebsite = isValidHttpUrl(resource.website);
   const platforms = resource.platforms ?? [];
 
   const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: '/' },
-      { '@type': 'ListItem', position: 2, name: 'Recursos', item: '/recursos' },
-      { '@type': 'ListItem', position: 3, name: resource.title, item: href },
+      { "@type": "ListItem", position: 1, name: "Início", item: "/" },
+      { "@type": "ListItem", position: 2, name: "Recursos", item: "/recursos" },
+      { "@type": "ListItem", position: 3, name: resource.title, item: href },
     ],
   };
 
   const resourceJsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
     name: resource.title,
     description: resource.description,
     applicationCategory: resource.category,
-    inLanguage: 'pt-PT',
-    ...(platforms.length > 0 && { operatingSystem: platforms.join(', ') }),
+    inLanguage: "pt-PT",
+    ...(platforms.length > 0 && { operatingSystem: platforms.join(", ") }),
     // ··· Only inject fields we can vouch for — Schema.org validators flag
     // empty / malformed values as errors.
     ...(hasValidWebsite && { url: resource.website }),
@@ -107,12 +107,12 @@ export default async function Page({ params }: Props) {
     <div className={`container ${styles.detail}`}>
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resourceJsonLd) }}
       />
 
@@ -143,7 +143,7 @@ export default async function Page({ params }: Props) {
             <dl className={styles.details}>
               <div>
                 <dt>Licença</dt>
-                <dd>{resource.license || '—'}</dd>
+                <dd>{resource.license || "—"}</dd>
               </div>
               <div>
                 <dt>Plataformas</dt>
@@ -157,7 +157,7 @@ export default async function Page({ params }: Props) {
                       ))}
                     </ul>
                   ) : (
-                    '—'
+                    "—"
                   )}
                 </dd>
               </div>

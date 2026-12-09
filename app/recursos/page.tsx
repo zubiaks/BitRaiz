@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Link from "next/link";
 import ResourceSearch, {
   type SearchableResource,
-} from '@/components/resources/ResourceSearch';
-import { getResources } from '@/lib/resources';
-import styles from './ResourcesPage.module.css';
+} from "@/components/resources/ResourceSearch";
+import { getResources } from "@/lib/resources";
+import styles from "./ResourcesPage.module.css";
 
 // ··· ISR — the catalog doesn't change minute-to-minute, so an hourly
 // refresh beats re-reading the source on every request.
@@ -13,23 +13,23 @@ export const revalidate = 3600;
 // ··· Per-page OG/Twitter is required — Next.js doesn't inherit
 // `openGraph` from the root layout once this page defines `metadata`.
 export const metadata: Metadata = {
-  title: 'Arquivo — Recursos',
+  title: "Arquivo — Recursos",
   description:
-    'Catálogo verificado de ferramentas, software, sistemas e serviços.',
-  alternates: { canonical: '/recursos' },
+    "Catálogo verificado de ferramentas, software, sistemas e serviços.",
+  alternates: { canonical: "/recursos" },
   openGraph: {
-    type: 'website',
-    locale: 'pt_PT',
-    url: '/recursos',
-    title: 'Arquivo — Recursos · Camada Zero',
+    type: "website",
+    locale: "pt_PT",
+    url: "/recursos",
+    title: "Arquivo — Recursos · Camada Zero",
     description:
-      'Catálogo verificado de ferramentas, software, sistemas e serviços.',
+      "Catálogo verificado de ferramentas, software, sistemas e serviços.",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Arquivo — Recursos · Camada Zero',
+    card: "summary_large_image",
+    title: "Arquivo — Recursos · Camada Zero",
     description:
-      'Catálogo verificado de ferramentas, software, sistemas e serviços.',
+      "Catálogo verificado de ferramentas, software, sistemas e serviços.",
   },
 };
 
@@ -39,8 +39,9 @@ export default async function Page() {
   // ··· Featured first, then alphabetical. Matches the "recommended"
   // ordering already used on the homepage.
   const sortedResources = [...allResources].sort((a, b) => {
-    if (!!b.featured !== !!a.featured) return Number(b.featured) - Number(a.featured);
-    return a.title.localeCompare(b.title, 'pt-PT');
+    if (!!b.featured !== !!a.featured)
+      return Number(b.featured) - Number(a.featured);
+    return a.title.localeCompare(b.title, "pt-PT");
   });
 
   const searchable: SearchableResource[] = sortedResources.map((i) => ({
@@ -53,7 +54,7 @@ export default async function Page() {
     tags: i.tags,
     featured: i.featured,
     updatedAt: i.updatedAt,
-    href: `/recursos/${i.slug.join('/')}`,
+    href: `/recursos/${i.slug.join("/")}`,
   }));
 
   // ··· Summary stats for a catalog page — cheap, useful, and consistent
@@ -62,11 +63,11 @@ export default async function Page() {
   const licenseCount = new Set(allResources.map((r) => r.license)).size;
 
   const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: '/' },
-      { '@type': 'ListItem', position: 2, name: 'Recursos', item: '/recursos' },
+      { "@type": "ListItem", position: 1, name: "Início", item: "/" },
+      { "@type": "ListItem", position: 2, name: "Recursos", item: "/recursos" },
     ],
   };
 
@@ -74,7 +75,7 @@ export default async function Page() {
     <div className={`container ${styles.page}`}>
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
@@ -100,15 +101,15 @@ export default async function Page() {
           <ul className={styles.stats} aria-label="Estado do arquivo">
             <li>
               <strong>{allResources.length}</strong>
-              <span>{allResources.length === 1 ? 'recurso' : 'recursos'}</span>
+              <span>{allResources.length === 1 ? "recurso" : "recursos"}</span>
             </li>
             <li>
               <strong>{categoryCount}</strong>
-              <span>{categoryCount === 1 ? 'categoria' : 'categorias'}</span>
+              <span>{categoryCount === 1 ? "categoria" : "categorias"}</span>
             </li>
             <li>
               <strong>{licenseCount}</strong>
-              <span>{licenseCount === 1 ? 'licença' : 'licenças'}</span>
+              <span>{licenseCount === 1 ? "licença" : "licenças"}</span>
             </li>
           </ul>
         )}
@@ -116,7 +117,8 @@ export default async function Page() {
 
       {allResources.length === 0 ? (
         <p className={styles.emptyState}>
-          O arquivo ainda não tem recursos publicados. Volta em breve.
+          O arquivo ainda não tem recursos publicados. Cada ficha traz licença,
+          limitações e alternativas.
         </p>
       ) : (
         <ResourceSearch resources={searchable} />

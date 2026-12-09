@@ -1,14 +1,14 @@
 /** Camada Zero — Página individual de laboratório no App Router. */
 
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { cache } from 'react';
-import MarkdownContent from '@/components/wiki/MarkdownContent';
-import { getLab, getLabs } from '@/lib/labs';
-import { getWikiArticles } from '@/lib/wiki';
-import { getResources } from '@/lib/resources';
-import styles from './LabDetail.module.css';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+import MarkdownContent from "@/components/wiki/MarkdownContent";
+import { getLab, getLabs } from "@/lib/labs";
+import { getWikiArticles } from "@/lib/wiki";
+import { getResources } from "@/lib/resources";
+import styles from "./LabDetail.module.css";
 
 type Props = {
   params: Promise<{ slug: string[] }>;
@@ -19,15 +19,15 @@ const getLabCached = cache(getLab);
 
 // ··· Timezone-safe formatter — date-only strings ("2024-01-15") are
 // parsed as UTC midnight so the calendar date survives the server's TZ.
-const DATE_FMT = new Intl.DateTimeFormat('pt-PT', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Europe/Lisbon',
+const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Lisbon",
 });
 
 function formatDate(value: string): string {
-  if (!value) return '—';
+  if (!value) return "—";
   const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? value : DATE_FMT.format(d);
@@ -49,11 +49,11 @@ function makeMatcher(references: readonly string[]) {
   const keys = new Set<string>();
   for (const ref of references) {
     keys.add(ref);
-    keys.add(ref.replace(/^(article|resource|lab)-/, ''));
+    keys.add(ref.replace(/^(article|resource|lab)-/, ""));
   }
   return (id: string | undefined, slug: string[]) => {
     const last = slug[slug.length - 1];
-    if (keys.has(slug.join('/'))) return true;
+    if (keys.has(slug.join("/"))) return true;
     if (last && keys.has(last)) return true;
     if (id && keys.has(id)) return true;
     return false;
@@ -63,7 +63,7 @@ function makeMatcher(references: readonly string[]) {
 export async function generateStaticParams() {
   const labs = await getLabs();
   return labs
-    .filter((lab) => lab.status === 'Publicado')
+    .filter((lab) => lab.status === "Publicado")
     .map((lab) => ({ slug: lab.slug }));
 }
 
@@ -71,14 +71,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const lab = await getLabCached(slug);
 
-  if (!lab || lab.status !== 'Publicado') {
+  if (!lab || lab.status !== "Publicado") {
     return {
-      title: 'Laboratório não encontrado',
+      title: "Laboratório não encontrado",
       robots: { index: false, follow: false },
     };
   }
 
-  const canonical = `/laboratorios/${slug.join('/')}`;
+  const canonical = `/laboratorios/${slug.join("/")}`;
 
   return {
     title: lab.title,
@@ -86,18 +86,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: lab.tags,
     alternates: { canonical },
     openGraph: {
-      type: 'article',
-      locale: 'pt_PT',
+      type: "article",
+      locale: "pt_PT",
       url: canonical,
       title: `${lab.title} · Camada Zero`,
       description: lab.description,
-      siteName: 'Camada Zero',
+      siteName: "Camada Zero",
       modifiedTime: lab.updatedAt,
       section: lab.category,
       tags: lab.tags,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: `${lab.title} · Camada Zero`,
       description: lab.description,
     },
@@ -108,7 +108,7 @@ export default async function LabDetailPage({ params }: Props) {
   const { slug } = await params;
   const lab = await getLabCached(slug);
 
-  if (!lab || lab.status !== 'Publicado') notFound();
+  if (!lab || lab.status !== "Publicado") notFound();
 
   const [articles, resources, allLabs] = await Promise.all([
     getWikiArticles(),
@@ -118,7 +118,7 @@ export default async function LabDetailPage({ params }: Props) {
 
   // ··· Filter to published BEFORE matching — otherwise a prerequisite
   // or nextLab reference to an unpublished lab produces a dead link.
-  const publishedLabs = allLabs.filter((l) => l.status === 'Publicado');
+  const publishedLabs = allLabs.filter((l) => l.status === "Publicado");
 
   // ··· Defensive: tolerate missing arrays in older content JSON.
   const relatedArticleRefs = lab.relatedArticles ?? [];
@@ -132,41 +132,42 @@ export default async function LabDetailPage({ params }: Props) {
   const matchNext = makeMatcher(nextLabRefs);
 
   const relatedArticles = articles.filter((a) =>
-    matchArticle('id' in a ? String(a.id) : undefined, a.slug),
+    matchArticle("id" in a ? String(a.id) : undefined, a.slug),
   );
   const relatedResources = resources.filter((r) =>
-    matchResource('id' in r ? String(r.id) : undefined, r.slug),
+    matchResource("id" in r ? String(r.id) : undefined, r.slug),
   );
-  const prerequisites = publishedLabs.filter((c) =>
-    matchLab(c.id, c.slug),
-  );
-  const nextLabs = publishedLabs.filter((c) =>
-    matchNext(c.id, c.slug),
-  );
+  const prerequisites = publishedLabs.filter((c) => matchLab(c.id, c.slug));
+  const nextLabs = publishedLabs.filter((c) => matchNext(c.id, c.slug));
 
-  const href = `/laboratorios/${slug.join('/')}`;
+  const href = `/laboratorios/${slug.join("/")}`;
 
   const articleJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'LearningResource',
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
     name: lab.title,
     description: lab.description,
-    learningResourceType: 'Laboratory',
+    learningResourceType: "Laboratory",
     educationalLevel: lab.difficulty,
-    inLanguage: 'pt-PT',
+    inLanguage: "pt-PT",
     timeRequired: `PT${lab.estimatedTime}M`,
     dateModified: lab.updatedAt,
-    teaches: lab.tags.join(', '),
+    teaches: lab.tags.join(", "),
     url: href,
   };
 
   const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: '/' },
-      { '@type': 'ListItem', position: 2, name: 'Laboratórios', item: '/laboratorios' },
-      { '@type': 'ListItem', position: 3, name: lab.title, item: href },
+      { "@type": "ListItem", position: 1, name: "Início", item: "/" },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Laboratórios",
+        item: "/laboratorios",
+      },
+      { "@type": "ListItem", position: 3, name: lab.title, item: href },
     ],
   };
 
@@ -174,12 +175,12 @@ export default async function LabDetailPage({ params }: Props) {
     <div className={`container ${styles.detail}`}>
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
@@ -211,13 +212,24 @@ export default async function LabDetailPage({ params }: Props) {
               Detalhes do laboratório
             </h2>
             <dl className={styles.facts}>
-              <div><dt>Dificuldade</dt><dd>{lab.difficulty}</dd></div>
-              <div><dt>Duração</dt><dd>{lab.estimatedTime} minutos</dd></div>
-              <div><dt>Estado</dt><dd>{lab.status}</dd></div>
+              <div>
+                <dt>Dificuldade</dt>
+                <dd>{lab.difficulty}</dd>
+              </div>
+              <div>
+                <dt>Duração</dt>
+                <dd>{lab.estimatedTime} minutos</dd>
+              </div>
+              <div>
+                <dt>Estado</dt>
+                <dd>{lab.status}</dd>
+              </div>
               <div>
                 <dt>Atualizado</dt>
                 <dd>
-                  <time dateTime={lab.updatedAt}>{formatDate(lab.updatedAt)}</time>
+                  <time dateTime={lab.updatedAt}>
+                    {formatDate(lab.updatedAt)}
+                  </time>
                 </dd>
               </div>
             </dl>
@@ -239,7 +251,7 @@ export default async function LabDetailPage({ params }: Props) {
             <ul>
               {prerequisites.map((item) => (
                 <li key={item.id}>
-                  <Link href={`/laboratorios/${item.slug.join('/')}`}>
+                  <Link href={`/laboratorios/${item.slug.join("/")}`}>
                     {item.title}
                   </Link>
                 </li>
@@ -262,8 +274,8 @@ export default async function LabDetailPage({ params }: Props) {
               {relatedArticles.map((article) => (
                 <Link
                   className={styles.articleRelation}
-                  href={`/wiki/${article.slug.join('/')}`}
-                  key={article.slug.join('/')}
+                  href={`/wiki/${article.slug.join("/")}`}
+                  key={article.slug.join("/")}
                 >
                   <small>Wiki</small>
                   <strong>{article.title}</strong>
@@ -273,8 +285,8 @@ export default async function LabDetailPage({ params }: Props) {
               {relatedResources.map((resource) => (
                 <Link
                   className={styles.resourceRelation}
-                  href={`/recursos/${resource.slug.join('/')}`}
-                  key={resource.slug.join('/')}
+                  href={`/recursos/${resource.slug.join("/")}`}
+                  key={resource.slug.join("/")}
                 >
                   <small>Recurso</small>
                   <strong>{resource.title}</strong>
@@ -290,7 +302,7 @@ export default async function LabDetailPage({ params }: Props) {
           {nextLabs[0] && (
             <Link
               className={styles.nextLab}
-              href={`/laboratorios/${nextLabs[0].slug.join('/')}`}
+              href={`/laboratorios/${nextLabs[0].slug.join("/")}`}
             >
               <span>Próximo laboratório</span>
               <strong>{nextLabs[0].title}</strong>

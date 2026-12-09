@@ -7,10 +7,10 @@
  * - Apresentar o estado real do módulo.
  */
 
-import type { Metadata } from 'next';
-import LabSearch, { type SearchableLab } from '@/components/labs/LabSearch';
-import { getLabs } from '@/lib/labs';
-import styles from './page.module.css';
+import type { Metadata } from "next";
+import LabSearch, { type SearchableLab } from "@/components/labs/LabSearch";
+import { getLabs } from "@/lib/labs";
+import styles from "./page.module.css";
 
 // ··· Same ISR strategy as the wiki index — the list is public and can
 // tolerate an hour of staleness.
@@ -19,30 +19,30 @@ export const revalidate = 3600;
 // ··· Per-page OG/Twitter is required — Next.js doesn't inherit openGraph
 // from the root layout once you define `metadata` here.
 export const metadata: Metadata = {
-  title: 'Laboratórios',
+  title: "Laboratórios",
   description:
-    'Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.',
-  alternates: { canonical: '/laboratorios' },
+    "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
+  alternates: { canonical: "/laboratorios" },
   openGraph: {
-    type: 'website',
-    locale: 'pt_PT',
-    url: '/laboratorios',
-    title: 'Laboratórios · Camada Zero',
+    type: "website",
+    locale: "pt_PT",
+    url: "/laboratorios",
+    title: "Laboratórios · Camada Zero",
     description:
-      'Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.',
+      "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Laboratórios · Camada Zero',
+    card: "summary_large_image",
+    title: "Laboratórios · Camada Zero",
     description:
-      'Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.',
+      "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
   },
 };
 
 // ··· Format minutes as "1 h 30 min" / "45 min" / "0 min". Prevents
 // Math.round() from lying about small totals.
 function formatDuration(totalMinutes: number): string {
-  if (totalMinutes <= 0) return '0 min';
+  if (totalMinutes <= 0) return "0 min";
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
   if (hours === 0) return `${minutes} min`;
@@ -55,9 +55,10 @@ export default async function LabsPage() {
 
   // ··· Sort so featured labs surface first, then most recently updated.
   const publishedLabs = allLabs
-    .filter((lab) => lab.status === 'Publicado')
+    .filter((lab) => lab.status === "Publicado")
     .sort((a, b) => {
-      if (!!b.featured !== !!a.featured) return Number(b.featured) - Number(a.featured);
+      if (!!b.featured !== !!a.featured)
+        return Number(b.featured) - Number(a.featured);
       return Date.parse(b.updatedAt) - Date.parse(a.updatedAt);
     });
 
@@ -72,7 +73,7 @@ export default async function LabsPage() {
     featured: lab.featured,
     tags: lab.tags,
     prerequisitesCount: lab.prerequisites.length,
-    href: `/laboratorios/${lab.slug.join('/')}`,
+    href: `/laboratorios/${lab.slug.join("/")}`,
     updatedAt: lab.updatedAt,
   }));
 
@@ -83,26 +84,26 @@ export default async function LabsPage() {
   );
 
   const collectionJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Laboratórios · Camada Zero',
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Laboratórios · Camada Zero",
     description:
-      'Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.',
-    inLanguage: 'pt-PT',
+      "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
+    inLanguage: "pt-PT",
     mainEntity: {
-      '@type': 'ItemList',
+      "@type": "ItemList",
       numberOfItems: searchableLabs.length,
       itemListElement: searchableLabs.map((lab, i) => ({
-        '@type': 'ListItem',
+        "@type": "ListItem",
         position: i + 1,
         item: {
-          '@type': 'LearningResource',
+          "@type": "LearningResource",
           name: lab.title,
           description: lab.description,
           educationalLevel: lab.difficulty,
           timeRequired: `PT${lab.estimatedTime}M`,
           url: lab.href,
-          learningResourceType: 'Laboratory',
+          learningResourceType: "Laboratory",
         },
       })),
     },
@@ -112,7 +113,7 @@ export default async function LabsPage() {
     <div className={`container ${styles.page}`}>
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
@@ -151,8 +152,8 @@ export default async function LabsPage() {
 
       {publishedLabs.length === 0 ? (
         <p className={styles.emptyState}>
-          Ainda não há laboratórios publicados. Estamos a validar os primeiros
-          conteúdos — volta em breve.
+          Ainda não há laboratórios publicados. Os que existem estão a ser
+          validados e entram aqui quando estiverem prontos.
         </p>
       ) : (
         <LabSearch labs={searchableLabs} />

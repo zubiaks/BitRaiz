@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import styles from './CookieConsentBanner.module.css';
+import Link from "next/link";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import styles from "./CookieConsentBanner.module.css";
 
 import {
   COOKIE_CONSENT_EVENT,
@@ -11,7 +11,7 @@ import {
   notifyCookieConsent,
   parseCookieConsent,
   type CookieConsent,
-} from '@/lib/cookieConsent';
+} from "@/lib/cookieConsent";
 
 type Props = {
   policyHref?: string;
@@ -20,30 +20,30 @@ type Props = {
 
 function applyConsent(consent: CookieConsent) {
   document.documentElement.dataset.cookiePreferences = consent.preferences
-    ? 'allowed'
-    : 'denied';
+    ? "allowed"
+    : "denied";
 }
 
 function subscribeToConsent(callback: () => void) {
   const handleChange = () => callback();
-  window.addEventListener('storage', handleChange);
+  window.addEventListener("storage", handleChange);
   window.addEventListener(COOKIE_CONSENT_EVENT, handleChange);
   return () => {
-    window.removeEventListener('storage', handleChange);
+    window.removeEventListener("storage", handleChange);
     window.removeEventListener(COOKIE_CONSENT_EVENT, handleChange);
   };
 }
 
 function getConsentSnapshot() {
-  return window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ?? '';
+  return window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ?? "";
 }
 
 function getServerConsentSnapshot() {
-  return '';
+  return "";
 }
 
 export default function CookieConsentBanner({
-  policyHref = '/politica-de-cookies',
+  policyHref = "/politica-de-cookies",
   onConsentChange,
 }: Props) {
   const consentRaw = useSyncExternalStore(
@@ -55,7 +55,7 @@ export default function CookieConsentBanner({
   const [dialogOpen, setDialogOpen] = useState(false);
   const [preferences, setPreferences] = useState(false);
   const [analytics, setAnalytics] = useState(false);
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState("");
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -73,12 +73,12 @@ export default function CookieConsentBanner({
     dialog.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         closeDialog();
         return;
       }
 
-      if (event.key !== 'Tab') return;
+      if (event.key !== "Tab") return;
 
       const focusable = Array.from(
         dialog.querySelectorAll<HTMLElement>(
@@ -99,8 +99,8 @@ export default function CookieConsentBanner({
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [dialogOpen]);
 
   function saveConsent(allowPreferences: boolean, allowAnalytics: boolean) {
@@ -122,7 +122,7 @@ export default function CookieConsentBanner({
       // bloqueie o armazenamento local.
     }
 
-    setFeedback('As tuas escolhas de cookies foram guardadas.');
+    setFeedback("As tuas escolhas de cookies foram guardadas.");
     applyConsent(nextConsent);
     notifyCookieConsent(nextConsent);
     onConsentChange?.(nextConsent);
@@ -158,13 +158,17 @@ export default function CookieConsentBanner({
               <p className={styles.eyebrow}>Privacidade no Camada Zero</p>
               <h2 id="cookie-title">Escolhe como utilizamos cookies</h2>
               <p id="cookie-description" className={styles.description}>
-                Usamos cookies necessários para a sessão, segurança e preferências
-                essenciais. Os opcionais só serão ativados com a tua autorização.{' '}
+                Usamos cookies necessários para a sessão, segurança e
+                preferências essenciais. Os opcionais só serão ativados com a
+                tua autorização.{" "}
                 <Link href={policyHref}>Ler a Política de Cookies</Link>.
               </p>
             </div>
 
-            <div className={styles.actions} aria-label="Opções de consentimento">
+            <div
+              className={styles.actions}
+              aria-label="Opções de consentimento"
+            >
               <button
                 className={`${styles.button} ${styles.secondary}`}
                 type="button"
@@ -219,26 +223,32 @@ export default function CookieConsentBanner({
               opcionais não limita as funções essenciais.
             </p>
 
-            <section className={styles.category} aria-labelledby="necessary-title">
+            <section
+              className={styles.category}
+              aria-labelledby="necessary-title"
+            >
               <div className={styles.categoryHead}>
                 <div>
                   <h3 id="necessary-title">Estritamente necessários</h3>
                   <p>
-                    Mantêm a sessão, protegem formulários e guardam a tua escolha.
-                    Não podem ser desligados na Plataforma.
+                    Mantêm a sessão, protegem formulários e guardam a tua
+                    escolha. Não podem ser desligados na Plataforma.
                   </p>
                 </div>
                 <span className={styles.status}>Sempre ativos</span>
               </div>
             </section>
 
-            <section className={styles.category} aria-labelledby="preferences-title">
+            <section
+              className={styles.category}
+              aria-labelledby="preferences-title"
+            >
               <div className={styles.categoryHead}>
                 <div>
                   <h3 id="preferences-title">Preferências</h3>
                   <p>
-                    Podem recordar opções como tema, contraste, idioma ou redução
-                    de movimento.
+                    Podem recordar opções como tema, contraste, idioma ou
+                    redução de movimento.
                   </p>
                 </div>
                 <label className={styles.switchLabel}>
@@ -252,12 +262,16 @@ export default function CookieConsentBanner({
               </div>
             </section>
 
-            <section className={styles.category} aria-labelledby="analytics-title">
+            <section
+              className={styles.category}
+              aria-labelledby="analytics-title"
+            >
               <div className={styles.categoryHead}>
                 <div>
                   <h3 id="analytics-title">Medição e análise</h3>
                   <p>
-                    Permitem medir visitas e utilização através do Google Analytics. Só são ativados com a tua autorização.
+                    Permitem medir visitas e utilização através do Google
+                    Analytics. Só são ativados com a tua autorização.
                   </p>
                 </div>
                 <label className={styles.switchLabel}>

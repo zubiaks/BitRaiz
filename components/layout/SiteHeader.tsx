@@ -109,8 +109,11 @@ export default function SiteHeader() {
                     <strong>{item.label}</strong>
                   </span>
 
+                  {/* `pending` ficou sem uso quando Projetos entrou. Uma
+                      etiqueta a prometer o futuro é uma promessa sem data: se
+                      voltar a ser precisa, usa antes um estado real. */}
                   {item.pending && (
-                    <span className={styles.pending}>Brevemente</span>
+                    <span className={styles.pending}>Sem data</span>
                   )}
                 </Link>
               </li>

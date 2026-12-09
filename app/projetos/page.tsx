@@ -130,7 +130,8 @@ export default async function Page() {
 
       {allProjects.length === 0 ? (
         <p className={styles.emptyState}>
-          A oficina ainda não tem projetos publicados. Volta em breve.
+          A oficina ainda não tem projetos publicados. Cada um entra aqui com o
+          problema, as decisões técnicas e o estado real.
         </p>
       ) : (
         <ul className={styles.list}>

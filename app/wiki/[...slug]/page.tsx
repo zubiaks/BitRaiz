@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { cache } from 'react';
-import MarkdownContent from '@/components/wiki/MarkdownContent';
-import { getWikiArticle, getWikiArticles } from '@/lib/wiki';
-import styles from './WikiArticle.module.css';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+import MarkdownContent from "@/components/wiki/MarkdownContent";
+import { getWikiArticle, getWikiArticles } from "@/lib/wiki";
+import styles from "./WikiArticle.module.css";
 
 type Props = {
   params: Promise<{ slug: string[] }>;
@@ -17,20 +17,18 @@ const getArticle = cache(getWikiArticle);
 
 // ··· Fixed timezone so a date-only string like "2024-01-15" renders as
 // "15 de janeiro de 2024" on every server, regardless of its TZ.
-const DATE_FMT = new Intl.DateTimeFormat('pt-PT', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Europe/Lisbon',
+const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Lisbon",
 });
 
 function formatDate(value: string): string {
-  if (!value) return '—';
+  if (!value) return "—";
   // Date-only (YYYY-MM-DD) → interpret as UTC midnight so the calendar
   // date in the string is preserved under any formatter TZ.
-  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value)
-    ? `${value}T00:00:00Z`
-    : value;
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? value : DATE_FMT.format(d);
 }
@@ -47,12 +45,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) {
     // ··· 404 slug — tell crawlers not to index it.
     return {
-      title: 'Artigo não encontrado',
+      title: "Artigo não encontrado",
       robots: { index: false, follow: false },
     };
   }
 
-  const canonical = `/wiki/${slug.join('/')}`;
+  const canonical = `/wiki/${slug.join("/")}`;
 
   return {
     title: a.title,
@@ -60,12 +58,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: a.tags,
     alternates: { canonical },
     openGraph: {
-      type: 'article',
-      locale: 'pt_PT',
+      type: "article",
+      locale: "pt_PT",
       url: canonical,
       title: `${a.title} · Camada Zero`,
       description: a.description,
-      siteName: 'Camada Zero',
+      siteName: "Camada Zero",
       // ··· `article:modified_time` is what social platforms surface as
       // "updated X ago" on the card.
       modifiedTime: a.updatedAt,
@@ -73,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       tags: a.tags,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: `${a.title} · Camada Zero`,
       description: a.description,
     },
@@ -85,29 +83,29 @@ export default async function Page({ params }: Props) {
   const a = await getArticle(slug);
   if (!a) notFound();
 
-  const href = `/wiki/${slug.join('/')}`;
+  const href = `/wiki/${slug.join("/")}`;
 
   const articleJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'TechArticle',
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
     headline: a.title,
     description: a.description,
     dateModified: a.updatedAt,
-    inLanguage: 'pt-PT',
+    inLanguage: "pt-PT",
     articleSection: a.category,
-    keywords: a.tags.join(', '),
-    author: { '@type': 'Person', name: 'Zubiaks' },
-    publisher: { '@type': 'Organization', name: 'Camada Zero' },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': href },
+    keywords: a.tags.join(", "),
+    author: { "@type": "Person", name: "Zubiaks" },
+    publisher: { "@type": "Organization", name: "Camada Zero" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": href },
   };
 
   const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: '/' },
-      { '@type': 'ListItem', position: 2, name: 'Wiki', item: '/wiki' },
-      { '@type': 'ListItem', position: 3, name: a.title, item: href },
+      { "@type": "ListItem", position: 1, name: "Início", item: "/" },
+      { "@type": "ListItem", position: 2, name: "Wiki", item: "/wiki" },
+      { "@type": "ListItem", position: 3, name: a.title, item: href },
     ],
   };
 
@@ -115,12 +113,12 @@ export default async function Page({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-         
+
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 

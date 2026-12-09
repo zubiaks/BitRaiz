@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 /**
  * Camada Zero — Pesquisa e descoberta de laboratórios.
@@ -10,17 +10,17 @@
  * - Manter toda a interação no navegador, sem alterar os conteúdos.
  */
 
-import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import { formatDate } from '@/lib/date';
-import styles from './LabSearch.module.css';
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { formatDate } from "@/lib/date";
+import styles from "./LabSearch.module.css";
 
 export type SearchableLab = {
   id: string;
   title: string;
   description: string;
   category: string;
-  difficulty: 'Iniciação' | 'Intermédio' | 'Avançado';
+  difficulty: "Iniciação" | "Intermédio" | "Avançado";
   estimatedTime: number;
   status: string;
   featured: boolean;
@@ -30,44 +30,48 @@ export type SearchableLab = {
   updatedAt: string;
 };
 
-type DurationFilter = 'Todos' | 'Até 30 min' | '31–60 min' | 'Mais de 60 min';
+type DurationFilter = "Todos" | "Até 30 min" | "31–60 min" | "Mais de 60 min";
 
 const durationOptions: DurationFilter[] = [
-  'Todos',
-  'Até 30 min',
-  '31–60 min',
-  'Mais de 60 min',
+  "Todos",
+  "Até 30 min",
+  "31–60 min",
+  "Mais de 60 min",
 ];
 
 const categoryTone: Record<string, string> = {
   Git: styles.git,
-  'Git e GitHub': styles.git,
+  "Git e GitHub": styles.git,
   Linux: styles.linux,
   Redes: styles.network,
 };
 
 function normalise(value: string) {
   return value
-    .toLocaleLowerCase('pt-PT')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .toLocaleLowerCase("pt-PT")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
 function matchesDuration(lab: SearchableLab, duration: DurationFilter) {
-  if (duration === 'Até 30 min') return lab.estimatedTime <= 30;
-  if (duration === '31–60 min') return lab.estimatedTime > 30 && lab.estimatedTime <= 60;
-  if (duration === 'Mais de 60 min') return lab.estimatedTime > 60;
+  if (duration === "Até 30 min") return lab.estimatedTime <= 30;
+  if (duration === "31–60 min")
+    return lab.estimatedTime > 30 && lab.estimatedTime <= 60;
+  if (duration === "Mais de 60 min") return lab.estimatedTime > 60;
   return true;
 }
 
 export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('Todas');
-  const [difficulty, setDifficulty] = useState('Todas');
-  const [duration, setDuration] = useState<DurationFilter>('Todos');
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("Todas");
+  const [difficulty, setDifficulty] = useState("Todas");
+  const [duration, setDuration] = useState<DurationFilter>("Todos");
 
   const categories = useMemo(
-    () => [...new Set(labs.map((lab) => lab.category))].sort((a, b) => a.localeCompare(b, 'pt-PT')),
+    () =>
+      [...new Set(labs.map((lab) => lab.category))].sort((a, b) =>
+        a.localeCompare(b, "pt-PT"),
+      ),
     [labs],
   );
 
@@ -75,19 +79,21 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
     const term = normalise(query.trim());
 
     return labs.filter((lab) => {
-      const haystack = normalise([
-        lab.title,
-        lab.description,
-        lab.category,
-        lab.difficulty,
-        ...lab.tags,
-      ].join(' '));
+      const haystack = normalise(
+        [
+          lab.title,
+          lab.description,
+          lab.category,
+          lab.difficulty,
+          ...lab.tags,
+        ].join(" "),
+      );
 
       return (
-        (!term || haystack.includes(term))
-        && (category === 'Todas' || lab.category === category)
-        && (difficulty === 'Todas' || lab.difficulty === difficulty)
-        && matchesDuration(lab, duration)
+        (!term || haystack.includes(term)) &&
+        (category === "Todas" || lab.category === category) &&
+        (difficulty === "Todas" || lab.difficulty === difficulty) &&
+        matchesDuration(lab, duration)
       );
     });
   }, [labs, query, category, difficulty, duration]);
@@ -98,34 +104,41 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
   );
 
   const paths = useMemo(
-    () => categories.map((item) => ({
-      category: item,
-      labs: labs
-        .filter((lab) => lab.category === item)
-        .sort((a, b) => a.title.localeCompare(b.title, 'pt-PT')),
-    })),
+    () =>
+      categories.map((item) => ({
+        category: item,
+        labs: labs
+          .filter((lab) => lab.category === item)
+          .sort((a, b) => a.title.localeCompare(b.title, "pt-PT")),
+      })),
     [categories, labs],
   );
 
   const hasFilters = Boolean(
-    query || category !== 'Todas' || difficulty !== 'Todas' || duration !== 'Todos',
+    query ||
+    category !== "Todas" ||
+    difficulty !== "Todas" ||
+    duration !== "Todos",
   );
 
   function clearFilters() {
-    setQuery('');
-    setCategory('Todas');
-    setDifficulty('Todas');
-    setDuration('Todos');
+    setQuery("");
+    setCategory("Todas");
+    setDifficulty("Todas");
+    setDuration("Todos");
   }
 
   return (
     <>
       {featuredLab && !hasFilters && (
-        <section className={`${styles.featured} ${categoryTone[featuredLab.category] ?? styles.defaultTone}`}>
+        <section
+          className={`${styles.featured} ${categoryTone[featuredLab.category] ?? styles.defaultTone}`}
+        >
           <div>
             <p className={styles.kicker}>Laboratório recomendado</p>
             <span className={styles.featuredMeta}>
-              {featuredLab.category} · {featuredLab.difficulty} · {featuredLab.estimatedTime} min
+              {featuredLab.category} · {featuredLab.difficulty} ·{" "}
+              {featuredLab.estimatedTime} min
             </span>
             <h2>{featuredLab.title}</h2>
             <p>{featuredLab.description}</p>
@@ -139,7 +152,10 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
         </section>
       )}
 
-      <section className={styles.searchPanel} aria-labelledby="lab-search-title">
+      <section
+        className={styles.searchPanel}
+        aria-labelledby="lab-search-title"
+      >
         <div className={styles.searchIntro}>
           <div>
             <p className={styles.kicker}>Explorar o Lab Zero</p>
@@ -161,15 +177,23 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
         <div className={styles.filters}>
           <label>
             <span>Categoria</span>
-            <select value={category} onChange={(event) => setCategory(event.target.value)}>
+            <select
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
               <option>Todas</option>
-              {categories.map((item) => <option key={item}>{item}</option>)}
+              {categories.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
             </select>
           </label>
 
           <label>
             <span>Dificuldade</span>
-            <select value={difficulty} onChange={(event) => setDifficulty(event.target.value)}>
+            <select
+              value={difficulty}
+              onChange={(event) => setDifficulty(event.target.value)}
+            >
               <option>Todas</option>
               <option>Iniciação</option>
               <option>Intermédio</option>
@@ -181,9 +205,13 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
             <span>Duração</span>
             <select
               value={duration}
-              onChange={(event) => setDuration(event.target.value as DurationFilter)}
+              onChange={(event) =>
+                setDuration(event.target.value as DurationFilter)
+              }
             >
-              {durationOptions.map((item) => <option key={item}>{item}</option>)}
+              {durationOptions.map((item) => (
+                <option key={item}>{item}</option>
+              ))}
             </select>
           </label>
 
@@ -193,7 +221,11 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
         </div>
 
         <p className={styles.resultStatus} role="status" aria-live="polite">
-          {filteredLabs.length} {filteredLabs.length === 1 ? 'laboratório encontrado' : 'laboratórios encontrados'}.
+          {filteredLabs.length}{" "}
+          {filteredLabs.length === 1
+            ? "laboratório encontrado"
+            : "laboratórios encontrados"}
+          .
         </p>
       </section>
 
@@ -219,7 +251,10 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
                 <div>
                   <small>Percurso</small>
                   <strong>{path.category}</strong>
-                  <p>{path.labs.length} {path.labs.length === 1 ? 'laboratório' : 'laboratórios'}</p>
+                  <p>
+                    {path.labs.length}{" "}
+                    {path.labs.length === 1 ? "laboratório" : "laboratórios"}
+                  </p>
                 </div>
                 <i aria-hidden="true">→</i>
               </button>
@@ -231,10 +266,18 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
       <section className={styles.catalogue} aria-labelledby="catalogue-title">
         <header className={styles.sectionHeading}>
           <div>
-            <p className={styles.kicker}>{hasFilters ? 'Pesquisa ativa' : 'Catálogo prático'}</p>
-            <h2 id="catalogue-title">{hasFilters ? 'Resultados' : 'Todos os laboratórios'}</h2>
+            <p className={styles.kicker}>
+              {hasFilters ? "Pesquisa ativa" : "Catálogo prático"}
+            </p>
+            <h2 id="catalogue-title">
+              {hasFilters ? "Resultados" : "Todos os laboratórios"}
+            </h2>
           </div>
-          {hasFilters && <button type="button" onClick={clearFilters}>Mostrar tudo</button>}
+          {hasFilters && (
+            <button type="button" onClick={clearFilters}>
+              Mostrar tudo
+            </button>
+          )}
         </header>
 
         {filteredLabs.length > 0 ? (
@@ -245,7 +288,9 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
                 key={lab.id}
               >
                 <div className={styles.cardTop}>
-                  <span className={styles.cardNumber}>{String(index + 1).padStart(2, '0')}</span>
+                  <span className={styles.cardNumber}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <span className={styles.category}>{lab.category}</span>
                 </div>
 
@@ -253,19 +298,28 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
                   <span>{lab.difficulty}</span>
                   <span>{lab.estimatedTime} min</span>
                   {lab.prerequisitesCount > 0 && (
-                    <span>{lab.prerequisitesCount} pré-requisito{lab.prerequisitesCount === 1 ? '' : 's'}</span>
+                    <span>
+                      {lab.prerequisitesCount} pré-requisito
+                      {lab.prerequisitesCount === 1 ? "" : "s"}
+                    </span>
                   )}
                 </div>
 
-                <h3><Link href={lab.href}>{lab.title}</Link></h3>
+                <h3>
+                  <Link href={lab.href}>{lab.title}</Link>
+                </h3>
                 <p>{lab.description}</p>
 
                 <div className={styles.tags} aria-label="Etiquetas">
-                  {lab.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
+                  {lab.tags.slice(0, 3).map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
                 </div>
 
                 <footer className={styles.cardFooter}>
-                  <time dateTime={lab.updatedAt}>Atualizado {formatDate(lab.updatedAt)}</time>
+                  <time dateTime={lab.updatedAt}>
+                    Atualizado {formatDate(lab.updatedAt)}
+                  </time>
                   <Link href={lab.href}>Abrir →</Link>
                 </footer>
               </article>
@@ -275,8 +329,13 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
           <div className={styles.emptyState}>
             <span aria-hidden="true">0</span>
             <h3>Nenhum laboratório corresponde aos filtros</h3>
-            <p>Altera a pesquisa ou limpa os filtros para voltar ao catálogo completo.</p>
-            <button type="button" onClick={clearFilters}>Limpar filtros</button>
+            <p>
+              Altera a pesquisa ou limpa os filtros para voltar ao catálogo
+              completo.
+            </p>
+            <button type="button" onClick={clearFilters}>
+              Limpar filtros
+            </button>
           </div>
         )}
       </section>

@@ -1,7 +1,22 @@
 # Roadmap
 
-Versão atual: **0.6.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.6.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
+
+## 0.6.1 — concluído · Preparado para o futuro
+
+- **`docs/tecnico/DECISOES-ARQUITETURA.md`**: oito ADRs — estático sem BD,
+  conteúdo como fonte da verdade, testes sem loaders, persistência em avaliação,
+  uma camada de dados, revisão humana, ferramentas locais antes de
+  infraestrutura, acessibilidade verificada.
+- **`npm run check:futuro`**: procura promessas sem data, placeholders mortos,
+  contagens escritas à mão e marcadores esquecidos. Corre dentro de
+  `check:fast` e bloqueia o build nos erros.
+- **`npm run revisao`**: fila de revisão local — lista pendentes, aceita,
+  arquiva e reabre, sem tocar no e-mail.
+- Removidas as últimas promessas sem data («volta em breve» nas quatro áreas).
+- A ficha do projeto deixa de ter contagens à mão e passa a documentar a
+  comunidade como área ativa.
 
 ## 0.6.0 — concluído · Comunidade
 

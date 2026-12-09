@@ -115,7 +115,7 @@ dentro deles.
 | `find <onde> -type f -name "*.pdf"` | Ficheiros por nome/padrão    | `find . -name "*.log"`              |
 | `find <onde> -type d`               | Diretórios                   | `find . -type d -name node_modules` |
 | `find <onde> -mtime -1`             | Modificados nas últimas 24 h | Útil para saber o que mudou         |
-| `grep -R "texto" <pasta>`           | Texto dentro dos ficheiros   | `grep -R "TODO" src/`               |
+| `grep -R "texto" <pasta>`           | Texto dentro dos ficheiros   | `grep -R "padrão" src/`             |
 | `grep -i`                           | Ignora maiúsculas            | `grep -i "erro" app.log`            |
 | `grep -c`                           | Conta linhas                 | `grep -c "404" access.log`          |
 

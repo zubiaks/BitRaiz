@@ -1,5 +1,18 @@
 # Histórico de alterações
 
+## 0.6.1 — 2026-12-09 · Preparado para o futuro
+
+- **`docs/tecnico/DECISOES-ARQUITETURA.md`** — oito ADRs que registam o que se
+  decidiu, porquê e como se reverte.
+- **`npm run check:futuro`** — verificador de dívida técnica: promessas sem
+  data, placeholders mortos, contagens à mão e TODO esquecidos. Entra em
+  `check:fast`.
+- **`npm run revisao`** — fila de revisão local para aceitar, arquivar ou
+  reabrir contribuições.
+- As quatro áreas deixam de dizer «volta em breve» no estado vazio.
+- Ficha do projeto: fora as contagens escritas à mão; a comunidade passa a
+  área ativa.
+
 ## 0.6.0 — 2026-12-09 · Comunidade
 
 - **`/contribuir`** — formulário sem contas para erros, correções, sugestões e

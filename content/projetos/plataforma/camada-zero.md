@@ -33,12 +33,17 @@ algo falha.
 Quatro áreas, cada uma com uma pergunta própria. Nenhuma delas se chama
 «comunidade» — e isso é deliberado, como se explica mais abaixo.
 
-| Área         | Responde a                                             | Estado        |
-| ------------ | ------------------------------------------------------ | ------------- |
-| Wiki         | «Como é que isto funciona, e porquê?»                  | 15 artigos    |
-| Laboratórios | «Como é que eu faço isto, e o que acontece se falhar?» | 11 publicados |
-| Recursos     | «Que ferramenta uso, e o que é que me vai custar?»     | 20 revistos   |
-| Projetos     | «O que foi construído, e o que se aprendeu?»           | esta página   |
+| Área         | Responde a                                             |
+| ------------ | ------------------------------------------------------ |
+| Wiki         | «Como é que isto funciona, e porquê?»                  |
+| Laboratórios | «Como é que eu faço isto, e o que acontece se falhar?» |
+| Recursos     | «Que ferramenta uso, e o que é que me vai custar?»     |
+| Projetos     | «O que foi construído, e o que se aprendeu?»           |
+| Comunidade   | «Como é que eu melhoro isto?»                          |
+
+O número de artigos, laboratórios e recursos está calculado a partir do
+conteúdo, não escrito à mão — assim não mente quando um ficheiro novo entra. A
+comunidade é o único canal sem contas: ver [Contribuir](/contribuir).
 
 Cada artigo tem uma secção **Fonte** e cada laboratório tem **Fontes**. Não é
 formalismo: é a diferença entre uma explicação e uma opinião.
@@ -77,11 +82,15 @@ uma superfície de ataque que hoje não existe. Um fórum vazio é pior do que
 nenhum: quem chega e não encontra resposta não volta, e o motor de busca
 registra isso.
 
-Por isso, a comunidade **saiu do roadmap** e passou a condição: só entra quando
-houver um motivo para alguém lá estar — tráfego, perguntas repetidas que valham
-arquivo, e uma pessoa com tempo para moderar. Até lá, o Regulamento descreve uma
-comunidade que ainda não existe, e isso está dito com clareza nas próprias
-páginas legais.
+A conclusão não foi adiar a comunidade — foi **mudar-lhe a forma**. A v0.6.0
+abriu `/contribuir`: qualquer pessoa pode enviar um erro, uma correção, uma
+sugestão ou uma proposta de artigo, sem conta e sem registo. O que é aceite
+entra no mural com o nome de quem contribuiu.
+
+Contas, fórum e espaços privados continuam fora — mas agora por **condição**,
+não por indefinição: entram quando houver perguntas repetidas que valham
+arquivo e alguém com tempo para moderar. Os limiares estão em
+`docs/COMUNIDADE.md`.
 
 ## O que ainda não está feito
 
@@ -89,13 +98,17 @@ páginas legais.
 - **Analytics**: o código do GA4 está pronto e testado; falta ativar a
   propriedade em produção.
 - **Contacto**: falta um endereço de correio para o formulário de acessibilidade.
-- **Comunidade**: contas, perfis, fórum e espaços privados — deliberadamente
-  fora do roadmap até haver tração.
+- **Persistência da comunidade**: em produção, um envio no formulário não fica
+  guardado (a Vercel tem o sistema de ficheiros só de leitura). O modelo está em
+  `docs/tecnico/DECISOES-ARQUITETURA.md` → ADR-004.
+- **Contas, perfis, fórum e espaços privados**: fora até haver tração que os
+  justifique.
 - **Pesquisa global**: hoje a pesquisa é por área, não no sítio inteiro.
 
 ## Ligações
 
-- [Wiki](/wiki) — 15 artigos sobre redes, Linux, Git e hardware.
-- [Laboratórios](/laboratorios) — 11 exercícios com erro real e diagnóstico.
-- [Recursos](/recursos) — 20 ferramentas com licença, limitações e alternativas.
+- [Wiki](/wiki) — redes, Linux, Git e hardware.
+- [Laboratórios](/laboratorios) — exercícios com erro real e diagnóstico.
+- [Recursos](/recursos) — ferramentas com licença, limitações e alternativas.
+- [Contribuir](/contribuir) — o canal da comunidade, sem contas.
 - [Regulamento](/regulamento) e [Código de conduta](/codigo-de-conduta).

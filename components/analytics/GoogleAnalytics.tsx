@@ -1,29 +1,29 @@
-'use client';
+"use client";
 
-import Script from 'next/script';
-import { useEffect, useSyncExternalStore } from 'react';
+import Script from "next/script";
+import { useEffect, useSyncExternalStore } from "react";
 import {
   COOKIE_CONSENT_EVENT,
   COOKIE_CONSENT_STORAGE_KEY,
   parseCookieConsent,
-} from '@/lib/cookieConsent';
+} from "@/lib/cookieConsent";
 
 function subscribeToConsent(callback: () => void) {
   const handleChange = () => callback();
-  window.addEventListener('storage', handleChange);
+  window.addEventListener("storage", handleChange);
   window.addEventListener(COOKIE_CONSENT_EVENT, handleChange);
   return () => {
-    window.removeEventListener('storage', handleChange);
+    window.removeEventListener("storage", handleChange);
     window.removeEventListener(COOKIE_CONSENT_EVENT, handleChange);
   };
 }
 
 function getConsentSnapshot() {
-  return window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ?? '';
+  return window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ?? "";
 }
 
 function getServerConsentSnapshot() {
-  return '';
+  return "";
 }
 
 type Props = {
@@ -43,8 +43,8 @@ export default function GoogleAnalytics({
   useEffect(() => {
     if (enabled || !measurementId) return;
 
-    document.cookie = '_ga=; Max-Age=0; Path=/; SameSite=Lax';
-    const suffix = measurementId.replace(/^G-/, '');
+    document.cookie = "_ga=; Max-Age=0; Path=/; SameSite=Lax";
+    const suffix = measurementId.replace(/^G-/, "");
     document.cookie = `_ga_${suffix}=; Max-Age=0; Path=/; SameSite=Lax`;
   }, [enabled, measurementId]);
 

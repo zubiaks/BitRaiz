@@ -87,15 +87,17 @@ function isTableSeparator(cells: string[]): boolean {
 
 /** Gera um id seguro para âncoras a partir do texto do título. */
 function slugifyHeading(text: string): string {
-  return text
-    .toLocaleLowerCase("pt-PT")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    // Um hífen do título fica como `--`: é o que `rehype-slug` gera
-    // (`## Artigo 1 — Objeto` → `#artigo-1--objeto`), e os índices dos
-    // documentos legais já usam essa forma.
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+  return (
+    text
+      .toLocaleLowerCase("pt-PT")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      // Um hífen do título fica como `--`: é o que `rehype-slug` gera
+      // (`## Artigo 1 — Objeto` → `#artigo-1--objeto`), e os índices dos
+      // documentos legais já usam essa forma.
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/(^-|-$)/g, "")
+  );
 }
 
 // -----------------------------------------------------------------------------

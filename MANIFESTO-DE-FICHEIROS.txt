@@ -179,6 +179,7 @@
 ./docs/atualizacoes/0.5.8-RECURSOS.md
 ./docs/atualizacoes/0.5.9-PROJETOS.md
 ./docs/atualizacoes/0.6.0-COMUNIDADE.md
+./docs/atualizacoes/0.6.1-FUTURO.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
@@ -186,6 +187,7 @@
 ./docs/planeamento/CHECKLIST-DE-LANCAMENTO.md
 ./docs/tecnico/ACESSIBILIDADE.md
 ./docs/tecnico/ANALYTICS-SETUP.md
+./docs/tecnico/DECISOES-ARQUITETURA.md
 ./docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md
 ./docs/tecnico/VERSOES-TECNICAS.md
 ./eslint.config.mjs
@@ -237,10 +239,12 @@
 ./public/og/camada-zero.svg
 ./scripts/check-a11y.mjs
 ./scripts/check-docs.mjs
+./scripts/check-futuro.mjs
 ./scripts/check-images.mjs
 ./scripts/gen-diagrams.mjs
 ./scripts/generate-assets.mjs
 ./scripts/generate-manifest.mjs
+./scripts/revisao.mjs
 ./tests/content-fixtures.ts
 ./tests/internal-links.test.ts
 ./tests/labs-frontmatter.test.ts
