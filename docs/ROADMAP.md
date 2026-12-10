@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.17.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.17.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-09.
 
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
@@ -387,6 +387,17 @@ Uma limpeza: nada de novo à vista, tudo menos para manter.
   janela. O corte foi para o `body`.
 - **Figuras do Markdown** com `height: auto`: sem ele o diagrama abria uma
   caixa alta e vazia.
+
+## 0.17.1 — O manifesto que mentia
+
+`MANIFESTO-DE-FICHEIROS.txt` dizia-se gerado e estava desatualizado desde
+antes da 0.11.0: faltavam as rotas de conta, de favoritos e de espaços, e
+ainda listava `components/ui/`, apagado na 0.17.0.
+
+- `npm run check:manifest` — compara o manifesto com o filesystem e falha
+  se divergirem, dizendo o que falta e o que sobra.
+- Entrou no `check:fast`, portanto corre em cada verificação e no CI.
+- O hook de pré-commit continua a regenerá-lo (ADR-016).
 
 ## Próximo
 

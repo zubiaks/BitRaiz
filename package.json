@@ -1,6 +1,6 @@
 {
   "name": "bitraiz",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "private": true,
   "description": "Plataforma comunitária modular de conhecimento informático.",
   "license": "SEE LICENSE IN LICENSE",
@@ -28,14 +28,15 @@
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:futuro": "node scripts/check-futuro.mjs",
     "revisao": "node scripts/revisao.mjs",
-    "check:fast": "npm run lint && npm run typecheck && npm run check:docs && npm run check:images && npm run check:futuro",
+    "check:fast": "npm run lint && npm run typecheck && npm run check:docs && npm run check:images && npm run check:futuro && npm run check:manifest",
     "check": "npm run check:fast && npm run test && npm run build && npm run check:a11y",
     "prepare": "husky",
     "precommit": "lint-staged && npm run check:fast && npm run manifest",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:status": "node scripts/db-migrate.mjs --status",
     "espaco": "node scripts/espaco.mjs",
-    "assets": "node scripts/generate-assets.mjs"
+    "assets": "node scripts/generate-assets.mjs",
+    "check:manifest": "node scripts/generate-manifest.mjs --check"
   },
   "dependencies": {
     "js-yaml": "^4.1.0",

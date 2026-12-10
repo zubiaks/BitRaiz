@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Gera MANIFESTO-DE-FICHEIROS.txt a partir do filesystem.
 // Não editar o manifesto à mão — corre `npm run manifest` em vez disso.
-import { readdir, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
@@ -18,7 +18,41 @@ async function walk(dir, files = []) {
   return files;
 }
 
+/**
+ * `--check` não escreve: compara o que o manifesto diz com o que o
+ * filesystem diz, e sai com 1 se houver diferença. É o que impede o
+ * manifesto de voltar a ficar meses atrás — a 0.17.0 ainda listava
+ * `components/ui/`, apagado nessa mesma versão.
+ */
+const CHECK_ONLY = process.argv.includes("--check");
+
 const files = (await walk(ROOT)).sort();
 const header = "# Gerado por scripts/generate-manifest.mjs — não editar.\n\n";
-await writeFile(OUT, header + files.join("\n") + "\n");
+const expected = header + files.join("\n") + "\n";
+
+if (CHECK_ONLY) {
+  const actual = await readFile(OUT, "utf8").catch(() => "");
+  if (actual === expected) {
+    console.log(`check-manifest: ${files.length} entradas, atualizado.`);
+    process.exit(0);
+  }
+
+  const listed = new Set(actual.split("\n").filter((l) => l.startsWith("./")));
+  const missing = files.filter((f) => !listed.has(f));
+  const extra = [...listed].filter((f) => !files.includes(f));
+
+  console.error(
+    "check-manifest: FALHOU — o manifesto não corresponde aos ficheiros",
+  );
+  missing.slice(0, 10).forEach((f) => console.error(`  falta:   ${f}`));
+  if (missing.length > 10)
+    console.error(`  … e mais ${missing.length - 10} em falta`);
+  extra.slice(0, 10).forEach((f) => console.error(`  sobra:   ${f}`));
+  if (extra.length > 10)
+    console.error(`  … e mais ${extra.length - 10} a sobrar`);
+  console.error("  Corre `npm run manifest`.");
+  process.exit(1);
+}
+
+await writeFile(OUT, expected);
 console.log(`Manifesto: ${files.length} entradas em ${OUT}`);

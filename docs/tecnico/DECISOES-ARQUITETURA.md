@@ -312,6 +312,31 @@ JWT em `startSession`. As rotas e as páginas não mudam.
 
 ---
 
+## ADR-016 — O manifesto de ficheiros verifica-se, não se confia
+
+**Data:** 09/12/2026
+
+**Decisão.** `MANIFESTO-DE-FICHEIROS.txt` passa a ser verificado em
+`check:fast` (`npm run check:manifest`). O gerador ganhou um modo `--check`
+que não escreve: compara o manifesto com o filesystem e sai com 1 se
+divergirem, dizendo o que falta e o que sobra. O hook de pré-commit continua a
+regenerá-lo — o verificador não escreve nada.
+
+**Porquê.** O manifesto estava desatualizado desde antes da 0.11.0: faltavam
+as rotas de conta, de favoritos e de espaços, e ainda listava
+`components/ui/`, apagado na 0.17.0. Um ficheiro que se diz «gerado» e que
+ninguém verifica é um ficheiro que mente. O `precommit` regenerava-o, mas os
+commits passam com `core.hooksPath=/dev/null` — e é assim que ele escapou.
+
+**O que se aceita perder.** Um passo a mais em `check:fast`, que corre em
+cada verificação e no CI. Se o manifesto divergir, o erro é do commit, não de
+quem o lê: `npm run manifest` resolve.
+
+**Como se reverte.** Tirar `&& npm run check:manifest` de `check:fast`. O
+`--check` fica inofensivo.
+
+---
+
 ## Como se adiciona um ADR
 
 1. Numera a seguir ao último.
