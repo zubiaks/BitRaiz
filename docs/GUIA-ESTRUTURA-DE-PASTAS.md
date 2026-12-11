@@ -1,9 +1,9 @@
 # Guia de Estrutura de Pastas — BitRaiz
 
-**Versão:** 2.0
+**Versão:** 2.1
 **Responsável:** Zubiaks
-**Última atualização:** 2026-12-09
-**Versão estrutural do projeto:** 0.17.0
+**Última atualização:** 2026-12-11
+**Versão estrutural do projeto:** 0.17.1
 
 ---
 
@@ -41,7 +41,7 @@ BitRaiz/
 └── SECURITY.md
 ```
 
-### Estado por módulo (v0.17.0)
+### Estado por módulo (v0.17.1)
 
 | Módulo              | Estado                                               |
 | ------------------- | ---------------------------------------------------- |
@@ -380,7 +380,9 @@ Ver [`GUIA-IMAGENS-E-DIAGRAMAS.md`](./GUIA-IMAGENS-E-DIAGRAMAS.md) para regras d
 
 ## 8. `types/` — Tipos TypeScript Partilhados
 
-Tipos partilhados por domínio (`wiki`, `resources`, `labs`, `projects`, `relationships`). Ver [`types/README.md`](../types/README.md) para o índice atual.
+**Estado:** vazio. Os tipos vivem em `lib/*.ts` (`WikiArticle`, `Resource`, `Lab`, `Project`). Ver [`types/README.md`](../types/README.md).
+
+Este diretório só é ativado quando **dois ou mais módulos** precisarem de um tipo comum que não caiba em `lib/`. Enquanto isso, criar ficheiros aqui viola a regra do `types/README.md` — não se antecipa a necessidade.
 
 **Regra:** tipos derivados de dados (`typeof`, `z.infer`) em vez de reescritos à mão, sempre que possível (ver `PRINCIPIOS.md` §1).
 
@@ -485,12 +487,12 @@ Conteúdo (content/)  ──referencia──▶  Imagem (public/assets/)
                           app/ + components/
 ```
 
-| Domínio      | Conteúdo                | Imagens                       | Tipos                | Lógica             | Componentes             |
-| ------------ | ----------------------- | ----------------------------- | -------------------- | ------------------ | ----------------------- |
-| Wiki         | `content/wiki/`         | `public/assets/wiki/`         | `types/wiki.ts`      | `lib/wiki.ts`      | `components/wiki/`      |
-| Recursos     | `content/recursos/`     | `public/assets/recursos/`     | `types/resources.ts` | `lib/resources.ts` | `components/resources/` |
-| Laboratórios | `content/laboratorios/` | `public/assets/laboratorios/` | `types/labs.ts`      | `lib/labs.ts`      | `components/labs/`      |
-| Projetos     | `content/projetos/`     | `public/assets/projetos/`     | `types/projects.ts`  | `lib/projects.ts`  | —                       |
+| Domínio      | Conteúdo                | Imagens                       | Lógica             | Componentes             |
+| ------------ | ----------------------- | ----------------------------- | ------------------ | ----------------------- |
+| Wiki         | `content/wiki/`         | `public/assets/wiki/`         | `lib/wiki.ts`      | `components/wiki/`      |
+| Recursos     | `content/recursos/`     | `public/assets/recursos/`     | `lib/resources.ts` | `components/resources/` |
+| Laboratórios | `content/laboratorios/` | `public/assets/laboratorios/` | `lib/labs.ts`      | `components/labs/`      |
+| Projetos     | `content/projetos/`     | `public/assets/projetos/`     | `lib/projects.ts`  | —                       |
 
 **Legenda:**
 

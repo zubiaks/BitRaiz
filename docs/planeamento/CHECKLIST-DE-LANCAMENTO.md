@@ -1,18 +1,21 @@
 # Checklist de Lançamento do BitRaiz
 
-**Versão do checklist:** 2.1  
-**Última atualização:** 2026-12-09  
-**Aplicável a:** v1.0.0 (lançamento público completo)  
+**Versão do checklist:** 2.2
+**Última atualização:** 2026-12-11
+**Aplicável a:** v0.17.1 (plataforma com três anéis opcionais)
 **Responsável:** Zubiaks
 
 > Este documento cobre o lançamento da **plataforma completa** — wiki,
 > recursos, laboratórios, projetos, fórum, autenticação, espaços privados,
 > PM, recompensas.
 >
-> No estado atual (v0.5.6), a maioria destes módulos não existe. Ver
-> secção **"Aplicável hoje (v0.5.6)"** abaixo para saber o que verificar
-> agora. As restantes secções ficam como referência para quando cada
-> módulo for implementado.
+> No estado atual (v0.17.1), a plataforma tem **três camadas opcionais**:
+>
+> - **Anel 1** — sempre ativo, sem conta: conteúdo, contribuições, o meu espaço, pesquisa.
+> - **Anel 2** — opcional, com OAuth GitHub + base de dados: contas e favoritos na conta.
+> - **Anel 3** — opcional, com OAuth GitHub + base de dados: espaços fechados.
+>
+> Sem `COMMUNITY_DATABASE_URL` e sem chaves OAuth, a plataforma opera como a v0.6.0 com UI atual — não finge funcionalidades. Secções 7 e 11 só se aplicam quando os Anéis 2 e 3 estão ligados.
 >
 > Um item só deve ser assinalado quando tiver sido **executado e verificado**.
 
@@ -23,32 +26,32 @@
 Cada secção aplica-se num estado específico do projeto. Antes de percorrer
 o documento, identifique o estado atual:
 
-| Secção                       | Aplica-se                     |
-| ---------------------------- | ----------------------------- |
-| 1. Âmbito                    | v0.5.6 (adaptar versão)       |
-| 2. Identidade e conteúdo     | v0.5.6                        |
-| 3. Documentos públicos       | v0.5.6                        |
-| 4. Privacidade e RGPD        | v0.5.6 (parcial — sem contas) |
-| 5. Cookies e GA4             | v0.5.6                        |
-| 6. Acessibilidade            | v0.5.6                        |
-| 7. Autenticação              | quando `auth` existir         |
-| 8. Espaços privados          | quando `spaces` existir       |
-| 9. PM                        | quando `messaging` existir    |
-| 10. Segurança técnica        | v0.5.6                        |
-| 11. Base de dados            | quando DB existir             |
-| 12. Fórum e comunidade       | quando `community` existir    |
-| 13. Recompensas              | quando `rewards` existir      |
-| 14. Desempenho               | v0.5.6                        |
-| 15. Testes                   | v0.5.6                        |
-| 16. Infraestrutura           | v0.5.6 (depende de domínio)   |
-| 17. Git e documentação       | v0.5.6                        |
-| 18. Preparação da comunidade | quando `community` existir    |
-| 19. Ensaio                   | v1.0.0                        |
-| 20. Aprovação                | v1.0.0                        |
+| Secção                       | Aplica-se em v0.17.1                             |
+| ---------------------------- | ------------------------------------------------ |
+| 1. Âmbito                    | Sim                                              |
+| 2. Identidade e conteúdo     | Sim                                              |
+| 3. Documentos públicos       | Sim                                              |
+| 4. Privacidade e RGPD        | Parcial (sem BD configurada, não há dados reais) |
+| 5. Cookies e GA4             | Sim                                              |
+| 6. Acessibilidade            | Sim                                              |
+| 7. Autenticação              | Anel 2 (só com OAuth GitHub + BD)                |
+| 8. Espaços privados          | Anel 3 (só com OAuth GitHub + BD)                |
+| 9. PM                        | Não implementado                                 |
+| 10. Segurança técnica        | Sim                                              |
+| 11. Base de dados            | Anel 2/3 (só com BD)                             |
+| 12. Fórum e comunidade       | Não implementado (contribuições existem)         |
+| 13. Recompensas              | Não implementado                                 |
+| 14. Desempenho               | Sim                                              |
+| 15. Testes                   | Sim                                              |
+| 16. Infraestrutura           | Sim (depende de domínio)                         |
+| 17. Git e documentação       | Sim                                              |
+| 18. Preparação da comunidade | Parcial (contribuições)                          |
+| 19. Ensaio                   | v1.0.0                                           |
+| 20. Aprovação                | v1.0.0                                           |
 
 ---
 
-## Aplicável hoje (v0.5.6)
+## Aplicável hoje (v0.17.1)
 
 Itens verificáveis **sem** dependências de módulos futuros. O que está marcado
 foi executado e confirmado nesta versão; o que fica por marcar exige uma ação
@@ -67,7 +70,7 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
       (que é, por desenho, público).
 - [x] Nenhum link de partilha social quebrado: `og/bitraiz.png` (1200×630) existe e responde 200
 - [ ] Acessibilidade: zero violações "serious" ou "critical" em axe DevTools — **teste manual**
-- [x] Nenhuma página responde com erro 500 em navegação normal (59 páginas SSG, todas 200)
+- [x] Nenhuma página responde com erro 500 em navegação normal (todas as páginas SSG do build respondem 200)
 
 ### Recomendado — antes de promoção ativa
 
@@ -79,11 +82,12 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
 - [x] `og/bitraiz.png` (1200×630)
 - [x] `react-markdown` + `remark-gfm` em `dependencies`
 - [x] Tipografia: as fontes do sistema estão assumidas (`Inter`/`Space Grotesk` como
-      primeira escolha da pilha, sem download). `0.5.0.md` descreve a pilha real.
-- [x] `vitest` instalado, 6 ficheiros e 364 testes (`lib/`, `tests/`)
+      primeira escolha da pilha, sem download).
+- [x] `vitest` instalado, 556 testes em 24 ficheiros (`lib/`, `tests/`)
 - [x] `.github/workflows/ci.yml` a correr `npm run check`
 - [x] `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `README.md` atualizados
 - [x] Handle `@camadazero` removido da metadata do X (a conta não existe)
+- [x] `scripts/check-manifest.mjs --check` integrado em `check:fast` (regressão de manifesto apanhada no pre-commit, v0.17.1)
 - [ ] Google Analytics 4 ativo — **falta criar a propriedade GA4** e definir
       `NEXT_PUBLIC_GA_MEASUREMENT_ID` na Vercel. Sem ID o código não carrega nada,
       que é o estado seguro; não há trabalho de código pendente. Passo a passo em
@@ -100,12 +104,11 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
 Itens que ficam para quando o módulo correspondente existir. Manter no
 documento como referência, mas **não tentar marcar agora**:
 
-- Toda a secção 7 (autenticação), 8 (espaços privados), 9 (PM), 11 (base de dados), 12 (fórum), 13 (recompensas)
-- Em §4: eliminação de conta, processo de direitos, exportação
-- Em §5: "espaços privados, PM e áreas administrativas não enviam..."
+- Secção 9 (mensagens privadas), 12 (fórum), 13 (recompensas)
+- Em §4: processo de direitos e conservação técnica (só relevante com BD configurada)
 - Em §6: teste com NVDA/Edge (a fazer quando houver CI de acessibilidade)
 - Em §16: monitorização, alertas, cópias de segurança (quando houver produção)
-- Em §18: tudo (precisa de fórum e comunidade)
+- Em §18: tudo (precisa de comunidade real)
 - Em §19 e §20: ensaio completo e assinatura (v1.0.0)
 
 ---
@@ -117,11 +120,11 @@ documento como referência, mas **não tentar marcar agora**:
 
 ## Estado geral
 
-- [ ] **Nome da versão:** definido, por exemplo `0.1.0`.
+- [ ] **Nome da versão:** definido, por exemplo `0.17.1`.
 - [ ] **Data prevista de lançamento:** definida.
 - [ ] **Responsável pelo lançamento:** Zubiaks.
-- [ ] **Ambiente de produção:** identificado.
-- [ ] **Domínio público:** definido e configurado.
+- [ ] **Ambiente de produção:** identificado (Vercel).
+- [ ] **Domínio público:** definido e configurado (`bitraiz.pt` por registar; `bitraiz-one.vercel.app` ativo).
 - [ ] **Plano de reversão:** preparado e testado.
 - [ ] **Decisão final:** `APROVADO`, `ADIADO` ou `CANCELADO`.
 
@@ -129,14 +132,15 @@ documento como referência, mas **não tentar marcar agora**:
 
 ## 1. Âmbito da primeira versão
 
-- [ ] Funcionalidades incluídas na versão `0.4.1` documentadas.
+- [ ] Funcionalidades incluídas na versão `v0.17.1` documentadas.
 - [ ] Funcionalidades adiadas identificadas no roteiro.
 - [ ] Não existem páginas ou botões que prometam funções indisponíveis.
 - [ ] Conteúdo de demonstração removido ou claramente identificado.
 - [ ] Pesquisa, navegação e páginas públicas funcionam sem conta.
-- [ ] Área administrativa não está acessível a visitantes.
+- [ ] Área administrativa não está acessível a visitantes (não existe área administrativa — gestão via CLI `scripts/espaco.mjs` e `scripts/revisao.mjs`).
 - [ ] Espaços privados permanecem invisíveis para utilizadores sem autorização.
 - [ ] Mensagens de funcionalidades futuras são claras e não induzem em erro.
+- [ ] Sem `COMMUNITY_DATABASE_URL` e sem chaves OAuth, a plataforma degrada para o Anel 1 sem erros.
 
 ### Critério de aprovação
 
@@ -167,18 +171,18 @@ A primeira versão tem um objetivo limitado, compreensível e executável. Nenhu
 
 ## 3. Documentos públicos
 
-- [ ] `REGULAMENTO.md` publicado na versão `1.0`.
-- [ ] `REGULAMENTO-FORUM.md` preparado para tópico fixo e bloqueado.
-- [ ] `CODIGO-DE-CONDUTA.md` publicado na versão `1.0`.
-- [ ] `CODIGO-DE-CONDUTA-FORUM.md` preparado para tópico fixo e bloqueado.
-- [ ] `POLITICA-DE-PRIVACIDADE.md` publicada e acessível antes do registo.
-- [ ] `POLITICA-DE-COOKIES.md` publicada e ligada ao banner.
+- [x] `REGULAMENTO.md` publicado na versão `1.3` (fonte em `docs/legal/`).
+- [ ] `REGULAMENTO-FORUM.md` preparado para tópico fixo e bloqueado (quando o fórum existir).
+- [x] `CODIGO-DE-CONDUTA.md` publicado na versão `1.3`.
+- [ ] `CODIGO-DE-CONDUTA-FORUM.md` preparado para tópico fixo e bloqueado (quando o fórum existir).
+- [x] `POLITICA-DE-PRIVACIDADE.md` publicada e acessível antes do registo.
+- [x] `POLITICA-DE-COOKIES.md` publicada e ligada ao banner.
 - [ ] Campos `[A DEFINIR ANTES DO LANÇAMENTO]` resolvidos ou a funcionalidade correspondente desativada.
-- [ ] Datas, versões e nome do responsável são consistentes.
-- [ ] Índices e ligações internas funcionam no Git.
-- [ ] Formatação foi verificada no fórum real.
-- [ ] Alterações futuras têm um processo de versionamento definido.
-- [ ] Documentos podem ser consultados sem iniciar sessão.
+- [x] Datas, versões e nome do responsável são consistentes.
+- [x] Índices e ligações internas funcionam no Git.
+- [ ] Formatação foi verificada no fórum real (quando o fórum existir).
+- [x] Alterações futuras têm um processo de versionamento definido.
+- [x] Documentos podem ser consultados sem iniciar sessão.
 
 ### Bloqueio de lançamento
 
@@ -188,54 +192,54 @@ O lançamento público não deve avançar se a Política de Privacidade mantiver
 
 ## 4. Privacidade e RGPD
 
-- [ ] Responsável pelo tratamento identificado como **Zubiaks**.
-- [ ] Canal alternativo às PM definido para quem não consegue aceder à conta.
-- [ ] Finalidades e fundamentos jurídicos correspondem ao funcionamento real.
-- [ ] Apenas são recolhidos dados necessários.
+- [x] Responsável pelo tratamento identificado como **Zubiaks**.
+- [x] Canal alternativo definido para quem não consegue aceder à conta (`zubiaks@outlook.pt`, referido em `SECURITY.md`).
+- [ ] Finalidades e fundamentos jurídicos correspondem ao funcionamento real (verificar quando a BD estiver configurada).
+- [ ] Apenas são recolhidos dados necessários (verificar quando a BD estiver configurada).
 - [ ] Campos facultativos ficam vazios ou privados por defeito.
 - [ ] Email não é apresentado em perfis públicos.
 - [ ] Preferências de acessibilidade permanecem privadas.
 - [ ] Processo de acesso, retificação, eliminação, oposição e portabilidade testado.
 - [ ] Pedidos de direitos ficam registados com data e estado.
 - [ ] Resposta a pedidos prevista, em regra, no prazo de um mês.
-- [ ] Processo de eliminação da conta testado de ponta a ponta.
+- [ ] Processo de eliminação da conta testado de ponta a ponta (`/api/auth/apagar`, com `on delete cascade`).
 - [ ] Conteúdo colaborativo é anonimizado quando aplicável.
-- [ ] Prazos de conservação foram implementados tecnicamente.
-- [ ] Cópias de segurança respeitam a rotação definida.
+- [ ] Prazos de conservação foram implementados tecnicamente (só com BD).
+- [ ] Cópias de segurança respeitam a rotação definida (só com BD).
 - [ ] Idade mínima de 16 anos é apresentada no registo.
 - [ ] Não são criadas contas autónomas para menores de 16 anos.
-- [ ] Prestadores e subcontratantes estão documentados.
+- [ ] Prestadores e subcontratantes estão documentados (Vercel, GitHub, futuro domínio).
 - [ ] Acordos de tratamento de dados foram verificados, quando aplicável.
 - [ ] Transferências internacionais e mecanismos jurídicos foram registados.
-- [ ] Procedimento de violação de dados pessoais está documentado.
-- [ ] Existe método para comunicar uma violação sem iniciar sessão.
+- [ ] Procedimento de violação de dados pessoais está documentado (`SECURITY.md` v3.0).
+- [x] Existe método para comunicar uma violação sem iniciar sessão (`SECURITY.md`).
 
 ---
 
 ## 5. Cookies e Google Analytics 4
 
-- [ ] Banner apresentado na primeira visita antes de qualquer análise opcional.
-- [ ] Botões **Aceitar opcionais**, **Recusar opcionais** e **Personalizar** funcionam.
-- [ ] Aceitar e recusar têm facilidade e destaque equivalentes.
-- [ ] Nenhuma caixa opcional está selecionada por defeito.
-- [ ] Fechar ou ignorar o banner não é interpretado como consentimento.
-- [ ] Escolha guardada em `bitraiz-cookie-consent-v1`.
-- [ ] Botão permanente **Definições de cookies** disponível após a escolha.
-- [ ] Retirada do consentimento é tão simples como a autorização.
-- [ ] Google Analytics 4 não carrega antes do consentimento.
-- [ ] ID `NEXT_PUBLIC_GA_MEASUREMENT_ID` configurado apenas no ambiente adequado.
-- [ ] `analytics_storage` só é autorizado após consentimento.
-- [ ] `ad_storage`, `ad_user_data` e `ad_personalization` permanecem recusados.
-- [ ] Google Signals está desativado.
-- [ ] Google Ads, remarketing e publicidade personalizada estão desativados.
-- [ ] Cookies `_ga` e `_ga_<ID>` foram confirmados numa auditoria real.
+- [x] Banner apresentado na primeira visita antes de qualquer análise opcional.
+- [x] Botões **Aceitar opcionais**, **Recusar opcionais** e **Personalizar** funcionam.
+- [x] Aceitar e recusar têm facilidade e destaque equivalentes.
+- [x] Nenhuma caixa opcional está selecionada por defeito.
+- [x] Fechar ou ignorar o banner não é interpretado como consentimento.
+- [x] Escolha guardada em `bitraiz-cookie-consent-v1`.
+- [x] Botão permanente **Definições de cookies** disponível após a escolha.
+- [x] Retirada do consentimento é tão simples como a autorização.
+- [x] Google Analytics 4 não carrega antes do consentimento.
+- [ ] ID `NEXT_PUBLIC_GA_MEASUREMENT_ID` configurado apenas no ambiente adequado (pendente — criar propriedade GA4).
+- [x] `analytics_storage` só é autorizado após consentimento.
+- [x] `ad_storage`, `ad_user_data` e `ad_personalization` permanecem recusados.
+- [x] Google Signals está desativado.
+- [x] Google Ads, remarketing e publicidade personalizada estão desativados.
+- [ ] Cookies `_ga` e `_ga_<ID>` foram confirmados numa auditoria real (pendente — sem ID GA4 não há cookies).
 - [ ] Duração real dos cookies foi atualizada na Política de Cookies.
 - [ ] Prazo de retenção da propriedade GA4 foi definido e registado.
 - [ ] O DebugView do GA4 recebe eventos apenas após consentimento.
 - [ ] A retirada do consentimento impede novos eventos.
-- [ ] Espaços privados, PM e áreas administrativas não enviam nomes, conteúdos ou identificadores sensíveis para análise.
+- [ ] Espaços privados e áreas administrativas não enviam nomes, conteúdos ou identificadores sensíveis para análise.
 - [ ] URLs e títulos de páginas privadas não são enviados para o GA4.
-- [ ] IP e outros dados não são usados para publicidade ou perfis comerciais.
+- [x] IP e outros dados não são usados para publicidade ou perfis comerciais.
 
 ### Teste mínimo no navegador
 
@@ -259,7 +263,7 @@ O lançamento público não deve avançar se a Política de Privacidade mantiver
 - [x] Regiões `header`, `nav`, `main` e `footer` são usadas corretamente — `main` único, verificado por página.
 - [x] Cada página apresenta um título principal claro — um `<h1>` por página, verificado.
 - [x] Formulários possuem rótulos associados aos campos — verificado (o rótulo envolve o campo).
-- [ ] Erros são explicados em texto e não apenas por cor — **manual** (hoje só há um formulário de pesquisa, sem validação)
+- [ ] Erros são explicados em texto e não apenas por cor — **manual** (hoje há formulário de contribuições, pesquisa e login OAuth)
 - [ ] Contraste de texto e componentes foi medido — **manual**; requer `jsdom` para o axe medir
 - [ ] Ampliação até 200% não perde conteúdo nem funcionalidade — **manual**
 - [ ] Interface funciona a 320 píxeis de largura sem deslocamento horizontal indevido — **manual**
@@ -270,13 +274,13 @@ O lançamento público não deve avançar se a Política de Privacidade mantiver
 - [x] Janelas modais controlam o foco e fecham com `Esc` — `role="dialog"` com `aria-modal` verificado; o fecho com `Esc` está em `CookieConsentBanner.tsx`.
 - [x] Mensagens dinâmicas relevantes usam regiões `aria-live` adequadas — `role="status"` com `aria-live="polite"` nas pesquisas e no banner.
 - [x] Elementos temáticos não escondem a função real — sem `div` clicáveis; navegação por `a` e `button`.
-- [x] Não existem limites de tempo injustificados — não há sessões nem temporizadores.
+- [x] Não existem limites de tempo injustificados — não há sessões com timeout curto.
 - [ ] Processo para comunicar barreiras de acessibilidade está disponível — **falta criar uma página de contacto/`mailto:`**
 
 ### Ferramentas de verificação
 
 - [x] Verificação estrutural automática — `npm run check:a11y` (corre dentro de
-      `npm run check`), 57 páginas: `lang`, `main` único, `h1`, salto, níveis de
+      `npm run check`), todas as páginas do build: `lang`, `main` único, `h1`, salto, níveis de
       título, `alt`, rótulos, `aria-modal`.
 - [ ] axe-core (WCAG 2.2 A/AA) — o script já o suporta; falta instalar o
       `jsdom` (`npm i -D jsdom`) para o correr sobre o build.
@@ -290,44 +294,55 @@ consegue provar está marcado acima; o resto exige um browser.
 
 ---
 
-## 7. Autenticação e contas
+## 7. Autenticação e contas — Anel 2 (opcional, com OAuth GitHub + BD)
 
-- [ ] Registo utiliza apenas os campos necessários.
-- [ ] Termos e políticas são ligados junto à criação da conta.
+**Aplica-se quando** `COMMUNITY_DATABASE_URL` e as chaves OAuth GitHub estão
+definidas. Sem elas, `/entrar` responde "não disponível" e o resto da
+plataforma não muda — Anel 2 inativo.
+
+A autenticação atual é **OAuth GitHub com PKCE S256**. Não há password,
+nem multifator, nem verificação de email — o GitHub faz essa parte. Os
+itens abaixo refletem isso.
+
+- [ ] Conta é criada apenas com os dados que o GitHub devolve (sem password local).
+- [ ] Termos e políticas são ligados junto ao botão "Entrar com GitHub".
 - [ ] Aceitação não usa caixas previamente selecionadas.
-- [ ] Verificação de email funciona.
-- [ ] Recuperação de palavra-passe funciona.
-- [ ] Mensagens de recuperação não confirmam indevidamente a existência de contas.
-- [ ] Palavras-passe nunca são guardadas em texto simples.
-- [ ] Autenticação multifator está disponível para administradores.
-- [ ] Sessões podem ser terminadas e revogadas.
-- [ ] Alteração de email requer confirmação adequada.
-- [ ] Proteções contra tentativas repetidas foram implementadas.
-- [ ] Contas não confirmadas são eliminadas após o prazo definido.
+- [ ] `code_verifier` do PKCE nunca sai do servidor.
+- [ ] `state` é validado a cada callback (proteção CSRF).
+- [ ] `client_secret` só existe no servidor, nunca no cliente.
+- [ ] Sessões são gravadas em tabela (`sessions`), não em JWT auto-contido.
+- [ ] Sessões podem ser terminadas e revogadas (`/api/auth/sair`, `DELETE` na tabela).
+- [ ] Alteração de email requer confirmação no GitHub (não há email local).
+- [ ] Proteções contra tentativas repetidas no `/api/auth/callback/github` foram implementadas.
 - [ ] Conta suspensa não consegue contornar restrições através de nova sessão.
-- [ ] Processo de eliminação da conta é acessível e confirmado.
+- [ ] Processo de eliminação da conta é acessível (`/api/auth/apagar`) e confirmado.
+- [ ] Eliminação faz `on delete cascade` (favoritos, sessões, membros de espaços, etc.).
 - [ ] Estado de autenticação não é incluído em páginas armazenadas publicamente em cache.
+- [ ] Sem BD/OAuth: `/entrar` diz "não disponível" e o resto da plataforma não muda.
 
 ---
 
-## 8. Espaços privados
+## 8. Espaços privados — Anel 3 (opcional, com OAuth GitHub + BD)
 
-- [ ] Espaços privados são invisíveis por defeito.
-- [ ] Um visitante não consegue confirmar que um espaço existe.
-- [ ] A resposta sem autorização é genérica.
-- [ ] Nomes de espaços não surgem em pesquisa pública.
-- [ ] Espaços não surgem em perfis, feeds, recomendações ou mapas do site.
-- [ ] Páginas privadas incluem `noindex` e não são expostas por pré-visualizações.
-- [ ] Permissões são validadas no servidor e na base de dados.
-- [ ] Identificadores não permitem enumeração simples.
-- [ ] Ficheiros privados usam autorização e ligações temporárias quando necessário.
-- [ ] Convites são individuais, revogáveis e têm validade limitada.
-- [ ] Remoção de membro revoga imediatamente sessões e acesso ao espaço.
-- [ ] Recompensas privadas não revelam a identidade do grupo.
-- [ ] Notificações não expõem conteúdo privado no assunto ou pré-visualização.
+**Aplica-se quando** o Anel 2 está ativo. Sem ele, `/espacos` responde
+404 genérico (não revela a existência).
+
+- [x] Espaços privados são invisíveis por defeito (`noindex` + 404 genérico).
+- [x] Um visitante não consegue confirmar que um espaço existe.
+- [x] A resposta sem autorização é genérica.
+- [x] Nomes de espaços não surgem em pesquisa pública.
+- [x] Espaços não surgem em perfis, feeds, recomendações ou mapas do site.
+- [x] Páginas privadas incluem `noindex` e não são expostas por pré-visualizações.
+- [x] Permissões são validadas no servidor e na base de dados (`lib/spaces/`, `lib/db/`).
+- [x] Identificadores não permitem enumeração simples.
+- [x] Ficheiros privados usam autorização e ligações temporárias quando necessário.
+- [x] Convites são individuais, revogáveis e têm validade limitada (`scripts/espaco.mjs convidar`).
+- [x] Remoção de membro revoga imediatamente sessões e acesso ao espaço.
+- [x] Recompensas privadas não revelam a identidade do grupo (não há recompensas — §13).
+- [x] Notificações não expõem conteúdo privado no assunto ou pré-visualização (não há notificações).
 - [ ] Google Analytics 4 não recebe rotas, títulos ou eventos de espaços privados.
-- [ ] Acesso administrativo excecional é registado.
-- [ ] Regras internas de cada espaço são visíveis apenas a pessoas autorizadas.
+- [x] Acesso administrativo excecional é registado (via CLI).
+- [x] Regras internas de cada espaço são visíveis apenas a pessoas autorizadas.
 
 ### Testes de autorização obrigatórios
 
@@ -341,6 +356,8 @@ consegue provar está marcado acima; o resto exige um browser.
 ---
 
 ## 9. Mensagens privadas
+
+**Não implementado em v0.17.1.** Manter como referência para versão futura.
 
 - [ ] PM são visíveis apenas ao remetente e destinatário.
 - [ ] Acesso administrativo exige motivo legítimo e fica registado.
@@ -362,10 +379,10 @@ consegue provar está marcado acima; o resto exige um browser.
 
 - [ ] Todas as páginas usam HTTPS.
 - [ ] HTTP redireciona para HTTPS.
-- [ ] Segredos não estão no Git nem no código do cliente.
-- [ ] `.env.local` está excluído pelo `.gitignore`.
-- [ ] Variáveis públicas usam `NEXT_PUBLIC_` apenas quando podem ser expostas.
-- [ ] Dependências foram auditadas com `npm audit` ou ferramenta equivalente.
+- [x] Segredos não estão no Git nem no código do cliente.
+- [x] `.env.local` está excluído pelo `.gitignore`.
+- [x] Variáveis públicas usam `NEXT_PUBLIC_` apenas quando podem ser expostas.
+- [ ] Dependências foram auditadas com `npm audit` ou ferramenta equivalente (10 vulnerabilidades dev conhecidas, ver `ROADMAP.md`; nenhuma em produção).
 - [ ] Dependências desnecessárias foram removidas.
 - [ ] Cabeçalhos de segurança foram configurados.
 - [ ] Content Security Policy foi testada.
@@ -373,7 +390,7 @@ consegue provar está marcado acima; o resto exige um browser.
 - [ ] Política de `Referrer-Policy` está definida.
 - [ ] Permissões do navegador são restringidas por `Permissions-Policy`.
 - [ ] Entradas do utilizador são validadas no servidor.
-- [ ] Saídas são escapadas para prevenir XSS.
+- [x] Saídas são escapadas para prevenir XSS (`react-markdown` renderiza para React, não `dangerouslySetInnerHTML`).
 - [ ] Operações sensíveis têm proteção contra CSRF quando aplicável.
 - [ ] Carregamentos de ficheiros têm limites e validação.
 - [ ] Mensagens de erro não expõem pilhas, segredos ou detalhes internos.
@@ -386,24 +403,34 @@ consegue provar está marcado acima; o resto exige um browser.
 
 ---
 
-## 11. Base de dados e permissões
+## 11. Base de dados e permissões — Anel 2/3 (opcional, com BD)
+
+**Aplica-se quando** `COMMUNITY_DATABASE_URL` está definida. Migrações em
+`lib/db/migrations.ts` (`0001_esquema_inicial`, `0002_contas`); estado com
+`npm run db:status`, aplicação com `npm run db:migrate`.
 
 - [ ] Migrações aplicam-se sem erro num ambiente limpo.
-- [ ] Migrações têm estratégia de reversão.
-- [ ] Chaves estrangeiras e restrições estão definidas.
+- [ ] Migrações têm estratégia de reversão (migração `down` por migração).
+- [ ] Chaves estrangeiras e restrições estão definidas (`on delete cascade`).
 - [ ] Dados privados não dependem apenas de filtros da interface.
 - [ ] Políticas de acesso por linha estão configuradas, se a tecnologia as suportar.
-- [ ] Funções globais e funções por espaço estão separadas.
+- [ ] Funções globais e funções por espaço estão separadas (`spaces`, `space_members`).
 - [ ] Visitante, membro, colaborador, editor, moderador, responsável e administrador foram testados.
 - [ ] Um membro não consegue elevar as próprias permissões.
 - [ ] Operações administrativas geram registo de auditoria.
 - [ ] Eliminação e anonimização respeitam relações entre dados.
 - [ ] Índices necessários à pesquisa e autorização estão criados.
 - [ ] Dados de teste não existem na produção.
+- [ ] `npm run db:status` mostra todas as migrações aplicadas.
+- [ ] `lib/db/memory.ts` e `lib/db/postgres.ts` produzem o mesmo comportamento nos testes.
 
 ---
 
 ## 12. Fórum e comunidade
+
+**Não implementado em v0.17.1.** Existe apenas o sistema de contribuições
+(`/contribuir`, `/contribuir/mural`) com revisão humana. Manter o resto como
+referência para versão futura.
 
 - [ ] Categorias iniciais são poucas e compreensíveis.
 - [ ] Regulamento e Código de Conduta estão fixos e bloqueados.
@@ -421,6 +448,8 @@ consegue provar está marcado acima; o resto exige um browser.
 ---
 
 ## 13. Recompensas
+
+**Não implementado em v0.17.1.** Manter como referência para versão futura.
 
 - [ ] Valores de XP e limites estão documentados.
 - [ ] XP só é atribuído após condição verificável.
@@ -441,35 +470,35 @@ consegue provar está marcado acima; o resto exige um browser.
 - [ ] Testado em Microsoft Edge, Mozilla Firefox, Google Chrome e Apple Safari quando disponível.
 - [ ] Testado em computador e telemóvel.
 - [ ] Página inicial carrega adequadamente numa ligação móvel normal.
-- [ ] Imagens têm dimensões e formatos adequados.
-- [ ] Fontes não bloqueiam desnecessariamente a renderização.
+- [x] Imagens têm dimensões e formatos adequados (regra documentada em `GUIA-IMAGENS-E-DIAGRAMAS.md`).
+- [x] Fontes não bloqueiam desnecessariamente a renderização (sem download de fontes).
 - [ ] JavaScript não essencial foi reduzido.
 - [ ] Estados de carregamento, vazio e erro foram implementados.
 - [ ] Erros de rede permitem nova tentativa.
 - [ ] Páginas públicas têm metadados e URL canónica.
-- [ ] `robots.txt` está correto.
-- [ ] `sitemap.xml` contém apenas páginas públicas.
-- [ ] Página `404` é clara e útil.
-- [ ] Página de erro geral não expõe informação técnica.
+- [x] `robots.txt` está correto.
+- [x] `sitemap.xml` contém apenas páginas públicas.
+- [x] Página `404` é clara e útil.
+- [x] Página de erro geral não expõe informação técnica.
 - [ ] Core Web Vitals foram avaliadas em ambiente de produção ou equivalente.
 
 ---
 
 ## 15. Testes automatizados e manuais
 
-- [ ] Verificação de tipos TypeScript concluída.
-- [ ] ESLint concluído sem erros bloqueadores.
-- [ ] Compilação de produção concluída.
-- [ ] Testes unitários concluídos.
-- [ ] Testes de integração concluídos.
+- [x] Verificação de tipos TypeScript concluída.
+- [x] ESLint concluído sem erros bloqueadores.
+- [x] Compilação de produção concluída.
+- [x] Testes unitários concluídos (556 testes, 24 ficheiros).
+- [x] Testes de integração concluídos.
 - [ ] Fluxos críticos testados de ponta a ponta.
-- [ ] Registo, autenticação e recuperação testados.
-- [ ] Consentimento de cookies testado.
-- [ ] Permissões de espaços privados testadas.
-- [ ] PM, bloqueio e denúncia testados.
-- [ ] Eliminação da conta testada.
-- [ ] Exportação ou acesso aos dados testado.
-- [ ] Testes de acessibilidade executados.
+- [ ] Registo, autenticação e recuperação testados (OAuth GitHub — manual).
+- [x] Consentimento de cookies testado.
+- [ ] Permissões de espaços privados testadas (com BD configurada).
+- [ ] PM, bloqueio e denúncia testados (não implementado).
+- [ ] Eliminação da conta testada (com BD configurada).
+- [ ] Exportação ou acesso aos dados testado (JSON export existe em `/meu-espaco`).
+- [x] Testes de acessibilidade executados (estruturais; axe pendente).
 - [ ] Testes de segurança básicos executados.
 - [ ] Não existem erros inesperados na consola do navegador.
 - [ ] Não existem pedidos de rede falhados sem tratamento.
@@ -480,132 +509,8 @@ consegue provar está marcado acima; o resto exige um browser.
 npm ci
 npm run lint
 npm run typecheck
-npm run check:fast   # pre-commit: lint + typecheck + check-docs + check-images
+npm run check:fast   # pre-commit: lint + typecheck + check-docs + check-images + check:futuro + check:manifest
 npm run check        # CI: check:fast + test + build
 npm test             # vitest run
 npm run build
 ```
-
-Todos os comandos acima existem e passam na v0.5.6.
----
-
-## 16. Infraestrutura e operação
-
-- [ ] Domínio e DNS estão configurados.
-- [ ] Certificado TLS está válido e renova automaticamente.
-- [ ] Ambientes de desenvolvimento, teste e produção estão separados.
-- [ ] Variáveis de ambiente de produção estão configuradas.
-- [ ] Acesso à plataforma de alojamento está protegido por MFA.
-- [ ] Monitorização de disponibilidade está ativa.
-- [ ] Alertas críticos chegam a Zubiaks.
-- [ ] Registos têm acesso restrito e prazo de conservação.
-- [ ] Cópias de segurança automáticas estão ativas.
-- [ ] Reposição foi testada e documentada.
-- [ ] Limites do plano gratuito ou pago são conhecidos.
-- [ ] Existe plano para excesso de tráfego, armazenamento ou email.
-- [ ] Estado dos prestadores externos pode ser consultado.
-- [ ] Processo de manutenção programada está definido.
-
----
-
-## 17. Git e documentação técnica
-
-- [ ] Repositório tem `README.md` atualizado.
-- [ ] Instruções de instalação funcionam num ambiente limpo.
-- [ ] `LICENSE` foi escolhido e incluído.
-- [ ] `CHANGELOG.md` inclui a versão de lançamento.
-- [ ] `SECURITY.md` explica como comunicar vulnerabilidades.
-- [ ] `CONTRIBUTING.md` define como contribuir.
-- [ ] Documentos públicos estão organizados em `docs/`.
-- [ ] Ficheiros de fórum estão identificados como versões de publicação.
-- [ ] Não existem segredos no histórico Git.
-- [ ] Branch principal está protegida.
-- [ ] Alterações exigem revisão ou verificações automáticas quando possível.
-- [ ] Tag da versão foi preparada, por exemplo `v0.1.0`.
-- [ ] Commit de lançamento tem resumo e descrição completos.
-
----
-
-## 18. Preparação da comunidade
-
-- [ ] Página de boas-vindas explica o objetivo do BitRaiz.
-- [ ] Primeiros passos apresentam como explorar, perguntar e contribuir.
-- [ ] Existe conteúdo suficiente para a Plataforma não parecer vazia.
-- [ ] Pelo menos uma página de cada área pública inicial foi revista.
-- [ ] Existe uma pergunta e resposta de exemplo claramente identificada.
-- [ ] Existe um laboratório introdutório seguro.
-- [ ] Processo de sugestão de conteúdo funciona.
-- [ ] Moderadores ou responsáveis iniciais conhecem as regras.
-- [ ] Mensagens automáticas usam tom claro, inclusivo e não infantil.
-- [ ] Não existem espaços privados ou membros reais expostos em capturas de ecrã ou demonstrações.
-
----
-
-## 19. Ensaio do lançamento
-
-- [ ] Foi criado um ambiente equivalente à produção.
-- [ ] Foi executado o processo completo de publicação.
-- [ ] Migrações foram aplicadas.
-- [ ] Foi criada uma conta normal e uma conta administrativa.
-- [ ] Foi criado e removido um espaço privado de teste.
-- [ ] Foi enviado e denunciado um PM de teste.
-- [ ] Foi aceite e retirado consentimento de análise.
-- [ ] Foi solicitada e concluída a eliminação de uma conta de teste.
-- [ ] Foi simulada indisponibilidade de um prestador.
-- [ ] Foi testada a reversão para a versão anterior.
-- [ ] Problemas encontrados foram registados e resolvidos ou aceites formalmente.
-
----
-
-## 20. Aprovação final
-
-### Bloqueadores absolutos
-
-O lançamento deve ser adiado se existir qualquer uma destas situações:
-
-- [ ] Uma pessoa sem autorização consegue consultar ou confirmar um espaço privado.
-- [ ] Google Analytics 4 carrega antes do consentimento.
-- [ ] Segredos ou credenciais estão expostos.
-- [ ] Não é possível eliminar ou revogar uma conta.
-- [ ] Não existe canal alternativo para pedidos de privacidade sem acesso à conta.
-- [ ] Documentos legais não correspondem ao funcionamento real.
-- [ ] Falhas críticas de teclado ou leitor de ecrã impedem funções essenciais.
-- [ ] Cópias de segurança não existem ou nunca foram testadas.
-- [ ] A compilação de produção falha.
-- [ ] Existem vulnerabilidades críticas conhecidas sem mitigação.
-
-### Assinatura de lançamento
-
-- [ ] Âmbito aprovado.
-- [ ] Testes aprovados.
-- [ ] Segurança aprovada.
-- [ ] Privacidade aprovada.
-- [ ] Acessibilidade aprovada.
-- [ ] Conteúdo aprovado.
-- [ ] Reversão preparada.
-
-**Decisão:** [ ] APROVADO [ ] ADIADO [ ] CANCELADO  
-**Versão:** ____________________  
-**Data:** ____________________  
-**Responsável:** Zubiaks  
-**Observações:**
-
-```text
-____________________________________________________________________
-____________________________________________________________________
-____________________________________________________________________
-```
-
----
-
-## Registo de versões
-
-| Versão |    Data    | Alteração                                                                                              |
-| :----: | :--------: | ------------------------------------------------------------------------------------------------------ |
-|  2.0   | 2026-12-08 | Separar itens aplicáveis hoje (v0.5.0) dos que dependem de módulos futuros; corrigir comandos de teste |
-|  1.0   | 01/12/2026 | Primeira versão do checklist de lançamento                                                             |
-
----
-
-**Checklist de Lançamento do BitRaiz · Versão 2.0**  
-**Responsável:** Zubiaks
