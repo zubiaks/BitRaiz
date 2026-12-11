@@ -1,7 +1,7 @@
 # Boas Práticas do Projeto
 
-**Versão:** 2.0
-**Última atualização:** 2026-12-08
+**Versão:** 2.1
+**Última atualização:** 2026-12-11
 **Responsável:** Zubiaks
 
 > **Âmbito:** princípios de projeto (arquitetura, conteúdo, legal, privacidade,
@@ -30,8 +30,10 @@
 - **Versão do projeto:** `package.json` é a fonte única. `ESTADO-ATUAL.md`
   **referencia**, não duplica. `scripts/check-docs.mjs` falha se detetar
   número fixo.
-- **Notas de release:** toda a versão minor ou major tem
-  `docs/atualizacoes/<versao>.md`. Ver [`DECISOES-TECNICAS.md`](./DECISOES-TECNICAS.md) §7.
+- **Notas de release:** vivem em `CHANGELOG.md`. `docs/atualizacoes/<versao>.md`
+  só é obrigatório quando a versão muda o **contrato público** (rotas removidas
+  ou renomeadas, frontmatter alterado, URLs reestruturados, migração de BD
+  obrigatória). Ver [`DECISOES-TECNICAS.md`](./DECISOES-TECNICAS.md) §7.
 - **CHANGELOG.md** lista alterações relevantes por versão.
 
 ## 3. Legal e privacidade

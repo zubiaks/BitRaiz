@@ -1,10 +1,7 @@
-### `DECISOES-TECNICAS.md` — revised
-
-````md
 # Decisões Técnicas
 
-**Versão:** 2.0
-**Última atualização:** 2026-12-08
+**Versão:** 3.0
+**Última atualização:** 2026-12-11
 **Responsável:** Zubiaks
 
 ---
@@ -17,52 +14,73 @@
    parser próprio. Renderiza para elementos React (não `dangerouslySetInnerHTML`),
    eliminando superfície XSS.
 4. **CSS Modules** por página/componente; `globals.css` apenas para estilos universais.
+5. **`pg`** (PostgreSQL) **opcional**, ativado por `COMMUNITY_DATABASE_URL`. Sem esta
+   variável, a plataforma opera apenas com memória/ficheiro e as funcionalidades dos
+   Anéis 2 e 3 ficam indisponíveis — nunca simuladas (ver §4.18 e §5.28).
+6. **OAuth GitHub** com **PKCE S256**, **opcional**, ativado pelas chaves OAuth no
+   servidor. Sem chaves, `/entrar` responde "não disponível" e o resto da plataforma
+   não muda.
 
 ## 2. Estrutura
 
-5. Conteúdo separado da interface: `content/` nunca é importado diretamente por `app/`.
-6. Acesso a conteúdo apenas via `lib/`.
-7. Componentes de `components/ui/` não conhecem domínios.
-8. Rotas dinâmicas via `[...slug]` com `generateStaticParams`.
-9. **Loaders deduplicados**: `cache()` do React envolve `getWikiArticle`, `getResource`,
-   `getLab` — evita dupla leitura entre `generateMetadata` e o componente da página.
+7. Conteúdo separado da interface: `content/` nunca é importado diretamente por `app/`.
+8. Acesso a conteúdo apenas via `lib/`.
+9. Rotas dinâmicas via `[...slug]` com `generateStaticParams`.
+10. **Loaders deduplicados**: `cache()` do React envolve `getWikiArticle`, `getResource`,
+    `getLab` — evita dupla leitura entre `generateMetadata` e o componente da página.
+11. **`lib/db/`**: abstracção `Dialect` com migrações versionadas
+    (`0001_esquema_inicial`, `0002_contas`) e duas implementações (`memory`, `postgres`).
+    Tabelas novas entram sempre como migração — nunca em SQL ad-hoc.
+12. **`lib/spaces/`**: domínio dos espaços fechados. Visibilidade fora do grupo:
+    `noindex` + resposta 404 genérica (não revela a existência). Autorização sempre
+    validada no servidor.
+13. **Modelo de três camadas**: Anel 1 (sempre ativo, sem conta), Anel 2 (contas OAuth
+    - favoritos na conta), Anel 3 (espaços fechados). Cada anel degrada para o anterior
+      quando as variáveis de ambiente não estão presentes — não há "modo de erro", há
+      "menos funcionalidades". Detalhe em `docs/COMUNIDADE.md` (v1.0) e `docs/ESTADO-ATUAL.md`.
 
 ## 3. Conteúdo
 
-10. Português Europeu (pt-PT).
-11. UTF-8, LF, sem BOM.
-12. **Referências por `id`** (`article-*`, `resource-*`, `lab-*`, `project-*`).
-    Código de matching aceita quatro formas (ver `lib/relationships.ts` quando existir):
+14. Português Europeu (pt-PT).
+15. UTF-8, LF, sem BOM.
+16. **Referências por `id`** (`article-*`, `resource-*`, `lab-*`, `project-*`).
+    Código de matching aceita quatro formas (em `lib/loader-utils.ts`):
     - `id` completo (`lab-abc123`)
     - caminho de `slug` completo (`linux/lab-001-vm`)
     - último segmento do `slug` (`lab-001-vm`)
     - `id` sem prefixo (`abc123`)
       **Não usar** `endsWith` — causa falsos positivos (`lab-1` → `lab-11`).
-13. Imagens em `public/assets/<domínio>/<categoria>/`.
+17. Imagens em `public/assets/<domínio>/<categoria>/`.
     Prefixo `/assets/` evita colisão de namespace com `app/wiki/`, `app/recursos/`.
-    **Dimensões obrigatórias na referência Markdown** (ver §6).
+    **Dimensões recomendadas na referência Markdown** (ver §6).
 
 ## 4. Qualidade
 
-14. Funcionalidades incompletas **identificadas** (placeholder + `robots: noindex`),
+18. Funcionalidades incompletas **identificadas** (placeholder + `robots: noindex`),
     nunca simuladas (sem fingir que há conteúdo).
-15. Documentação mestre acompanha o código.
-16. `npm run check:fast` antes de commit (~5s), `npm run check` em CI (~90s).
+19. Documentação mestre acompanha o código.
+20. `npm run check:fast` antes de commit (~5s), `npm run check` em CI (~90s).
 
 ## 5. Segurança e privacidade
 
-17. Analytics (GA4) só carrega após consentimento expresso.
-18. `target="_blank"` em links externos sempre com `rel="noopener noreferrer"`.
-19. URLs externas validadas como `http:`/`https:` antes de entrar em `href` —
+21. Analytics (GA4) só carrega após consentimento expresso.
+22. `target="_blank"` em links externos sempre com `rel="noopener noreferrer"`.
+23. URLs externas validadas como `http:`/`https:` antes de entrar em `href` —
     nunca aceitar `javascript:` ou `data:`.
-20. Espaços privados invisíveis por defeito.
-21. Validação de permissões no servidor e na base de dados (quando existir).
-22. Segredos nunca entram no Git.
+24. Espaços privados invisíveis por defeito (ver §2.12).
+25. Validação de permissões no servidor e na base de dados (com `pg` configurado — ver §1.5).
+26. Segredos nunca entram no Git.
+27. **OAuth GitHub com PKCE S256**: o `code_verifier` nunca sai do servidor; o `state`
+    é validado a cada callback; o `client_secret` só existe no servidor.
+28. **Sessões em tabela**: o identificador de sessão vive na base de dados (tabela
+    `sessions`), não em JWT nem em cookie auto-contido. Revogação = `DELETE` na tabela.
+    Sem `COMMUNITY_DATABASE_URL` não há sessões — logo, não há Anel 2 nem Anel 3.
 
 ## 6. Imagens em Markdown
 
 **Decisão:** imagens em Markdown usam `<img>` nativo com `loading="lazy"`
-e `decoding="async"`, **com `width` e `height` obrigatórios**.
+e `decoding="async"`. `width` e `height` são **recomendados** (reduzem CLS no
+primeiro render), mas **não obrigatórios** — o CLS é mitigado pelo CSS abaixo.
 
 **Contexto:** `next/image` exigiria `width`/`height` por imagem.
 O problema real da ausência de dimensões é **CLS** (Cumulative Layout Shift) —
@@ -70,8 +88,9 @@ não LCP. `loading="lazy"` e `decoding="async"` **não** previnem CLS.
 
 **Regra ativa:**
 
-- Toda a referência Markdown **deve** incluir `{width="..." height="..."}`.
-- `scripts/check-images.mjs` falha se uma imagem não tiver dimensões.
+- `scripts/check-images.mjs` **só valida existência** do ficheiro referenciado —
+  não valida dimensões. A referência pode incluir `{width="..." height="..."}`
+  (ou não); o script ignora o sufixo.
 - CSS de fallback em `MarkdownContent.module.css`:
   ```css
   .content img {
@@ -80,4 +99,3 @@ não LCP. `loading="lazy"` e `decoding="async"` **não** previnem CLS.
     height: auto;
   }
   ```
-````
