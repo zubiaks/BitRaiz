@@ -7,7 +7,6 @@ import MarkdownContent from "@/components/wiki/MarkdownContent";
 import { getWikiArticle, getWikiArticles } from "@/lib/wiki";
 import FavouriteButton from "@/components/personal/FavouriteButton";
 import VisitTracker from "@/components/personal/VisitTracker";
-import ReadingProgress from "@/components/personal/ReadingProgress";
 import styles from "./WikiArticle.module.css";
 
 type Props = {
@@ -135,7 +134,6 @@ export default async function Page({ params }: Props) {
               slug={a.slug.join("/")}
               title={a.title}
             />
-            <ReadingProgress kind="artigo" slug={a.slug.join("/")} />
 
             <dl className={styles.details}>
               <div>
@@ -150,6 +148,26 @@ export default async function Page({ params }: Props) {
                   </time>
                 </dd>
               </div>
+              <div>
+                <dt>Autor</dt>
+                <dd>{a.author}</dd>
+              </div>
+              {a.reviewer && (
+                <div>
+                  <dt>Revisor</dt>
+                  <dd>{a.reviewer}</dd>
+                </div>
+              )}
+              {a.reviewedAt && (
+                <div>
+                  <dt>Revisado em</dt>
+                  <dd>
+                    <time dateTime={a.reviewedAt}>
+                      {formatDateLong(a.reviewedAt)}
+                    </time>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>Etiquetas</dt>
                 <dd>

@@ -182,6 +182,7 @@ export class PostgresContributionStore implements ContributionStore {
     );
 
     const byType: ContributionStats["byType"] = [];
+    const pendingByType: ContributionStats["pendingByType"] = [];
     for (const type of CONTRIBUTION_TYPES) {
       const { rows } = await this.db.query(
         `select count(*) as n from contributions where type = $1`,
@@ -192,6 +193,16 @@ export class PostgresContributionStore implements ContributionStore {
         label: typeLabel(type),
         count: Number(rows[0]?.n ?? 0),
       });
+      const pendingRows = await this.db.query(
+        `select count(*) as n from contributions
+          where status = $1 and type = $2`,
+        ["Nova", type],
+      );
+      pendingByType.push({
+        type,
+        label: typeLabel(type),
+        count: Number(pendingRows.rows[0]?.n ?? 0),
+      });
     }
 
     return {
@@ -199,6 +210,7 @@ export class PostgresContributionStore implements ContributionStore {
       accepted: Number(accepted.rows[0]?.n ?? 0),
       pending: Number(pending.rows[0]?.n ?? 0),
       byType,
+      pendingByType,
     };
   }
 }

@@ -1,0 +1,27 @@
+name: Health check
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Verificar produção
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verificar páginas essenciais
+        env:
+          SITE_URL: https://camada-zero-one.vercel.app
+        run: |
+          set -e
+          for path in / /wiki /laboratorios /recursos /sitemap.xml /robots.txt; do
+            code="$(curl --fail --silent --show-error --location --output /dev/null --write-out '%{http_code}' "$SITE_URL$path")"
+            test "$code" = "200"
+            echo "$path -> $code"
+          done

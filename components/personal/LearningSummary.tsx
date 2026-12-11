@@ -7,7 +7,7 @@ import styles from "./LearningSummary.module.css";
 export default function LearningSummary() {
   const { ready, state } = usePersonal();
   const labCompleted = state.labs.filter((lab) => lab.completedAt).length;
-  const contentCompleted = state.completed.length;
+  const favourites = state.favourites.length;
   const recentLab = state.history.find((item) => item.kind === "laboratorio");
   const recentContent = state.history.find(
     (item) => item.kind === "artigo" || item.kind === "recurso",
@@ -30,7 +30,8 @@ export default function LearningSummary() {
           <strong>{labCompleted}</strong> laboratórios concluídos
         </span>
         <span>
-          <strong>{contentCompleted}</strong> conteúdos concluídos
+          <strong>{favourites}</strong>{" "}
+          {favourites === 1 ? "favorito guardado" : "favoritos guardados"}
         </span>
       </div>
       {resume ? (

@@ -1,0 +1,26 @@
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Lisbon"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+    groups:
+      production-patch:
+        dependency-type: "production"
+        update-types:
+          - "patch"
+      development-patch:
+        dependency-type: "development"
+        update-types:
+          - "patch"
+      minor-updates:
+        update-types:
+          - "minor"

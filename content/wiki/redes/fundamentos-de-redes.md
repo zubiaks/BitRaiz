@@ -150,6 +150,9 @@ o próprio router, é ele que gere as concessões — ver [DHCP](/wiki/redes/dhc
 O laboratório correspondente é o
 [Laboratório Redes 001](/laboratorios/redes/laboratorio-001-ipv4).
 
+Para perceber como o gateway é convertido em endereço local na Ethernet, consulta
+[ARP explicado](/wiki/redes/arp-explicado).
+
 ## Fontes
 
 - [IANA — IPv4 Address Space](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)

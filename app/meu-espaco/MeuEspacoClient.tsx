@@ -59,12 +59,9 @@ export default function MeuEspacoClient() {
     );
   }
 
-  const { favourites, history, completed, labs, preferences } = state;
+  const { favourites, history, labs, preferences } = state;
   const empty =
-    favourites.length === 0 &&
-    history.length === 0 &&
-    completed.length === 0 &&
-    labs.length === 0;
+    favourites.length === 0 && history.length === 0 && labs.length === 0;
 
   function handleExport() {
     const blob = new Blob([exportState(state)], { type: "application/json" });
@@ -223,27 +220,6 @@ export default function MeuEspacoClient() {
         ) : (
           <ul className={styles.list}>
             {history.map((item) => (
-              <li key={`${item.kind}:${item.slug}`}>
-                <span className={styles.kind}>{KIND_LABEL[item.kind]}</span>
-                <Link href={hrefFor(item)}>{item.slug}</Link>
-                <time dateTime={item.savedAt}>{formatDate(item.savedAt)}</time>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section aria-labelledby="concluidos-title" className={styles.section}>
-        <h2 id="concluidos-title">Conteúdo concluído</h2>
-
-        {completed.length === 0 ? (
-          <p className={styles.empty}>
-            Quando terminares um artigo, recurso ou projeto, podes marcá-lo como
-            concluído.
-          </p>
-        ) : (
-          <ul className={styles.list}>
-            {completed.map((item) => (
               <li key={`${item.kind}:${item.slug}`}>
                 <span className={styles.kind}>{KIND_LABEL[item.kind]}</span>
                 <Link href={hrefFor(item)}>{item.slug}</Link>

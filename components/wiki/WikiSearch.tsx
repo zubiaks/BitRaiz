@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { normalise } from "@/lib/search";
+import { usePersonal } from "@/components/personal/PersonalProvider";
 import styles from "./WikiSearch.module.css";
 export type WikiSearchArticle = {
   title: string;
@@ -21,6 +22,17 @@ export default function WikiSearch({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todas");
   const [tag, setTag] = useState("");
+  const [difficulty, setDifficulty] = useState("Todas");
+  const [difficultySource, setDifficultySource] = useState<"auto" | "manual">(
+    "auto",
+  );
+  const { ready, state } = usePersonal();
+  const effectiveDifficulty =
+    difficultySource === "manual"
+      ? difficulty
+      : ready && state.preferences.level !== "todos"
+        ? state.preferences.level
+        : "Todas";
   const categories = useMemo(
     () =>
       [...new Set(articles.map((a) => a.category))].sort((a, b) =>
@@ -46,9 +58,11 @@ export default function WikiSearch({
             [a.title, a.description, a.category, ...a.tags].join(" "),
           ).includes(term)) &&
         (category === "Todas" || a.category === category) &&
+        (effectiveDifficulty === "Todas" ||
+          a.difficulty === effectiveDifficulty) &&
         (!tag || a.tags.includes(tag)),
     );
-  }, [articles, query, category, tag]);
+  }, [articles, query, category, effectiveDifficulty, tag]);
   const recent = useMemo(
     () =>
       [...articles]
@@ -60,8 +74,12 @@ export default function WikiSearch({
     setQuery("");
     setCategory("Todas");
     setTag("");
+    setDifficulty("Todas");
+    setDifficultySource("auto");
   };
-  const active = Boolean(query || category !== "Todas" || tag);
+  const active = Boolean(
+    query || category !== "Todas" || tag || effectiveDifficulty !== "Todas",
+  );
   return (
     <>
       <section
@@ -93,6 +111,21 @@ export default function WikiSearch({
               {categories.map((i) => (
                 <option key={i}>{i}</option>
               ))}
+            </select>
+          </label>
+          <label>
+            <span>Dificuldade</span>
+            <select
+              value={effectiveDifficulty}
+              onChange={(event) => {
+                setDifficulty(event.target.value);
+                setDifficultySource("manual");
+              }}
+            >
+              <option>Todas</option>
+              <option>Iniciação</option>
+              <option>Intermédio</option>
+              <option>Avançado</option>
             </select>
           </label>
           <button

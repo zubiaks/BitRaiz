@@ -152,6 +152,13 @@ export class FileContributionStore implements ContributionStore {
         label: typeLabel(type),
         count: all.filter((entry) => entry.type === type).length,
       })),
+      pendingByType: CONTRIBUTION_TYPES.map((type) => ({
+        type,
+        label: typeLabel(type),
+        count: all.filter(
+          (entry) => entry.status === "Nova" && entry.type === type,
+        ).length,
+      })),
     };
   }
 }

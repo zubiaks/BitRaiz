@@ -140,6 +140,9 @@ pwd
 Se ainda não tens Linux instalado, o caminho mais rápido é o
 [Laboratório Linux 001 — máquina virtual](/laboratorios/linux/laboratorio-001-vm-linux).
 
+Depois de instalar, aprende a observar o sistema em
+[Processos e serviços Linux](/wiki/linux/processos-e-servicos).
+
 ## Fontes
 
 - [The Linux Kernel documentation](https://docs.kernel.org/)

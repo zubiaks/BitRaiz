@@ -182,6 +182,10 @@ describe.each(CASOS)("ContributionStore — $nome", ({ criar }) => {
     expect(stats.pending).toBeGreaterThanOrEqual(0);
     expect(stats.byType).toHaveLength(4);
     expect(stats.accepted + stats.pending).toBeLessThanOrEqual(stats.total);
+    expect(stats.pendingByType).toHaveLength(4);
+    expect(
+      stats.pendingByType.reduce((total, item) => total + item.count, 0),
+    ).toBe(stats.pending);
   });
 });
 

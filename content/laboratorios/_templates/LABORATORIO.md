@@ -15,6 +15,9 @@ prerequisites: []
 nextLab: []
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo

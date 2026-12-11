@@ -86,6 +86,31 @@ export default async function Page() {
         </p>
       </header>
 
+      <section className={styles.pending} aria-labelledby="pending-title">
+        <div>
+          <p className={styles.pendingCount}>
+            <strong>{stats.pending}</strong>
+            {stats.pending === 1
+              ? " pedido aguarda revisão"
+              : " pedidos aguardam revisão"}
+          </p>
+          <h2 id="pending-title">Fila pública de revisão</h2>
+        </div>
+        {stats.pending > 0 ? (
+          <ul aria-label="Pedidos pendentes por tipo">
+            {stats.pendingByType
+              .filter((item) => item.count > 0)
+              .map((item) => (
+                <li key={item.type}>
+                  <strong>{item.count}</strong> {item.label.toLowerCase()}
+                </li>
+              ))}
+          </ul>
+        ) : (
+          <p>Nenhum pedido aguarda revisão neste momento.</p>
+        )}
+      </section>
+
       {accepted.length === 0 ? (
         <section className={styles.empty}>
           <h2>Ainda não há contribuições aceites</h2>

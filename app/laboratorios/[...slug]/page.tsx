@@ -227,6 +227,26 @@ export default async function LabDetailPage({ params }: Props) {
                   </time>
                 </dd>
               </div>
+              <div>
+                <dt>Autor</dt>
+                <dd>{lab.author}</dd>
+              </div>
+              {lab.reviewer && (
+                <div>
+                  <dt>Revisor</dt>
+                  <dd>{lab.reviewer}</dd>
+                </div>
+              )}
+              {lab.reviewedAt && (
+                <div>
+                  <dt>Revisado em</dt>
+                  <dd>
+                    <time dateTime={lab.reviewedAt}>
+                      {formatDateLong(lab.reviewedAt)}
+                    </time>
+                  </dd>
+                </div>
+              )}
             </dl>
           </section>
         </header>

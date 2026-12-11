@@ -46,9 +46,9 @@ BitRaiz/
 | Módulo              | Estado                                               |
 | ------------------- | ---------------------------------------------------- |
 | Homepage            | ✅ Operacional                                       |
-| Wiki                | ✅ Ativo (15 artigos, com pesquisa)                  |
-| Recursos            | ✅ Ativo (20 recursos, com pesquisa)                 |
-| Laboratórios        | ✅ Ativo (11 laboratórios, com pesquisa e percursos) |
+| Wiki                | ✅ Ativo (18 artigos, com pesquisa)                  |
+| Recursos            | ✅ Ativo (22 recursos, com pesquisa)                 |
+| Laboratórios        | ✅ Ativo (13 laboratórios, com pesquisa e percursos) |
 | Projetos            | ✅ Ativo (1 publicado)                               |
 | Políticas legais    | ✅ Operacional (fonte única em `docs/legal/`)        |
 | Cookies / Analytics | ✅ Operacional (GA4 só com consentimento)            |

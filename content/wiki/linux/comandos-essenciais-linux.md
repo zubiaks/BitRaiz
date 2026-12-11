@@ -235,6 +235,9 @@ rm -r ~/laboratorio-bitraiz
 
 O procedimento completo está no [Laboratório Linux 002](/laboratorios/linux/laboratorio-002-comandos-basicos).
 
+Para continuar a entender o sistema em execução, consulta
+[Processos e serviços Linux](/wiki/linux/processos-e-servicos).
+
 ## Fontes
 
 - [Ubuntu — The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners)

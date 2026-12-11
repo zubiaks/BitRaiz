@@ -143,6 +143,10 @@ area usa `git diff --staged`.
 
 Cria um repositório de teste, adiciona um README, faz dois commits e usa `git log --oneline` para confirmar o histórico.
 
+Depois de praticar, consulta
+[Boas mensagens de commit](/wiki/git/boas-mensagens-de-commit) para tornar o
+histórico útil a outras pessoas.
+
 ## Fontes
 
 - [Git Reference](https://git-scm.com/docs)

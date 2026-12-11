@@ -123,6 +123,28 @@ describe("content/laboratorios — frontmatter", () => {
     },
   );
 
+  it("a revisão usa reviewer e reviewedAt em conjunto", () => {
+    const incomplete: string[] = [];
+
+    for (const file of labs) {
+      const reviewer = field(file, "reviewer");
+      const reviewedAt = field(file, "reviewedAt");
+      if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+        incomplete.push(file.rel);
+      }
+      if (reviewedAt) {
+        expect(isDate(reviewedAt), `${file.rel}: reviewedAt`).toBe(true);
+        expect(
+          Date.parse(`${reviewedAt}T00:00:00Z`) >=
+            Date.parse(`${field(file, "publishedAt")}T00:00:00Z`),
+          `${file.rel}: reviewedAt anterior a publishedAt`,
+        ).toBe(true);
+      }
+    }
+
+    expect(incomplete).toEqual([]);
+  });
+
   it.each(labs.map((file) => [file.rel, file] as const))(
     "%s tem pré-requisitos e próximos passos existentes",
     (_rel, file) => {

@@ -30,6 +30,8 @@ desktop.ini
 estrutura.txt
 SHA256SUMS.txt
 docs/SHA256SUMS.txt
+test-results/
+playwright-report/
 
 # Cache
 .cache/

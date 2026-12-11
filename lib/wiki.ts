@@ -63,6 +63,9 @@ export type WikiArticle = {
   featured: boolean;
   publishedAt: string;
   updatedAt: string;
+  author: string;
+  reviewer: string;
+  reviewedAt: string;
   slug: string[];
   content: string;
   sourcePath: string;
@@ -240,6 +243,31 @@ function toArticle(source: string, slug: string[]): WikiArticle {
     );
   }
 
+  const reviewer = metadata.reviewer?.trim() || "";
+  const reviewedAt = metadata.reviewedAt?.trim() || "";
+
+  if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+    throw new Error(
+      `Revisão incompleta no artigo “${sourcePath}”: reviewer e reviewedAt devem ser usados em conjunto.`,
+    );
+  }
+
+  if (reviewedAt) {
+    if (!isValidDate(reviewedAt)) {
+      throw new Error(
+        `Data reviewedAt inválida no artigo “${sourcePath}”: “${reviewedAt}”.`,
+      );
+    }
+    if (
+      Date.parse(`${reviewedAt}T00:00:00Z`) <
+      Date.parse(`${publishedAt}T00:00:00Z`)
+    ) {
+      throw new Error(
+        `reviewedAt não pode ser anterior a publishedAt no artigo “${sourcePath}”.`,
+      );
+    }
+  }
+
   /*
    * Compatibilidade com os artigos atuais:
    *
@@ -270,6 +298,9 @@ function toArticle(source: string, slug: string[]): WikiArticle {
     featured: parseBoolean(metadata.featured, false),
     publishedAt,
     updatedAt,
+    author: metadata.author?.trim() || "Zubiaks",
+    reviewer: metadata.reviewer?.trim() || "",
+    reviewedAt: metadata.reviewedAt?.trim() || "",
     slug,
     content,
     sourcePath,
@@ -384,4 +415,3 @@ export async function getWikiArticle(
     throw error;
   }
 }
-

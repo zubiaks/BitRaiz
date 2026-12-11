@@ -64,6 +64,7 @@ export default async function LabsPage() {
 
   const searchableLabs: SearchableLab[] = publishedLabs.map((lab) => ({
     id: lab.id,
+    slug: lab.slug.join("/"),
     title: lab.title,
     description: lab.description,
     category: lab.category,

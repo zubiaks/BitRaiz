@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { normalise } from "@/lib/search";
 import { useMemo, useState } from "react";
+import { usePersonal } from "@/components/personal/PersonalProvider";
 import styles from "./ResourceSearch.module.css";
 
 export type SearchableResource = {
@@ -25,6 +26,17 @@ export default function ResourceSearch({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todas");
   const [platform, setPlatform] = useState("Todas");
+  const [difficulty, setDifficulty] = useState("Todas");
+  const [difficultySource, setDifficultySource] = useState<"auto" | "manual">(
+    "auto",
+  );
+  const { ready, state } = usePersonal();
+  const effectiveDifficulty =
+    difficultySource === "manual"
+      ? difficulty
+      : ready && state.preferences.level !== "todos"
+        ? state.preferences.level
+        : "Todas";
   const categories = useMemo(
     () =>
       [...new Set(resources.map((i) => i.category))].sort((a, b) =>
@@ -59,15 +71,24 @@ export default function ResourceSearch({
             ].join(" "),
           ).includes(term)) &&
         (category === "Todas" || i.category === category) &&
+        (effectiveDifficulty === "Todas" ||
+          i.difficulty === effectiveDifficulty) &&
         (platform === "Todas" || i.platforms.includes(platform)),
     );
-  }, [resources, query, category, platform]);
+  }, [resources, query, category, effectiveDifficulty, platform]);
   const clear = () => {
     setQuery("");
     setCategory("Todas");
     setPlatform("Todas");
+    setDifficulty("Todas");
+    setDifficultySource("auto");
   };
-  const active = Boolean(query || category !== "Todas" || platform !== "Todas");
+  const active = Boolean(
+    query ||
+    category !== "Todas" ||
+    platform !== "Todas" ||
+    effectiveDifficulty !== "Todas",
+  );
   return (
     <>
       <section
@@ -111,6 +132,21 @@ export default function ResourceSearch({
               {platforms.map((i) => (
                 <option key={i}>{i}</option>
               ))}
+            </select>
+          </label>
+          <label>
+            <span>Dificuldade</span>
+            <select
+              value={effectiveDifficulty}
+              onChange={(event) => {
+                setDifficulty(event.target.value);
+                setDifficultySource("manual");
+              }}
+            >
+              <option>Todas</option>
+              <option>Iniciação</option>
+              <option>Intermédio</option>
+              <option>Avançado</option>
             </select>
           </label>
           <button

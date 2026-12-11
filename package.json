@@ -21,6 +21,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "manifest": "node scripts/generate-manifest.mjs",
     "diagrams": "node scripts/gen-diagrams.mjs",
     "check:docs": "node scripts/check-docs.mjs",
@@ -51,6 +52,7 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "1.55.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.5.2",
     "@types/pg": "^8.23.1",

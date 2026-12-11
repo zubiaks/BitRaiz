@@ -72,6 +72,12 @@ export type Lab = {
 
   updatedAt: string;
 
+  author: string;
+
+  reviewer: string;
+
+  reviewedAt: string;
+
   slug: string[];
 
   content: string;
@@ -202,6 +208,33 @@ function toLab(source: string, slug: string[]): Lab {
     throw new Error(`updatedAt inválido em ${sourcePath}.`);
   }
 
+  const author =
+    typeof metadata.author === "string" ? metadata.author.trim() : "Zubiaks";
+  const reviewer =
+    typeof metadata.reviewer === "string" ? metadata.reviewer.trim() : "";
+  const reviewedAt =
+    typeof metadata.reviewedAt === "string" ? metadata.reviewedAt.trim() : "";
+
+  if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+    throw new Error(
+      `Revisão incompleta em ${sourcePath}: reviewer e reviewedAt devem ser usados em conjunto.`,
+    );
+  }
+
+  if (reviewedAt) {
+    if (!isValidDate(reviewedAt)) {
+      throw new Error(`reviewedAt inválido em ${sourcePath}.`);
+    }
+    if (
+      Date.parse(`${reviewedAt}T00:00:00Z`) <
+      Date.parse(`${publishedAt}T00:00:00Z`)
+    ) {
+      throw new Error(
+        `reviewedAt não pode ser anterior a publishedAt em ${sourcePath}.`,
+      );
+    }
+  }
+
   return {
     id: String(required(metadata, "id", sourcePath)),
 
@@ -232,6 +265,12 @@ function toLab(source: string, slug: string[]): Lab {
     publishedAt,
 
     updatedAt,
+
+    author,
+
+    reviewer,
+
+    reviewedAt,
 
     slug,
 
@@ -343,4 +382,3 @@ export async function getLab(slug: string[]): Promise<Lab | null> {
     throw error;
   }
 }
-

@@ -22,9 +22,33 @@ desatualizados.
 - **Progresso de aprendizagem ligado ao browser.** Artigos, recursos,
   laboratórios e projetos passam a ficar no histórico pessoal ao serem
   visitados, e os laboratórios podem marcar preparar, executar e validar.
-- **Conteúdo concluído e resumo na homepage.** Artigos, recursos e projetos
-  podem ser marcados como concluídos. «O meu espaço» lista esse progresso e
-  a homepage oferece continuar pelo último conteúdo ou laboratório visitado.
+- **Resumo pessoal na homepage.** «O meu espaço» continua pelo último
+  laboratório ou conteúdo visitado e mostra favoritos e laboratórios
+  concluídos.
+- **Dificuldade preferida nas pesquisas.** A preferência guardada no
+  navegador passa a pré-filtrar Wiki, Recursos e Laboratórios, mantendo um
+  seletor manual para mudar ou retirar o filtro.
+- **Percursos curtos nos laboratórios.** Os cartões mostram três etapas
+  ordenadas por categoria e o progresso calculado a partir dos passos guardados
+  no browser.
+- **Autor e revisão editorial visíveis.** Artigos e laboratórios podem declarar
+  autor, revisor e data de revisão no frontmatter. O campo fica vazio até existir
+  uma revisão real, evitando atribuir revisores onde não houve revisão.
+- **Fila pública de contribuições.** O mural mostra quantos pedidos aguardam
+  revisão e a distribuição por tipo, sem publicar títulos, textos ou autores
+  de pedidos ainda pendentes.
+- **Atualização automática de segurança.** Dependabot passa a verificar
+  dependências npm semanalmente e agrupa alterações pequenas. O CI bloqueia
+  vulnerabilidades de severidade alta ou crítica.
+- **Testes de browser e monitorização.** Playwright cobre navegação principal,
+  favoritos e layouts desktop/mobile. Um workflow diário verifica as páginas
+  essenciais da implementação publicada.
+- **Cobertura pessoal e segurança no browser.** Os testes passam a validar tema
+  claro persistente, menu móvel e os cabeçalhos essenciais de CSP, frame,
+  referrer e permissions.
+- **Conteúdo técnico expandido.** A Wiki ganhou artigos sobre processos,
+  ARP e mensagens de commit. O módulo ganhou laboratórios de processos Linux
+  e observação ARP, além dos recursos Windows Terminal e Nmap.
 
 ### Corrigido
 

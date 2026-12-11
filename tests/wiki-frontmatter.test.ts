@@ -104,6 +104,28 @@ describe("content/wiki — frontmatter", () => {
     }
   });
 
+  it("a revisão usa reviewer e reviewedAt em conjunto", () => {
+    const incomplete: string[] = [];
+
+    for (const file of articles) {
+      const reviewer = field(file, "reviewer");
+      const reviewedAt = field(file, "reviewedAt");
+      if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+        incomplete.push(file.rel);
+      }
+      if (reviewedAt) {
+        expect(isDate(reviewedAt), `${file.rel}: reviewedAt`).toBe(true);
+        expect(
+          Date.parse(`${reviewedAt}T00:00:00Z`) >=
+            Date.parse(`${field(file, "publishedAt")}T00:00:00Z`),
+          `${file.rel}: reviewedAt anterior a publishedAt`,
+        ).toBe(true);
+      }
+    }
+
+    expect(incomplete).toEqual([]);
+  });
+
   it('"relatedResources" e "relatedLabs" apontam para conteúdo existente', () => {
     const resources = new Set(
       loadModule("recursos").map((file) => file.slug.join("/")),

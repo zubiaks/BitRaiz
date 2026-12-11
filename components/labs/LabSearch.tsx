@@ -14,10 +14,12 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { normalise } from "@/lib/search";
 import { formatDate } from "@/lib/date";
+import { usePersonal } from "@/components/personal/PersonalProvider";
 import styles from "./LabSearch.module.css";
 
 export type SearchableLab = {
   id: string;
+  slug: string;
   title: string;
   description: string;
   category: string;
@@ -60,6 +62,16 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
   const [category, setCategory] = useState("Todas");
   const [difficulty, setDifficulty] = useState("Todas");
   const [duration, setDuration] = useState<DurationFilter>("Todos");
+  const [difficultySource, setDifficultySource] = useState<"auto" | "manual">(
+    "auto",
+  );
+  const { ready, state } = usePersonal();
+  const effectiveDifficulty =
+    difficultySource === "manual"
+      ? difficulty
+      : ready && state.preferences.level !== "todos"
+        ? state.preferences.level
+        : "Todas";
 
   const categories = useMemo(
     () =>
@@ -86,11 +98,12 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
       return (
         (!term || haystack.includes(term)) &&
         (category === "Todas" || lab.category === category) &&
-        (difficulty === "Todas" || lab.difficulty === difficulty) &&
+        (effectiveDifficulty === "Todas" ||
+          lab.difficulty === effectiveDifficulty) &&
         matchesDuration(lab, duration)
       );
     });
-  }, [labs, query, category, difficulty, duration]);
+  }, [labs, query, category, effectiveDifficulty, duration]);
 
   const featuredLab = useMemo(
     () => labs.find((lab) => lab.featured) ?? labs[0] ?? null,
@@ -103,7 +116,7 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
         category: item,
         labs: labs
           .filter((lab) => lab.category === item)
-          .sort((a, b) => a.title.localeCompare(b.title, "pt-PT")),
+          .sort((a, b) => a.id.localeCompare(b.id, "pt-PT")),
       })),
     [categories, labs],
   );
@@ -111,7 +124,7 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
   const hasFilters = Boolean(
     query ||
     category !== "Todas" ||
-    difficulty !== "Todas" ||
+    effectiveDifficulty !== "Todas" ||
     duration !== "Todos",
   );
 
@@ -119,6 +132,7 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
     setQuery("");
     setCategory("Todas");
     setDifficulty("Todas");
+    setDifficultySource("auto");
     setDuration("Todos");
   }
 
@@ -185,8 +199,11 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
           <label>
             <span>Dificuldade</span>
             <select
-              value={difficulty}
-              onChange={(event) => setDifficulty(event.target.value)}
+              value={effectiveDifficulty}
+              onChange={(event) => {
+                setDifficulty(event.target.value);
+                setDifficultySource("manual");
+              }}
             >
               <option>Todas</option>
               <option>Iniciação</option>
@@ -234,25 +251,57 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
           </header>
 
           <div className={styles.pathGrid}>
-            {paths.map((path) => (
-              <button
-                className={`${styles.pathCard} ${categoryTone[path.category] ?? styles.defaultTone}`}
-                type="button"
-                key={path.category}
-                onClick={() => setCategory(path.category)}
-              >
-                <span>{path.category.slice(0, 1)}</span>
-                <div>
-                  <small>Percurso</small>
-                  <strong>{path.category}</strong>
-                  <p>
-                    {path.labs.length}{" "}
-                    {path.labs.length === 1 ? "laboratório" : "laboratórios"}
-                  </p>
-                </div>
-                <i aria-hidden="true">→</i>
-              </button>
-            ))}
+            {paths.map((path) => {
+              const shortPath = path.labs.slice(0, 3);
+              const totalSteps = shortPath.length * 3;
+              const completedSteps = ready
+                ? shortPath.reduce((total, lab) => {
+                    const progress = state.labs.find(
+                      (item) => item.slug === lab.slug,
+                    );
+                    return total + (progress?.steps.length ?? 0);
+                  }, 0)
+                : 0;
+              const percent =
+                totalSteps === 0
+                  ? 0
+                  : Math.round((completedSteps / totalSteps) * 100);
+
+              return (
+                <button
+                  className={`${styles.pathCard} ${categoryTone[path.category] ?? styles.defaultTone}`}
+                  type="button"
+                  key={path.category}
+                  onClick={() => setCategory(path.category)}
+                >
+                  <span>{path.category.slice(0, 1)}</span>
+                  <div>
+                    <small>Percurso curto</small>
+                    <strong>{path.category}</strong>
+                    <ol className={styles.pathSteps}>
+                      {shortPath.map((lab, index) => (
+                        <li key={lab.id}>
+                          <span aria-hidden="true">{index + 1}</span>
+                          {lab.title}
+                        </li>
+                      ))}
+                    </ol>
+                    <div
+                      className={styles.pathProgress}
+                      role="progressbar"
+                      aria-label={`Progresso do percurso ${path.category}`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={percent}
+                    >
+                      <span style={{ width: `${percent}%` }} />
+                    </div>
+                    <p>{percent}% concluído</p>
+                  </div>
+                  <i aria-hidden="true">→</i>
+                </button>
+              );
+            })}
           </div>
         </section>
       )}

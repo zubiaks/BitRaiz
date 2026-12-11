@@ -37,6 +37,9 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Verificar vulnerabilidades
+        run: npm audit --audit-level=high
+
       - name: Verificar (lint, tipos, docs, imagens, testes, build)
         run: npm run check
         env:
@@ -44,3 +47,9 @@ jobs:
           # Em CI o valor só serve para o build estático.
           NEXT_PUBLIC_SITE_URL: https://camada-zero-one.vercel.app
           NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Instalar browser Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Testes de browser
+        run: npm run test:e2e

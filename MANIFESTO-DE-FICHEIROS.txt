@@ -2,7 +2,9 @@
 
 ./.env.example
 ./.gitattributes
+./.github/dependabot.yml
 ./.github/workflows/ci.yml
+./.github/workflows/health.yml
 ./.gitignore
 ./.husky/_/.gitignore
 ./.husky/_/applypatch-msg
@@ -107,8 +109,6 @@
 ./components/personal/LearningSummary.module.css
 ./components/personal/LearningSummary.tsx
 ./components/personal/PersonalProvider.tsx
-./components/personal/ReadingProgress.module.css
-./components/personal/ReadingProgress.tsx
 ./components/personal/ThemeToggle.module.css
 ./components/personal/ThemeToggle.tsx
 ./components/personal/VisitTracker.tsx
@@ -130,9 +130,11 @@
 ./content/laboratorios/linux/laboratorio-003-permissoes.md
 ./content/laboratorios/linux/laboratorio-004-utilizadores-e-grupos.md
 ./content/laboratorios/linux/laboratorio-005-instalacao-de-software.md
+./content/laboratorios/linux/laboratorio-006-processos-e-servicos.md
 ./content/laboratorios/redes/laboratorio-001-ipv4.md
 ./content/laboratorios/redes/laboratorio-002-dns.md
 ./content/laboratorios/redes/laboratorio-003-dhcp.md
+./content/laboratorios/redes/laboratorio-004-arp-e-tabela-local.md
 ./content/projetos/README.md
 ./content/projetos/TEMPLATE-PROJETO.md.txt
 ./content/projetos/plataforma/bitraiz.md
@@ -143,6 +145,7 @@
 ./content/recursos/desenvolvimento/node-js.md
 ./content/recursos/desenvolvimento/postman.md
 ./content/recursos/desenvolvimento/visual-studio-code.md
+./content/recursos/redes/nmap.md
 ./content/recursos/redes/putty.md
 ./content/recursos/redes/rustdesk.md
 ./content/recursos/redes/winscp.md
@@ -155,11 +158,13 @@
 ./content/recursos/utilitarios/everything.md
 ./content/recursos/utilitarios/notepad-plus-plus.md
 ./content/recursos/utilitarios/ventoy.md
+./content/recursos/utilitarios/windows-terminal.md
 ./content/recursos/virtualizacao/docker-desktop.md
 ./content/recursos/virtualizacao/hyper-v.md
 ./content/recursos/virtualizacao/virtualbox.md
 ./content/wiki/README.md
 ./content/wiki/TEMPLATE-ARTIGO.md.txt
+./content/wiki/git/boas-mensagens-de-commit.md
 ./content/wiki/git/branches-git.md
 ./content/wiki/git/conflitos-git.md
 ./content/wiki/git/github-desktop.md
@@ -170,6 +175,8 @@
 ./content/wiki/linux/distribuicoes-linux.md
 ./content/wiki/linux/introducao-ao-linux.md
 ./content/wiki/linux/permissoes-linux.md
+./content/wiki/linux/processos-e-servicos.md
+./content/wiki/redes/arp-explicado.md
 ./content/wiki/redes/dhcp.md
 ./content/wiki/redes/dns-explicado.md
 ./content/wiki/redes/fundamentos-de-redes.md
@@ -284,6 +291,7 @@
 ./next.config.ts
 ./package-lock.json
 ./package.json
+./playwright.config.ts
 ./public/README.md
 ./public/apple-touch-icon.png
 ./public/apple-touch-icon.svg
@@ -324,6 +332,7 @@
 ./scripts/revisao.mjs
 ./scripts/ts-alias-loader.mjs
 ./tests/content-fixtures.ts
+./tests/e2e/learning.spec.ts
 ./tests/internal-links.test.ts
 ./tests/labs-frontmatter.test.ts
 ./tests/projects-frontmatter.test.ts

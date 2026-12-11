@@ -35,6 +35,11 @@ export type ContributionStats = {
   accepted: number;
   pending: number;
   byType: Array<{ type: ContributionType; label: string; count: number }>;
+  pendingByType: Array<{
+    type: ContributionType;
+    label: string;
+    count: number;
+  }>;
 };
 
 /**

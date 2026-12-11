@@ -26,13 +26,11 @@ import {
   type ReactNode,
 } from "react";
 import {
-  isCompleted,
   isFavourite,
   readState,
   recordVisit,
   setLabStep,
   setPreferences,
-  toggleCompleted,
   toggleFavourite,
   writeState,
 } from "@/lib/personal/store";
@@ -49,14 +47,12 @@ type PersonalContextValue = {
   /** `false` até o estado real estar lido — evita piscar a interface. */
   ready: boolean;
   isFavourite: (kind: PersonalKind, slug: string) => boolean;
-  isCompleted: (kind: PersonalKind, slug: string) => boolean;
   /**
    * Guarda ou remove. Escreve **sempre** no browser e, em paralelo, tenta a
    * conta. Falhar a conta não desfaz nada: o favorito local fica, e a
    * importação em `/meu-espaco` volta a tentar.
    */
   toggleFavourite: (kind: PersonalKind, slug: string) => void;
-  toggleCompleted: (kind: PersonalKind, slug: string) => void;
   visit: (kind: PersonalKind, slug: string) => void;
   setPreferences: (patch: Partial<PersonalPreferences>) => void;
   setLabStep: (slug: string, step: number, done: boolean) => void;
@@ -124,7 +120,6 @@ export default function PersonalProvider({
       state,
       ready,
       isFavourite: (kind, slug) => isFavourite(state, kind, slug),
-      isCompleted: (kind, slug) => isCompleted(state, kind, slug),
       toggleFavourite: (kind, slug) => {
         // O estado anterior decide qual dos dois pedidos fazer: o
         // `update` é assíncrono na renderização, mas o `isFavourite`
@@ -139,8 +134,6 @@ export default function PersonalProvider({
           ? removeFavourite(kind, slug)
           : pushFavourite(kind, slug));
       },
-      toggleCompleted: (kind, slug) =>
-        update((current) => toggleCompleted(current, kind, slug)),
       visit,
       setPreferences: (patch) =>
         update((current) => setPreferences(current, patch)),
@@ -167,9 +160,7 @@ export function usePersonal(): PersonalContextValue {
     state: EMPTY_STATE,
     ready: false,
     isFavourite: () => false,
-    isCompleted: () => false,
     toggleFavourite: () => {},
-    toggleCompleted: () => {},
     replaceState: () => {},
     visit: () => {},
     setPreferences: () => {},
