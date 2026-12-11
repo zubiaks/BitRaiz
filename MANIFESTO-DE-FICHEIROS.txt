@@ -175,6 +175,7 @@
 ./docs/ESTADO-ATUAL.md
 ./docs/GUIA-ESTRUTURA-DE-PASTAS.md
 ./docs/GUIA-IMAGENS-E-DIAGRAMAS.md
+./docs/HANDOFF-v0.17.1.md
 ./docs/PRINCIPIOS.md
 ./docs/ROADMAP.md
 ./docs/atualizacoes/0.3.1-REFATORACAO-CSS-MODULES.md
