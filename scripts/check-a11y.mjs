@@ -295,6 +295,10 @@ async function runAxe(html, route) {
 const results = [];
 for (const { file, route } of pages) {
   const html = readFileSync(file, "utf8");
+  // O Next cria esta página internamente para o fallback de erros globais.
+  // Não é uma rota da aplicação e não usa o layout nem os estilos do projeto;
+  // o app/global-error.tsx mantém o HTML próprio dessa fronteira.
+  if (/<html[^>]*id="__next_error__"/.test(html)) continue;
   const structural = structuralChecks(html);
   const violations = JSDOM && axeSource ? await runAxe(html, route) : [];
   results.push({ route, structural, violations });

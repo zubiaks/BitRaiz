@@ -26,6 +26,13 @@ desatualizados.
   podem ser marcados como concluídos. «O meu espaço» lista esse progresso e
   a homepage oferece continuar pelo último conteúdo ou laboratório visitado.
 
+### Corrigido
+
+- **Auditoria de acessibilidade do CI.** O link da marca no rodapé deixou de
+  usar um nome acessível que contradizia o texto visível. O verificador ignora
+  agora o fallback interno `/_global-error`, que o Next gera fora do layout da
+  aplicação.
+
 ## [0.17.1] — 2026-12-09
 
 ### Acrescentado

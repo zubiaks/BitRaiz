@@ -25,12 +25,7 @@ export default function SiteFooter() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <section className={styles.brandSection} aria-labelledby="footer-brand">
-          <Link
-            className={styles.brand}
-            href="/"
-            id="footer-brand"
-            aria-label={`${SITE.name} — Página inicial`}
-          >
+          <Link className={styles.brand} href="/" id="footer-brand">
             <span className={styles.brandMark} aria-hidden="true">
               <span>{SITE.initials.charAt(0)}</span>
               <span>{SITE.initials.charAt(1)}</span>
