@@ -176,10 +176,13 @@ export function setLabStep(
   if (done) steps.add(step);
   else steps.delete(step);
 
+  const sortedSteps = [...steps].sort((a, b) => a - b);
   const updated: LabProgress = {
     slug,
-    steps: [...steps].sort((a, b) => a - b),
-    completedAt: existing?.completedAt ?? null,
+    steps: sortedSteps,
+    completedAt: [0, 1, 2].every((phase) => sortedSteps.includes(phase))
+      ? (existing?.completedAt ?? new Date().toISOString())
+      : null,
   };
 
   return {

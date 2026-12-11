@@ -42,18 +42,19 @@ function walkContent(dir: string, ext = ".md"): Entry[] {
       const dateMatch = fmMatch?.[1].match(/updatedAt:\s*([\d-]+)/);
       const statusMatch = fmMatch?.[1].match(/status:\s*(.+)/);
 
-      // ··· Tanto `laboratorios` como `projetos` só entram no sitemap em
-      // estado `Publicado`. A regra uniforme evita o silêncio anterior:
-      // um projeto `Em desenvolvimento` (como `plataforma/bitraiz.md`) ia
-      // para o sitemap e o Google indexava uma página que ainda muda.
-      // A página continua acessível pelo slug — só não é convidada a indexar.
+      // ··· Laboratórios são publicados só com o estado `Publicado`.
+      // Projetos não usam esse estado: só `Concluído` entra no sitemap.
+      // Projetos em desenvolvimento continuam acessíveis, mas não são
+      // convidados a indexar enquanto ainda estão a mudar.
       const dirName = dir.split(sep).pop() ?? "";
-      if (
-        (dirName === "laboratorios" || dirName === "projetos") &&
-        statusMatch &&
-        statusMatch[1].trim() !== "Publicado"
-      ) {
-        continue;
+      if (statusMatch) {
+        const status = statusMatch[1].trim();
+        if (
+          (dirName === "laboratorios" && status !== "Publicado") ||
+          (dirName === "projetos" && status !== "Concluído")
+        ) {
+          continue;
+        }
       }
 
       const slug = relative(dir, full).replace(/\.md$/, "").replace(/\\/g, "/");

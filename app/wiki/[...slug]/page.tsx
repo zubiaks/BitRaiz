@@ -6,6 +6,7 @@ import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import { getWikiArticle, getWikiArticles } from "@/lib/wiki";
 import FavouriteButton from "@/components/personal/FavouriteButton";
+import VisitTracker from "@/components/personal/VisitTracker";
 import styles from "./WikiArticle.module.css";
 
 type Props = {
@@ -95,6 +96,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
+      <VisitTracker kind="artigo" slug={a.slug.join("/")} />
       <script
         type="application/ld+json"
 
@@ -141,7 +143,9 @@ export default async function Page({ params }: Props) {
               <div>
                 <dt>Atualizado</dt>
                 <dd>
-                  <time dateTime={a.updatedAt}>{formatDateLong(a.updatedAt)}</time>
+                  <time dateTime={a.updatedAt}>
+                    {formatDateLong(a.updatedAt)}
+                  </time>
                 </dd>
               </div>
               <div>

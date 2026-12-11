@@ -11,7 +11,17 @@ desatualizados.
 
 ## [Não publicado]
 
-Nada por publicar.
+### Mudado
+
+- **Página inicial orientada a aprender e ensinar.** Os principais botões passam
+  a «Começar a aprender» e «Quero ensinar», ligando diretamente à Wiki e ao
+  formulário de contribuição.
+- **Dependências de desenvolvimento atualizadas.** Next.js passa a 16.5.1,
+  `eslint-config-next` a 16.5.1 e Vitest/coverage a 4.1.12. O `npm audit`
+  deixou de reportar vulnerabilidades.
+- **Progresso de aprendizagem ligado ao browser.** Artigos, recursos,
+  laboratórios e projetos passam a ficar no histórico pessoal ao serem
+  visitados, e os laboratórios podem marcar preparar, executar e validar.
 
 ## [0.17.1] — 2026-12-09
 

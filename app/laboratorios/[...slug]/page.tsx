@@ -10,6 +10,8 @@ import { getLab, getLabs } from "@/lib/labs";
 import { getWikiArticles } from "@/lib/wiki";
 import { getResources } from "@/lib/resources";
 import FavouriteButton from "@/components/personal/FavouriteButton";
+import LabProgress from "@/components/personal/LabProgress";
+import VisitTracker from "@/components/personal/VisitTracker";
 import styles from "./LabDetail.module.css";
 
 type Props = {
@@ -159,6 +161,7 @@ export default async function LabDetailPage({ params }: Props) {
 
   return (
     <div className={`container ${styles.detail}`}>
+      <VisitTracker kind="laboratorio" slug={lab.slug.join("/")} />
       <script
         type="application/ld+json"
 
@@ -255,6 +258,8 @@ export default async function LabDetailPage({ params }: Props) {
         <div className={styles.content}>
           <MarkdownContent source={lab.content} />
         </div>
+
+        <LabProgress slug={lab.slug.join("/")} />
 
         {(relatedArticles.length > 0 || relatedResources.length > 0) && (
           <section className={styles.related} aria-labelledby="related-title">

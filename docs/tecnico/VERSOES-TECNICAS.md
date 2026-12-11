@@ -21,7 +21,7 @@
 
 | Tecnologia                 | Versão (ver `package.json`) | Motivo                                                               |
 | -------------------------- | --------------------------- | -------------------------------------------------------------------- |
-| Next.js                    | 16.4.6                      | Versão estável atual. App Router + Turbopack.                        |
+| Next.js                    | 16.5.1                      | Versão estável atual. App Router + Turbopack.                        |
 | React                      | 19.3.1                      | Versão estável atual, compatível com Next.js.                        |
 | React DOM                  | 19.3.1                      | Deve coincidir com React.                                            |
 | `react-markdown`           | linha estável               | Renderização de Markdown em React (não `dangerouslySetInnerHTML`).   |
@@ -53,20 +53,20 @@ plataforma opera no Anel 1 (ver `DECISOES-TECNICAS.md` §1.5 e §1.6).
 | -------------------- | --------------------------- | -------------------------------------------------------------------- |
 | TypeScript           | 5.9.2                       | Última linha estável suportada pelo `typescript-eslint` incluído.    |
 | ESLint               | 9.39.4                      | Evita avisos de peer deps dos plugins; mantém suporte atual.         |
-| `eslint-config-next` | 16.4.6                      | Acompanha o Next.js.                                                 |
-| `vitest`             | 2.1.9                       | Testes (556 testes, 24 ficheiros). Corre dentro de `npm run check`.  |
+| `eslint-config-next` | 16.5.1                      | Acompanha o Next.js.                                                 |
+| `vitest`             | 4.1.12                      | Testes (556 testes, 24 ficheiros). Corre dentro de `npm run check`.  |
 | `husky`              | linha estável               | Hook de pré-commit: `check:fast` + `manifest`.                       |
 | `lint-staged`        | linha estável               | Só valida os ficheiros em staging.                                   |
 | `sharp`              | linha estável               | Conversão de ícones (OG, favicon) em `scripts/generate-assets.mjs`.  |
 | `png-to-ico`         | linha estável               | Geração do `favicon.ico` multi-tamanho.                              |
 | `@types/*`           | compatíveis com runtime     | `@types/react`, `@types/react-dom`, `@types/node`, `@types/js-yaml`. |
 
-**Nota sobre `vitest` e vulnerabilidades.** O `npm audit` reporta 10
-vulnerabilidades **em dependências de desenvolvimento** (6 moderate, 1 high,
-3 critical) em `vitest`/`vite`/`tinypool`/`esbuild`/`glob`. **Nenhuma em
-`dependencies` de produção.** Não correr `npm audit fix --force`: instala
-`vitest` 5.1.2 (3 majors de salto). O upgrade é trabalho dedicado, registado
-no `ROADMAP.md`.
+**Nota sobre `vitest` e vulnerabilidades.** Em 2026-12-11, o projeto passou
+para `vitest` e `@vitest/coverage-v8` 4.1.12. Esta atualização corrige as
+vulnerabilidades de desenvolvimento encontradas nas cadeias `vite`,
+`tinypool`, `esbuild` e `glob`. O estado atual deve ser confirmado com
+`npm audit`; não deve ser usado `npm audit fix --force` sem rever o salto
+de versões e executar a suite completa.
 
 ## 4. Runtime de execução (`.nvmrc` + `engines`)
 

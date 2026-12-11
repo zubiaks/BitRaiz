@@ -103,6 +103,18 @@ export default function PersonalProvider({
     [],
   );
 
+  const visit = useCallback(
+    (kind: PersonalKind, slug: string) =>
+      update((current) => recordVisit(current, kind, slug)),
+    [update],
+  );
+
+  const setLabStepProgress = useCallback(
+    (slug: string, step: number, done: boolean) =>
+      update((current) => setLabStep(current, slug, step, done)),
+    [update],
+  );
+
   const value = useMemo<PersonalContextValue>(
     () => ({
       state,
@@ -122,15 +134,13 @@ export default function PersonalProvider({
           ? removeFavourite(kind, slug)
           : pushFavourite(kind, slug));
       },
-      visit: (kind, slug) =>
-        update((current) => recordVisit(current, kind, slug)),
+      visit,
       setPreferences: (patch) =>
         update((current) => setPreferences(current, patch)),
       replaceState: (next) => update(() => next),
-      setLabStep: (slug, step, done) =>
-        update((current) => setLabStep(current, slug, step, done)),
+      setLabStep: setLabStepProgress,
     }),
-    [state, ready, update],
+    [state, ready, update, visit, setLabStepProgress],
   );
 
   return (

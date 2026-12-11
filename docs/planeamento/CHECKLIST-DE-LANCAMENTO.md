@@ -382,7 +382,7 @@ itens abaixo refletem isso.
 - [x] Segredos não estão no Git nem no código do cliente.
 - [x] `.env.local` está excluído pelo `.gitignore`.
 - [x] Variáveis públicas usam `NEXT_PUBLIC_` apenas quando podem ser expostas.
-- [ ] Dependências foram auditadas com `npm audit` ou ferramenta equivalente (10 vulnerabilidades dev conhecidas, ver `ROADMAP.md`; nenhuma em produção).
+- [x] Dependências foram auditadas com `npm audit` — 0 vulnerabilidades em 2026-12-11.
 - [ ] Dependências desnecessárias foram removidas.
 - [ ] Cabeçalhos de segurança foram configurados.
 - [ ] Content Security Policy foi testada.

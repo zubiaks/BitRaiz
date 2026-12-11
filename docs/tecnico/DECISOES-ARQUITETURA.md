@@ -56,7 +56,7 @@ formato não muda — muda apenas quem escreve o ficheiro. O loader é o contrat
 existe fora do bundler do Next.
 
 **Revisão 0.6.0.** Em vez de duplicar lógica nos testes, passou a haver um stub
-de `server-only` em `tests/stubs/server-only.ts`, mapeado no `vitest.config.ts`.
+de `server-only` em `tests/stubs/server-only.ts`, mapeado no `vitest.config.mts`.
 Os testes de `lib/contributions.ts` importam o módulo real.
 
 **Para o futuro.** O objetivo é acabar com a duplicação: cada loader deve ser

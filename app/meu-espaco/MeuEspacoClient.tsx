@@ -60,7 +60,8 @@ export default function MeuEspacoClient() {
   }
 
   const { favourites, history, labs, preferences } = state;
-  const empty = favourites.length === 0 && history.length === 0;
+  const empty =
+    favourites.length === 0 && history.length === 0 && labs.length === 0;
 
   function handleExport() {
     const blob = new Blob([exportState(state)], { type: "application/json" });
@@ -242,7 +243,11 @@ export default function MeuEspacoClient() {
               <li key={lab.slug}>
                 <span className={styles.kind}>Laboratório</span>
                 <Link href={`/laboratorios/${lab.slug}`}>{lab.slug}</Link>
-                <span>{lab.steps.length} passo(s)</span>
+                <span>
+                  {lab.completedAt
+                    ? `Concluído · ${lab.steps.length}/3 passos`
+                    : `${lab.steps.length}/3 passos concluídos`}
+                </span>
               </li>
             ))}
           </ul>

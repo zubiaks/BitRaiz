@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { importState } from "@/lib/personal/store";
+import { importState, setLabStep } from "@/lib/personal/store";
+import { EMPTY_STATE } from "@/lib/personal/types";
 
 /**
  * Importação de estado pessoal.
@@ -68,5 +69,28 @@ describe("importState", () => {
     for (const input of cases) {
       expect(() => importState(input)).not.toThrow();
     }
+  });
+});
+
+describe("setLabStep", () => {
+  it("marca a conclusão apenas depois dos três passos", () => {
+    let state = setLabStep(EMPTY_STATE, "linux/comandos", 0, true);
+    state = setLabStep(state, "linux/comandos", 1, true);
+
+    expect(state.labs[0].completedAt).toBeNull();
+
+    state = setLabStep(state, "linux/comandos", 2, true);
+
+    expect(state.labs[0].steps).toEqual([0, 1, 2]);
+    expect(state.labs[0].completedAt).not.toBeNull();
+  });
+
+  it("remove a conclusão ao desmarcar um passo", () => {
+    let state = setLabStep(EMPTY_STATE, "linux/comandos", 0, true);
+    state = setLabStep(state, "linux/comandos", 1, true);
+    state = setLabStep(state, "linux/comandos", 2, true);
+    state = setLabStep(state, "linux/comandos", 1, false);
+
+    expect(state.labs[0].completedAt).toBeNull();
   });
 });

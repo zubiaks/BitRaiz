@@ -1,7 +1,7 @@
 # Estado Atual
 
 **Versão:** ver [`package.json`](../package.json) → `version`
-**Última atualização:** 2026-12-09
+**Última atualização:** 2026-12-11
 **Mantenedor atual:** Zubiaks
 **Idioma de referência:** pt-PT
 
@@ -9,19 +9,19 @@
 
 ## Módulos
 
-| Módulo              | Rota                          | Conteúdo                                                                                                             | Estado             |
-| ------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| Homepage            | `app/page.tsx`                | —                                                                                                                    | ✅ operacional     |
-| Wiki                | `app/wiki/`                   | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5), todos revistos                                                 | ✅ ativo           |
-| Recursos            | `app/recursos/`               | 20 recursos (desenvolvimento: 5, redes: 4, sistemas-operativos: 4, utilitarios: 4, virtualizacao: 3), todos revistos | ✅ ativo           |
-| Laboratórios        | `app/laboratorios/`           | 11 publicados (git: 3, linux: 5, redes: 3), todos revistos                                                           | ✅ ativo           |
-| Projetos            | `app/projetos/`               | 1 publicado (plataforma)                                                                                             | ✅ ativo           |
-| Legal               | `app/*/page.tsx`              | 4 páginas                                                                                                            | ✅ operacional     |
-| Cookies / Analytics | `app/layout.tsx`              | —                                                                                                                    | ✅ operacional     |
-| Contribuições       | `app/contribuir/`             | Formulário + mural; revisão humana, nada publica sem `Aceite`                                                        | ✅ ativo           |
-| O meu espaço        | `app/meu-espaco/`             | Favoritos, histórico, preferências; exportar/importar JSON; ligação à conta                                          | ✅ ativo           |
-| Entrar / Perfil     | `app/entrar/`, `app/perfil/`  | OAuth com GitHub; sem chaves OAuth, `/entrar` diz «não disponível»                                                   | ✅ ativo (opcional) |
-| Espaços fechados    | `app/espacos/`                | Anel 3: grupos por convite, com materiais; invisíveis fora do grupo                                                  | ✅ ativo (opcional) |
+| Módulo              | Rota                         | Conteúdo                                                                                                             | Estado              |
+| ------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| Homepage            | `app/page.tsx`               | —                                                                                                                    | ✅ operacional      |
+| Wiki                | `app/wiki/`                  | 15 artigos (git: 5, hardware: 1, linux: 4, redes: 5), todos revistos                                                 | ✅ ativo            |
+| Recursos            | `app/recursos/`              | 20 recursos (desenvolvimento: 5, redes: 4, sistemas-operativos: 4, utilitarios: 4, virtualizacao: 3), todos revistos | ✅ ativo            |
+| Laboratórios        | `app/laboratorios/`          | 11 publicados (git: 3, linux: 5, redes: 3), todos revistos                                                           | ✅ ativo            |
+| Projetos            | `app/projetos/`              | 1 publicado (plataforma)                                                                                             | ✅ ativo            |
+| Legal               | `app/*/page.tsx`             | 4 páginas                                                                                                            | ✅ operacional      |
+| Cookies / Analytics | `app/layout.tsx`             | —                                                                                                                    | ✅ operacional      |
+| Contribuições       | `app/contribuir/`            | Formulário + mural; revisão humana, nada publica sem `Aceite`                                                        | ✅ ativo            |
+| O meu espaço        | `app/meu-espaco/`            | Favoritos, histórico, preferências; exportar/importar JSON; ligação à conta                                          | ✅ ativo            |
+| Entrar / Perfil     | `app/entrar/`, `app/perfil/` | OAuth com GitHub; sem chaves OAuth, `/entrar` diz «não disponível»                                                   | ✅ ativo (opcional) |
+| Espaços fechados    | `app/espacos/`               | Anel 3: grupos por convite, com materiais; invisíveis fora do grupo                                                  | ✅ ativo (opcional) |
 
 **Legenda**
 
@@ -70,7 +70,7 @@ testes não se repetem aqui — vivem no `output` do `npm run check`.
 | `lib/db/` — camada SQL (`Dialect`), migrações `0001` e `0002`, motor em memória                    | ✅                                                              |
 | `lib/auth/` — OAuth GitHub com PKCE + `state`, sessões em tabela, apagar conta                     | ✅                                                              |
 | `lib/spaces/` — Anel 3, contrato e implementação (ficheiro e Postgres)                             | ✅                                                              |
-| `lib/personal/` — favoritos, histórico, preferências (browser) + `favourites-api.ts` (conta)      | ✅                                                              |
+| `lib/personal/` — favoritos, histórico, preferências (browser) + `favourites-api.ts` (conta)       | ✅                                                              |
 | `app/api/auth/`, `app/api/espacos/`, `app/api/favoritos/` — rotas API server-side                  | ✅                                                              |
 | PostgreSQL — esquema, migrações e adaptadores                                                      | ✅ opcional — via `COMMUNITY_DATABASE_URL`                      |
 | OAuth GitHub — PKCE + `state`, sessões em tabela                                                   | ✅ opcional — via chaves OAuth no servidor                      |

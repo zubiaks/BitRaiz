@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
+import VisitTracker from "@/components/personal/VisitTracker";
 import { getProject, getProjects } from "@/lib/projects";
 import styles from "./ProjectDetail.module.css";
 
@@ -46,6 +47,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) {
     return {
       title: "Projeto não encontrado",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  if (project.status !== "Concluído") {
+    return {
+      title: `${project.title} · BitRaiz`,
+      description: project.description,
       robots: { index: false, follow: false },
     };
   }
@@ -115,6 +124,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className={`container ${styles.detail}`}>
+      <VisitTracker kind="projeto" slug={project.slug.join("/")} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

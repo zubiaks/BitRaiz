@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import FavouriteButton from "@/components/personal/FavouriteButton";
+import VisitTracker from "@/components/personal/VisitTracker";
 import { getResource, getResources } from "@/lib/resources";
 import styles from "./ResourceDetail.module.css";
 
@@ -106,6 +107,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className={`container ${styles.detail}`}>
+      <VisitTracker kind="recurso" slug={resource.slug.join("/")} />
       <script
         type="application/ld+json"
 

@@ -13,6 +13,12 @@
  * ficam na barra; o resto fica à direita, atrás de um botão quando o ecrã
  * não chega.
  *
+ * Acessibilidade: o `<Link>` da brand não tem `aria-label` — o nome
+ * acessível é o texto visível ("BitRaiz" + tagline). Um `aria-label` que
+ * não contenha o texto visível é uma violação WCAG (o axe chama-lhe
+ * `label-content-name-mismatch`); um que o contenha é redundante. Não há
+ * terceira via: o nome acessível que já se lê no ecrã serve.
+ *
  * Estilos:
  * - SiteHeader.module.css
  */
@@ -132,11 +138,7 @@ export default function SiteHeader() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.bar}`}>
-        <Link
-          className={styles.brand}
-          href="/"
-          aria-label={`${SITE.name} — Página inicial`}
-        >
+        <Link className={styles.brand} href="/">
           <span className={styles.brandMark} aria-hidden="true">
             <span>{SITE.initials.charAt(0)}</span>
             <span>{SITE.initials.charAt(1)}</span>

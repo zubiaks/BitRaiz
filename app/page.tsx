@@ -50,15 +50,15 @@ export default async function HomePage() {
               Aprende a base.<span>Constrói o resto.</span>
             </h1>
             <p className="lead">
-              Wiki, ferramentas verificadas e laboratórios guiados para
-              transformar conceitos de informática em competências reais.
+              Aprende com artigos e laboratórios práticos, ou partilha o teu
+              conhecimento com toda a comunidade.
             </p>
             <div className={styles.actions}>
               <Link className="actionPrimary" href="/wiki">
-                Começar pela Wiki <span aria-hidden="true">→</span>
+                Começar a aprender <span aria-hidden="true">→</span>
               </Link>
-              <Link className="actionSecondary" href="/laboratorios">
-                Abrir Laboratórios
+              <Link className="actionSecondary" href="/contribuir">
+                Quero ensinar
               </Link>
             </div>
             <ul
@@ -324,11 +324,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className={styles.closingSection} aria-labelledby="closing-title">
+      <section
+        className={styles.closingSection}
+        aria-labelledby="closing-title"
+      >
         <div className={`container ${styles.closingInner}`}>
           <div>
             <p className="eyebrow">Estado do projeto</p>
-            <h2 id="closing-title">Construída por camadas, aberta por dentro</h2>
+            <h2 id="closing-title">
+              Construída por camadas, aberta por dentro
+            </h2>
             <p>
               Wiki, recursos, laboratórios, projetos e mural estão de pé. As
               contas existem para quem quer guardar o que lê, e os espaços
@@ -343,7 +348,11 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <ul className={styles.rail} role="list" aria-label="Camadas da plataforma">
+          <ul
+            className={styles.rail}
+            role="list"
+            aria-label="Camadas da plataforma"
+          >
             <li className={styles.railDone}>Wiki</li>
             <li className={styles.railDone}>Recursos</li>
             <li className={styles.railDone}>Laboratórios</li>

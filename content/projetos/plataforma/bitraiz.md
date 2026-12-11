@@ -50,10 +50,11 @@ formalismo: é a diferença entre uma explicação e uma opinião.
 
 ## Decisões técnicas
 
-**Estático, sem base de dados.** Todo o conteúdo é Markdown com frontmatter e é
-compilado em tempo de build. Não há contas, não há base de dados, não há dados
-pessoais guardados. Uma página que não pode correr código de utilizador não
-pode ser atacada por ele.
+**Conteúdo estático e serviços opcionais.** A Wiki, os recursos, os laboratórios
+e os projetos são Markdown com frontmatter, compilados em tempo de build.
+Contas, favoritos sincronizados e espaços fechados são opcionais e só ativam
+uma base de dados PostgreSQL quando as variáveis de ambiente correspondentes
+estão configuradas.
 
 **Português europeu de referência.** Termos técnicos em inglês quando são os
 usados na prática (`commit`, `switch`, `kernel`), mas a explicação é em pt-PT.
@@ -71,10 +72,9 @@ gerados por código (`npm run diagrams`), não desenhados à mão.
 ## A decisão difícil: comunidade
 
 O Regulamento e o Código de Conduta já descrevem contas, perfis, mensagens
-privadas, moderação e espaços privados. Nada disso existe — e o roadmap da
-plataforma anunciava «fórum» e «espaços» como próximos passos.
-
-Essa ordem estava errada, e o motivo não é técnico.
+privadas, moderação e espaços privados. Contas e espaços fechados já têm uma
+implementação opcional; fórum, mensagens privadas e níveis de participação
+continuam fora da versão pública.
 
 Um fórum exige contas, o que muda a natureza do projeto: passa a haver dados
 pessoais a proteger, autenticação a manter, moderação a fazer todos os dias e
@@ -82,15 +82,10 @@ uma superfície de ataque que hoje não existe. Um fórum vazio é pior do que
 nenhum: quem chega e não encontra resposta não volta, e o motor de busca
 registra isso.
 
-A conclusão não foi adiar a comunidade — foi **mudar-lhe a forma**. A v0.6.0
-abriu `/contribuir`: qualquer pessoa pode enviar um erro, uma correção, uma
-sugestão ou uma proposta de artigo, sem conta e sem registo. O que é aceite
-entra no mural com o nome de quem contribuiu.
-
-Contas, fórum e espaços privados continuam fora — mas agora por **condição**,
-não por indefinição: entram quando houver perguntas repetidas que valham
-arquivo e alguém com tempo para moderar. Os limiares estão em
-`docs/COMUNIDADE.md`.
+A forma atual da comunidade é o canal de contribuições em `/contribuir`: qualquer
+pessoa pode enviar um erro, uma correção, uma sugestão ou uma proposta de
+artigo, sem conta e sem registo. O que é aceite entra no mural com o nome de
+quem contribuiu.
 
 ## O que ainda não está feito
 

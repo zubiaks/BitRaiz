@@ -7,6 +7,13 @@
 
 ---
 
+> **Nota posterior — 2026-12-11:** este é um registo histórico da versão
+> `v0.17.1`. Nesta sessão, Next.js passou a 16.5.1,
+> `eslint-config-next` a 16.5.1 e Vitest/coverage a 4.1.12. Consultar
+> `package.json` e `docs/tecnico/VERSOES-TECNICAS.md` para o estado atual.
+
+---
+
 ## 1. Onde o projeto está
 
 **BitRaiz** — plataforma comunitária modular de conhecimento informático em pt-PT. Sítio estático (SSG) com três camadas opcionais:
@@ -22,9 +29,9 @@
 
 ### Stack real
 
-- Next.js 16.4.6 (App Router + Turbopack) · React 19.3.1 · TypeScript 5.9.2 strict
+- Next.js 16.5.1 (App Router + Turbopack) · React 19.3.1 · TypeScript 5.9.2 strict
 - CSS Modules · `react-markdown` + `remark-gfm` + `rehype-slug/autolink-headings`
-- `js-yaml` · `vitest` 2.1.9 (**556 testes, 24 ficheiros**) · `sharp` + `png-to-ico`
+- `js-yaml` · `vitest` 4.1.12 (**556 testes, 24 ficheiros**) · `sharp` + `png-to-ico`
 - Husky + lint-staged (pre-commit: `check:fast` + `manifest`)
 - `pg` 8.23.1 (opcional, via `COMMUNITY_DATABASE_URL`)
 - OAuth GitHub (PKCE S256) — opcional
@@ -108,11 +115,11 @@ Sete documentos atualizados, todos pushed:
 
 ## 6. O que falta (por ordem)
 
-| #   | Item                     | Estado              | Notas                                                                                                                                                                                                                 |
-| --- | ------------------------ | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 6   | **Domínio `bitraiz.pt`** | Decisão do autor    | Registo + Vercel + `NEXT_PUBLIC_SITE_URL` + Search Console                                                                                                                                                            |
-| 7   | **`npm audit`**          | Só upgrade dedicado | 10 vulnerabilidades dev (6 moderate, 1 high, 3 critical) em `vitest`/`vite`/`tinypool`/`esbuild`/`glob`. **NÃO correr `npm audit fix --force`** — instala vitest 5.1.2 (3 majors). Nada em `dependencies` de produção |
-| 8   | **Handoff seguinte**     | Este documento      | Será escrito na próxima sessão                                                                                                                                                                                        |
+| #   | Item                     | Estado           | Notas                                                                                                                 |
+| --- | ------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 6   | **Domínio `bitraiz.pt`** | Decisão do autor | Registo + Vercel + `NEXT_PUBLIC_SITE_URL` + Search Console                                                            |
+| 7   | **`npm audit`**          | Resolvido        | Atualizado para Vitest/coverage 4.1.12 e Next.js 16.5.1 em 2026-12-11; auditoria posterior reporta 0 vulnerabilidades |
+| 8   | **Handoff seguinte**     | Este documento   | Será escrito na próxima sessão                                                                                        |
 
 ### Dívida técnica reconhecida (não bloqueia, mas registar no ROADMAP)
 
