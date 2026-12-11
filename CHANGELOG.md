@@ -22,6 +22,9 @@ desatualizados.
 - **Progresso de aprendizagem ligado ao browser.** Artigos, recursos,
   laboratórios e projetos passam a ficar no histórico pessoal ao serem
   visitados, e os laboratórios podem marcar preparar, executar e validar.
+- **Conteúdo concluído e resumo na homepage.** Artigos, recursos e projetos
+  podem ser marcados como concluídos. «O meu espaço» lista esse progresso e
+  a homepage oferece continuar pelo último conteúdo ou laboratório visitado.
 
 ## [0.17.1] — 2026-12-09
 

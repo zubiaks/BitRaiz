@@ -5,6 +5,7 @@ import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import FavouriteButton from "@/components/personal/FavouriteButton";
 import VisitTracker from "@/components/personal/VisitTracker";
+import ReadingProgress from "@/components/personal/ReadingProgress";
 import { getResource, getResources } from "@/lib/resources";
 import styles from "./ResourceDetail.module.css";
 
@@ -145,6 +146,7 @@ export default async function Page({ params }: Props) {
             slug={resource.slug.join("/")}
             title={resource.title}
           />
+          <ReadingProgress kind="recurso" slug={resource.slug.join("/")} />
 
           {/* ··· <dl> has no landmark role — wrap for the accessible name. */}
           <section aria-labelledby="resource-facts-title">

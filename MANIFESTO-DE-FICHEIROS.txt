@@ -104,7 +104,11 @@
 ./components/personal/FavouriteButton.tsx
 ./components/personal/LabProgress.module.css
 ./components/personal/LabProgress.tsx
+./components/personal/LearningSummary.module.css
+./components/personal/LearningSummary.tsx
 ./components/personal/PersonalProvider.tsx
+./components/personal/ReadingProgress.module.css
+./components/personal/ReadingProgress.tsx
 ./components/personal/ThemeToggle.module.css
 ./components/personal/ThemeToggle.tsx
 ./components/personal/VisitTracker.tsx

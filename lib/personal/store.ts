@@ -85,6 +85,7 @@ export function importState(text: string): PersonalState | null {
   const empty =
     state.favourites.length === 0 &&
     state.history.length === 0 &&
+    state.completed.length === 0 &&
     state.labs.length === 0;
 
   // Um JSON válido mas sem nada dentro não é uma importação — é um engano.
@@ -130,6 +131,38 @@ export function isFavourite(
   slug: string,
 ): boolean {
   return state.favourites.some(
+    (item) => item.kind === kind && item.slug === slug,
+  );
+}
+
+export function toggleCompleted(
+  state: PersonalState,
+  kind: PersonalKind,
+  slug: string,
+): PersonalState {
+  const exists = state.completed.some(
+    (item) => item.kind === kind && item.slug === slug,
+  );
+
+  return {
+    ...state,
+    completed: exists
+      ? state.completed.filter(
+          (item) => !(item.kind === kind && item.slug === slug),
+        )
+      : [
+          { kind, slug, savedAt: new Date().toISOString() } satisfies SavedItem,
+          ...state.completed,
+        ],
+  };
+}
+
+export function isCompleted(
+  state: PersonalState,
+  kind: PersonalKind,
+  slug: string,
+): boolean {
+  return state.completed.some(
     (item) => item.kind === kind && item.slug === slug,
   );
 }

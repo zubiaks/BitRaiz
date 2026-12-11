@@ -1,0 +1,32 @@
+.button {
+  display: inline-flex;
+  min-height: 2.65rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.85rem 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--brand);
+  color: var(--text);
+}
+
+.button[data-completed="true"] {
+  border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+  background: rgb(114 229 155 / 7%);
+  color: var(--success);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}

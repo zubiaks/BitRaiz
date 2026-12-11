@@ -65,6 +65,7 @@ export type PersonalState = {
   version: 1;
   favourites: SavedItem[];
   history: SavedItem[];
+  completed: SavedItem[];
   labs: LabProgress[];
   preferences: PersonalPreferences;
 };
@@ -73,6 +74,7 @@ export const EMPTY_STATE: PersonalState = {
   version: 1,
   favourites: [],
   history: [],
+  completed: [],
   labs: [],
   preferences: DEFAULT_PREFERENCES,
 };
@@ -150,6 +152,7 @@ export function normaliseState(raw: unknown): PersonalState {
     version: 1,
     favourites: items(data.favourites),
     history: items(data.history),
+    completed: items(data.completed),
     labs,
     preferences: { theme, level, platforms },
   };

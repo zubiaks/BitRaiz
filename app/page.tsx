@@ -8,6 +8,7 @@ import { getWikiArticles } from "@/lib/wiki";
 import { getResources } from "@/lib/resources";
 import { getLabs } from "@/lib/labs";
 import { getProjects } from "@/lib/projects";
+import LearningSummary from "@/components/personal/LearningSummary";
 import styles from "./page.module.css";
 
 export default async function HomePage() {
@@ -191,6 +192,7 @@ export default async function HomePage() {
           <Link href="/laboratorios/linux/laboratorio-001-vm-linux">
             Iniciar percurso →
           </Link>
+          <LearningSummary />
         </div>
         <ol className={styles.pathSteps}>
           <li>

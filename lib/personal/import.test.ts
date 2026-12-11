@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { importState, setLabStep } from "@/lib/personal/store";
+import { importState, setLabStep, toggleCompleted } from "@/lib/personal/store";
 import { EMPTY_STATE } from "@/lib/personal/types";
 
 /**
@@ -92,5 +92,15 @@ describe("setLabStep", () => {
     state = setLabStep(state, "linux/comandos", 1, false);
 
     expect(state.labs[0].completedAt).toBeNull();
+  });
+});
+
+describe("toggleCompleted", () => {
+  it("marca e desmarca conteúdo concluído sem alterar o resto", () => {
+    const marked = toggleCompleted(EMPTY_STATE, "artigo", "linux/permissoes");
+    expect(marked.completed).toHaveLength(1);
+
+    const restored = toggleCompleted(marked, "artigo", "linux/permissoes");
+    expect(restored.completed).toHaveLength(0);
   });
 });
