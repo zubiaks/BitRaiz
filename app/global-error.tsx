@@ -8,6 +8,12 @@ import { useEffect } from "react";
  *
  * Sem este ficheiro, o Next usa um documento mínimo sem `lang`, sem estilos e
  * sem o tema escuro — a página de erro mais rara era também a mais feia.
+ *
+ * Cores hardcoded (não `var(--*)`): quando o `layout.tsx` falha, o
+ * `globals.css` pode não ter chegado a carregar. Os valores seguem o tema
+ * escuro atual (`globals.css`): `--bg-deep`, `--text`, `--danger`, `--muted`,
+ * `--subtle`, `--link`, `--on-brand`, `--border`. Se o tema mudar, atualizar
+ * aqui também — é o preço de ter uma página de erro que funciona sem CSS.
  */
 export default function GlobalError({
   error,
@@ -29,8 +35,8 @@ export default function GlobalError({
           display: "grid",
           placeItems: "center",
           padding: "2rem 1rem",
-          background: "#0a0e1a",
-          color: "#f1f5f9",
+          background: "#040a12",
+          color: "#f5f8fc",
           fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif',
         }}
       >
@@ -41,7 +47,7 @@ export default function GlobalError({
               fontSize: "5rem",
               fontWeight: 700,
               lineHeight: 1,
-              color: "#f87171",
+              color: "#ff8585",
               margin: "0 0 1rem",
             }}
           >
@@ -51,7 +57,7 @@ export default function GlobalError({
             Algo correu mal
           </h1>
           <p
-            style={{ color: "#94a3b8", lineHeight: 1.6, margin: "0 0 1.5rem" }}
+            style={{ color: "#a9bacb", lineHeight: 1.6, margin: "0 0 1.5rem" }}
           >
             Ocorreu um erro inesperado na aplicação. Podes tentar novamente ou
             voltar à página inicial.
@@ -60,7 +66,7 @@ export default function GlobalError({
           {error.digest && (
             <p
               style={{
-                color: "#64748b",
+                color: "#7890a7",
                 fontSize: ".85rem",
                 margin: "0 0 1.5rem",
               }}
@@ -84,8 +90,8 @@ export default function GlobalError({
                 padding: ".7rem 1.2rem",
                 borderRadius: ".5rem",
                 border: 0,
-                background: "#3b82f6",
-                color: "#fff",
+                background: "#8edfff",
+                color: "#03101d",
                 fontWeight: 600,
                 cursor: "pointer",
               }}
@@ -100,8 +106,8 @@ export default function GlobalError({
               style={{
                 padding: ".7rem 1.2rem",
                 borderRadius: ".5rem",
-                border: "1px solid #334155",
-                color: "#f1f5f9",
+                border: "1px solid #35536d",
+                color: "#f5f8fc",
                 textDecoration: "none",
                 fontWeight: 600,
               }}
