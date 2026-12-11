@@ -1,7 +1,7 @@
 # Acessibilidade — estado e método
 
-**Versão:** 1.0
-**Última atualização:** 2026-12-09
+**Versão:** 1.1
+**Última atualização:** 2026-12-11
 **Objetivo de conformidade:** **WCAG 2.2, nível AA**
 
 ---
@@ -26,7 +26,7 @@ acessível".
 ## 1. Verificação automática
 
 ```bash
-npm run check:a11y          # 57 páginas do build
+npm run check:a11y          # todas as páginas do build
 npm run check:a11y -- --only /wiki
 npm run check:a11y -- --json
 ```
