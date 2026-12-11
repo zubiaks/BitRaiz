@@ -1,6 +1,6 @@
 # Base de dados — o que existe, onde e porquê
 
-**Estado:** implementada · 2026-12-09 · versão 0.10.0
+**Estado:** implementada · 2026-12-11 · versão 0.17.0
 **Decisão:** [ADR-014](DECISOES-ARQUITETURA.md) · plano completo em
 [VISAO-COMUNIDADE.md](VISAO-COMUNIDADE.md)
 
@@ -8,21 +8,24 @@
 
 ## 1. O que está feito e o que não está
 
-| Peça                                            | Estado | Onde                                      |
-| ----------------------------------------------- | :----: | ----------------------------------------- |
-| Camada SQL (`Dialect`)                          |   ✅   | `lib/db/dialect.ts`                       |
-| Migrações versionadas                           |   ✅   | `lib/db/migrations.ts`                    |
-| Corredor de migrações                           |   ✅   | `lib/db/migrate.ts`, `npm run db:migrate` |
-| Motor em memória para testes                    |   ✅   | `lib/db/memory.ts`                        |
-| Implementação Postgres                          |   ✅   | `lib/db/postgres.ts`                      |
-| Contribuições em Postgres                       |   ✅   | `lib/community/stores/postgres-store.ts`  |
-| Esquema de contas, sessões, favoritos, projetos |   ✅   | migração `0001`                           |
-| **Contas a funcionar** (`/entrar`)              |   ❌   | depende do OAuth — ADR-012                |
-| **Projetos de utilizador**                      |   ❌   | tabela criada, sem interface              |
+| Peça                                            | Estado | Onde                                                                 |
+| ----------------------------------------------- | :----: | -------------------------------------------------------------------- |
+| Camada SQL (`Dialect`)                          |   ✅   | `lib/db/dialect.ts`                                                  |
+| Migrações versionadas                           |   ✅   | `lib/db/migrations.ts`                                               |
+| Corredor de migrações                           |   ✅   | `lib/db/migrate.ts`, `npm run db:migrate`                            |
+| Motor em memória para testes                    |   ✅   | `lib/db/memory.ts`                                                   |
+| Implementação Postgres                          |   ✅   | `lib/db/postgres.ts`                                                 |
+| Contribuições em Postgres                       |   ✅   | `lib/community/stores/postgres-store.ts`                             |
+| Esquema de contas, sessões, favoritos, projetos |   ✅   | migração `0001_esquema_inicial`                                      |
+| **Contas a funcionar** (`/entrar`)              |   ✅   | `lib/auth/`, `app/api/auth/*`, `app/entrar/`, `app/perfil/` (0.11.0) |
+| **Favoritos na conta** (`/api/favoritos`)       |   ✅   | `lib/personal/favourites-api.ts`, `app/api/favoritos/route.ts`       |
+| **Espaços fechados** (Anel 3)                   |   ✅   | `lib/spaces/`, `app/api/espacos/*`, `app/espacos/` (0.15.0)          |
+| **Projetos de utilizador**                      |   ❌   | tabela criada, sem interface                                         |
 
-O esquema de contas existe para que a próxima peça não volte a mexer nas
-migrações. As tabelas vazias não custam nada e evitam um segundo `alter table`
-no dia em que o OAuth entrar.
+O esquema de contas existe desde a migração `0001`. A migração `0002_contas`
+acrescentou `provider` e `provider_id` a `users` e tornou o e-mail opcional.
+As contas a funcionar chegaram na 0.11.0; os favoritos na conta na 0.11.0; os
+espaços fechados na 0.15.0.
 
 ---
 
@@ -35,11 +38,14 @@ por inteiro sem `COMMUNITY_DATABASE_URL`.**
   em produção sem base de dados, a rota responde `persisted: false` e pede
   para enviar também por e-mail.
 - O espaço pessoal vive no browser do leitor, como sempre viveu.
-- As 63 páginas continuam estáticas.
+- `/entrar` responde "não disponível" e o resto da plataforma não muda.
+- As páginas de conteúdo continuam estáticas.
 
 Com `COMMUNITY_DATABASE_URL` definida, a fábrica
 (`lib/community/index.ts`) devolve a implementação Postgres e as contribuições
-passam a ser guardadas de verdade, em qualquer ambiente. Nenhuma página muda.
+passam a ser guardadas de verdade, em qualquer ambiente. As contas e os
+favoritos na conta ativam-se; os espaços fechados também. Nenhuma página de
+conteúdo muda.
 
 ---
 
@@ -52,6 +58,9 @@ passam a ser guardadas de verdade, em qualquer ambiente. Nenhuma página muda.
 3. `npm run db:migrate` — aplica o esquema. Seguro de repetir: a segunda vez
    não faz nada.
 4. `npm run db:status` — diz o que está aplicado e o que falta.
+5. Criar uma OAuth App no GitHub e definir `GITHUB_CLIENT_ID` e
+   `GITHUB_CLIENT_SECRET`. Passo a passo em
+   [`CONTAS.md`](CONTAS.md) §1.1.
 
 O script nunca adivinha a base de dados: sem `COMMUNITY_DATABASE_URL` (ou
 `DATABASE_URL`) pára e diz porquê. Um script de migração que escolhe sozinho o
@@ -109,7 +118,9 @@ estrangeiras a sério.
 - **Um teste contra Postgres real.** Um serviço no CI (`services: postgres`) a
   correr `npm run db:migrate` e a bateria de contrato. Custa minutos de CI e
   apanha tudo o que o motor em memória não vê.
-- **Contas** — `/entrar` com OAuth GitHub (ADR-012).
+- **Projetos de utilizador** — tabela `projects` criada, mas sem interface de
+  submissão nem de revisão. A Visão da comunidade (Passo 4) descreve o que
+  implica.
 - **Migração dos dados do ficheiro para a base de dados**, no dia em que houver
   contribuições reais a preservar. Hoje o ficheiro está vazio: não há nada a
   migrar, e por isso não há script de migração de dados.
