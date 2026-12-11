@@ -314,7 +314,7 @@ JWT em `startSession`. As rotas e as páginas não mudam.
 
 ## ADR-016 — O manifesto de ficheiros verifica-se, não se confia
 
-**Data:** 09/12/2026
+**Estado:** aceite · 2026-12-09
 
 **Decisão.** `MANIFESTO-DE-FICHEIROS.txt` passa a ser verificado em
 `check:fast` (`npm run check:manifest`). O gerador ganhou um modo `--check`
