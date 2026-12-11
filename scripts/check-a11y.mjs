@@ -260,7 +260,7 @@ function prepare(html) {
 
 async function runAxe(html, route) {
   const dom = new JSDOM(prepare(html), {
-    url: `https://bitraiz-one.vercel.app${route}`,
+    url: `https://camada-zero-one.vercel.app${route}`,
     runScripts: "outside-only",
     pretendToBeVisual: true,
   });
