@@ -1,6 +1,6 @@
 # Base de dados — o que existe, onde e porquê
 
-**Estado:** implementada · 2026-12-09 · versão 0.10.0
+**Estado:** implementada · 2026-12-11 · versão 0.17.0
 **Decisão:** [ADR-014](DECISOES-ARQUITETURA.md) · plano completo em
 [VISAO-COMUNIDADE.md](VISAO-COMUNIDADE.md)
 
@@ -8,17 +8,19 @@
 
 ## 1. O que está feito e o que não está
 
-| Peça                                            | Estado | Onde                                      |
-| ----------------------------------------------- | :----: | ----------------------------------------- |
-| Camada SQL (`Dialect`)                          |   ✅   | `lib/db/dialect.ts`                       |
-| Migrações versionadas                           |   ✅   | `lib/db/migrations.ts`                    |
-| Corredor de migrações                           |   ✅   | `lib/db/migrate.ts`, `npm run db:migrate` |
-| Motor em memória para testes                    |   ✅   | `lib/db/memory.ts`                        |
-| Implementação Postgres                          |   ✅   | `lib/db/postgres.ts`                      |
-| Contribuições em Postgres                       |   ✅   | `lib/community/stores/postgres-store.ts`  |
-| Esquema de contas, sessões, favoritos, projetos |   ✅   | migração `0001`                           |
-| **Contas a funcionar** (`/entrar`)              |   ❌   | depende do OAuth — ADR-012                |
-| **Projetos de utilizador**                      |   ❌   | tabela criada, sem interface              |
+| Peça                                            | Estado | Onde                                                                 |
+| ----------------------------------------------- | :----: | -------------------------------------------------------------------- |
+| Camada SQL (`Dialect`)                          |   ✅   | `lib/db/dialect.ts`                                                  |
+| Migrações versionadas                           |   ✅   | `lib/db/migrations.ts`                                               |
+| Corredor de migrações                           |   ✅   | `lib/db/migrate.ts`, `npm run db:migrate`                            |
+| Motor em memória para testes                    |   ✅   | `lib/db/memory.ts`                                                   |
+| Implementação Postgres                          |   ✅   | `lib/db/postgres.ts`                                                 |
+| Contribuições em Postgres                       |   ✅   | `lib/community/stores/postgres-store.ts`                             |
+| Esquema de contas, sessões, favoritos, projetos |   ✅   | migração `0001`                                                      |
+| **Contas a funcionar** (`/entrar`)              |   ✅   | `lib/auth/`, `app/api/auth/*`, `app/entrar/`, `app/perfil/` (0.11.0) |
+| **Favoritos na conta** (`/api/favoritos`)       |   ✅   | `lib/personal/favourites-api.ts`, `app/api/favoritos/route.ts`       |
+| **Espaços fechados** (Anel 3)                   |   ✅   | `lib/spaces/`, `app/api/espacos/*`, `app/espacos/` (0.15.0)          |
+| **Projetos de utilizador**                      |   ❌   | tabela criada, sem interface                                         |
 
 O esquema de contas existe para que a próxima peça não volte a mexer nas
 migrações. As tabelas vazias não custam nada e evitam um segundo `alter table`
@@ -35,7 +37,7 @@ por inteiro sem `COMMUNITY_DATABASE_URL`.**
   em produção sem base de dados, a rota responde `persisted: false` e pede
   para enviar também por e-mail.
 - O espaço pessoal vive no browser do leitor, como sempre viveu.
-- As 63 páginas continuam estáticas.
+  As páginas de conteúdo continuam estáticas.
 
 Com `COMMUNITY_DATABASE_URL` definida, a fábrica
 (`lib/community/index.ts`) devolve a implementação Postgres e as contribuições
