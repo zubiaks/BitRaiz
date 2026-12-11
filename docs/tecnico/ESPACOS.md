@@ -1,6 +1,6 @@
 # Espaços (Anel 3) — como funcionam
 
-**Estado:** código pronto · 2026-12-09 · versão 0.15.0
+**Estado:** código pronto · 2026-12-11 · versão 0.17.0
 **Decisões:** [PROPOSTA-CET](../atualizacoes/PROPOSTA-CET.md) §3 (três anéis),
 [Regulamento](../legal/REGULAMENTO.md) artigo 14.9 (controlos no servidor)
 
@@ -109,3 +109,17 @@ aprende um editor novo por cada anel.
   administração é superfície de ataque permanente para uma tarefa que acontece
   duas vezes por semestre.
 - **Login sem GitHub.** É a pergunta §9.2, ainda sem resposta.
+
+---
+
+## 5. A UI em 0.17.0
+
+A 0.17.0 não mudou a lógica dos espaços — mas a UI foi revista com o resto do
+site (linguagem visual única). Os ficheiros tocados foram:
+
+- `app/espacos/[slug]/page.tsx` — a página do espaço usa os componentes visuais
+  novos;
+- `app/espacos/[slug]/MaterialForm.tsx` — o formulário de submissão segue o
+  mesmo padrão de formulário do resto.
+
+Nenhuma regra de autorização ou de convite mudou.
