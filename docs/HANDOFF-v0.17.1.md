@@ -17,7 +17,7 @@
 
 **REPO:** `github.com/zubiaks/BitRaiz` (branch `main`)
 **LOCAL:** `C:\Users\Zubiaks\Documents\GitHub\Camada-Zero` (nome antigo da pasta — `origin` aponta corretamente para `BitRaiz.git`; não renomear sem pedir)
-**DEPLOY:** Vercel (`bitraiz-one.vercel.app`). Domínio `bitraiz.pt` por registar.
+**DEPLOY:** Vercel (`camada-zero-one.vercel.app`). Domínio `bitraiz.pt` por registar.
 **VERSÃO ATUAL:** `0.17.1` (tag `v0.17.1`, commit `5ff85be`)
 
 ### Stack real

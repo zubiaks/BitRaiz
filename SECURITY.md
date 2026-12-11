@@ -40,12 +40,12 @@ Não existem mensagens privadas na plataforma. O email é o único canal.
 
 ## O que esperar
 
-| Etapa                                                       | Prazo                                                                   |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Confirmação de receção                                      | 7 dias                                                                  |
-| Avaliação inicial (confirmada / não aplicável / a investigar) | 14 dias                                                                 |
-| Correção ou mitigação                                       | 30 dias (pode ser mais em casos complexos, com aviso)                   |
-| Divulgação pública coordenada                               | 90 dias após confirmação, ou antes se a correção for publicada antes    |
+| Etapa                                                         | Prazo                                                                |
+| ------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Confirmação de receção                                        | 7 dias                                                               |
+| Avaliação inicial (confirmada / não aplicável / a investigar) | 14 dias                                                              |
+| Correção ou mitigação                                         | 30 dias (pode ser mais em casos complexos, com aviso)                |
+| Divulgação pública coordenada                                 | 90 dias após confirmação, ou antes se a correção for publicada antes |
 
 Se não receberes resposta em 14 dias, envia seguimento — pode ter ido para spam.
 
@@ -102,7 +102,7 @@ Se não receberes resposta em 14 dias, envia seguimento — pode ter ido para sp
 
 ## O que **não** fazer
 
-- Não testar em produção (`bitraiz-one.vercel.app` ou domínio final)
+- Não testar em produção (`camada-zero-one.vercel.app` ou domínio final)
 - Não aceder a dados de outros utilizadores
 - Não fazer engenharia social contra a equipa
 - Não publicar detalhes antes do prazo de divulgação coordenada

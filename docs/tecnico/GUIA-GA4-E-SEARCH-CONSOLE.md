@@ -9,7 +9,7 @@
 
 ## O que este guia resolve
 
-A plataforma está publicada em `https://bitraiz-one.vercel.app`, mas falta
+A plataforma está publicada em `https://camada-zero-one.vercel.app`, mas falta
 ligar duas contas externas:
 
 | Serviço                | Para quê                                                       | O que falta                                                             |
@@ -32,7 +32,7 @@ ficheiros: são passos em painéis web.
 O site já emite a meta de verificação. Podes confirmá-lo em qualquer altura:
 
 ```bash
-curl -s https://bitraiz-one.vercel.app/ | grep google-site-verification
+curl -s https://camada-zero-one.vercel.app/ | grep google-site-verification
 ```
 
 Deve devolver:
@@ -46,7 +46,7 @@ Se devolver isto, o lado do site está pronto.
 1. Abrir <https://search.google.com/search-console> com a conta Google do
    projeto.
 2. **Adicionar propriedade** → escolher **Prefixo do URL** (não "Domínio").
-   - Prefixo: `https://bitraiz-one.vercel.app/`
+   - Prefixo: `https://camada-zero-one.vercel.app/`
    - A opção "Domínio" exige um registo DNS, o que só faz sentido quando houver
      domínio próprio (`bitraiz.pt`). Com um URL `*.vercel.app` não há DNS
      para gerir.
@@ -56,11 +56,11 @@ Se devolver isto, o lado do site está pronto.
 
 Se o Google recusar:
 
-| Mensagem                                | Causa                             | Correção                                                               |
-| --------------------------------------- | --------------------------------- | ---------------------------------------------------------------------- |
-| "Não foi possível encontrar a etiqueta" | O deploy ainda não tinha a meta   | Esperar o deploy, recarregar a página do Google e verificar outra vez  |
-| "A etiqueta não corresponde"            | O valor mudou no `app/layout.tsx` | Copiar o valor do Google para `verification.google` e fazer deploy     |
-| Verificação falha sempre                | Está a verificar o URL errado     | Confirmar que o prefixo é exatamente `https://bitraiz-one.vercel.app/` |
+| Mensagem                                | Causa                             | Correção                                                                   |
+| --------------------------------------- | --------------------------------- | -------------------------------------------------------------------------- |
+| "Não foi possível encontrar a etiqueta" | O deploy ainda não tinha a meta   | Esperar o deploy, recarregar a página do Google e verificar outra vez      |
+| "A etiqueta não corresponde"            | O valor mudou no `app/layout.tsx` | Copiar o valor do Google para `verification.google` e fazer deploy         |
+| Verificação falha sempre                | Está a verificar o URL errado     | Confirmar que o prefixo é exatamente `https://camada-zero-one.vercel.app/` |
 
 ### 1.2 Submeter o sitemap
 
@@ -77,8 +77,8 @@ as páginas que não são conteúdo (`/projetos`, que está como _placeholder_ c
 Para confirmar o que o Google vai ver:
 
 ```bash
-curl -s https://bitraiz-one.vercel.app/sitemap.xml | grep -c "<loc>"
-curl -s https://bitraiz-one.vercel.app/robots.txt
+curl -s https://camada-zero-one.vercel.app/sitemap.xml | grep -c "<loc>"
+curl -s https://camada-zero-one.vercel.app/robots.txt
 ```
 
 ### 1.3 Pedir indexação das páginas principais
@@ -86,7 +86,7 @@ curl -s https://bitraiz-one.vercel.app/robots.txt
 Não é obrigatório, mas acelera as primeiras semanas.
 
 1. Em cima, na barra "Inspecionar qualquer URL", colar
-   `https://bitraiz-one.vercel.app/` e Enter.
+   `https://camada-zero-one.vercel.app/` e Enter.
 2. **Pedir indexação**.
 3. Repetir para `/wiki`, `/recursos` e `/laboratorios`.
 
@@ -124,7 +124,7 @@ o deploy na Vercel.
 ### 2.2 Criar o fluxo de dados e copiar o ID
 
 1. Na propriedade, **Fluxos de dados** → **Web**.
-2. URL do site: `https://bitraiz-one.vercel.app`. Nome do fluxo:
+2. URL do site: `https://camada-zero-one.vercel.app`. Nome do fluxo:
    `BitRaiz (produção)`.
 3. Copiar o **ID de medição**, que começa por `G-`. O desta propriedade é
    **`G-N471K1CJCW`**.
@@ -146,7 +146,7 @@ Guardar e **fazer redeploy** — variáveis `NEXT_PUBLIC_*` são lidas no build,
 isso um deploy antigo continua com o valor antigo.
 
 Também é preciso confirmar que `NEXT_PUBLIC_SITE_URL` existe na Vercel com
-`https://bitraiz-one.vercel.app`: o `lib/site-url.ts` lança erro de build em
+`https://camada-zero-one.vercel.app`: o `lib/site-url.ts` lança erro de build em
 produção se ela faltar.
 
 ### 2.4 Verificar que carrega só com consentimento
@@ -157,7 +157,7 @@ Este é o teste que interessa — mais do que ver números no painel.
 
 1. Abrir uma janela privada.
 2. DevTools → **Network**, filtro `gtag` ou `google-analytics`.
-3. Carregar `https://bitraiz-one.vercel.app/`.
+3. Carregar `https://camada-zero-one.vercel.app/`.
 4. **Não deve haver pedido nenhum** ao `googletagmanager.com`. O banner aparece.
 
 **Teste B — com consentimento (deve carregar):**

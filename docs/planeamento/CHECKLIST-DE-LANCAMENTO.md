@@ -96,7 +96,7 @@ que só tu podes fazer (conta, domínio) ou uma decisão de produto.
       público está em `app/layout.tsx` (`verification.google`) e é emitido como
       `<meta name="google-site-verification">`. Falta **confirmar a propriedade
       em search.google.com/search-console** (exige a tua conta Google) e submeter
-      `https://bitraiz-one.vercel.app/sitemap.xml`. Passo a passo em
+      `https://camada-zero-one.vercel.app/sitemap.xml`. Passo a passo em
       [`docs/tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md`](../tecnico/GUIA-GA4-E-SEARCH-CONSOLE.md).
 
 ### Não aplicável ainda
@@ -124,7 +124,7 @@ documento como referência, mas **não tentar marcar agora**:
 - [ ] **Data prevista de lançamento:** definida.
 - [ ] **Responsável pelo lançamento:** Zubiaks.
 - [ ] **Ambiente de produção:** identificado (Vercel).
-- [ ] **Domínio público:** definido e configurado (`bitraiz.pt` por registar; `bitraiz-one.vercel.app` ativo).
+- [ ] **Domínio público:** definido e configurado (`bitraiz.pt` por registar; `camada-zero-one.vercel.app` ativo).
 - [ ] **Plano de reversão:** preparado e testado.
 - [ ] **Decisão final:** `APROVADO`, `ADIADO` ou `CANCELADO`.
 

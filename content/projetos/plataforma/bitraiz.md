@@ -8,7 +8,7 @@ featured: true
 tags: Next.js, TypeScript, acessibilidade, conteúdo técnico
 stack: Next.js 16, React 19, TypeScript, CSS Modules, Markdown
 repository: https://github.com/zubiaks/BitRaiz
-website: https://bitraiz-one.vercel.app
+website: https://camada-zero-one.vercel.app
 license: Código aberto
 publishedAt: 2026-12-09
 updatedAt: 2026-12-09
