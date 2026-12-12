@@ -11,6 +11,15 @@ desatualizados.
 
 ## [Não publicado]
 
+### Acrescentado
+
+- **Coleções («a minha stack») em `/meu-espaco`.** Listas com nome para
+  agrupar favoritos por tema — «A minha stack de redes», «Para o exame de
+  Linux». Criar, renomear, apagar, adicionar e remover. Tudo no `localStorage`,
+  como o resto do estado pessoal; sem conta e sem BD. O `PersonalState` ganha
+  `collections: Collection[]` e o contrato `(kind, slug)` mantém-se, por isso
+  migrar para a conta é copiar pares.
+
 ### Mudado
 
 - **Página inicial orientada a aprender e ensinar.** Os principais botões passam
@@ -55,10 +64,10 @@ desatualizados.
 
 ### Corrigido
 
-- **Auditoria de acessibilidade do CI.** O link da marca no rodapé deixou de
-  usar um nome acessível que contradizia o texto visível. O verificador ignora
-  agora o fallback interno `/_global-error`, que o Next gera fora do layout da
-  aplicação.
+- **Sitemap filtra projetos por `status`**, como os laboratórios. Um projeto
+  `Em desenvolvimento` (`plataforma/bitraiz.md`) deixa de ser anunciado ao
+  Google, mas continua acessível pelo slug. A página `/projetos` (índice)
+  mantém o `noindex` — a regra não mudou.
 
 ## [0.17.1] — 2026-12-09
 
