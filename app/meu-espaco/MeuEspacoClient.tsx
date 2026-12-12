@@ -11,7 +11,7 @@
  */
 
 import Link from "next/link";
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import { useAccountFavourites } from "@/components/personal/useAccountFavourites";
 import { usePersonal } from "@/components/personal/PersonalProvider";
@@ -23,6 +23,9 @@ import styles from "./MeuEspaco.module.css";
 
 /** Um estado pessoal real tem alguns KB. 1 MB é margem com folga. */
 const MAX_IMPORT_BYTES = 1024 * 1024;
+
+/** Tamanho máximo do nome de uma coleção — o mesmo que `maxLength` no input. */
+const MAX_COLLECTION_NAME = 80;
 
 const KIND_LABEL: Record<PersonalKind, string> = {
   recurso: "Recurso",
@@ -43,8 +46,18 @@ function hrefFor(item: SavedItem): string {
 }
 
 export default function MeuEspacoClient() {
-  const { state, ready, toggleFavourite, setPreferences, replaceState } =
-    usePersonal();
+  const {
+    state,
+    ready,
+    toggleFavourite,
+    setPreferences,
+    replaceState,
+    createCollection,
+    deleteCollection,
+    renameCollection,
+    addToCollection,
+    removeFromCollection,
+  } = usePersonal();
   const conta = useAccountFavourites();
   const [feedback, setFeedback] = useState<{
     tone: "success" | "error";
@@ -59,9 +72,12 @@ export default function MeuEspacoClient() {
     );
   }
 
-  const { favourites, history, labs, preferences } = state;
+  const { favourites, history, labs, collections, preferences } = state;
   const empty =
-    favourites.length === 0 && history.length === 0 && labs.length === 0;
+    favourites.length === 0 &&
+    history.length === 0 &&
+    labs.length === 0 &&
+    collections.length === 0;
 
   function handleExport() {
     const blob = new Blob([exportState(state)], { type: "application/json" });
@@ -122,6 +138,39 @@ export default function MeuEspacoClient() {
       tone: "success",
       text: "Importado. Os teus favoritos e histórico estão de volta.",
     });
+  }
+
+  // ── Coleções ───────────────────────────────────────────────────────────
+
+  function handleCreateCollection(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const input = form.elements.namedItem(
+      "collection-name",
+    ) as HTMLInputElement;
+    const name = input.value.trim();
+    if (!name) return;
+    createCollection(name);
+    input.value = "";
+  }
+
+  function handleRenameCollection(id: string, currentName: string) {
+    const next = window.prompt("Novo nome da coleção:", currentName);
+    if (next === null) return;
+    const name = next.trim();
+    if (!name || name === currentName) return;
+    renameCollection(id, name);
+  }
+
+  function handleDeleteCollection(id: string, name: string) {
+    if (
+      !window.confirm(
+        `Apagar a coleção "${name}"? Os favoritos que estão dentro não são apagados — só a coleção.`,
+      )
+    ) {
+      return;
+    }
+    deleteCollection(id);
   }
 
   return (
@@ -195,6 +244,25 @@ export default function MeuEspacoClient() {
                 <span className={styles.kind}>{KIND_LABEL[item.kind]}</span>
                 <Link href={hrefFor(item)}>{item.slug}</Link>
                 <time dateTime={item.savedAt}>{formatDate(item.savedAt)}</time>
+                {collections.length > 0 && (
+                  <select
+                    className={styles.collectionSelect}
+                    aria-label={`Adicionar ${item.slug} a uma coleção`}
+                    value=""
+                    onChange={(event) => {
+                      const id = event.currentTarget.value;
+                      if (id) addToCollection(id, item.kind, item.slug);
+                      event.currentTarget.value = "";
+                    }}
+                  >
+                    <option value="">Adicionar a…</option>
+                    {collections.map((collection) => (
+                      <option key={collection.id} value={collection.id}>
+                        {collection.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <button
                   type="button"
                   className={styles.remove}
@@ -207,6 +275,115 @@ export default function MeuEspacoClient() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section aria-labelledby="colecoes-title" className={styles.section}>
+        <h2 id="colecoes-title">Coleções</h2>
+        <p className={styles.note}>
+          Agrupa favoritos por tema — «A minha stack de redes», «Para o exame de
+          Linux», «Primeiro projeto». Tudo fica neste browser, como os
+          favoritos.
+        </p>
+
+        {collections.length === 0 ? (
+          <p className={styles.empty}>
+            Ainda não tens coleções. Cria uma abaixo para começares a agrupar.
+          </p>
+        ) : (
+          <div className={styles.collections}>
+            {collections.map((collection) => (
+              <article key={collection.id} className={styles.collection}>
+                <header className={styles.collectionHeader}>
+                  <h3>{collection.name}</h3>
+                  <div className={styles.collectionActions}>
+                    <button
+                      type="button"
+                      className={styles.remove}
+                      onClick={() =>
+                        handleRenameCollection(collection.id, collection.name)
+                      }
+                    >
+                      Renomear
+                      <span className="sr-only">
+                        {" "}
+                        a coleção {collection.name}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.remove}
+                      onClick={() =>
+                        handleDeleteCollection(collection.id, collection.name)
+                      }
+                    >
+                      Apagar
+                      <span className="sr-only">
+                        {" "}
+                        a coleção {collection.name}
+                      </span>
+                    </button>
+                  </div>
+                </header>
+                <p className={styles.collectionCount}>
+                  {collection.items.length}{" "}
+                  {collection.items.length === 1 ? "item" : "itens"}
+                </p>
+                {collection.items.length > 0 ? (
+                  <ul className={styles.list}>
+                    {collection.items.map((item) => (
+                      <li key={`${item.kind}:${item.slug}`}>
+                        <span className={styles.kind}>
+                          {KIND_LABEL[item.kind]}
+                        </span>
+                        <Link href={hrefFor(item)}>{item.slug}</Link>
+                        <button
+                          type="button"
+                          className={styles.remove}
+                          onClick={() =>
+                            removeFromCollection(
+                              collection.id,
+                              item.kind,
+                              item.slug,
+                            )
+                          }
+                        >
+                          Remover
+                          <span className="sr-only">
+                            {" "}
+                            {item.slug} da coleção {collection.name}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={styles.empty}>
+                    Vazia. Vai aos favoritos acima e usa «Adicionar a…».
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+
+        <form
+          className={styles.createCollection}
+          onSubmit={handleCreateCollection}
+        >
+          <label className={styles.field}>
+            <span>Nova coleção</span>
+            <input
+              type="text"
+              name="collection-name"
+              placeholder="A minha stack de redes"
+              maxLength={MAX_COLLECTION_NAME}
+              required
+            />
+          </label>
+          <button type="submit" className={styles.primary}>
+            Criar coleção
+          </button>
+        </form>
       </section>
 
       <section aria-labelledby="historico-title" className={styles.section}>
