@@ -1,7 +1,7 @@
 # Versões Técnicas
 
-**Versão do doc:** 3.0
-**Última atualização:** 2026-12-11
+**Versão do doc:** 3.1
+**Última atualização:** 2026-12-12
 **Responsável:** Zubiaks
 
 > **Fonte de verdade:**
@@ -28,13 +28,7 @@
 | `remark-gfm`               | linha estável               | Tabelas, listas de tarefas, autolinks. Acompanha o `react-markdown`. |
 | `rehype-slug`              | linha estável               | Gera `id` nos títulos — os links âncora dependem disto.              |
 | `rehype-autolink-headings` | linha estável               | Liga os títulos a si próprios; navegação por âncora.                 |
-| `js-yaml`                  | `^4.1.0`                    | Parsing de frontmatter YAML em `lib/*.ts`.                           |
-
-**Nota sobre `js-yaml`.** O `package.json` declarou em tempos `^5.5.0`, uma
-versão que **nunca existiu no registry público**. Foi corrigido para `^4.1.0`
-— a linha 4.x é a atual. As `@types/js-yaml` em `devDependencies` são 4.x,
-coerentes com a runtime. Se voltar a aparecer `^5.5.0` no `package.json`, é
-regressão: `npm install` falha.
+| `js-yaml`                  | `^5.5.1`                    | Parsing de frontmatter YAML em `lib/*.ts`.                           |
 
 ## 2. Base de dados e autenticação (opcionais)
 
@@ -49,38 +43,39 @@ plataforma opera no Anel 1 (ver `DECISOES-TECNICAS.md` §1.5 e §1.6).
 
 ## 3. Ferramentas de desenvolvimento
 
-| Tecnologia           | Versão (ver `package.json`) | Motivo                                                               |
-| -------------------- | --------------------------- | -------------------------------------------------------------------- |
-| TypeScript           | 5.9.2                       | Última linha estável suportada pelo `typescript-eslint` incluído.    |
-| ESLint               | 9.39.4                      | Evita avisos de peer deps dos plugins; mantém suporte atual.         |
-| `eslint-config-next` | 16.5.1                      | Acompanha o Next.js.                                                 |
-| `vitest`             | 4.1.12                      | Testes (556 testes, 24 ficheiros). Corre dentro de `npm run check`.  |
-| `husky`              | linha estável               | Hook de pré-commit: `check:fast` + `manifest`.                       |
-| `lint-staged`        | linha estável               | Só valida os ficheiros em staging.                                   |
-| `sharp`              | linha estável               | Conversão de ícones (OG, favicon) em `scripts/generate-assets.mjs`.  |
-| `png-to-ico`         | linha estável               | Geração do `favicon.ico` multi-tamanho.                              |
-| `@types/*`           | compatíveis com runtime     | `@types/react`, `@types/react-dom`, `@types/node`, `@types/js-yaml`. |
+| Tecnologia            | Versão (ver `package.json`) | Motivo                                                                       |
+| --------------------- | --------------------------- | ---------------------------------------------------------------------------- |
+| TypeScript            | 5.9.2                       | Última linha estável suportada pelo `typescript-eslint` incluído.            |
+| ESLint                | 10.16.0                     | Linha estável atual.                                                         |
+| `eslint-config-next`  | 16.5.1                      | Acompanha o Next.js.                                                         |
+| `vitest`              | 5.1.2                       | Testes. Corre dentro de `npm run check`.                                     |
+| `@vitest/coverage-v8` | 5.1.2                       | Relatório de cobertura.                                                      |
+| `@playwright/test`    | 1.65.2                      | Testes de browser (E2E).                                                     |
+| `husky`               | linha estável               | Hook de pré-commit: `check:fast` + `manifest`.                               |
+| `lint-staged`         | linha estável               | Só valida os ficheiros em staging.                                           |
+| `sharp`               | linha estável               | Conversão de ícones (OG, favicon) em `scripts/generate-assets.mjs`.          |
+| `png-to-ico`          | linha estável               | Geração do `favicon.ico` multi-tamanho.                                      |
+| `@types/*`            | compatíveis com runtime     | `@types/node` 26.6.11, `@types/react`, `@types/react-dom`, `@types/js-yaml`. |
 
-**Nota sobre `vitest` e vulnerabilidades.** Em 2026-12-11, o projeto passou
-para `vitest` e `@vitest/coverage-v8` 4.1.12. Esta atualização corrige as
-vulnerabilidades de desenvolvimento encontradas nas cadeias `vite`,
-`tinypool`, `esbuild` e `glob`. O estado atual deve ser confirmado com
-`npm audit`; não deve ser usado `npm audit fix --force` sem rever o salto
-de versões e executar a suite completa.
+**Nota sobre `npm audit`.** O `npm audit` está a 0 vulnerabilidades em
+produção e em desenvolvimento (confirmado em 2026-12-12). A última
+actualização que fechou as vulnerabilidades de desenvolvimento foi para
+`vitest`/`@vitest/coverage-v8` 5.1.2. Não usar `npm audit fix --force` sem
+rever o salto de versões e correr a suite completa.
 
 ## 4. Runtime de execução (`.nvmrc` + `engines`)
 
 | Tecnologia | Fixado (`.nvmrc`) | Range (`engines`) |
 | ---------- | ----------------: | ----------------- |
 | Node.js    |           24.15.0 | `>=24.15.0 <27`   |
-| npm        |            10.9.4 | `>=10.9.4 <12`    |
+| npm        |            10.9.4 | `>=10.0.0 <12`    |
 
 Node 24 está em **Maintenance LTS** desde outubro de 2026. O range permite
 instalar sem erro a quem ainda não tem a versão fixada — mas a CI deve usar
 `.nvmrc`.
 
 **Nota sobre ambientes locais.** Um ambiente com Node 26.x e npm 11.x está
-dentro do range (`<27` e `<12`) e não bloqueia. Mas o CI fixa 24.14.0 /
+dentro do range (`<27` e `<12`) e não bloqueia. Mas o CI fixa 24.15.0 /
 10.9.4, e um erro que só apareça numa das versões é um erro de divergência —
 sinal de que o `.nvmrc` e o ambiente local devem ser alinhados.
 
