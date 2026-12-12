@@ -5,6 +5,7 @@ import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import FavouriteButton from "@/components/personal/FavouriteButton";
 import VisitTracker from "@/components/personal/VisitTracker";
+import EditorialStatus from "@/components/legal/EditorialStatus";
 import { getResource, getResources } from "@/lib/resources";
 import styles from "./ResourceDetail.module.css";
 
@@ -137,6 +138,12 @@ export default async function Page({ params }: Props) {
           <p className="eyebrow">{resource.category}</p>
           <h1>{resource.title}</h1>
           <p className="lead">{resource.description}</p>
+
+          <EditorialStatus
+            author={resource.author}
+            reviewer={resource.reviewer}
+            reviewedAt={resource.reviewedAt}
+          />
 
           {/* Guardar não exige conta: o estado vive no browser e migra para
               a conta quando ela existir (docs/tecnico/VISAO-COMUNIDADE.md). */}

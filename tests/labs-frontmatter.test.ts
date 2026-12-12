@@ -145,6 +145,13 @@ describe("content/laboratorios — frontmatter", () => {
     expect(incomplete).toEqual([]);
   });
 
+  it("todos os laboratórios têm uma secção de fontes", () => {
+    const missing = labs
+      .filter((file) => !/^##\s+Fontes\b/m.test(file.body))
+      .map((file) => file.rel);
+    expect(missing).toEqual([]);
+  });
+
   it.each(labs.map((file) => [file.rel, file] as const))(
     "%s tem pré-requisitos e próximos passos existentes",
     (_rel, file) => {

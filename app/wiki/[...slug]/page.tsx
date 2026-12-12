@@ -7,6 +7,7 @@ import MarkdownContent from "@/components/wiki/MarkdownContent";
 import { getWikiArticle, getWikiArticles } from "@/lib/wiki";
 import FavouriteButton from "@/components/personal/FavouriteButton";
 import VisitTracker from "@/components/personal/VisitTracker";
+import EditorialStatus from "@/components/legal/EditorialStatus";
 import styles from "./WikiArticle.module.css";
 
 type Props = {
@@ -128,6 +129,12 @@ export default async function Page({ params }: Props) {
             <p className="eyebrow">{a.category}</p>
             <h1>{a.title}</h1>
             <p className="lead">{a.description}</p>
+
+            <EditorialStatus
+              author={a.author}
+              reviewer={a.reviewer}
+              reviewedAt={a.reviewedAt}
+            />
 
             <FavouriteButton
               kind="artigo"

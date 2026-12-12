@@ -109,4 +109,21 @@ describe("content/recursos — frontmatter", () => {
     );
     expect(new Set(sites).size).toBe(sites.length);
   });
+
+  it("a revisão usa reviewer e reviewedAt em conjunto", () => {
+    const incomplete: string[] = [];
+
+    for (const file of resources) {
+      const reviewer = field(file, "reviewer");
+      const reviewedAt = field(file, "reviewedAt");
+      if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+        incomplete.push(file.rel);
+      }
+      if (reviewedAt) {
+        expect(isDate(reviewedAt), `${file.rel}: reviewedAt`).toBe(true);
+      }
+    }
+
+    expect(incomplete).toEqual([]);
+  });
 });

@@ -15,6 +15,9 @@ relatedResources: redes/wireshark
 relatedLabs: redes/laboratorio-002-dns
 publishedAt: 2026-01-01
 updatedAt: 2026-01-01
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O problema

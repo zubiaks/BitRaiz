@@ -100,4 +100,21 @@ describe("content/projetos — frontmatter", () => {
       .map((file) => file.rel);
     expect(broken).toEqual([]);
   });
+
+  it("a revisão usa reviewer e reviewedAt em conjunto", () => {
+    const incomplete: string[] = [];
+
+    for (const file of projects) {
+      const reviewer = field(file, "reviewer");
+      const reviewedAt = field(file, "reviewedAt");
+      if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+        incomplete.push(file.rel);
+      }
+      if (reviewedAt) {
+        expect(isDate(reviewedAt), `${file.rel}: reviewedAt`).toBe(true);
+      }
+    }
+
+    expect(incomplete).toEqual([]);
+  });
 });

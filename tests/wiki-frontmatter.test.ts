@@ -126,6 +126,18 @@ describe("content/wiki — frontmatter", () => {
     expect(incomplete).toEqual([]);
   });
 
+  it("todos os artigos têm uma secção de fontes", () => {
+    const missing = articles
+      .filter(
+        (file) =>
+          !/^##\s+Fontes\b/m.test(file.body) &&
+          !/^##\s+Fonte\b/m.test(file.body) &&
+          !/^##\s+Fonte normativa\b/m.test(file.body),
+      )
+      .map((file) => file.rel);
+    expect(missing).toEqual([]);
+  });
+
   it('"relatedResources" e "relatedLabs" apontam para conteúdo existente', () => {
     const resources = new Set(
       loadModule("recursos").map((file) => file.slug.join("/")),

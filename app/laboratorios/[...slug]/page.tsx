@@ -12,6 +12,7 @@ import { getResources } from "@/lib/resources";
 import FavouriteButton from "@/components/personal/FavouriteButton";
 import LabProgress from "@/components/personal/LabProgress";
 import VisitTracker from "@/components/personal/VisitTracker";
+import EditorialStatus from "@/components/legal/EditorialStatus";
 import styles from "./LabDetail.module.css";
 
 type Props = {
@@ -192,6 +193,12 @@ export default async function LabDetailPage({ params }: Props) {
             <p className="eyebrow">Lab Zero · {lab.category}</p>
             <h1>{lab.title}</h1>
             <p className="lead">{lab.description}</p>
+
+            <EditorialStatus
+              author={lab.author}
+              reviewer={lab.reviewer}
+              reviewedAt={lab.reviewedAt}
+            />
 
             <FavouriteButton
               kind="laboratorio"

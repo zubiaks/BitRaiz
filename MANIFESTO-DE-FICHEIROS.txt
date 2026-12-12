@@ -100,6 +100,8 @@
 ./components/layout/SiteFooter.tsx
 ./components/layout/SiteHeader.module.css
 ./components/layout/SiteHeader.tsx
+./components/legal/EditorialStatus.module.css
+./components/legal/EditorialStatus.tsx
 ./components/legal/LegalPage.module.css
 ./components/legal/LegalPage.tsx
 ./components/personal/FavouriteButton.module.css

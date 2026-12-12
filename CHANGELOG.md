@@ -43,6 +43,9 @@ desatualizados.
 - **Testes de browser e monitorização.** Playwright cobre navegação principal,
   favoritos e layouts desktop/mobile. Um workflow diário verifica as páginas
   essenciais da implementação publicada.
+- **Estado editorial em todas as áreas públicas.** Artigos, laboratórios,
+  recursos e projetos mostram autor e o estado da revisão por pares sem inventar
+  revisores. Os validadores exigem fontes em artigos, laboratórios e recursos.
 - **Cobertura pessoal e segurança no browser.** Os testes passam a validar tema
   claro persistente, menu móvel e os cabeçalhos essenciais de CSP, frame,
   referrer e permissions.

@@ -16,6 +16,9 @@ export type ResourceEntry = {
   tags: string[];
   publishedAt: string;
   updatedAt: string;
+  author: string;
+  reviewer: string;
+  reviewedAt: string;
   featured: boolean;
   slug: string[];
   content: string;
@@ -74,6 +77,19 @@ function toResource(source: string, slug: string[]): ResourceEntry {
     throw new Error(`Dificuldade inválida no recurso “${relativePath}”.`);
   }
 
+  const reviewer = metadata.reviewer?.trim() || "";
+  const reviewedAt = metadata.reviewedAt?.trim() || "";
+  if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+    throw new Error(
+      `Revisão incompleta no recurso “${relativePath}”: reviewer e reviewedAt devem ser usados em conjunto.`,
+    );
+  }
+  if (reviewedAt && !/^\d{4}-\d{2}-\d{2}$/.test(reviewedAt)) {
+    throw new Error(
+      `Data reviewedAt inválida no recurso “${relativePath}”: “${reviewedAt}”.`,
+    );
+  }
+
   return {
     title: required(metadata, "title", relativePath),
     description: required(metadata, "description", relativePath),
@@ -91,6 +107,9 @@ function toResource(source: string, slug: string[]): ResourceEntry {
       .filter(Boolean),
     publishedAt: required(metadata, "publishedAt", relativePath),
     updatedAt: required(metadata, "updatedAt", relativePath),
+    author: metadata.author?.trim() || "Zubiaks",
+    reviewer,
+    reviewedAt,
     featured: metadata.featured === "true",
     slug,
     content,

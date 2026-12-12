@@ -67,6 +67,9 @@ export type Project = {
   publishedAt: string;
 
   updatedAt: string;
+  author: string;
+  reviewer: string;
+  reviewedAt: string;
 
   slug: string[];
 
@@ -165,6 +168,22 @@ function toProject(source: string, slug: string[]): Project {
     throw new Error(`updatedAt inválido em ${sourcePath}.`);
   }
 
+  const author =
+    typeof metadata.author === "string" ? metadata.author.trim() : "Zubiaks";
+  const reviewer =
+    typeof metadata.reviewer === "string" ? metadata.reviewer.trim() : "";
+  const reviewedAt =
+    typeof metadata.reviewedAt === "string" ? metadata.reviewedAt.trim() : "";
+
+  if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
+    throw new Error(
+      `Revisão incompleta em ${sourcePath}: reviewer e reviewedAt devem ser usados em conjunto.`,
+    );
+  }
+  if (reviewedAt && !isValidDate(reviewedAt)) {
+    throw new Error(`reviewedAt inválido em ${sourcePath}.`);
+  }
+
   return {
     id: String(required(metadata, "id", sourcePath)),
 
@@ -197,6 +216,9 @@ function toProject(source: string, slug: string[]): Project {
     publishedAt,
 
     updatedAt,
+    author,
+    reviewer,
+    reviewedAt,
 
     slug,
 

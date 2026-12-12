@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import VisitTracker from "@/components/personal/VisitTracker";
+import EditorialStatus from "@/components/legal/EditorialStatus";
 import { getProject, getProjects } from "@/lib/projects";
 import styles from "./ProjectDetail.module.css";
 
@@ -160,6 +161,12 @@ export default async function Page({ params }: Props) {
 
           <h1>{project.title}</h1>
           <p className="lead">{project.description}</p>
+
+          <EditorialStatus
+            author={project.author}
+            reviewer={project.reviewer}
+            reviewedAt={project.reviewedAt}
+          />
 
           <section aria-labelledby="project-facts-title">
             <h2 id="project-facts-title" className="sr-only">

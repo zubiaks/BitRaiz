@@ -23,6 +23,9 @@ featured: false
 publishedAt: 2026-12-04
 
 updatedAt: 2026-12-04
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 # Nome do Recurso
