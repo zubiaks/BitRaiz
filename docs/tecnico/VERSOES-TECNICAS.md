@@ -72,7 +72,7 @@ de versões e executar a suite completa.
 
 | Tecnologia | Fixado (`.nvmrc`) | Range (`engines`) |
 | ---------- | ----------------: | ----------------- |
-| Node.js    |           24.14.0 | `>=24.14.0 <27`   |
+| Node.js    |           24.15.0 | `>=24.15.0 <27`   |
 | npm        |            10.9.4 | `>=10.9.4 <12`    |
 
 Node 24 está em **Maintenance LTS** desde outubro de 2026. O range permite

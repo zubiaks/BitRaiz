@@ -40,7 +40,7 @@ como sempre. Ver [`docs/ESTADO-ATUAL.md`](./docs/ESTADO-ATUAL.md).
 
 Requisitos:
 
-- Node.js `>=20.9.0 <27` (ver `.nvmrc` para versão fixada)
+- Node.js `>=24.15.0 <27` (ver `.nvmrc` para versão fixada)
 - npm `>=10.0.0 <12`
 
 ```bash
@@ -192,7 +192,7 @@ Resumo em [`LICENSE`](./LICENSE).
 | Next.js           | 16.5.1 (App Router, Turbopack)                       |
 | React / React DOM | 19.3.1                                               |
 | TypeScript        | 5.9.2 (estrito)                                      |
-| Node.js           | `>=20.9.0 <27` (`.nvmrc` fixa 24.14.0)               |
+| Node.js           | `>=24.15.0 <27` (`.nvmrc` fixa 24.15.0)              |
 | npm               | `>=10.0.0 <12`                                       |
 | ESLint            | 9.39.4 com `eslint-config-next` 16.5.1               |
 | Markdown          | `react-markdown` + `remark-gfm`                      |
