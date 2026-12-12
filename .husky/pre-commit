@@ -1,1 +1,20 @@
+branch="$(git branch --show-current)"
+
+if [ "$branch" = "main" ]; then
+  if git fetch origin --prune --quiet >/dev/null 2>&1 &&
+    git rev-parse --verify origin/main >/dev/null 2>&1
+  then
+    counts="$(git rev-list --left-right --count HEAD...origin/main)"
+    behind="$(printf '%s\n' "$counts" | awk '{print $2}')"
+
+    if [ "${behind:-0}" -gt 0 ]; then
+      echo "ERRO: origin/main tem $behind commit(s) que nao existem na tua base local." >&2
+      echo "Corre 'git pull --rebase' antes de criar o commit." >&2
+      exit 1
+    fi
+  else
+    echo "AVISO: nao foi possivel verificar origin/main antes do commit." >&2
+  fi
+fi
+
 npm run precommit
