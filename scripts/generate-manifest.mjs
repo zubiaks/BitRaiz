@@ -5,7 +5,19 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
-const IGNORE = new Set(["node_modules", ".next", ".git", ".env.local", "dist"]);
+// Só entram ficheiros do projeto. O que é gerado por ferramentas fica de
+// fora, senão o manifesto muda consoante a última vez que se correu um
+// teste — e o check:manifest falha por motivos que não são do código.
+const IGNORE = new Set([
+  "node_modules",
+  ".next",
+  ".git",
+  ".env.local",
+  "dist",
+  "test-results",
+  "playwright-report",
+  "coverage",
+]);
 const OUT = "MANIFESTO-DE-FICHEIROS.txt";
 
 async function walk(dir, files = []) {

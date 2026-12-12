@@ -1,4 +1,26 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Marca o consentimento de cookies como já decidido.
+ *
+ * Sem isto o aviso de cookies fica por cima do conteúdo e interceta os
+ * cliques. Só passava no projeto desktop porque a página é mais alta; em
+ * mobile o botão fica debaixo do banner.
+ */
+async function skipCookieBanner(page: Page) {
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      "bitraiz-cookie-consent-v1",
+      JSON.stringify({
+        version: "1.0",
+        necessary: true,
+        preferences: false,
+        analytics: false,
+        decidedAt: "2026-12-11",
+      }),
+    );
+  });
+}
 
 test("navega pelos módulos principais", async ({ page }) => {
   await page.goto("/");
@@ -20,6 +42,7 @@ test("navega pelos módulos principais", async ({ page }) => {
 });
 
 test("guarda um favorito no browser", async ({ page }) => {
+  await skipCookieBanner(page);
   await page.goto("/wiki/linux/comandos-essenciais-linux");
   const button = page.getByRole("button", { name: /Guardar/i });
   await expect(button).toBeVisible();
@@ -37,18 +60,7 @@ test("guarda um favorito no browser", async ({ page }) => {
 });
 
 test("tema claro persiste depois de recarregar", async ({ page, isMobile }) => {
-  await page.addInitScript(() => {
-    window.localStorage.setItem(
-      "bitraiz-cookie-consent-v1",
-      JSON.stringify({
-        version: "1.0",
-        necessary: true,
-        preferences: false,
-        analytics: false,
-        decidedAt: "2026-12-11",
-      }),
-    );
-  });
+  await skipCookieBanner(page);
   await page.goto("/");
 
   if (isMobile) {
@@ -77,6 +89,7 @@ test("tema claro persiste depois de recarregar", async ({ page, isMobile }) => {
 test("menu móvel abre a navegação principal", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Só aplicável ao projeto mobile");
 
+  await skipCookieBanner(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Abrir menu" }).click();
   const menu = page.getByRole("navigation", {
