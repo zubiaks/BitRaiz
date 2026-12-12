@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",
-    "@playwright/test": "1.55.1",
+    "@playwright/test": "1.65.2",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
