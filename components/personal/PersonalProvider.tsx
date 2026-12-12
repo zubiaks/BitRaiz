@@ -26,9 +26,14 @@ import {
   type ReactNode,
 } from "react";
 import {
+  addToCollection,
+  createCollection as createCollectionInState,
+  deleteCollection as deleteCollectionInState,
   isFavourite,
   readState,
   recordVisit,
+  removeFromCollection as removeFromCollectionInState,
+  renameCollection as renameCollectionInState,
   setLabStep,
   setPreferences,
   toggleFavourite,
@@ -58,6 +63,18 @@ type PersonalContextValue = {
   setLabStep: (slug: string, step: number, done: boolean) => void;
   /** Substitui o estado inteiro — usado pela importação de um ficheiro. */
   replaceState: (next: PersonalState) => void;
+
+  // ── Coleções ─────────────────────────────────────────────────────────
+  /** Cria uma coleção vazia. Nome vazio → no-op. */
+  createCollection: (name: string) => void;
+  /** Apaga uma coleção. Id inexistente → no-op. */
+  deleteCollection: (id: string) => void;
+  /** Muda o nome. Nome vazio ou id inexistente → no-op. */
+  renameCollection: (id: string, name: string) => void;
+  /** Adiciona um item. Duplicado ou id inexistente → no-op. */
+  addToCollection: (id: string, kind: PersonalKind, slug: string) => void;
+  /** Remove um item. Item ou id inexistente → no-op. */
+  removeFromCollection: (id: string, kind: PersonalKind, slug: string) => void;
 };
 
 const PersonalContext = createContext<PersonalContextValue | null>(null);
@@ -115,6 +132,40 @@ export default function PersonalProvider({
     [update],
   );
 
+  // ── Coleções ───────────────────────────────────────────────────────────
+  // Wrappers triviais de `update()` — cada um corresponde a uma função pura
+  // do `store.ts`. O prefixo `InState` no import evita confusão com o nome
+  // do método do contexto (que é o que a UI chama).
+
+  const createCollection = useCallback(
+    (name: string) =>
+      update((current) => createCollectionInState(current, name)),
+    [update],
+  );
+
+  const deleteCollection = useCallback(
+    (id: string) => update((current) => deleteCollectionInState(current, id)),
+    [update],
+  );
+
+  const renameCollection = useCallback(
+    (id: string, name: string) =>
+      update((current) => renameCollectionInState(current, id, name)),
+    [update],
+  );
+
+  const addItemToCollection = useCallback(
+    (id: string, kind: PersonalKind, slug: string) =>
+      update((current) => addToCollection(current, id, kind, slug)),
+    [update],
+  );
+
+  const removeItemFromCollection = useCallback(
+    (id: string, kind: PersonalKind, slug: string) =>
+      update((current) => removeFromCollectionInState(current, id, kind, slug)),
+    [update],
+  );
+
   const value = useMemo<PersonalContextValue>(
     () => ({
       state,
@@ -139,8 +190,24 @@ export default function PersonalProvider({
         update((current) => setPreferences(current, patch)),
       replaceState: (next) => update(() => next),
       setLabStep: setLabStepProgress,
+      createCollection,
+      deleteCollection,
+      renameCollection,
+      addToCollection: addItemToCollection,
+      removeFromCollection: removeItemFromCollection,
     }),
-    [state, ready, update, visit, setLabStepProgress],
+    [
+      state,
+      ready,
+      update,
+      visit,
+      setLabStepProgress,
+      createCollection,
+      deleteCollection,
+      renameCollection,
+      addItemToCollection,
+      removeItemFromCollection,
+    ],
   );
 
   return (
@@ -165,5 +232,10 @@ export function usePersonal(): PersonalContextValue {
     visit: () => {},
     setPreferences: () => {},
     setLabStep: () => {},
+    createCollection: () => {},
+    deleteCollection: () => {},
+    renameCollection: () => {},
+    addToCollection: () => {},
+    removeFromCollection: () => {},
   };
 }
