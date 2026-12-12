@@ -16,6 +16,7 @@
  *
  * Utilizado por:
  * - components/personal/PersonalProvider.tsx
+ * - app/meu-espaco/MeuEspacoClient.tsx
  */
 
 import { LEGACY_STORAGE_KEYS, STORAGE_KEYS } from "@/lib/site";
@@ -23,6 +24,7 @@ import {
   DEFAULT_PREFERENCES,
   EMPTY_STATE,
   normaliseState,
+  type Collection,
   type LabProgress,
   type PersonalKind,
   type PersonalPreferences,
@@ -33,6 +35,12 @@ import {
 /** Muda quando o formato mudar de forma incompatível. */
 export const STORAGE_KEY = STORAGE_KEYS.personal;
 
+/** Quantas coleções cabem no estado pessoal. */
+const MAX_COLLECTIONS = 50;
+
+/** Quantos itens cabem numa coleção. Evita que uma coleção seja "tudo". */
+const MAX_ITEMS_PER_COLLECTION = 100;
+
 function canStore(): boolean {
   try {
     return typeof window !== "undefined" && !!window.localStorage;
@@ -40,6 +48,19 @@ function canStore(): boolean {
     // Modo privado de alguns browsers lança ao aceder a localStorage.
     return false;
   }
+}
+
+/**
+ * Gera um id estável para uma coleção. Formato `col_<ms>_<random>`:
+ * - `col_` é um prefixo legível, para depurar o localStorage a olho;
+ * - `<ms>` é o timestamp em ms, para ordenar cronologicamente sem parse;
+ * - `<random>` são 6 chars base36 (~2 mil milhões), para não colidir.
+ *
+ * Não é criptográfico — é um id local, num `localStorage` privado. Se um dia
+ * for para a base de dados, o id passa a ser `uuid` gerado no servidor.
+ */
+function generateCollectionId(): string {
+  return `col_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
 /**
@@ -85,7 +106,8 @@ export function importState(text: string): PersonalState | null {
   const empty =
     state.favourites.length === 0 &&
     state.history.length === 0 &&
-    state.labs.length === 0;
+    state.labs.length === 0 &&
+    state.collections.length === 0;
 
   // Um JSON válido mas sem nada dentro não é uma importação — é um engano.
   if (empty) return null;
@@ -190,6 +212,128 @@ export function setLabStep(
     labs: existing
       ? state.labs.map((entry) => (entry.slug === slug ? updated : entry))
       : [...state.labs, updated],
+  };
+}
+
+// ────────────────────────────────────────────────────────────── coleções
+
+/**
+ * Cria uma coleção vazia. Nome vazio depois de `trim()` → no-op: uma coleção
+ * sem nome é pior do que não ter coleção. Limite de `MAX_COLLECTIONS` protege
+ * o `localStorage` de crescer sem controlo.
+ */
+export function createCollection(
+  state: PersonalState,
+  name: string,
+): PersonalState {
+  const trimmed = name.trim();
+  if (trimmed.length === 0) return state;
+  if (state.collections.length >= MAX_COLLECTIONS) return state;
+
+  const collection: Collection = {
+    id: generateCollectionId(),
+    name: trimmed,
+    items: [],
+    createdAt: new Date().toISOString(),
+  };
+
+  return {
+    ...state,
+    collections: [...state.collections, collection],
+  };
+}
+
+/** Apaga uma coleção. Id inexistente → no-op. */
+export function deleteCollection(
+  state: PersonalState,
+  id: string,
+): PersonalState {
+  if (!state.collections.some((col) => col.id === id)) return state;
+  return {
+    ...state,
+    collections: state.collections.filter((col) => col.id !== id),
+  };
+}
+
+/**
+ * Muda o nome de uma coleção. Nome vazio → no-op; id inexistente → no-op.
+ * Dois nomes iguais são permitidos: o leitor sabe o que está a fazer, e o
+ * `id` é que distingue as coleções — o nome é editável por desenho.
+ */
+export function renameCollection(
+  state: PersonalState,
+  id: string,
+  name: string,
+): PersonalState {
+  const trimmed = name.trim();
+  if (trimmed.length === 0) return state;
+  if (!state.collections.some((col) => col.id === id)) return state;
+
+  return {
+    ...state,
+    collections: state.collections.map((col) =>
+      col.id === id ? { ...col, name: trimmed } : col,
+    ),
+  };
+}
+
+/**
+ * Adiciona um item a uma coleção. No-op se:
+ * - a coleção não existir;
+ * - o par `(kind, slug)` já estiver na coleção;
+ * - a coleção já tiver `MAX_ITEMS_PER_COLLECTION`.
+ *
+ * O item é *acrescentado ao fim* — é uma lista curada, a ordem é do leitor.
+ */
+export function addToCollection(
+  state: PersonalState,
+  id: string,
+  kind: PersonalKind,
+  slug: string,
+): PersonalState {
+  const collection = state.collections.find((col) => col.id === id);
+  if (!collection) return state;
+  if (collection.items.length >= MAX_ITEMS_PER_COLLECTION) return state;
+  if (
+    collection.items.some((item) => item.kind === kind && item.slug === slug)
+  ) {
+    return state;
+  }
+
+  const item: SavedItem = {
+    kind,
+    slug,
+    savedAt: new Date().toISOString(),
+  };
+
+  return {
+    ...state,
+    collections: state.collections.map((col) =>
+      col.id === id ? { ...col, items: [...col.items, item] } : col,
+    ),
+  };
+}
+
+/** Remove um item de uma coleção. Coleção ou item inexistente → no-op. */
+export function removeFromCollection(
+  state: PersonalState,
+  id: string,
+  kind: PersonalKind,
+  slug: string,
+): PersonalState {
+  const collection = state.collections.find((col) => col.id === id);
+  if (!collection) return state;
+
+  const next = collection.items.filter(
+    (item) => !(item.kind === kind && item.slug === slug),
+  );
+  if (next.length === collection.items.length) return state;
+
+  return {
+    ...state,
+    collections: state.collections.map((col) =>
+      col.id === id ? { ...col, items: next } : col,
+    ),
   };
 }
 

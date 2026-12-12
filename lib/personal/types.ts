@@ -2,21 +2,24 @@
  * BitRaiz
  *
  * Responsabilidade:
- * Contrato do armazenamento pessoal — favoritos, histórico, preferências e
- * progresso. É o Anel 2 (inscritos), mas começa por funcionar **sem conta**:
- * a implementação de browser guarda em localStorage, com a mesma interface
- * que um dia terá a implementação de servidor.
+ * Contrato do armazenamento pessoal — favoritos, histórico, preferências,
+ * progresso e coleções. É o Anel 2 (inscritos), mas começa por funcionar
+ * **sem conta**: a implementação de browser guarda em localStorage, com a
+ * mesma interface que um dia terá a implementação de servidor.
  *
  * A regra que torna isto possível: o que se guarda é sempre um par
  * (tipo, slug) — nunca um id de base de dados. Assim, migrar do browser para
- * a conta é copiar pares, não transformar dados.
+ * a conta é copiar pares, não transformar dados. As coleções seguem a mesma
+ * regra: um nome e uma lista de pares. Quando a conta existir, cada coleção
+ * é uma tabela com uma chave `(user_id, collection_id, kind, slug)` e não é
+ * preciso mudar o formato dos dados que viajam.
  *
  * Dependências:
  * - nenhuma (só tipos)
  *
  * Utilizado por:
- * - lib/personal/history.ts        (guardar e ler)
- * - components/personal/*          (interface)
+ * - lib/personal/store.ts           (guardar e ler)
+ * - components/personal/*           (interface)
  */
 
 /** Tipos de conteúdo que se podem guardar. Espelha `content/`. */
@@ -35,6 +38,18 @@ export type SavedItem = {
   slug: string;
   /** ISO 8601. Ordena a lista e permite «o que vi há mais tempo». */
   savedAt: string;
+};
+
+/** Uma coleção: um nome e uma lista de itens. `id` estável, `name` editável. */
+export type Collection = {
+  /** Identificador estável — o `name` pode mudar, o `id` não. */
+  id: string;
+  /** Nome escolhido pelo leitor. */
+  name: string;
+  /** Itens da coleção. A ordem é a de inserção. */
+  items: SavedItem[];
+  /** ISO 8601. Mostra «criada em». */
+  createdAt: string;
 };
 
 /** Estado de leitura de um laboratório. */
@@ -66,6 +81,7 @@ export type PersonalState = {
   favourites: SavedItem[];
   history: SavedItem[];
   labs: LabProgress[];
+  collections: Collection[];
   preferences: PersonalPreferences;
 };
 
@@ -74,7 +90,10 @@ export const EMPTY_STATE: PersonalState = {
   favourites: [],
   history: [],
   labs: [],
-  preferences: DEFAULT_PREFERENCES,
+  collections: [],
+  // ··· Cópia, não referência: se um dia alguém mutar
+  // `EMPTY_STATE.preferences`, não muta `DEFAULT_PREFERENCES` para toda a app.
+  preferences: { ...DEFAULT_PREFERENCES },
 };
 
 export function isPersonalKind(value: unknown): value is PersonalKind {
@@ -95,6 +114,40 @@ export function normaliseItem(raw: unknown): SavedItem | null {
     savedAt:
       typeof entry.savedAt === "string" && entry.savedAt.length > 0
         ? entry.savedAt
+        : new Date().toISOString(),
+  };
+}
+
+/**
+ * Normaliza uma coleção vinda do armazenamento; `null` se estiver inválida.
+ *
+ * Regras: `id` e `name` têm de ser strings não vazias; `items` é uma lista
+ * de pares válidos (ignora os inválidos); `createdAt` cai para o presente se
+ * faltar. Uma coleção sem nome útil não é uma coleção — é lixo.
+ */
+export function normaliseCollection(raw: unknown): Collection | null {
+  if (!raw || typeof raw !== "object") return null;
+  const entry = raw as Record<string, unknown>;
+
+  if (typeof entry.id !== "string" || entry.id.length === 0) return null;
+  if (typeof entry.name !== "string") return null;
+
+  const name = entry.name.trim();
+  if (name.length === 0) return null;
+
+  const items = Array.isArray(entry.items)
+    ? entry.items
+        .map(normaliseItem)
+        .filter((item): item is SavedItem => item !== null)
+    : [];
+
+  return {
+    id: entry.id,
+    name,
+    items,
+    createdAt:
+      typeof entry.createdAt === "string" && entry.createdAt.length > 0
+        ? entry.createdAt
         : new Date().toISOString(),
   };
 }
@@ -133,6 +186,12 @@ export function normaliseState(raw: unknown): PersonalState {
         .filter((entry): entry is LabProgress => entry !== null)
     : [];
 
+  const collections = Array.isArray(data.collections)
+    ? data.collections
+        .map(normaliseCollection)
+        .filter((entry): entry is Collection => entry !== null)
+    : [];
+
   const prefs = (data.preferences ?? {}) as Record<string, unknown>;
   const theme = ["auto", "dark", "light"].includes(String(prefs.theme))
     ? (prefs.theme as PersonalPreferences["theme"])
@@ -151,6 +210,7 @@ export function normaliseState(raw: unknown): PersonalState {
     favourites: items(data.favourites),
     history: items(data.history),
     labs,
+    collections,
     preferences: { theme, level, platforms },
   };
 }
