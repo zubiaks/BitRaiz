@@ -13,9 +13,15 @@ updates:
       - "dependencies"
       - "security"
     ignore:
+      # eslint-config-next fixa peerOptional typescript ">=4.8.4 <6.1.0";
+      # majors de TS deixam o npm install irresolvível. Só sobe quando o Next
+      # alargar o peer (aí basta remover o allow abaixo).
       - dependency-name: "typescript"
         update-types:
           - "version-update:semver-major"
+      - dependency-name: "typescript"
+        versions:
+          - ">=6.1.0"
       - dependency-name: "lint-staged"
         update-types:
           - "version-update:semver-major"
