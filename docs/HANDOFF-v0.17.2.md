@@ -64,6 +64,21 @@ pasta — `origin` aponta corretamente para `BitRaiz.git`; não renomear sem ped
 
 ### Feature nova — Coleções
 
+### Feature nova — Indicador de leitura concluída
+
+Commit `3a8c989`. Artigos passam a saber se foram lidos:
+
+- `lib/personal/types.ts` — `ArticleProgress`, `articles: ArticleProgress[]` em `PersonalState`, `isArticleRead` centraliza a regra
+- `lib/personal/store.ts` — `markArticleRead`, `unmarkArticleRead`, `ARTICLE_READ_*` limites
+- `components/personal/ArticleReadWatcher.tsx` — observa o fim do texto; quando entra no ecrã, marca lido
+- `components/personal/ArticleReadStatus.tsx` — cabeçalho do artigo, com botão «Marcar como lido» / «Marcar como não lido»
+- `components/personal/LearningSummary.tsx` — resumo do percurso na homepage conta artigos lidos
+- `app/wiki/[...slug]/page.tsx` — integra o watcher e o status
+- `lib/personal/articles.test.ts` — 80 linhas de testes
+- `tests/e2e/learning.spec.ts` — cobertura E2E
+
+**Decisão de desenho:** abrir um artigo **não** o marca como lido. O `ArticleReadWatcher` observa um marcador no fim do corpo; só quando esse marcador entra no ecrã (ou o utilizador clica em «Marcar como lido») é que o artigo conta. É a diferença entre um contador de cliques e um indicador de leitura.
+
 6 commits (`28414df` → `b88e950` + fix `7d05487`):
 
 - `lib/personal/types.ts` — `Collection`, `normaliseCollection`, `EMPTY_STATE.preferences` deixa de partilhar referência
