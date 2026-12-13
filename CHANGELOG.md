@@ -64,6 +64,10 @@ desatualizados.
 
 ### Corrigido
 
+- **Auditoria de acessibilidade do CI.** O link da marca no cabeçalho deixou de
+  usar um nome acessível que contradizia o texto visível. O verificador ignora
+  agora o fallback interno `/_global-error`, que o Next gera fora do layout da
+  aplicação.
 - **Sitemap filtra projetos por `status`**, como os laboratórios. Um projeto
   `Em desenvolvimento` (`plataforma/bitraiz.md`) deixa de ser anunciado ao
   Google, mas continua acessível pelo slug. A página `/projetos` (índice)
