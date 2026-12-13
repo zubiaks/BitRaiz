@@ -11,6 +11,20 @@ desatualizados.
 
 ## [Não publicado]
 
+### Mudado
+
+- **`npm run assets` converte os diagramas de `public/assets/`.** Antes, o
+  `gen-diagrams.mjs` só escrevia SVG e os PNGs eram convertidos à mão — o
+  que significava que `npm run diagrams` deixava os PNGs velhos. Agora o
+  `generate-assets.mjs` varre `public/assets/**/*.svg` e gera o `.png` ao
+  lado, com as dimensões que o SVG declara.
+
+### Corrigido
+
+- **`wiki/dns-resolucao.png` órfã removida.** Colidia em nome com
+  `wiki/redes/dns-resolucao.png` — a que é de facto referenciada. O
+  `git log` guarda a história se for preciso recuperá-la.
+
 ## [0.17.2] — 2026-12-13
 
 ### Acrescentado
