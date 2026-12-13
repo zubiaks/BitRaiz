@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import { getWikiArticle, getWikiArticles } from "@/lib/wiki";
+import ArticleReadStatus from "@/components/personal/ArticleReadStatus";
+import ArticleReadWatcher from "@/components/personal/ArticleReadWatcher";
 import FavouriteButton from "@/components/personal/FavouriteButton";
 import VisitTracker from "@/components/personal/VisitTracker";
 import EditorialStatus from "@/components/legal/EditorialStatus";
@@ -95,6 +97,10 @@ export default async function Page({ params }: Props) {
     ],
   };
 
+  // ··· Um id por artigo: dois artigos nunca partilham marcador, e o id é
+  // estável entre renders para o observador não ser recriado.
+  const readMarkerId = `fim-do-artigo-${a.slug.join("-")}`;
+
   return (
     <>
       <VisitTracker kind="artigo" slug={a.slug.join("/")} />
@@ -136,11 +142,14 @@ export default async function Page({ params }: Props) {
               reviewedAt={a.reviewedAt}
             />
 
-            <FavouriteButton
-              kind="artigo"
-              slug={a.slug.join("/")}
-              title={a.title}
-            />
+            <div className={styles.actions}>
+              <FavouriteButton
+                kind="artigo"
+                slug={a.slug.join("/")}
+                title={a.title}
+              />
+              <ArticleReadStatus slug={a.slug.join("/")} title={a.title} />
+            </div>
 
             <dl className={styles.details}>
               <div>
@@ -191,6 +200,11 @@ export default async function Page({ params }: Props) {
           </header>
 
           <MarkdownContent source={a.content} />
+
+          {/* ··· Fim do texto: quando este marcador entra no ecrã, o artigo
+              conta como lido. Ver ArticleReadWatcher. */}
+          <div id={readMarkerId} aria-hidden="true" />
+          <ArticleReadWatcher targetId={readMarkerId} slug={a.slug.join("/")} />
 
           <footer className={styles.footer}>
             <Link href="/wiki">← Voltar à Wiki</Link>

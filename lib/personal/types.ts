@@ -59,6 +59,33 @@ export type LabProgress = {
   completedAt: string | null;
 };
 
+/**
+ * Estado de leitura de um artigo.
+ *
+ * Só se guardam marcos, não posições: «li até ao fim» e «marquei como lido».
+ * A posição de scroll não é guardada de propósito — muda com o tamanho do
+ * ecrã, com a fonte e com o conteúdo, e um número em percentagem que aponta
+ * para o parágrafo errado é pior do que não ter nada.
+ *
+ * `slug` é o do artigo (`artigo` + `slug` identificam-no, como nos
+ * favoritos), por isso migrar do browser para a conta é copiar pares.
+ */
+export type ArticleProgress = {
+  slug: string;
+  /** ISO 8601. Quando chegou ao fim pela primeira vez. */
+  readAt: string | null;
+  /** ISO 8601. Quando marcou à mão, ou `null` se nunca o fez. */
+  markedAt: string | null;
+};
+
+/**
+ * Um artigo conta como lido se chegou ao fim **ou** se foi marcado à mão.
+ * A regra vive aqui para o store, a interface e os testes não divergirem.
+ */
+export function isArticleRead(progress: ArticleProgress | undefined): boolean {
+  return Boolean(progress?.readAt ?? progress?.markedAt);
+}
+
 /** Preferências que mudam a experiência. */
 export type PersonalPreferences = {
   /** «auto» segue o sistema operativo. */
@@ -81,6 +108,8 @@ export type PersonalState = {
   favourites: SavedItem[];
   history: SavedItem[];
   labs: LabProgress[];
+  /** Leitura de artigos. Ausente nos estados guardados antes desta versão. */
+  articles: ArticleProgress[];
   collections: Collection[];
   preferences: PersonalPreferences;
 };
@@ -90,6 +119,7 @@ export const EMPTY_STATE: PersonalState = {
   favourites: [],
   history: [],
   labs: [],
+  articles: [],
   collections: [],
   // ··· Cópia, não referência: se um dia alguém mutar
   // `EMPTY_STATE.preferences`, não muta `DEFAULT_PREFERENCES` para toda a app.
@@ -186,6 +216,24 @@ export function normaliseState(raw: unknown): PersonalState {
         .filter((entry): entry is LabProgress => entry !== null)
     : [];
 
+  const articles = Array.isArray(data.articles)
+    ? data.articles
+        .map((raw) => {
+          if (!raw || typeof raw !== "object") return null;
+          const entry = raw as Record<string, unknown>;
+          if (typeof entry.slug !== "string" || entry.slug.length === 0) {
+            return null;
+          }
+          return {
+            slug: entry.slug,
+            readAt: typeof entry.readAt === "string" ? entry.readAt : null,
+            markedAt:
+              typeof entry.markedAt === "string" ? entry.markedAt : null,
+          } satisfies ArticleProgress;
+        })
+        .filter((entry): entry is ArticleProgress => entry !== null)
+    : [];
+
   const collections = Array.isArray(data.collections)
     ? data.collections
         .map(normaliseCollection)
@@ -210,6 +258,7 @@ export function normaliseState(raw: unknown): PersonalState {
     favourites: items(data.favourites),
     history: items(data.history),
     labs,
+    articles,
     collections,
     preferences: { theme, level, platforms },
   };

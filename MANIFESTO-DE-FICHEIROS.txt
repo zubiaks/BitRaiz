@@ -104,6 +104,9 @@
 ./components/legal/EditorialStatus.tsx
 ./components/legal/LegalPage.module.css
 ./components/legal/LegalPage.tsx
+./components/personal/ArticleReadStatus.module.css
+./components/personal/ArticleReadStatus.tsx
+./components/personal/ArticleReadWatcher.tsx
 ./components/personal/FavouriteButton.module.css
 ./components/personal/FavouriteButton.tsx
 ./components/personal/LabProgress.module.css
@@ -192,6 +195,7 @@
 ./docs/GUIA-ESTRUTURA-DE-PASTAS.md
 ./docs/GUIA-IMAGENS-E-DIAGRAMAS.md
 ./docs/HANDOFF-v0.17.1.md
+./docs/HANDOFF-v0.17.2.md
 ./docs/PRINCIPIOS.md
 ./docs/ROADMAP.md
 ./docs/atualizacoes/0.3.1-REFATORACAO-CSS-MODULES.md
@@ -267,6 +271,7 @@
 ./lib/loader-utils.test.ts
 ./lib/loader-utils.ts
 ./lib/markdown.test.ts
+./lib/personal/articles.test.ts
 ./lib/personal/contrast.test.ts
 ./lib/personal/favourites-api.test.ts
 ./lib/personal/favourites-api.ts

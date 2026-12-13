@@ -27,9 +27,11 @@ import {
 } from "react";
 import {
   addToCollection,
+  clearArticleRead as clearArticleReadInState,
   createCollection as createCollectionInState,
   deleteCollection as deleteCollectionInState,
   isFavourite,
+  markArticleRead as markArticleReadInState,
   readState,
   recordVisit,
   removeFromCollection as removeFromCollectionInState,
@@ -61,6 +63,10 @@ type PersonalContextValue = {
   visit: (kind: PersonalKind, slug: string) => void;
   setPreferences: (patch: Partial<PersonalPreferences>) => void;
   setLabStep: (slug: string, step: number, done: boolean) => void;
+  /** Marca o artigo como lido. `source` decide se conta como automático. */
+  markArticleRead: (slug: string, source?: "auto" | "manual") => void;
+  /** Desfaz a leitura do artigo. */
+  clearArticleRead: (slug: string) => void;
   /** Substitui o estado inteiro — usado pela importação de um ficheiro. */
   replaceState: (next: PersonalState) => void;
 
@@ -132,6 +138,18 @@ export default function PersonalProvider({
     [update],
   );
 
+  const markArticleRead = useCallback(
+    (slug: string, source: "auto" | "manual" = "auto") =>
+      update((current) => markArticleReadInState(current, slug, source)),
+    [update],
+  );
+
+  const clearArticleRead = useCallback(
+    (slug: string) =>
+      update((current) => clearArticleReadInState(current, slug)),
+    [update],
+  );
+
   // ── Coleções ───────────────────────────────────────────────────────────
   // Wrappers triviais de `update()` — cada um corresponde a uma função pura
   // do `store.ts`. O prefixo `InState` no import evita confusão com o nome
@@ -190,6 +208,8 @@ export default function PersonalProvider({
         update((current) => setPreferences(current, patch)),
       replaceState: (next) => update(() => next),
       setLabStep: setLabStepProgress,
+      markArticleRead,
+      clearArticleRead,
       createCollection,
       deleteCollection,
       renameCollection,
@@ -202,6 +222,8 @@ export default function PersonalProvider({
       update,
       visit,
       setLabStepProgress,
+      markArticleRead,
+      clearArticleRead,
       createCollection,
       deleteCollection,
       renameCollection,
@@ -232,6 +254,8 @@ export function usePersonal(): PersonalContextValue {
     visit: () => {},
     setPreferences: () => {},
     setLabStep: () => {},
+    markArticleRead: () => {},
+    clearArticleRead: () => {},
     createCollection: () => {},
     deleteCollection: () => {},
     renameCollection: () => {},

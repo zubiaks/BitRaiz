@@ -101,6 +101,24 @@ test("menu móvel abre a navegação principal", async ({ page, isMobile }) => {
   ).toBeVisible();
 });
 
+test("marca um artigo como lido e persiste", async ({ page }) => {
+  await skipCookieBanner(page);
+  await page.goto("/wiki/linux/comandos-essenciais-linux");
+
+  const button = page.getByRole("button", { name: /Marcar como lido/i });
+  await expect(button).toBeVisible();
+  await button.click();
+
+  await expect(page.getByRole("button", { name: /^Lido/i })).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByRole("button", { name: /^Lido/i })).toBeVisible();
+
+  // O resumo do percurso vive na página inicial.
+  await page.goto("/");
+  await expect(page.getByText(/1 artigo lido/)).toBeVisible();
+});
+
 test("responde com cabeçalhos de segurança essenciais", async ({ page }) => {
   const response = await page.goto("/");
   expect(response).not.toBeNull();

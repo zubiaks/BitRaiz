@@ -24,6 +24,7 @@ import {
   DEFAULT_PREFERENCES,
   EMPTY_STATE,
   normaliseState,
+  type ArticleProgress,
   type Collection,
   type LabProgress,
   type PersonalKind,
@@ -212,6 +213,79 @@ export function setLabStep(
     labs: existing
       ? state.labs.map((entry) => (entry.slug === slug ? updated : entry))
       : [...state.labs, updated],
+  };
+}
+
+// ────────────────────────────────────────────────────────── leitura de artigos
+
+/**
+ * Marca um artigo como lido.
+ *
+ * `source` distingue quem o decidiu: `auto` quando o leitor chegou ao fim,
+ * `manual` quando carregou em «Marcar como lido». O estado guardado só precisa
+ * de saber se está lido; a origem serve para o botão saber o que oferecer a
+ * seguir (desmarcar, ou marcar).
+ *
+ * Idempotente: marcar duas vezes não muda a data da primeira vez.
+ */
+export function markArticleRead(
+  state: PersonalState,
+  slug: string,
+  source: "auto" | "manual" = "auto",
+): PersonalState {
+  const now = new Date().toISOString();
+  const existing = state.articles.find((entry) => entry.slug === slug);
+
+  const updated: ArticleProgress = {
+    slug,
+    readAt: existing?.readAt ?? (source === "auto" ? now : null),
+    markedAt:
+      source === "manual"
+        ? (existing?.markedAt ?? now)
+        : (existing?.markedAt ?? null),
+  };
+
+  return {
+    ...state,
+    articles: existing
+      ? state.articles.map((entry) => (entry.slug === slug ? updated : entry))
+      : [...state.articles, updated],
+  };
+}
+
+/**
+ * Desfaz a leitura de um artigo.
+ *
+ * Limpa as duas marcas: quem desmarca quer o artigo de volta ao início, não
+ * meio lido. Um artigo que fica na lista é um artigo que conta como lido.
+ */
+export function clearArticleRead(
+  state: PersonalState,
+  slug: string,
+): PersonalState {
+  return {
+    ...state,
+    articles: state.articles.filter((entry) => entry.slug !== slug),
+  };
+}
+
+/**
+ * Quantos artigos estão lidos, e quantos desses foram marcados à mão.
+ *
+ * Devolve contagens em vez do estado para a interface não ter de repetir a
+ * regra de `isArticleRead`.
+ */
+export function countArticlesRead(state: PersonalState): {
+  total: number;
+  manual: number;
+} {
+  const read = state.articles.filter(
+    (entry) => entry.readAt !== null || entry.markedAt !== null,
+  );
+
+  return {
+    total: read.length,
+    manual: read.filter((entry) => entry.markedAt !== null).length,
   };
 }
 
