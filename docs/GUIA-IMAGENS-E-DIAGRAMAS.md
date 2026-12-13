@@ -98,28 +98,20 @@ Regras para novos diagramas:
 
 ## 5. Imagens de conteúdo não geradas
 
-Há três imagens PNG em `public/assets/wiki/` que **não** vêm de
+Há duas imagens PNG em `public/assets/wiki/` que **não** vêm de
 `gen-diagrams.mjs` nem de `generate-assets.mjs` — foram desenhadas/exportadas
 à mão e commitadas.
 
-| Ficheiro                           | Dimensões | Estado   | Referenciada por             |
-| ---------------------------------- | --------- | -------- | ---------------------------- |
-| `wiki/computador-componentes.png`  | 1200×800  | ativa    | `content/wiki/hardware/*.md` |
-| `wiki/rede-pequeno-escritorio.png` | 1200×800  | ativa    | `content/wiki/redes/*.md`    |
-| `wiki/dns-resolucao.png`           | 1200×800  | **órfã** | ninguém                      |
+| Ficheiro                           | Dimensões | Estado | Referenciada por             |
+| ---------------------------------- | --------- | ------ | ---------------------------- |
+| `wiki/computador-componentes.png`  | 1200×800  | ativa  | `content/wiki/hardware/*.md` |
+| `wiki/rede-pequeno-escritorio.png` | 1200×800  | ativa  | `content/wiki/redes/*.md`    |
 
-**A órfã (`wiki/dns-resolucao.png`)** colide em nome com a versão gerada em
-`wiki/redes/dns-resolucao.png` (1200×600, essa é que é referenciada). Não é
-usada por nenhum `.md`. Fica **deprecada** até v0.18.0; nessa versão é apagada,
-porque:
-
-- apagar agora pode quebrar cache de browsers ou links externos antigos que
-  apontem para a URL antiga;
-- a diferença de dimensões (800 vs 600) confirma que são imagens diferentes, não
-  duplicados.
-
-Quando a órfã for apagada, o `MANIFESTO-DE-FICHEIROS.txt` tem de ser regenerado
-(`npm run manifest`) — a contagem de entradas muda.
+**Havia uma terceira imagem** em `public/assets/wiki/dns-resolucao.png`
+(1200×800), órfã — colidia em nome com a versão gerada em
+`wiki/redes/dns-resolucao.png` (1200×600, essa é que é referenciada). Foi
+**apagada em v0.17.2**. O `git log` do ficheiro guarda o histórico se um dia
+for preciso recuperá-lo.
 
 ---
 

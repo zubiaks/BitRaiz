@@ -306,7 +306,6 @@
 ./public/assets/laboratorios/git/estado-antes-depois.png
 ./public/assets/laboratorios/git/estado-antes-depois.svg
 ./public/assets/wiki/computador-componentes.png
-./public/assets/wiki/dns-resolucao.png
 ./public/assets/wiki/git/fluxo-git.png
 ./public/assets/wiki/git/fluxo-git.svg
 ./public/assets/wiki/git/merge-commit.png
