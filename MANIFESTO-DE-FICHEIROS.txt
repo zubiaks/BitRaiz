@@ -272,6 +272,7 @@
 ./lib/loader-utils.ts
 ./lib/markdown.test.ts
 ./lib/personal/articles.test.ts
+./lib/personal/collections.test.ts
 ./lib/personal/contrast.test.ts
 ./lib/personal/favourites-api.test.ts
 ./lib/personal/favourites-api.ts

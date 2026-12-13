@@ -11,6 +11,8 @@ desatualizados.
 
 ## [Não publicado]
 
+## [0.17.2] — 2026-12-13
+
 ### Acrescentado
 
 - **Coleções («a minha stack») em `/meu-espaco`.** Listas com nome para
@@ -584,7 +586,8 @@ começa em 0.5.2, quando o projeto passou a ter CI. As entradas ficam porque
 dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
-[Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.17.1...HEAD
+[Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.17.2...HEAD
+[0.17.2]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.2
 [0.17.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.1
 [0.17.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.0
 [0.16.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.16.0
