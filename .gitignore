@@ -53,3 +53,4 @@ docs/MANIFESTO-DE-FICHEIROS.txt
 *.swp
 *.swo
 *~
+.neon
