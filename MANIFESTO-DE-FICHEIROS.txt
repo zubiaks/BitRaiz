@@ -296,6 +296,7 @@
 ./lib/spaces/stores/postgres-spaces.ts
 ./lib/spaces/types.ts
 ./lib/wiki.ts
+./neon.ts
 ./next-env.d.ts
 ./next.config.ts
 ./package-lock.json

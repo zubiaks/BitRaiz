@@ -40,6 +40,7 @@
     "check:manifest": "node scripts/generate-manifest.mjs --check"
   },
   "dependencies": {
+    "@neon/config": "^1.14.20",
     "js-yaml": "^5.5.1",
     "next": "16.5.1",
     "pg": "^8.23.1",
