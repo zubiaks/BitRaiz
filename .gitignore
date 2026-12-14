@@ -49,8 +49,6 @@ docs/MANIFESTO-DE-FICHEIROS.txt
 *.swp
 *.swo
 *~
-# Editor swap files
-*.swp
-*.swo
-*~
+
+# Neon CLI (config local do projeto)
 .neon

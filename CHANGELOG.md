@@ -18,12 +18,19 @@ desatualizados.
   que significava que `npm run diagrams` deixava os PNGs velhos. Agora o
   `generate-assets.mjs` varre `public/assets/**/*.svg` e gera o `.png` ao
   lado, com as dimensões que o SVG declara.
+- **`npm run db:migrate`, `db:status` e `espaco` carregam `.env.local`
+  automaticamente.** A flag `--env-file-if-exists` do Node 22+ (o projeto usa
+  24.15) resolve o que o `next dev` já fazia — antes os scripts corriam fora
+  do Next e não viam as variáveis. O Neon está operacional localmente: 3
+  migrações aplicadas (`0001_esquema_inicial`, `0002_contas`,
+  `0003_espacos_e_materiais`).
 
 ### Corrigido
 
 - **`wiki/dns-resolucao.png` órfã removida.** Colidia em nome com
-  `wiki/redes/dns-resolucao.png` — a que é de facto referenciada. O
-  `git log` guarda a história se for preciso recuperá-la.
+  `wiki/redes/dns-resolucao.png` — a que é de facto referenciada.
+- **`.gitignore` limpo**: `# Editor swap files` duplicado e `.env.local`
+  repetido no fundo.
 
 ## [0.17.2] — 2026-12-13
 
