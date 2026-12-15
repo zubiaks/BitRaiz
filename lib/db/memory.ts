@@ -163,21 +163,42 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
         const left = row[column];
         const right = value;
 
-        // Datas comparam-se como datas, não como texto.
-        const a = left instanceof Date ? left.getTime() : left;
-        const b = right instanceof Date ? right.getTime() : right;
+        // ··· Datas comparam-se como números (epoch); números como números;
+        // o resto como string. `String(10) > String(9)` é `false` — comparar
+        // tudo como string dá resultados errados em silêncio para inteiros
+        // (`10 > 9` falharia). O fallback para string cobre datas ISO, que
+        // são comparáveis lexicograficamente.
+        const leftNum = left instanceof Date ? left.getTime() : left;
+        const rightNum = right instanceof Date ? right.getTime() : right;
 
+        if (typeof leftNum === "number" && typeof rightNum === "number") {
+          switch (operator) {
+            case ">":
+              return leftNum > rightNum;
+            case ">=":
+              return leftNum >= rightNum;
+            case "<":
+              return leftNum < rightNum;
+            case "<=":
+              return leftNum <= rightNum;
+            default:
+              return leftNum === rightNum;
+          }
+        }
+
+        const a = String(leftNum ?? "");
+        const b = String(rightNum ?? "");
         switch (operator) {
           case ">":
-            return String(a) > String(b);
+            return a > b;
           case ">=":
-            return String(a) >= String(b);
+            return a >= b;
           case "<":
-            return String(a) < String(b);
+            return a < b;
           case "<=":
-            return String(a) <= String(b);
+            return a <= b;
           default:
-            return String(a) === String(b);
+            return a === b;
         }
       };
     }
@@ -359,7 +380,15 @@ export class MemoryDialect implements Dialect {
           const left = a[column];
           const right = b[column];
           if (left === right) continue;
-          const comparison = String(left ?? "") < String(right ?? "") ? -1 : 1;
+          // ··· Números comparam-se como números; datas como strings ISO
+          // (comparáveis); o resto como string. `10 < 9` em `String()` era
+          // `true` — o sort ficava errado em silêncio.
+          let comparison: number;
+          if (typeof left === "number" && typeof right === "number") {
+            comparison = left < right ? -1 : 1;
+          } else {
+            comparison = String(left ?? "") < String(right ?? "") ? -1 : 1;
+          }
           return desc ? -comparison : comparison;
         }
         return 0;
@@ -444,7 +473,8 @@ export class MemoryDialect implements Dialect {
       if (!condition(row)) continue;
       for (const change of changes) {
         if (change.increment !== undefined) {
-          row[change.column] = Number(row[change.column] ?? 0) + change.increment;
+          row[change.column] =
+            Number(row[change.column] ?? 0) + change.increment;
         } else {
           row[change.column] = change.value;
         }
