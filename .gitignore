@@ -7,10 +7,9 @@ out/
 build/
 *.tsbuildinfo
 
-# Ambiente
-.env
-.env.local
-.env.*.local
+# Ambiente — nunca commitar credenciais. O exemplo fica (é o contrato).
+.env*
+!.env.example
 
 # Logs
 *.log
@@ -42,15 +41,12 @@ playwright-report/
 *.pre-repair-*
 *.pre-merge-*
 
-# Manifesto em docs/ (fonte única é a raiz)
-docs/MANIFESTO-DE-FICHEIROS.txt
-
 # Editor swap files
 *.swp
 *.swo
 *~
 
-# Neon CLI (config local do projeto)
-.neon
-.vercel
-.env*
+# Ferramentas locais (config de CLI, auto-gerados pelo Next)
+.neon/
+.vercel/
+AGENTS.md
