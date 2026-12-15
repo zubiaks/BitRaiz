@@ -9,7 +9,30 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
-## [Não publicado]
+## [0.18.0] — 2026-12-15
+
+### Acrescentado
+
+- **Neon em produção.** Base de dados Postgres gerida (Neon) ligada à
+  plataforma: `COMMUNITY_DATABASE_URL` na Vercel, 3 migrações aplicadas
+  (`0001_esquema_inicial`, `0002_contas`, `0003_espacos_e_materiais`),
+  `npm run db:status` verde. O Anel 2 (contas OAuth GitHub) e o Anel 3
+  (espaços fechados) passam a estar **ativos em produção** — o `/entrar`
+  deixa de dizer «não disponível» e os espaços aparecem a quem tem convite.
+- **CRUD de materiais nos espaços (Anel 3).** Um gestor pode **criar**,
+  **editar** (título, texto, publicado) e **apagar** materiais. O `slug` do
+  material é **gerado do título** — o campo «Endereço» desapareceu do
+  formulário: o leitor escreve texto livre no título, o sistema faz o slug
+  (`resolucao-do-exercicio-3`). Slug não editável (não quebra links).
+- **Rascunho distinguido de publicado.** Um material rascunho tem borda
+  tracejada e badge «Rascunho» — visível ao primeiro olhar. Publicar ou
+  despublicar é um clique no form.
+- **`neon.ts` na raiz** — política de branches do Neon declarada no projeto:
+  branches `dev-*` com TTL de 7 dias e computa até zero. O `neon config plan`
+  confirma «No changes». Descreve o estado real, não toca em produção.
+- **`lib/personal/collections.test.ts`** — 15 testes para Coleções (criar com
+  trim, vazio, cap 50, apagar, renomear, adicionar, duplicado, cap 100,
+  remover, `normaliseCollection`, isolamento do estado).
 
 ### Mudado
 
@@ -22,14 +45,36 @@ desatualizados.
   automaticamente.** A flag `--env-file-if-exists` do Node 22+ (o projeto usa
   24.15) resolve o que o `next dev` já fazia — antes os scripts corriam fora
   do Next e não viam as variáveis. O Neon está operacional localmente: 3
-  migrações aplicadas (`0001_esquema_inicial`, `0002_contas`,
-  `0003_espacos_e_materiais`).
+  migrações aplicadas.
+- **`.gitignore` limpo:** `.env*` com exceção de `.env.example` (que é o
+  contrato — não pode ser excluído); `.neon/`, `.vercel/`, `AGENTS.md`
+  ignorados. `docs/MANIFESTO-DE-FICHEIROS.txt` stale removido.
+- **`scripts/generate-manifest.mjs`:** `.neon`, `.vercel` e `AGENTS.md` no
+  IGNORE. O `next dev` auto-gera `AGENTS.md` em cada arranque, e o `neon
+env pull`/`vercel link` criam `.neon/`/`.vercel/` — sem isto, o manifesto
+  mudava conforme a última vez que se correu uma ferramenta.
 
 ### Corrigido
 
+- **Erro do servidor visível no formulário de material.** Quando a rota
+  devolve `400` com `{error: "titulo-invalido"}`, o form mostra o erro real
+  (`(titulo-invalido)`) em vez da mensagem genérica «Verifica a ligação».
+- **`event.currentTarget` depois do `await`.** Em React, `event.currentTarget`
+  só é válido durante a execução **síncrona** do handler. Depois de um
+  `await fetch`, é `null` — e `formEl.reset()` apanhava um `TypeError` que
+  caía no `catch` e mostrava «não consegui publicar» mesmo quando o POST
+  tinha corrido bem. A referência é capturada antes do `await`.
+- **`<main>` aninhado no `page.tsx` do espaço.** O `app/layout.tsx` já tem
+  `<main id="conteudo">`, e o `/espacos/[slug]` tinha um segundo `<main>` —
+  inválido. Corrigido para `<div>`. **`check:a11y` não apanhou** porque a
+  rota é `force-dynamic` (não há HTML no build).
+- **`lib/db/memory.ts`:** as comparações `>`, `>=`, `<`, `<=` comparavam
+  **tudo como string** (`String(10) > String(9)` era `false`). Corrigido:
+  números comparam-se como números, datas como epoch, o resto como string.
+  O `order by` tinha o mesmo problema — corrigido.
 - **`wiki/dns-resolucao.png` órfã removida.** Colidia em nome com
   `wiki/redes/dns-resolucao.png` — a que é de facto referenciada.
-- **`.gitignore` limpo**: `# Editor swap files` duplicado e `.env.local`
+- **`.gitignore` limpo:** `# Editor swap files` duplicado e `.env.local`
   repetido no fundo.
 
 ## [0.17.2] — 2026-12-13
@@ -607,7 +652,8 @@ começa em 0.5.2, quando o projeto passou a ter CI. As entradas ficam porque
 dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
-[Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.17.2...HEAD
+[Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.18.0
 [0.17.2]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.2
 [0.17.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.1
 [0.17.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.0
