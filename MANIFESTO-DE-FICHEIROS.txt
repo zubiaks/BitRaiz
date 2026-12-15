@@ -24,7 +24,6 @@
 ./.husky/_/pre-rebase
 ./.husky/_/prepare-commit-msg
 ./.husky/pre-commit
-./.neon
 ./.nvmrc
 ./CHANGELOG.md
 ./CONTRIBUTING.md

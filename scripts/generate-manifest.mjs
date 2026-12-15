@@ -9,10 +9,11 @@ const ROOT = process.cwd();
 // fora, senão o manifesto muda consoante a última vez que se correu um
 // teste — e o check:manifest falha por motivos que não são do código.
 //
+// ··· `.neon` é a configuração local do CLI da Neon (criada por `neon login`
+// ou `neon link`) — não é código, não é para versionar.
 // ··· `.vercel` é a configuração local do CLI da Vercel (criada por
-// `vercel link`) — não é código, não é para versionar.
-// ··· `AGENTS.md` é auto-gerado pelo `next dev` em cada arranque — também
-// não é código. Fica no `.gitignore` (ver lá).
+// `vercel link`) — também não.
+// ··· `AGENTS.md` é auto-gerado pelo `next dev` em cada arranque.
 const IGNORE = new Set([
   "node_modules",
   ".next",
@@ -22,6 +23,7 @@ const IGNORE = new Set([
   "test-results",
   "playwright-report",
   "coverage",
+  ".neon",
   ".vercel",
   "AGENTS.md",
 ]);
