@@ -20,7 +20,12 @@ export default function MaterialForm({ spaceId }: { spaceId: string }) {
     setBusy(true);
     setMessage(null);
 
-    const form = new FormData(event.currentTarget);
+    // ··· `event.currentTarget` só existe durante a execução síncrona do
+    // handler. Depois do `await fetch`, é `null` — e `formEl.reset()` apanhava
+    // um TypeError que caía no `catch` e mostrava "não consegui publicar"
+    // mesmo quando o POST tinha corrido bem. A referência é capturada aqui.
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
 
     try {
       const response = await fetch("/api/espacos/materiais", {
@@ -28,7 +33,6 @@ export default function MaterialForm({ spaceId }: { spaceId: string }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           spaceId,
-          slug: String(form.get("slug") ?? "").trim(),
           title: String(form.get("title") ?? "").trim(),
           body: String(form.get("body") ?? "").trim(),
           published: form.get("published") === "on",
@@ -36,14 +40,24 @@ export default function MaterialForm({ spaceId }: { spaceId: string }) {
       });
 
       if (!response.ok) {
+        // ··· A rota devolve `400` com `{error: "slug-invalido"}` etc. Sem ler
+        // o corpo, o utilizador vê sempre a mesma mensagem genérica e nunca
+        // sabe o que falhou. Esta leitura dá-lhe a razão real.
+        let detail = "";
+        try {
+          const payload = await response.json();
+          if (payload?.error) detail = ` (${payload.error})`;
+        } catch {
+          // corpo não é JSON — a mensagem genérica fica.
+        }
         setMessage(
-          "Não consegui publicar. Verifica os campos e tenta outra vez.",
+          `Não consegui publicar.${detail} Verifica os campos e tenta outra vez.`,
         );
         return;
       }
 
       setMessage("Publicado. Recarrega para o veres na lista.");
-      event.currentTarget.reset();
+      formEl.reset();
     } catch {
       setMessage("Não consegui publicar. Verifica a ligação.");
     } finally {
@@ -54,15 +68,6 @@ export default function MaterialForm({ spaceId }: { spaceId: string }) {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <h2>Publicar um material</h2>
-
-      <label htmlFor="material-slug">Endereço (só minúsculas e hífenes)</label>
-      <input
-        id="material-slug"
-        name="slug"
-        required
-        pattern="[a-z0-9]+(-[a-z0-9]+)*"
-        placeholder="aula-1-introducao"
-      />
 
       <label htmlFor="material-title">Título</label>
       <input id="material-title" name="title" required />
