@@ -52,3 +52,5 @@ docs/MANIFESTO-DE-FICHEIROS.txt
 
 # Neon CLI (config local do projeto)
 .neon
+.vercel
+.env*

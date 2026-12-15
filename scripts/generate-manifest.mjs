@@ -8,6 +8,11 @@ const ROOT = process.cwd();
 // Só entram ficheiros do projeto. O que é gerado por ferramentas fica de
 // fora, senão o manifesto muda consoante a última vez que se correu um
 // teste — e o check:manifest falha por motivos que não são do código.
+//
+// ··· `.vercel` é a configuração local do CLI da Vercel (criada por
+// `vercel link`) — não é código, não é para versionar.
+// ··· `AGENTS.md` é auto-gerado pelo `next dev` em cada arranque — também
+// não é código. Fica no `.gitignore` (ver lá).
 const IGNORE = new Set([
   "node_modules",
   ".next",
@@ -17,6 +22,8 @@ const IGNORE = new Set([
   "test-results",
   "playwright-report",
   "coverage",
+  ".vercel",
+  "AGENTS.md",
 ]);
 const OUT = "MANIFESTO-DE-FICHEIROS.txt";
 
