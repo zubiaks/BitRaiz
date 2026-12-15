@@ -203,6 +203,65 @@ export class PostgresSpaceStore implements SpaceStore {
     };
   }
 
+  async updateMaterial(
+    userId: string,
+    spaceId: string,
+    materialId: string,
+    patch: { title?: string; body?: string; published?: boolean },
+  ): Promise<SpaceMaterial | null> {
+    const member = await this.membership(userId, spaceId);
+    if (!member || member.role !== "gestor") return null;
+
+    // Uma leitura primeiro: o `memory.ts` não suporta `coalesce`, e um
+    // `update` com só os campos que mudaram obrigaria a montar SQL dinâmico
+    // — que se lê mal e se revê pior. Duas queries simples ganham.
+    const { rows } = await this.db.query(
+      `select id, space_id, slug, title, body, published, created_at, updated_at
+         from space_materials
+        where id = $1 and space_id = $2`,
+      [materialId, spaceId],
+    );
+
+    if (rows.length === 0) return null;
+
+    const current = toMaterial(rows[0]);
+    const title = patch.title ?? current.title;
+    const body = patch.body ?? current.body;
+    const published = patch.published ?? current.published;
+    const now = new Date();
+
+    await this.db.query(
+      `update space_materials
+         set title = $1, body = $2, published = $3, updated_at = $4
+       where id = $5 and space_id = $6`,
+      [title, body, published, now, materialId, spaceId],
+    );
+
+    return {
+      ...current,
+      title,
+      body,
+      published,
+      updatedAt: now.toISOString(),
+    };
+  }
+
+  async deleteMaterial(
+    userId: string,
+    spaceId: string,
+    materialId: string,
+  ): Promise<boolean> {
+    const member = await this.membership(userId, spaceId);
+    if (!member || member.role !== "gestor") return false;
+
+    const result = await this.db.query(
+      `delete from space_materials where id = $1 and space_id = $2`,
+      [materialId, spaceId],
+    );
+
+    return result.rowCount > 0;
+  }
+
   async redeemInvite(
     userId: string,
     code: string,

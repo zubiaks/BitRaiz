@@ -48,7 +48,8 @@
   font-size: 0.9rem;
 }
 
-/* ··· Corpo de um material: Markdown em texto simples, por agora. */
+/* ··· Lista de materiais. Cada item é um cartão; o cabeçalho tem título,
+   badge (se rascunho) e acções à direita. */
 .materials {
   display: grid;
   gap: 0.7rem;
@@ -64,13 +65,72 @@
   background: var(--surface);
 }
 
-.draft {
-  margin-left: 0.5rem;
+/* ··· Rascunho: borda tracejada e fundo ligeiramente mais escuro. A
+   diferença é visível ao primeiro olhar — não depende só do badge. */
+.materials li[data-draft="true"] {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg-deep));
+}
+
+/* ··· Cabeçalho do material: título + badge + acções. */
+.materialHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.materialHeader strong {
+  font-size: 1rem;
+}
+
+.badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--labs) 15%, transparent);
   color: var(--labs);
   font-size: 0.7rem;
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* ··· Acções à direita. Discretas por defeito; ficam mais visíveis em
+   hover/focus para não competir com o título. */
+.materialActions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.materialActions button {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.materialActions button:hover {
+  border-color: var(--spaces);
+  color: var(--spaces);
+}
+
+.materialActions button.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.materialActions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .code {
@@ -117,6 +177,12 @@
   min-height: 8rem;
   padding-block: 0.6rem;
   resize: vertical;
+}
+
+.formActions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .form button[type="submit"] {

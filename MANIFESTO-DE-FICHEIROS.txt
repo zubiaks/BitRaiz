@@ -39,6 +39,7 @@
 ./app/api/auth/sair/route.ts
 ./app/api/contribuicoes/route.ts
 ./app/api/espacos/entrar/route.ts
+./app/api/espacos/materiais/[id]/route.ts
 ./app/api/espacos/materiais/route.ts
 ./app/api/favoritos/route.ts
 ./app/codigo-de-conduta/page.tsx
@@ -51,6 +52,7 @@
 ./app/error.tsx
 ./app/espacos/Espacos.module.css
 ./app/espacos/[slug]/MaterialForm.tsx
+./app/espacos/[slug]/SpaceMaterialsClient.tsx
 ./app/espacos/[slug]/page.tsx
 ./app/espacos/entrar/page.tsx
 ./app/espacos/page.tsx

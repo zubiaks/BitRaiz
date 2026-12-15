@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { getSpaceStore, spacesEnabled } from "@/lib/spaces";
-import MaterialForm from "./MaterialForm";
+import SpaceMaterialsClient from "./SpaceMaterialsClient";
 import styles from "../Espacos.module.css";
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
   if (!view) notFound();
 
   return (
-    <main className="page">
+    <div className="page">
       <nav aria-label="Navegação estrutural">
         <Link href="/espacos">Espaços</Link>
       </nav>
@@ -41,31 +41,15 @@ export default async function Page({ params }: Props) {
         </p>
         <h1>{view.space.name}</h1>
         {view.space.description ? (
-          <p className="lede">{view.space.description}</p>
+          <p className="lead">{view.space.description}</p>
         ) : null}
       </header>
 
-      <h2>Materiais</h2>
-
-      {view.materials.length === 0 ? (
-        <p className="note">
-          Ainda não há materiais publicados neste espaço.
-        </p>
-      ) : (
-        <ul className={styles.materials}>
-          {view.materials.map((material) => (
-            <li key={material.id}>
-              <strong>{material.title}</strong>
-              {material.published ? null : (
-                <span className={styles.draft}>Rascunho</span>
-              )}
-              <pre className={styles.code}>{material.body}</pre>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {view.role === "gestor" ? <MaterialForm spaceId={view.space.id} /> : null}
-    </main>
+      <SpaceMaterialsClient
+        spaceId={view.space.id}
+        materials={view.materials}
+        canManage={view.role === "gestor"}
+      />
+    </div>
   );
 }

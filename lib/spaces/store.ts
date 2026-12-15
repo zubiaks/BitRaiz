@@ -44,6 +44,28 @@ export type SpaceStore = {
     material: Omit<SpaceMaterial, "id" | "spaceId" | "createdAt" | "updatedAt">,
   ) => Promise<SpaceMaterial | null>;
 
+  /**
+   * Editar exige `gestor`. `null` se não for gestor ou o material não existir
+   * no espaço. O `slug` **não** é editável — muda-lo quebraria links para o
+   * material. Só `title`, `body` e `published` são atualizáveis.
+   */
+  updateMaterial: (
+    userId: string,
+    spaceId: string,
+    materialId: string,
+    patch: { title?: string; body?: string; published?: boolean },
+  ) => Promise<SpaceMaterial | null>;
+
+  /**
+   * Apagar exige `gestor`. `true` se apagou, `false` se não é gestor ou o
+   * material não existia no espaço.
+   */
+  deleteMaterial: (
+    userId: string,
+    spaceId: string,
+    materialId: string,
+  ) => Promise<boolean>;
+
   /** Junta `userId` ao espaço do convite. `null` se o convite não servir. */
   redeemInvite: (
     userId: string,

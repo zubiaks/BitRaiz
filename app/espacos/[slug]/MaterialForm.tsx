@@ -1,7 +1,11 @@
 "use client";
 
 /**
- * BitRaiz — publicar um material num espaço.
+ * BitRaiz — publicar ou editar um material num espaço.
+ *
+ * Dois modos, um componente: com `material` → edita (PATCH); sem → cria
+ * (POST). O `slug` é gerado do título no servidor; o form só envia título,
+ * texto e `published`.
  *
  * Só aparece a gestores, mas isso é a interface a ser simpática: a autorização
  * a sério está no armazenamento, que devolve `null` a quem não é gestor. Um
@@ -9,9 +13,26 @@
  */
 
 import { useState } from "react";
+import type { SpaceMaterial } from "@/lib/spaces/types";
 import styles from "../Espacos.module.css";
 
-export default function MaterialForm({ spaceId }: { spaceId: string }) {
+type Props = {
+  spaceId: string;
+  /** Se presente → modo edição; se ausente → modo criação. */
+  material?: SpaceMaterial;
+  /** Chamado depois de um save bem-sucedido (post ou patch). */
+  onDone?: () => void;
+  /** Chamado pelo botão Cancelar (só em modo edição). */
+  onCancel?: () => void;
+};
+
+export default function MaterialForm({
+  spaceId,
+  material,
+  onDone,
+  onCancel,
+}: Props) {
+  const isEdit = Boolean(material);
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -22,44 +43,52 @@ export default function MaterialForm({ spaceId }: { spaceId: string }) {
 
     // ··· `event.currentTarget` só existe durante a execução síncrona do
     // handler. Depois do `await fetch`, é `null` — e `formEl.reset()` apanhava
-    // um TypeError que caía no `catch` e mostrava "não consegui publicar"
+    // um TypeError que caía no `catch` e mostrava "não consegui guardar"
     // mesmo quando o POST tinha corrido bem. A referência é capturada aqui.
     const formEl = event.currentTarget;
     const form = new FormData(formEl);
 
+    const payload = {
+      spaceId,
+      title: String(form.get("title") ?? "").trim(),
+      body: String(form.get("body") ?? "").trim(),
+      published: form.get("published") === "on",
+    };
+
+    const url = isEdit
+      ? `/api/espacos/materiais/${material!.id}`
+      : "/api/espacos/materiais";
+    const method = isEdit ? "PATCH" : "POST";
+
     try {
-      const response = await fetch("/api/espacos/materiais", {
-        method: "POST",
+      const response = await fetch(url, {
+        method,
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          spaceId,
-          title: String(form.get("title") ?? "").trim(),
-          body: String(form.get("body") ?? "").trim(),
-          published: form.get("published") === "on",
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
-        // ··· A rota devolve `400` com `{error: "slug-invalido"}` etc. Sem ler
-        // o corpo, o utilizador vê sempre a mesma mensagem genérica e nunca
-        // sabe o que falhou. Esta leitura dá-lhe a razão real.
+        // ··· A rota devolve `400` com `{error: "titulo-invalido"}` etc. Sem
+        // ler o corpo, o utilizador vê sempre a mesma mensagem genérica e
+        // nunca sabe o que falhou. Esta leitura dá-lhe a razão real.
         let detail = "";
         try {
-          const payload = await response.json();
-          if (payload?.error) detail = ` (${payload.error})`;
+          const errorPayload = await response.json();
+          if (errorPayload?.error) detail = ` (${errorPayload.error})`;
         } catch {
           // corpo não é JSON — a mensagem genérica fica.
         }
         setMessage(
-          `Não consegui publicar.${detail} Verifica os campos e tenta outra vez.`,
+          `Não consegui guardar.${detail} Verifica os campos e tenta outra vez.`,
         );
         return;
       }
 
-      setMessage("Publicado. Recarrega para o veres na lista.");
-      formEl.reset();
+      setMessage(isEdit ? "Guardado." : "Publicado.");
+      if (!isEdit) formEl.reset();
+      onDone?.();
     } catch {
-      setMessage("Não consegui publicar. Verifica a ligação.");
+      setMessage("Não consegui guardar. Verifica a ligação.");
     } finally {
       setBusy(false);
     }
@@ -67,22 +96,43 @@ export default function MaterialForm({ spaceId }: { spaceId: string }) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <h2>Publicar um material</h2>
+      <h2>{isEdit ? `Editar: ${material!.title}` : "Publicar um material"}</h2>
 
       <label htmlFor="material-title">Título</label>
-      <input id="material-title" name="title" required />
+      <input
+        id="material-title"
+        name="title"
+        required
+        defaultValue={material?.title ?? ""}
+      />
 
       <label htmlFor="material-body">Texto (Markdown)</label>
-      <textarea id="material-body" name="body" required />
+      <textarea
+        id="material-body"
+        name="body"
+        required
+        defaultValue={material?.body ?? ""}
+      />
 
       <label>
-        <input type="checkbox" name="published" defaultChecked /> Publicar já
-        (desmarca para guardar como rascunho)
+        <input
+          type="checkbox"
+          name="published"
+          defaultChecked={material?.published ?? true}
+        />{" "}
+        Publicar já (desmarca para guardar como rascunho)
       </label>
 
-      <button type="submit" className="actionPrimary" disabled={busy}>
-        {busy ? "A publicar…" : "Publicar"}
-      </button>
+      <div className={styles.formActions}>
+        <button type="submit" className="actionPrimary" disabled={busy}>
+          {busy ? "A guardar…" : isEdit ? "Guardar alterações" : "Publicar"}
+        </button>
+        {isEdit && onCancel ? (
+          <button type="button" className="actionSecondary" onClick={onCancel}>
+            Cancelar
+          </button>
+        ) : null}
+      </div>
 
       {message ? (
         <p role="status" className="note">
