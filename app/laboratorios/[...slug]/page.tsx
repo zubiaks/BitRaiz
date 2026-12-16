@@ -15,25 +15,14 @@ import VisitTracker from "@/components/personal/VisitTracker";
 import EditorialStatus from "@/components/legal/EditorialStatus";
 import styles from "./LabDetail.module.css";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ slug: string[] }>;
 };
 
-// ··· Dedupe between generateMetadata and the page render.
 const getLabCached = cache(getLab);
 
-/**
- * Matches a reference string from the lab content against a candidate.
- *
- * Accepted forms:
- *   - full id (e.g. "lab-abc123")
- *   - full slug ("linux/lab-001-vm")
- *   - trailing slug segment ("lab-001-vm")
- *   - "clean" id with the "lab-" / "article-" / "resource-" prefix stripped
- *
- * Exact matches only. The previous `endsWith` branch caused "lab-1" to
- * falsely match "lab-11", "lab-21", etc.
- */
 function makeMatcher(references: readonly string[]) {
   const keys = new Set<string>();
   for (const ref of references) {
@@ -105,11 +94,8 @@ export default async function LabDetailPage({ params }: Props) {
     getLabs(),
   ]);
 
-  // ··· Filter to published BEFORE matching — otherwise a prerequisite
-  // or nextLab reference to an unpublished lab produces a dead link.
   const publishedLabs = allLabs.filter((l) => l.status === "Publicado");
 
-  // ··· Defensive: tolerate missing arrays in older content JSON.
   const relatedArticleRefs = lab.relatedArticles ?? [];
   const relatedResourceRefs = lab.relatedResources ?? [];
   const prerequisiteRefs = lab.prerequisites ?? [];
@@ -165,16 +151,12 @@ export default async function LabDetailPage({ params }: Props) {
       <VisitTracker kind="laboratorio" slug={lab.slug.join("/")} />
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-
-      {/* ··· Site navigation — outside <article>, proper <ol>. */}
       <nav aria-label="Navegação estrutural" className="breadcrumb">
         <ol>
           <li>
@@ -207,8 +189,6 @@ export default async function LabDetailPage({ params }: Props) {
             />
           </div>
 
-          {/* ··· <dl> has no landmark role, so aria-label was ignored.
-              Wrap in <section> with an sr-only label instead. */}
           <section aria-labelledby="lab-facts-title">
             <h2 id="lab-facts-title" className="sr-only">
               Detalhes do laboratório
@@ -246,7 +226,7 @@ export default async function LabDetailPage({ params }: Props) {
               )}
               {lab.reviewedAt && (
                 <div>
-                  <dt>Revisado em</dt>
+                  <dt>Revisto em</dt>
                   <dd>
                     <time dateTime={lab.reviewedAt}>
                       {formatDateLong(lab.reviewedAt)}
@@ -259,9 +239,6 @@ export default async function LabDetailPage({ params }: Props) {
         </header>
 
         {prerequisites.length > 0 && (
-          // ··· <section> rather than <aside> — prerequisites are required,
-          // not peripheral. Screen-reader users can now find them via the
-          // document outline instead of being told to skip them.
           <section
             className={styles.prerequisites}
             aria-labelledby="prerequisites-title"
@@ -322,16 +299,26 @@ export default async function LabDetailPage({ params }: Props) {
         )}
 
         <footer className={styles.footer}>
-          <Link href="/laboratorios">← Voltar aos Laboratórios</Link>
-          {nextLabs[0] && (
-            <Link
-              className={styles.nextLab}
-              href={`/laboratorios/${nextLabs[0].slug.join("/")}`}
-            >
-              <span>Próximo laboratório</span>
-              <strong>{nextLabs[0].title}</strong>
-              <i aria-hidden="true">→</i>
-            </Link>
+          <Link href="/laboratorios" className={styles.backLink}>
+            ← Voltar aos Laboratórios
+          </Link>
+
+          {nextLabs.length > 0 && (
+            <div className={styles.nextLabsGroup}>
+              {nextLabs.map((next) => (
+                <Link
+                  key={next.id}
+                  className={styles.nextLab}
+                  href={`/laboratorios/${next.slug.join("/")}`}
+                >
+                  <span className={styles.nextLabel}>Próximo laboratório</span>
+                  <strong>{next.title}</strong>
+                  <span className={styles.nextArrow} aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              ))}
+            </div>
           )}
         </footer>
       </article>
