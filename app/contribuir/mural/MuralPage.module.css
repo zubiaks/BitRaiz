@@ -110,6 +110,48 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+}
+
+.filterBtn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.filterBtn strong {
+  color: var(--text);
+}
+
+.filterBtn:hover {
+  border-color: var(--community);
+  color: var(--text);
+}
+
+.filterBtn[aria-pressed="true"] {
+  border-color: var(--community);
+  background: color-mix(in srgb, var(--community) 12%, var(--surface));
+  color: var(--text);
+}
+
+.filterBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.filtersStatic {
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
   margin: 0 0 2rem;
   padding: 0;
@@ -118,7 +160,7 @@
   font-size: 0.85rem;
 }
 
-.filters strong {
+.filtersStatic strong {
   color: var(--text);
 }
 
@@ -173,12 +215,23 @@
   font-weight: 600;
 }
 
-.target {
+.target,
+.targetLink {
   padding: 0.1rem 0.45rem;
   border: 1px solid var(--border-soft);
   border-radius: 0.35rem;
   font-family: var(--font-mono, monospace);
   font-size: 0.75rem;
+}
+
+.targetLink {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.targetLink:hover {
+  border-color: var(--link);
+  text-decoration: underline;
 }
 
 .footer {
@@ -187,6 +240,12 @@
 
 .footer a {
   color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 48rem) {
