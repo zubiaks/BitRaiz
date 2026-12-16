@@ -6,41 +6,38 @@ import ResourceSearch, {
 import { getResources } from "@/lib/resources";
 import styles from "./ResourcesPage.module.css";
 
-// ··· ISR — the catalog doesn't change minute-to-minute, so an hourly
-// refresh beats re-reading the source on every request.
+// ISR — o catálogo não muda minuto a minuto, uma atualização horária chega.
 export const revalidate = 3600;
 
-// ··· Per-page OG/Twitter is required — Next.js doesn't inherit
-// `openGraph` from the root layout once this page defines `metadata`.
+const DESCRIPTION =
+  "Catálogo verificado de ferramentas, software, sistemas e serviços.";
+
 export const metadata: Metadata = {
   title: "Arquivo — Recursos",
-  description:
-    "Catálogo verificado de ferramentas, software, sistemas e serviços.",
+  description: DESCRIPTION,
   alternates: { canonical: "/recursos" },
   openGraph: {
     type: "website",
     locale: "pt_PT",
     url: "/recursos",
     title: "Arquivo — Recursos · BitRaiz",
-    description:
-      "Catálogo verificado de ferramentas, software, sistemas e serviços.",
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
     title: "Arquivo — Recursos · BitRaiz",
-    description:
-      "Catálogo verificado de ferramentas, software, sistemas e serviços.",
+    description: DESCRIPTION,
   },
 };
 
 export default async function Page() {
   const allResources = await getResources();
 
-  // ··· Featured first, then alphabetical. Matches the "recommended"
-  // ordering already used on the homepage.
+  // Destaque primeiro, depois ordem alfabética em pt-PT.
   const sortedResources = [...allResources].sort((a, b) => {
-    if (!!b.featured !== !!a.featured)
-      return Number(b.featured) - Number(a.featured);
+    if (Boolean(b.featured) !== Boolean(a.featured)) {
+      return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+    }
     return a.title.localeCompare(b.title, "pt-PT");
   });
 
@@ -57,8 +54,6 @@ export default async function Page() {
     href: `/recursos/${i.slug.join("/")}`,
   }));
 
-  // ··· Summary stats for a catalog page — cheap, useful, and consistent
-  // with the other listing pages.
   const categoryCount = new Set(allResources.map((r) => r.category)).size;
   const licenseCount = new Set(allResources.map((r) => r.license)).size;
 
@@ -75,12 +70,10 @@ export default async function Page() {
     <div className={`container ${styles.page}`}>
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <header className={styles.hero}>
-        {/* ··· Site navigation, before the h1 — mirrors the other listing pages. */}
         <nav aria-label="Caminho" className="breadcrumb">
           <ol>
             <li>
