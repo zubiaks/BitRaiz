@@ -44,6 +44,7 @@
 ./app/api/favoritos/route.ts
 ./app/codigo-de-conduta/page.tsx
 ./app/contribuir/ContribuirPage.module.css
+./app/contribuir/mural/MuralFilterList.tsx
 ./app/contribuir/mural/MuralPage.module.css
 ./app/contribuir/mural/page.tsx
 ./app/contribuir/page.tsx
