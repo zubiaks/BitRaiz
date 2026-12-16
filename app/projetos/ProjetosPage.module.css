@@ -103,18 +103,18 @@
 }
 
 .status[data-status="em-desenvolvimento"] {
-  border-color: rgb(56 189 248 / 45%);
+  border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
   color: var(--cyan);
 }
 
 .status[data-status="concluido"] {
-  border-color: rgb(74 222 128 / 45%);
-  color: #4ade80;
+  border-color: color-mix(in srgb, var(--resources) 45%, transparent);
+  color: var(--resources);
 }
 
 .status[data-status="em-pausa"] {
-  border-color: rgb(250 204 21 / 45%);
-  color: var(--focus);
+  border-color: color-mix(in srgb, var(--labs) 45%, transparent);
+  color: var(--labs);
 }
 
 .status[data-status="arquivado"] {
@@ -134,6 +134,12 @@
 
 .card h2 a:hover {
   text-decoration: underline;
+}
+
+.card h2 a:focus-visible,
+.more a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .description {
