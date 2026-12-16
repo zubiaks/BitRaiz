@@ -7,12 +7,16 @@
  * (POST). O `slug` é gerado do título no servidor; o form só envia título,
  * texto e `published`.
  *
+ * Inclui pré-visualização Markdown em tempo real e atalho Ctrl+Enter para
+ * guardar rapidamente.
+ *
  * Só aparece a gestores, mas isso é a interface a ser simpática: a autorização
  * a sério está no armazenamento, que devolve `null` a quem não é gestor. Um
  * formulário escondido não é uma permissão negada.
  */
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import MarkdownContent from "@/components/wiki/MarkdownContent";
 import type { SpaceMaterial } from "@/lib/spaces/types";
 import styles from "../Espacos.module.css";
 
@@ -33,6 +37,10 @@ export default function MaterialForm({
   onCancel,
 }: Props) {
   const isEdit = Boolean(material);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const [bodyDraft, setBodyDraft] = useState(material?.body ?? "");
+  const [previewMode, setPreviewMode] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -41,17 +49,13 @@ export default function MaterialForm({
     setBusy(true);
     setMessage(null);
 
-    // ··· `event.currentTarget` só existe durante a execução síncrona do
-    // handler. Depois do `await fetch`, é `null` — e `formEl.reset()` apanhava
-    // um TypeError que caía no `catch` e mostrava "não consegui guardar"
-    // mesmo quando o POST tinha corrido bem. A referência é capturada aqui.
     const formEl = event.currentTarget;
     const form = new FormData(formEl);
 
     const payload = {
       spaceId,
       title: String(form.get("title") ?? "").trim(),
-      body: String(form.get("body") ?? "").trim(),
+      body: bodyDraft.trim(),
       published: form.get("published") === "on",
     };
 
@@ -68,9 +72,6 @@ export default function MaterialForm({
       });
 
       if (!response.ok) {
-        // ··· A rota devolve `400` com `{error: "titulo-invalido"}` etc. Sem
-        // ler o corpo, o utilizador vê sempre a mesma mensagem genérica e
-        // nunca sabe o que falhou. Esta leitura dá-lhe a razão real.
         let detail = "";
         try {
           const errorPayload = await response.json();
@@ -85,7 +86,11 @@ export default function MaterialForm({
       }
 
       setMessage(isEdit ? "Guardado." : "Publicado.");
-      if (!isEdit) formEl.reset();
+      if (!isEdit) {
+        formEl.reset();
+        setBodyDraft("");
+        setPreviewMode(false);
+      }
       onDone?.();
     } catch {
       setMessage("Não consegui guardar. Verifica a ligação.");
@@ -94,8 +99,15 @@ export default function MaterialForm({
     }
   }
 
+  function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter" && !busy) {
+      event.preventDefault();
+      formRef.current?.requestSubmit();
+    }
+  }
+
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form ref={formRef} className={styles.form} onSubmit={handleSubmit}>
       <h2>{isEdit ? `Editar: ${material!.title}` : "Publicar um material"}</h2>
 
       <label htmlFor="material-title">Título</label>
@@ -106,15 +118,47 @@ export default function MaterialForm({
         defaultValue={material?.title ?? ""}
       />
 
-      <label htmlFor="material-body">Texto (Markdown)</label>
-      <textarea
-        id="material-body"
-        name="body"
-        required
-        defaultValue={material?.body ?? ""}
-      />
+      <div className={styles.editorHeader}>
+        <label htmlFor="material-body">Texto (Markdown)</label>
+        <div
+          className={styles.editorTabs}
+          role="group"
+          aria-label="Modo do editor"
+        >
+          <button
+            type="button"
+            aria-pressed={!previewMode}
+            onClick={() => setPreviewMode(false)}
+          >
+            Escrever
+          </button>
+          <button
+            type="button"
+            aria-pressed={previewMode}
+            onClick={() => setPreviewMode(true)}
+            disabled={bodyDraft.trim().length === 0}
+          >
+            Pré-visualizar
+          </button>
+        </div>
+      </div>
 
-      <label>
+      {previewMode ? (
+        <div className={styles.previewBox}>
+          <MarkdownContent source={bodyDraft} />
+        </div>
+      ) : (
+        <textarea
+          id="material-body"
+          name="body"
+          required
+          value={bodyDraft}
+          onChange={(event) => setBodyDraft(event.target.value)}
+          onKeyDown={handleKeyDown}
+        />
+      )}
+
+      <label className={styles.checkboxLabel}>
         <input
           type="checkbox"
           name="published"
