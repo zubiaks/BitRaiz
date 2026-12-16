@@ -12,35 +12,29 @@ import LabSearch, { type SearchableLab } from "@/components/labs/LabSearch";
 import { getLabs } from "@/lib/labs";
 import styles from "./page.module.css";
 
-// ··· Same ISR strategy as the wiki index — the list is public and can
-// tolerate an hour of staleness.
 export const revalidate = 3600;
 
-// ··· Per-page OG/Twitter is required — Next.js doesn't inherit openGraph
-// from the root layout once you define `metadata` here.
+const DESCRIPTION =
+  "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.";
+
 export const metadata: Metadata = {
   title: "Laboratórios",
-  description:
-    "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
+  description: DESCRIPTION,
   alternates: { canonical: "/laboratorios" },
   openGraph: {
     type: "website",
     locale: "pt_PT",
     url: "/laboratorios",
     title: "Laboratórios · BitRaiz",
-    description:
-      "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
     title: "Laboratórios · BitRaiz",
-    description:
-      "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
+    description: DESCRIPTION,
   },
 };
 
-// ··· Format minutes as "1 h 30 min" / "45 min" / "0 min". Prevents
-// Math.round() from lying about small totals.
 function formatDuration(totalMinutes: number): string {
   if (totalMinutes <= 0) return "0 min";
   const hours = Math.floor(totalMinutes / 60);
@@ -53,12 +47,13 @@ function formatDuration(totalMinutes: number): string {
 export default async function LabsPage() {
   const allLabs = await getLabs();
 
-  // ··· Sort so featured labs surface first, then most recently updated.
+  // Ordena primeiro os laboratórios em destaque e depois os mais recentes.
   const publishedLabs = allLabs
     .filter((lab) => lab.status === "Publicado")
     .sort((a, b) => {
-      if (!!b.featured !== !!a.featured)
-        return Number(b.featured) - Number(a.featured);
+      if (Boolean(b.featured) !== Boolean(a.featured)) {
+        return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      }
       return Date.parse(b.updatedAt) - Date.parse(a.updatedAt);
     });
 
@@ -88,8 +83,7 @@ export default async function LabsPage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Laboratórios · BitRaiz",
-    description:
-      "Laboratórios guiados de Linux, Git e Redes com pré-requisitos, validação e segurança.",
+    description: DESCRIPTION,
     inLanguage: "pt-PT",
     mainEntity: {
       "@type": "ItemList",
@@ -114,7 +108,6 @@ export default async function LabsPage() {
     <div className={`container ${styles.page}`}>
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
@@ -128,8 +121,6 @@ export default async function LabsPage() {
           </p>
         </div>
 
-        {/* ··· <dl> has no landmark role, so aria-label is ignored by most
-            ATs. Wrap it in <section aria-labelledby> with an sr-only h2. */}
         <section aria-labelledby="labs-stats-title">
           <h2 id="labs-stats-title" className="sr-only">
             Estatísticas dos laboratórios
