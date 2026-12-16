@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
+import { spacesEnabled } from "@/lib/spaces";
 import styles from "../Espacos.module.css";
 
 export const metadata: Metadata = {
@@ -26,12 +27,25 @@ export default async function Page({ searchParams }: Props) {
   const user = await currentUser();
   const erroTexto = erro ? (ERROS[erro] ?? ERROS.invalido) : null;
 
+  const returnPath = codigo
+    ? `/espacos/entrar?codigo=${encodeURIComponent(codigo)}`
+    : "/espacos/entrar";
+
   return (
-    <main className="pageNarrow">
+    <div className="pageNarrow">
+      <nav aria-label="Navegação estrutural" className="breadcrumb">
+        <ol>
+          <li>
+            <Link href="/espacos">Espaços</Link>
+          </li>
+          <li aria-current="page">Convite</li>
+        </ol>
+      </nav>
+
       <header className={styles.hero}>
         <p className="eyebrow">Convite</p>
         <h1>Entrar num espaço</h1>
-        <p className="lede">
+        <p className="lead">
           Um espaço é um grupo fechado. Para entrares, precisas de um código de
           convite de quem já lá está.
         </p>
@@ -43,7 +57,11 @@ export default async function Page({ searchParams }: Props) {
         </p>
       ) : null}
 
-      {user ? (
+      {!spacesEnabled() ? (
+        <p className="note" role="status">
+          Os espaços ainda não estão disponíveis neste servidor.
+        </p>
+      ) : user ? (
         <form
           className={styles.form}
           action="/api/espacos/entrar"
@@ -54,18 +72,32 @@ export default async function Page({ searchParams }: Props) {
             id="codigo"
             name="codigo"
             defaultValue={codigo ?? ""}
+            placeholder="Ex.: cet-redes-2026"
             autoComplete="off"
+            autoCapitalize="none"
             spellCheck={false}
             required
           />
-          <button type="submit">Entrar no espaço</button>
+          <button type="submit" className="actionPrimary">
+            Entrar no espaço
+          </button>
         </form>
       ) : (
-        <p>
-          <Link href="/entrar?voltar=/espacos/entrar">Entrar com o GitHub</Link>{" "}
-          primeiro — um espaço precisa de saber quem és.
-        </p>
+        <div className="stack">
+          <p className="note">
+            Precisas de iniciar sessão primeiro — um espaço precisa de saber
+            quem és antes de validar o convite.
+          </p>
+          <div className="cluster">
+            <Link
+              className="actionPrimary"
+              href={`/entrar?voltar=${encodeURIComponent(returnPath)}`}
+            >
+              Entrar com o GitHub
+            </Link>
+          </div>
+        </div>
       )}
-    </main>
+    </div>
   );
 }
