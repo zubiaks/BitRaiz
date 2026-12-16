@@ -1,5 +1,5 @@
 /* Espaços (Anel 3) — só o que é próprio desta área.
-   Largura, espaçamento, avisos e acções vêm de globals.css. */
+   Largura, espaçamento, avisos e ações vêm de globals.css. */
 
 .hero {
   margin-bottom: 1.5rem;
@@ -49,7 +49,7 @@
 }
 
 /* ··· Lista de materiais. Cada item é um cartão; o cabeçalho tem título,
-   badge (se rascunho) e acções à direita. */
+   badge (se rascunho) e ações à direita. */
 .materials {
   display: grid;
   gap: 0.7rem;
@@ -72,7 +72,12 @@
   background: color-mix(in srgb, var(--surface) 92%, var(--bg-deep));
 }
 
-/* ··· Cabeçalho do material: título + badge + acções. */
+/* ··· Material em edição: borda destacada com a cor da área de espaços. */
+.materials li[data-editing="true"] {
+  border-color: var(--spaces);
+}
+
+/* ··· Cabeçalho do material: título + badge + ações. */
 .materialHeader {
   display: flex;
   align-items: center;
@@ -95,7 +100,7 @@
   text-transform: uppercase;
 }
 
-/* ··· Acções à direita. Discretas por defeito; ficam mais visíveis em
+/* ··· Ações à direita. Discretas por defeito; ficam mais visíveis em
    hover/focus para não competir com o título. */
 .materialActions {
   margin-left: auto;
@@ -133,15 +138,20 @@
   cursor: not-allowed;
 }
 
-.code {
-  margin: 0.75rem 0 0;
-  padding: 0.85rem;
-  border-radius: var(--radius-sm);
-  background: var(--surface-low);
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  white-space: pre-wrap;
+/* ··· Corpo do material (Markdown renderizado). Ajusta margens internas
+   para não criar espaço excessivo no topo ou fundo do cartão. */
+.materialBody {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.materialBody :global(.prose) > :first-child {
+  margin-top: 0;
+}
+
+.materialBody :global(.prose) > :last-child {
+  margin-bottom: 0;
 }
 
 .form {
