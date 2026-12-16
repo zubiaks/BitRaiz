@@ -3,51 +3,53 @@
   padding: 2.5rem 0 7rem;
 }
 
-/* ··· Now a real <ol> — reset list chrome and use li + li::before for "/". */
-
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(18rem, .7fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr);
   gap: 2rem;
   align-items: end;
 }
 
 .hero h1 {
-  /* ··· 14ch is fine for short titles; verify visually on the longest
-      lab title you have. Loosen to 18ch if it wraps awkwardly. */
-  max-width: 16ch;
+  max-width: 18ch;
 }
 
 .facts {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: .65rem;
+  gap: 0.65rem;
   margin: 0;
 }
 
 .facts div {
-  padding: .85rem;
+  padding: 0.85rem;
   border: 1px solid var(--border);
-  border-radius: .75rem;
+  border-radius: 0.75rem;
   background: var(--surface);
+}
+
+/* ··· Quando o total de metadados é ímpar (ex.: 5 ou 7), o último cartão
+   ocupa a largura total da grelha para não deixar espaço vazio à direita. */
+.facts div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .facts dt {
   color: var(--muted);
-  font-size: .72rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: .03em;
+  letter-spacing: 0.03em;
 }
 
 .facts dd {
-  margin: .2rem 0 0;
+  margin: 0.2rem 0 0;
   color: var(--labs);
   font-weight: 800;
 }
 
 .prerequisites {
   display: grid;
-  grid-template-columns: minmax(12rem, .6fr) 1fr;
+  grid-template-columns: minmax(12rem, 0.6fr) 1fr;
   gap: 1rem;
   align-items: center;
   margin: 3rem 0;
@@ -64,7 +66,7 @@
 .prerequisites ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .6rem;
+  gap: 0.6rem;
   justify-content: flex-end;
   margin: 0;
   padding: 0;
@@ -73,16 +75,23 @@
 
 .prerequisites a {
   display: block;
-  padding: .45rem .7rem;
+  padding: 0.45rem 0.75rem;
   border: 1px solid rgb(245 158 11 / 34%);
   border-radius: 999px;
   color: var(--labs);
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.15s ease;
 }
 
 .prerequisites a:hover {
   background: rgb(245 158 11 / 12%);
   text-decoration: none;
+}
+
+.prerequisites a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .content {
@@ -102,7 +111,7 @@
 .relatedGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: .8rem;
+  gap: 0.8rem;
   margin-top: 1rem;
 }
 
@@ -111,38 +120,45 @@
   min-height: 10rem;
   flex-direction: column;
   padding: 1rem;
-  /* ··· Border colour driven by a custom prop so the type modifiers
-      don't need `!important` to win against this rule. */
   border: 1px solid var(--relation-border, var(--border));
-  border-radius: .85rem;
+  border-radius: 0.85rem;
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  transition: border-color .2s ease, transform .2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .relatedGrid > a:hover {
   transform: translateY(-2px);
 }
 
+.relatedGrid > a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
 .relatedGrid small {
-  /* ··· 850 → 700: snaps to 700 on non-variable fallbacks. */
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .03em;
+  letter-spacing: 0.03em;
 }
 
 .relatedGrid strong {
-  margin: .45rem 0;
+  margin: 0.45rem 0;
 }
 
 .relatedGrid span {
   color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .articleRelation {
   --relation-border: rgb(39 211 255 / 38%);
 }
+
 .articleRelation small {
   color: var(--wiki);
 }
@@ -150,6 +166,7 @@
 .resourceRelation {
   --relation-border: rgb(34 197 94 / 38%);
 }
+
 .resourceRelation small {
   color: var(--resources);
 }
@@ -158,29 +175,66 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
   margin-top: 4rem;
   padding-top: 2rem;
   border-top: 1px solid var(--border);
 }
 
+.backLink {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.nextLabsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .nextLab {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: .1rem 1rem;
+  gap: 0.1rem 1rem;
   max-width: 26rem;
-  padding: .8rem 1rem;
+  padding: 0.8rem 1rem;
   border: 1px solid rgb(245 158 11 / 42%);
-  border-radius: .8rem;
+  border-radius: 0.8rem;
   background: rgb(245 158 11 / 6%);
   color: var(--text);
   text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.nextLab:hover {
+  background: rgb(245 158 11 / 12%);
+  transform: translateY(-1px);
+}
+
+.nextLab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .nextLab span {
   color: var(--labs);
-  font-size: .7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .nextLab strong {
@@ -199,9 +253,11 @@
   .hero {
     grid-template-columns: 1fr;
   }
+
   .prerequisites {
     grid-template-columns: 1fr;
   }
+
   .prerequisites ul {
     justify-content: flex-start;
   }
@@ -211,10 +267,13 @@
   .facts {
     grid-template-columns: 1fr;
   }
+
   .footer {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .nextLabsGroup,
   .nextLab {
     width: 100%;
   }
