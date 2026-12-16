@@ -24,18 +24,18 @@
 }
 
 .status[data-status="em-desenvolvimento"] {
-  border-color: rgb(56 189 248 / 45%);
+  border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
   color: var(--cyan);
 }
 
 .status[data-status="concluido"] {
-  border-color: rgb(74 222 128 / 45%);
-  color: #4ade80;
+  border-color: color-mix(in srgb, var(--resources) 45%, transparent);
+  color: var(--resources);
 }
 
 .status[data-status="em-pausa"] {
-  border-color: rgb(250 204 21 / 45%);
-  color: var(--focus);
+  border-color: color-mix(in srgb, var(--labs) 45%, transparent);
+  color: var(--labs);
 }
 
 .status[data-status="arquivado"] {
@@ -110,12 +110,11 @@
 
 .primary {
   background: var(--blue);
-  color: var(--bg-deep);
+  color: var(--on-brand, #04121f);
 }
 
 .primary:hover {
-  background: #4aa8ff;
-  color: var(--bg-deep);
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
@@ -135,7 +134,9 @@
 }
 
 .primary:focus-visible,
-.secondary:focus-visible {
+.secondary:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -143,6 +144,16 @@
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
+}
+
+.backLink {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 48rem) {
