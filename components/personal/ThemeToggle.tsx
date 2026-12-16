@@ -9,12 +9,13 @@
  * utilizador ver a mudança sem recarregar.
  *
  * Acessibilidade:
- * - é um grupo de botões de rádio com nome acessível, não três <div>;
+ * - é um grupo de botões de rádio com nome único por instância (`useId`),
+ *   evitando colisões quando existem múltiplos seletores montados;
  * - a escolha é anunciada por `aria-live`;
  * - funciona por teclado (setas), como qualquer radiogroup.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   THEME_KEY,
   resolveTheme,
@@ -22,6 +23,8 @@ import {
 } from "@/lib/personal/theme";
 import { LEGACY_STORAGE_KEYS } from "@/lib/site";
 import styles from "./ThemeToggle.module.css";
+
+const THEME_CHANGE_EVENT = "bitraiz:theme-change";
 
 const OPTIONS: Array<{ value: ThemeChoice; label: string; hint: string }> = [
   { value: "auto", label: "Sistema", hint: "Segue a definição do sistema" },
@@ -37,12 +40,18 @@ function applyTheme(choice: ThemeChoice) {
 
   document.documentElement.setAttribute("data-theme", resolved);
   document.documentElement.style.colorScheme = resolved;
+}
+
+function persistAndApplyTheme(choice: ThemeChoice) {
+  applyTheme(choice);
 
   try {
     window.localStorage.setItem(THEME_KEY, choice);
   } catch {
     // Sem armazenamento: a escolha vale para esta sessão.
   }
+
+  window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
 }
 
 function readChoice(): ThemeChoice {
@@ -63,22 +72,47 @@ function readChoice(): ThemeChoice {
  * escasso e o rótulo repete-se em cada botão) e com os três botões mais
  * estreitos. A legenda continua no DOM para leitores de ecrã.
  */
-export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
+export default function ThemeToggle({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  const groupId = useId();
   const [choice, setChoice] = useState<ThemeChoice>("auto");
   const [ready, setReady] = useState(false);
 
-  // Lido depois da hidratação: o servidor não sabe qual foi a escolha.
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setChoice(readChoice());
+    const sync = () => {
+      const current = readChoice();
+      setChoice(current);
+      applyTheme(current);
       setReady(true);
-    });
-    return () => window.cancelAnimationFrame(frame);
+    };
+
+    const frame = window.requestAnimationFrame(sync);
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+
+    const handleSystemChange = () => {
+      if (readChoice() === "auto") {
+        applyTheme("auto");
+      }
+    };
+
+    window.addEventListener("storage", sync);
+    window.addEventListener(THEME_CHANGE_EVENT, sync);
+    media.addEventListener("change", handleSystemChange);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("storage", sync);
+      window.removeEventListener(THEME_CHANGE_EVENT, sync);
+      media.removeEventListener("change", handleSystemChange);
+    };
   }, []);
 
   function select(next: ThemeChoice) {
     setChoice(next);
-    applyTheme(next);
+    persistAndApplyTheme(next);
   }
 
   return (
@@ -98,7 +132,7 @@ export default function ThemeToggle({ compact = false }: { compact?: boolean }) 
           >
             <input
               type="radio"
-              name="tema"
+              name={`tema-${groupId}`}
               value={option.value}
               checked={choice === option.value}
               onChange={() => select(option.value)}

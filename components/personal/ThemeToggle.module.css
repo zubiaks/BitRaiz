@@ -33,6 +33,7 @@
 
 .options {
   display: inline-flex;
+  gap: 0.15rem;
   padding: 0.2rem;
   border: 1px solid var(--border);
   border-radius: 0.6rem;
@@ -46,6 +47,7 @@
   justify-content: center;
   min-height: 2.2rem;
   padding: 0.3rem 0.85rem;
+  border: 1px solid transparent;
   border-radius: 0.45rem;
   color: var(--muted);
   font-size: 0.85rem;
@@ -53,6 +55,7 @@
   cursor: pointer;
   transition:
     background 0.2s ease,
+    border-color 0.2s ease,
     color 0.2s ease;
 }
 
@@ -61,8 +64,10 @@
 }
 
 .option[data-active="true"] {
+  border-color: var(--border-soft);
   background: var(--surface-raised);
   color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
 }
 
 .option input {
