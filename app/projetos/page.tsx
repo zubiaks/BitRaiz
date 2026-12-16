@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getProjects } from "@/lib/projects";
 import styles from "./ProjetosPage.module.css";
 
-// ··· ISR — o catálogo muda quando um projeto muda, não minuto a minuto.
+// ISR — o catálogo muda quando um projeto muda, não minuto a minuto.
 export const revalidate = 3600;
 
 const DESCRIPTION =
@@ -35,13 +35,22 @@ const STATUS_ORDER: Record<string, number> = {
   Arquivado: 3,
 };
 
+function statusSlug(status: string): string {
+  return status
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
+}
+
 export default async function Page() {
   const allProjects = await getProjects();
 
-  // ··· Featured first, depois por estado, depois alfabético.
+  // Destaque primeiro, depois por estado, depois alfabético.
   const sortedProjects = [...allProjects].sort((a, b) => {
-    if (!!b.featured !== !!a.featured)
-      return Number(b.featured) - Number(a.featured);
+    if (Boolean(b.featured) !== Boolean(a.featured)) {
+      return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+    }
     const byStatus =
       (STATUS_ORDER[a.status] ?? 9) - (STATUS_ORDER[b.status] ?? 9);
     if (byStatus !== 0) return byStatus;
@@ -144,11 +153,7 @@ export default async function Page() {
                     <p className={styles.category}>{project.category}</p>
                     <p
                       className={styles.status}
-                      data-status={project.status
-                        .toLowerCase()
-                        .normalize("NFD")
-                        .replace(/[\u0300-\u036f]/g, "")
-                        .replace(/\s+/g, "-")}
+                      data-status={statusSlug(project.status)}
                     >
                       {project.status}
                     </p>
