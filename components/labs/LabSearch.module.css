@@ -29,7 +29,7 @@
 }
 
 .featuredMeta {
-  color: color-mix(in srgb, var(--tone) 85%, white);
+  color: var(--tone);
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -46,8 +46,9 @@
   max-width: 48rem;
   color: var(--muted);
 }
+
 .featured a {
-  color: color-mix(in srgb, var(--tone) 85%, white);
+  color: var(--tone);
   font-weight: 850;
 }
 
@@ -55,7 +56,7 @@
   display: grid;
   gap: 0.75rem;
   padding: 1.2rem;
-  border: 1px solid #2c4a62;
+  border: 1px solid var(--border);
   border-radius: 0.8rem;
   background: var(--bg-deep);
   font-family: var(--font-mono);
@@ -64,10 +65,12 @@
 .featuredTerminal span {
   color: var(--success);
 }
+
 .featuredTerminal strong {
   overflow-wrap: anywhere;
   color: var(--tone);
 }
+
 .featuredTerminal small {
   color: var(--subtle);
 }
@@ -92,6 +95,7 @@
   margin: 0;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
 }
+
 .searchIntro > p {
   max-width: 28rem;
   margin: 0;
@@ -105,18 +109,21 @@
   color: var(--text);
   font-weight: 750;
 }
+
 .searchField input {
   width: 100%;
   min-height: 3.6rem;
   padding: 0.85rem 1rem;
-  border: 2px solid #4a6b86;
+  border: 2px solid var(--border);
   border-radius: 0.75rem;
   background: var(--bg-deep);
   color: var(--text);
 }
+
 .searchField input::placeholder {
-  color: #7890a7;
+  color: var(--subtle);
 }
+
 .searchField input:focus {
   border-color: var(--labs);
 }
@@ -127,11 +134,13 @@
   gap: 0.75rem;
   align-items: end;
 }
+
 .filters label {
   display: grid;
   gap: 0.35rem;
   font-weight: 700;
 }
+
 .filters select {
   min-height: 2.9rem;
   padding: 0.55rem 0.75rem;
@@ -146,22 +155,25 @@
 .emptyState button {
   min-height: 2.9rem;
   padding: 0.55rem 0.85rem;
-  border: 1px solid #6d849a;
+  border: 1px solid var(--border);
   border-radius: 0.65rem;
   background: transparent;
   color: var(--text);
   cursor: pointer;
 }
+
 .filters button:hover,
 .sectionHeading button:hover,
 .emptyState button:hover {
   border-color: var(--labs);
-  background: rgb(245 158 11 / 7%);
+  background: color-mix(in srgb, var(--labs) 8%, transparent);
 }
+
 .filters button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
 .resultStatus {
   min-height: 1.5rem;
   margin: 0;
@@ -172,6 +184,7 @@
 .catalogue {
   margin-top: clamp(3.5rem, 8vw, 6rem);
 }
+
 .sectionHeading {
   display: flex;
   justify-content: space-between;
@@ -179,10 +192,12 @@
   gap: 2rem;
   margin-bottom: 1rem;
 }
+
 .sectionHeading h2 {
   margin: 0;
   font-size: clamp(1.8rem, 4vw, 2.7rem);
 }
+
 .sectionHeading > p {
   max-width: 27rem;
   margin: 0;
@@ -195,6 +210,7 @@
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
   gap: 0.8rem;
 }
+
 .pathCard {
   --tone: var(--labs);
   display: grid;
@@ -213,11 +229,18 @@
     border-color 0.2s ease,
     background 0.2s ease;
 }
+
 .pathCard:hover {
   border-color: var(--tone);
   background: color-mix(in srgb, var(--tone) 6%, var(--surface));
   transform: translateY(-2px);
 }
+
+.pathCard:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .pathCard > span {
   display: grid;
   width: 3rem;
@@ -228,20 +251,23 @@
   color: var(--tone);
   font-weight: 900;
 }
+
 .pathCard div {
   display: grid;
 }
+
 .pathCard small {
   color: var(--subtle);
   text-transform: uppercase;
 }
+
 .pathCard p {
   margin: 0.2rem 0 0;
   color: var(--muted);
 }
-.pathCard i {
+
+.pathArrow {
   color: var(--tone);
-  font-style: normal;
 }
 
 .pathSteps {
@@ -295,6 +321,7 @@
   grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
   gap: 1rem;
 }
+
 .card {
   --tone: var(--labs);
   position: relative;
@@ -317,6 +344,7 @@
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
+
 .card::before {
   content: "";
   position: absolute;
@@ -325,6 +353,7 @@
   background: var(--tone);
   opacity: 0.75;
 }
+
 .card:hover {
   border-color: var(--tone);
   transform: translateY(-3px);
@@ -337,12 +366,14 @@
   align-items: center;
   gap: 1rem;
 }
+
 .cardNumber {
-  color: #3a566e;
+  color: var(--border);
   font-family: var(--font-mono);
   font-size: 1.7rem;
   font-weight: 900;
 }
+
 .category {
   color: var(--tone);
   font-size: 0.72rem;
@@ -350,43 +381,58 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
 .cardMeta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-top: 1rem;
 }
+
 .cardMeta span {
   padding: 0.2rem 0.5rem;
-  border: 1px solid #2e4b63;
+  border: 1px solid var(--border-soft);
   border-radius: 999px;
   color: var(--muted);
   font-size: 0.72rem;
 }
+
+.cardMeta span.progressPill {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+  color: var(--success);
+  font-weight: 700;
+}
+
 .card h3 {
   margin: 1rem 0 0.45rem;
   font-size: 1.45rem;
 }
+
 .card h3 a {
   color: var(--text);
 }
+
 .card > p {
   color: var(--muted);
 }
+
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-top: 0.5rem;
 }
+
 .tags span {
-  color: color-mix(in srgb, var(--tone) 72%, white);
+  color: var(--tone);
   font-family: var(--font-mono);
   font-size: 0.7rem;
 }
+
 .tags span::before {
   content: "#";
 }
+
 .cardFooter {
   display: flex;
   justify-content: space-between;
@@ -396,10 +442,12 @@
   padding-top: 1rem;
   border-top: 1px solid var(--border-soft);
 }
+
 .cardFooter time {
   color: var(--subtle);
   font-size: 0.72rem;
 }
+
 .cardFooter a {
   color: var(--tone);
   font-weight: 800;
@@ -412,6 +460,7 @@
   background: var(--surface);
   text-align: center;
 }
+
 .emptyState > span {
   display: grid;
   width: 3rem;
@@ -419,23 +468,27 @@
   margin: 0 auto 0.8rem;
   place-items: center;
   border-radius: 50%;
-  background: rgb(245 158 11 / 12%);
+  background: color-mix(in srgb, var(--labs) 12%, transparent);
   color: var(--labs);
   font-weight: 900;
 }
+
 .emptyState p {
   color: var(--muted);
 }
 
 .git {
-  --tone: #f05033;
+  --tone: var(--projects);
 }
+
 .linux {
   --tone: var(--resources);
 }
+
 .network {
   --tone: var(--wiki);
 }
+
 .defaultTone {
   --tone: var(--labs);
 }
@@ -444,9 +497,11 @@
   .featured {
     grid-template-columns: 1fr;
   }
+
   .featuredTerminal {
     max-width: 32rem;
   }
+
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -458,16 +513,20 @@
     align-items: flex-start;
     flex-direction: column;
   }
+
   .searchIntro > p,
   .sectionHeading > p {
     text-align: left;
   }
+
   .filters {
     grid-template-columns: 1fr;
   }
+
   .filters button {
     width: 100%;
   }
+
   .cardFooter {
     align-items: flex-start;
     flex-direction: column;
@@ -479,6 +538,7 @@
   .card {
     transition: none;
   }
+
   .pathCard:hover,
   .card:hover {
     transform: none;

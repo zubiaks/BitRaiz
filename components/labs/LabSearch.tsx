@@ -132,10 +132,9 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
     setQuery("");
     setCategory("Todas");
     setDifficulty("Todas");
-    setDifficultySource("auto");
+    setDifficultySource("manual");
     setDuration("Todos");
   }
-
   return (
     <>
       {featuredLab && !hasFilters && (
@@ -298,7 +297,9 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
                     </div>
                     <p>{percent}% concluído</p>
                   </div>
-                  <i aria-hidden="true">→</i>
+                  <span className={styles.pathArrow} aria-hidden="true">
+                    →
+                  </span>
                 </button>
               );
             })}
@@ -325,48 +326,61 @@ export default function LabSearch({ labs }: { labs: SearchableLab[] }) {
 
         {filteredLabs.length > 0 ? (
           <div className={styles.grid}>
-            {filteredLabs.map((lab, index) => (
-              <article
-                className={`${styles.card} ${categoryTone[lab.category] ?? styles.defaultTone}`}
-                key={lab.id}
-              >
-                <div className={styles.cardTop}>
-                  <span className={styles.cardNumber}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className={styles.category}>{lab.category}</span>
-                </div>
+            {filteredLabs.map((lab, index) => {
+              const progress = ready
+                ? state.labs.find((item) => item.slug === lab.slug)
+                : undefined;
 
-                <div className={styles.cardMeta}>
-                  <span>{lab.difficulty}</span>
-                  <span>{lab.estimatedTime} min</span>
-                  {lab.prerequisitesCount > 0 && (
-                    <span>
-                      {lab.prerequisitesCount} pré-requisito
-                      {lab.prerequisitesCount === 1 ? "" : "s"}
+              return (
+                <article
+                  className={`${styles.card} ${categoryTone[lab.category] ?? styles.defaultTone}`}
+                  key={lab.id}
+                >
+                  <div className={styles.cardTop}>
+                    <span className={styles.cardNumber}>
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                  )}
-                </div>
+                    <span className={styles.category}>{lab.category}</span>
+                  </div>
 
-                <h3>
-                  <Link href={lab.href}>{lab.title}</Link>
-                </h3>
-                <p>{lab.description}</p>
+                  <div className={styles.cardMeta}>
+                    <span>{lab.difficulty}</span>
+                    <span>{lab.estimatedTime} min</span>
+                    {lab.prerequisitesCount > 0 && (
+                      <span>
+                        {lab.prerequisitesCount} pré-requisito
+                        {lab.prerequisitesCount === 1 ? "" : "s"}
+                      </span>
+                    )}
+                    {progress && progress.steps.length > 0 ? (
+                      <span className={styles.progressPill}>
+                        {progress.completedAt
+                          ? "Concluído ✓"
+                          : `${progress.steps.length}/3 passos`}
+                      </span>
+                    ) : null}
+                  </div>
 
-                <div className={styles.tags} aria-label="Etiquetas">
-                  {lab.tags.slice(0, 3).map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
+                  <h3>
+                    <Link href={lab.href}>{lab.title}</Link>
+                  </h3>
+                  <p>{lab.description}</p>
 
-                <footer className={styles.cardFooter}>
-                  <time dateTime={lab.updatedAt}>
-                    Atualizado {formatDate(lab.updatedAt)}
-                  </time>
-                  <Link href={lab.href}>Abrir →</Link>
-                </footer>
-              </article>
-            ))}
+                  <div className={styles.tags} aria-label="Etiquetas">
+                    {lab.tags.slice(0, 3).map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+
+                  <footer className={styles.cardFooter}>
+                    <time dateTime={lab.updatedAt}>
+                      Atualizado {formatDate(lab.updatedAt)}
+                    </time>
+                    <Link href={lab.href}>Abrir →</Link>
+                  </footer>
+                </article>
+              );
+            })}
           </div>
         ) : (
           <div className={styles.emptyState}>
