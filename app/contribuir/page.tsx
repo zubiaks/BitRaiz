@@ -99,6 +99,11 @@ export default async function Page() {
               Ver mural <span aria-hidden="true">→</span>
             </Link>
           </li>
+          <li>
+            <a href="#formulario" className={styles.jumpLink}>
+              Ir para o formulário <span aria-hidden="true">↓</span>
+            </a>
+          </li>
         </ul>
       </header>
 
@@ -119,7 +124,11 @@ export default async function Page() {
         </ol>
       </section>
 
-      <section aria-labelledby="form-title" className={styles.formSection}>
+      <section
+        id="formulario"
+        aria-labelledby="form-title"
+        className={styles.formSection}
+      >
         <h2 id="form-title" className={styles.sectionTitle}>
           Enviar uma contribuição
         </h2>
