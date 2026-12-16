@@ -1,10 +1,13 @@
 "use client";
 /** Pesquisa, descoberta e filtros do Núcleo — Wiki. */
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { normalise } from "@/lib/search";
+import { formatDate } from "@/lib/date";
+import { isArticleRead } from "@/lib/personal/types";
 import { usePersonal } from "@/components/personal/PersonalProvider";
 import styles from "./WikiSearch.module.css";
+
 export type WikiSearchArticle = {
   title: string;
   description: string;
@@ -14,12 +17,30 @@ export type WikiSearchArticle = {
   updatedAt: string;
   href: string;
 };
+
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+function getInitialQuerySnapshot(): string {
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
+function getServerQuerySnapshot(): string {
+  return "";
+}
+
 export default function WikiSearch({
   articles,
 }: {
   articles: WikiSearchArticle[];
 }) {
-  const [query, setQuery] = useState("");
+  const initialQuery = useSyncExternalStore(
+    subscribeNoop,
+    getInitialQuerySnapshot,
+    getServerQuerySnapshot,
+  );
+  const [customQuery, setCustomQuery] = useState<string | null>(null);
   const [category, setCategory] = useState("Todas");
   const [tag, setTag] = useState("");
   const [difficulty, setDifficulty] = useState("Todas");
@@ -27,12 +48,16 @@ export default function WikiSearch({
     "auto",
   );
   const { ready, state } = usePersonal();
+
+  const query = customQuery ?? initialQuery;
+
   const effectiveDifficulty =
     difficultySource === "manual"
       ? difficulty
       : ready && state.preferences.level !== "todos"
         ? state.preferences.level
         : "Todas";
+
   const categories = useMemo(
     () =>
       [...new Set(articles.map((a) => a.category))].sort((a, b) =>
@@ -40,6 +65,7 @@ export default function WikiSearch({
       ),
     [articles],
   );
+
   const tagCounts = useMemo(() => {
     const m = new Map<string, number>();
     articles.forEach((a) =>
@@ -49,6 +75,7 @@ export default function WikiSearch({
       (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-PT"),
     );
   }, [articles]);
+
   const filtered = useMemo(() => {
     const term = normalise(query.trim());
     return articles.filter(
@@ -63,6 +90,7 @@ export default function WikiSearch({
         (!tag || a.tags.includes(tag)),
     );
   }, [articles, query, category, effectiveDifficulty, tag]);
+
   const recent = useMemo(
     () =>
       [...articles]
@@ -70,16 +98,24 @@ export default function WikiSearch({
         .slice(0, 4),
     [articles],
   );
+
   const clear = () => {
-    setQuery("");
+    setCustomQuery("");
     setCategory("Todas");
     setTag("");
     setDifficulty("Todas");
-    setDifficultySource("auto");
+    setDifficultySource("manual");
   };
+
   const active = Boolean(
     query || category !== "Todas" || tag || effectiveDifficulty !== "Todas",
   );
+
+  const isRead = (href: string) => {
+    if (!ready) return false;
+    const slug = href.replace(/^\/wiki\//, "");
+    return isArticleRead(state.articles.find((entry) => entry.slug === slug));
+  };
   return (
     <>
       <section
@@ -96,7 +132,7 @@ export default function WikiSearch({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => setCustomQuery(e.target.value)}
             placeholder="Ex.: Git, redes, TCP/IP..."
           />
         </label>
@@ -143,6 +179,7 @@ export default function WikiSearch({
           {tag ? ` com a etiqueta “${tag}”` : ""}.
         </p>
       </section>
+
       <section className={styles.stats} aria-label="Estatísticas">
         <div>
           <strong>{articles.length}</strong>
@@ -157,6 +194,7 @@ export default function WikiSearch({
           <span>Etiquetas</span>
         </div>
       </section>
+
       {!active && (
         <>
           <section className={styles.section}>
@@ -185,6 +223,7 @@ export default function WikiSearch({
               })}
             </div>
           </section>
+
           <section className={styles.section}>
             <Heading eyebrow="Atualizações" title="Artigos recentes" />
             <div className={styles.recent}>
@@ -193,9 +232,7 @@ export default function WikiSearch({
                   <div>
                     <span>{a.category}</span>
                     <time dateTime={a.updatedAt}>
-                      {new Intl.DateTimeFormat("pt-PT").format(
-                        new Date(a.updatedAt),
-                      )}
+                      {formatDate(a.updatedAt)}
                     </time>
                   </div>
                   <h3>
@@ -206,6 +243,7 @@ export default function WikiSearch({
               ))}
             </div>
           </section>
+
           <section className={styles.section}>
             <Heading eyebrow="Atalhos" title="Etiquetas populares" />
             <div className={styles.tags}>
@@ -223,6 +261,7 @@ export default function WikiSearch({
           </section>
         </>
       )}
+
       <section className={styles.section}>
         <div className={styles.heading}>
           <Heading
@@ -242,6 +281,9 @@ export default function WikiSearch({
                 <div className={styles.meta}>
                   <span>{a.difficulty}</span>
                   <span>{a.category}</span>
+                  {isRead(a.href) ? (
+                    <span className={styles.readBadge}>✓ Lido</span>
+                  ) : null}
                 </div>
                 <h3>
                   <Link href={a.href}>{a.title}</Link>
@@ -278,6 +320,7 @@ export default function WikiSearch({
     </>
   );
 }
+
 function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <div>

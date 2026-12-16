@@ -3,43 +3,61 @@
  *
  * Responsabilidade:
  *   Renderizador Markdown restrito para conteúdos internos da Wiki, Recursos,
- *   Laboratórios e Projetos. Suporta:
- *   - Código inline e blocos de código com linguagem.
- *   - Negrito (**texto**).
- *   - Ligações internas e externas (externas abrem em nova aba).
- *   - Imagens (![alt](url)) com lazy loading.
- *   - Tabelas com cabeçalho e separador.
- *   - Títulos H1–H4 com âncoras geradas.
- *   - Listas não ordenadas (-) e ordenadas (1.).
- *   - Citações (>).
- *   - Parágrafos.
- *
- * Dependências:
- *   - react (ReactNode)
- *   - ./MarkdownContent.module.css
- *
- * Utilizado por:
- *   - app/wiki/[...slug]/page.tsx
- *   - app/recursos/[...slug]/page.tsx
- *   - app/laboratorios/[...slug]/page.tsx
+ *   Laboratórios, Projetos e Materiais de Espaços.
  */
 
 import type { ReactNode } from "react";
-
 
 // -----------------------------------------------------------------------------
 // Helpers
 // -----------------------------------------------------------------------------
 
+function isSafeHref(href: string): boolean {
+  const trimmed = href.trim();
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("#") ||
+    trimmed.startsWith("./") ||
+    trimmed.startsWith("../")
+  ) {
+    return !trimmed.startsWith("//");
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return (
+      parsed.protocol === "http:" ||
+      parsed.protocol === "https:" ||
+      parsed.protocol === "mailto:"
+    );
+  } catch {
+    return false;
+  }
+}
+
+const INLINE_PATTERN = new RegExp(
+  "(`[^`]+`|\\*\\*[^*]+\\*\\*|\\*[^*\\n]+\\*|\\[[^\\]]+\\]\\([^)]+\\))",
+  "g",
+);
+const LINK_PATTERN = new RegExp("^\\[([^\\]]+)\\]\\(([^)]+)\\)\$");
+const HTTP_PATTERN = new RegExp("^https?:\\/\\/", "i");
+const TABLE_SEP_PATTERN = new RegExp("^:?-{3,}:?\$");
+const HR_PATTERN = new RegExp("^(-{3,}|\\*{3,})\$");
+const IMAGE_PATTERN = new RegExp("^!\\[([^\\]]*)\\]\\(([^)]+)\\)\$");
+const HEADING_PATTERN = new RegExp("^(#{1,4})\\s+(.+)\$");
+const ORDERED_LIST_PATTERN = new RegExp("^\\d+\\.\\s");
+const BLOCK_BOUNDARY_PATTERN = new RegExp(
+  "^(#{1,4})\\s|^- |^\\d+\\.\\s|^> |^```|^!\\[|^(-{3,}|\\*{3,})$",
+);
+
 /**
  * Converte texto inline com suporte a:
  * - `código`
  * - **negrito**
+ * - *itálico*
  * - [texto](url)
  */
 function renderInline(text: string): ReactNode[] {
-  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
-  const parts = text.split(pattern);
+  const parts = text.split(INLINE_PATTERN);
 
   return parts.map((part, index) => {
     if (part.startsWith("`") && part.endsWith("`")) {
@@ -50,15 +68,29 @@ function renderInline(text: string): ReactNode[] {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
     }
 
-    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (
+      part.startsWith("*") &&
+      part.endsWith("*") &&
+      part.length > 2 &&
+      !part.startsWith("**")
+    ) {
+      return <em key={index}>{part.slice(1, -1)}</em>;
+    }
+
+    const link = part.match(LINK_PATTERN);
     if (link) {
       const [, label, href] = link;
-      const isExternal = /^https?:\/\//.test(href);
+      if (!isSafeHref(href)) {
+        return label;
+      }
+      const isExternal = HTTP_PATTERN.test(href.trim());
       return (
         <a
           key={index}
-          href={href}
-          {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}
+          href={href.trim()}
+          {...(isExternal
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
         >
           {label}
         </a>
@@ -81,22 +113,17 @@ function parseTableCells(line: string): string[] {
 
 /** Verifica se a linha é um separador de tabela (ex.: | --- | :---: |). */
 function isTableSeparator(cells: string[]): boolean {
-  return cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+  return cells.every((cell) => TABLE_SEP_PATTERN.test(cell));
 }
 
 /** Gera um id seguro para âncoras a partir do texto do título. */
 function slugifyHeading(text: string): string {
-  return (
-    text
-      .toLocaleLowerCase("pt-PT")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      // Um hífen do título fica como `--`: é o que `rehype-slug` gera
-      // (`## Artigo 1 — Objeto` → `#artigo-1--objeto`), e os índices dos
-      // documentos legais já usam essa forma.
-      .replace(/[^a-z0-9-]+/g, "-")
-      .replace(/(^-|-$)/g, "")
-  );
+  return text
+    .toLocaleLowerCase("pt-PT")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
 // -----------------------------------------------------------------------------
@@ -108,7 +135,7 @@ type MarkdownContentProps = {
 };
 
 export default function MarkdownContent({ source }: MarkdownContentProps) {
-  const lines = source.split(/\r?\n/);
+  const lines = source.replace(/\r\n/g, "\n").split("\n");
   const nodes: ReactNode[] = [];
   let index = 0;
 
@@ -121,17 +148,26 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
       continue;
     }
 
+    // Separador horizontal (--- ou ***)
+    if (HR_PATTERN.test(line.trim())) {
+      nodes.push(<hr key={index} />);
+      index++;
+      continue;
+    }
+
     // Imagem isolada: ![alt](url)
-    const image = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    const image = line.match(IMAGE_PATTERN);
     if (image) {
       const [, alt, src] = image;
-      nodes.push(
-        <figure className="mdFigure" key={index}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} loading="lazy" decoding="async" />
-          <figcaption>{alt}</figcaption>
-        </figure>,
-      );
+      if (isSafeHref(src)) {
+        nodes.push(
+          <figure className="mdFigure" key={index}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src.trim()} alt={alt} loading="lazy" decoding="async" />
+            {alt ? <figcaption>{alt}</figcaption> : null}
+          </figure>,
+        );
+      }
       index++;
       continue;
     }
@@ -139,7 +175,7 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
     // Bloco de código ```linguagem ... ```
     if (line.startsWith("```")) {
       const language = line.slice(3).trim();
-      const code: string[] = [];
+      const code = new Array<string>();
       index++;
       while (index < lines.length && !lines[index].startsWith("```")) {
         code.push(lines[index]);
@@ -165,7 +201,7 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
         isTableSeparator(separator)
       ) {
         index += 2;
-        const rows: string[][] = [];
+        const rows = new Array<string[]>();
 
         while (
           index < lines.length &&
@@ -210,9 +246,8 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
       }
     }
 
-    // Título H1–H4 (H1 usado pelos documentos legais, cujo título
-    // vem do próprio Markdown).
-    const heading = line.match(/^(#{1,4})\s+(.+)$/);
+    // Título H1–H4
+    const heading = line.match(HEADING_PATTERN);
     if (heading) {
       const level = heading[1].length;
       const text = heading[2];
@@ -230,7 +265,7 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
 
     // Lista não ordenada
     if (line.startsWith("- ")) {
-      const items: string[] = [];
+      const items = new Array<string>();
       while (index < lines.length && lines[index].startsWith("- ")) {
         items.push(lines[index].slice(2));
         index++;
@@ -246,10 +281,10 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
     }
 
     // Lista ordenada
-    if (/^\d+\.\s/.test(line)) {
-      const items: string[] = [];
-      while (index < lines.length && /^\d+\.\s/.test(lines[index])) {
-        items.push(lines[index].replace(/^\d+\.\s/, ""));
+    if (ORDERED_LIST_PATTERN.test(line)) {
+      const items = new Array<string>();
+      while (index < lines.length && ORDERED_LIST_PATTERN.test(lines[index])) {
+        items.push(lines[index].replace(ORDERED_LIST_PATTERN, ""));
         index++;
       }
       nodes.push(
@@ -264,7 +299,7 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
 
     // Citação
     if (line.startsWith("> ")) {
-      const quote: string[] = [];
+      const quote = new Array<string>();
       while (index < lines.length && lines[index].startsWith("> ")) {
         quote.push(lines[index].slice(2));
         index++;
@@ -275,13 +310,13 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
       continue;
     }
 
-    // Parágrafo (linhas consecutivas até encontrar outro bloco)
+    // Parágrafo
     const paragraph: string[] = [line];
     index++;
     while (
       index < lines.length &&
       lines[index].trim() &&
-      !/^(#{2,4})\s|^- |^\d+\.\s|^> |^```|^!\[/.test(lines[index])
+      !BLOCK_BOUNDARY_PATTERN.test(lines[index])
     ) {
       paragraph.push(lines[index]);
       index++;
