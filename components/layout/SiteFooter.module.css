@@ -1,9 +1,7 @@
 /* ============================================================
    RODAPÉ
 
-   Quatro colunas em ecrã grande, duas em médio, uma em pequeno. Só a
-   marca leva a "mancha" de fundo; o resto é texto alinhado — um rodapé
-   com gradientes em todas as colunas lê-se como um segundo site.
+   Quatro colunas em ecrã grande, duas em médio, uma em pequeno.
    ============================================================ */
 
 .footer {
@@ -120,6 +118,13 @@
 .column a:hover {
   color: var(--text);
   text-decoration: underline;
+}
+
+.brand:focus-visible,
+.column a:focus-visible,
+.base a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 /* =====================

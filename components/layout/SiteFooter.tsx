@@ -6,10 +6,6 @@
  * - Disponibilizar atalhos para módulos e páginas legais;
  * - Comunicar o estado e licenciamento do projeto.
  *
- * Porque mudou: a coluna "Comunidade" prometia «Contas e fórum — sem
- * data» quando as contas já existem. Uma promessa sem data é uma promessa
- * que ninguém cumpre; agora estão os três sítios reais.
- *
  * Estilos:
  * - SiteFooter.module.css
  */
@@ -67,7 +63,7 @@ export default function SiteFooter() {
         </nav>
 
         <nav className={styles.column} aria-labelledby="footer-community">
-          <h2 id="footer-community">Comunidade</h2>
+          <h2 id="footer-community">Comunidade e conta</h2>
           <ul>
             <li>
               <Link href="/contribuir">Contribuir</Link>
@@ -76,10 +72,13 @@ export default function SiteFooter() {
               <Link href="/contribuir/mural">Mural</Link>
             </li>
             <li>
+              <Link href="/meu-espaco">O meu espaço</Link>
+            </li>
+            <li>
               <Link href="/espacos">Espaços</Link>
             </li>
             <li>
-              <Link href="/perfil">Conta</Link>
+              <Link href="/perfil">Perfil</Link>
             </li>
           </ul>
         </nav>
