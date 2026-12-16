@@ -88,7 +88,7 @@
   gap: 0.4rem;
 }
 
-.field > span {
+.field > span:first-child {
   color: var(--text);
   font-size: 0.88rem;
   font-weight: 600;
@@ -135,6 +135,19 @@
   font-size: 0.78rem;
 }
 
+.fieldFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.charCount {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
 /* ··· Armadilha anti-bot — fora do ecrã, não `display:none` (os bots
    que verificam estilos ignoram esse caso). */
 .honeypot {
@@ -150,7 +163,7 @@
   padding: 0.75rem 1rem;
   border: 1px solid var(--danger);
   border-radius: 0.6rem;
-  background: rgb(255 133 133 / 8%);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
   color: var(--danger);
   font-size: 0.9rem;
 }
@@ -168,7 +181,7 @@
   border: 0;
   border-radius: 0.7rem;
   background: var(--community);
-  color: #1a0410;
+  color: var(--on-brand);
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 800;
@@ -232,7 +245,7 @@
   padding: 2rem;
   border: 1px solid var(--success);
   border-radius: 1rem;
-  background: rgb(114 229 155 / 6%);
+  background: color-mix(in srgb, var(--success) 10%, transparent);
 }
 
 .success h2 {

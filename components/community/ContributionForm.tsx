@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import styles from "./ContributionForm.module.css";
 
 const TYPES = [
@@ -26,20 +26,79 @@ const TYPES = [
   },
 ] as const;
 
+type ContributionTypeValue = (typeof TYPES)[number]["value"];
+
 type Result =
   | { kind: "idle" }
   | { kind: "sending" }
   | { kind: "ok"; message: string; id: string }
   | { kind: "error"; message: string };
 
+const MIN_TITLE = 5;
+const MAX_TITLE = 120;
+const MIN_BODY = 20;
+const MAX_BODY = 4000;
+
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+function getInitialSearchSnapshot(): string {
+  return window.location.search;
+}
+
+function getServerSearchSnapshot(): string {
+  return "";
+}
+
 export default function ContributionForm() {
-  const [type, setType] = useState<string>("erro");
+  const formRef = useRef<HTMLFormElement>(null);
+  const initialSearch = useSyncExternalStore(
+    subscribeNoop,
+    getInitialSearchSnapshot,
+    getServerSearchSnapshot,
+  );
+
+  const initialParams = new URLSearchParams(initialSearch);
+  const paramTipo = initialParams.get("tipo");
+  const initialType: ContributionTypeValue =
+    paramTipo && TYPES.some((item) => item.value === paramTipo)
+      ? (paramTipo as ContributionTypeValue)
+      : "erro";
+  const initialAlvo = (initialParams.get("alvo") ?? "").slice(0, 200);
+
+  const [selectedType, setSelectedType] =
+    useState<ContributionTypeValue | null>(null);
+  const [bodyLength, setBodyLength] = useState(0);
   const [result, setResult] = useState<Result>({ kind: "idle" });
+
+  const type = selectedType ?? initialType;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+
+    const title = String(data.get("title") ?? "").trim();
+    const body = String(data.get("body") ?? "").trim();
+
+    if (title.length < MIN_TITLE) {
+      setResult({
+        kind: "error",
+        message: `O título precisa de pelo menos ${MIN_TITLE} caracteres.`,
+      });
+      (form.elements.namedItem("title") as HTMLElement | null)?.focus();
+      return;
+    }
+
+    if (body.length < MIN_BODY) {
+      setResult({
+        kind: "error",
+        message: `A descrição precisa de pelo menos ${MIN_BODY} caracteres para dar contexto suficiente.`,
+      });
+      (form.elements.namedItem("body") as HTMLElement | null)?.focus();
+      return;
+    }
 
     setResult({ kind: "sending" });
 
@@ -48,9 +107,9 @@ export default function ContributionForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: data.get("type"),
-          title: data.get("title"),
-          body: data.get("body"),
+          type,
+          title,
+          body,
           author: data.get("author"),
           email: data.get("email"),
           target: data.get("target"),
@@ -81,6 +140,8 @@ export default function ContributionForm() {
         id: payload.id ?? "",
       });
       form.reset();
+      setSelectedType("erro");
+      setBodyLength(0);
     } catch {
       setResult({
         kind: "error",
@@ -112,7 +173,12 @@ export default function ContributionForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <fieldset className={styles.fieldset}>
         <legend className={styles.legend}>O que queres contribuir?</legend>
         <div className={styles.types}>
@@ -127,7 +193,7 @@ export default function ContributionForm() {
                 name="type"
                 value={option.value}
                 checked={type === option.value}
-                onChange={() => setType(option.value)}
+                onChange={() => setSelectedType(option.value)}
               />
               <strong>{option.label}</strong>
               <span>{option.hint}</span>
@@ -143,18 +209,22 @@ export default function ContributionForm() {
             type="text"
             name="title"
             required
-            minLength={5}
-            maxLength={120}
+            minLength={MIN_TITLE}
+            maxLength={MAX_TITLE}
             placeholder="Ex.: O comando chmod falha em WSL"
           />
-          <small>Entre 5 e 120 caracteres.</small>
+          <small>
+            Entre {MIN_TITLE} e {MAX_TITLE} caracteres.
+          </small>
         </label>
 
         <label className={styles.field}>
           <span>Onde aconteceu (opcional)</span>
           <input
+            key={initialAlvo}
             type="text"
             name="target"
+            defaultValue={initialAlvo}
             maxLength={200}
             placeholder="Ex.: /wiki/linux/permissoes-linux"
           />
@@ -166,15 +236,21 @@ export default function ContributionForm() {
         <textarea
           name="body"
           required
-          minLength={20}
-          maxLength={4000}
+          minLength={MIN_BODY}
+          maxLength={MAX_BODY}
           rows={7}
+          onChange={(event) => setBodyLength(event.currentTarget.value.length)}
           placeholder="Descreve o que aconteceu, o que esperavas e os passos para reproduzir. Remove dados pessoais antes de enviar."
         />
-        <small>
-          Entre 20 e 4000 caracteres. Não incluas dados pessoais, palavras-passe
-          nem chaves.
-        </small>
+        <span className={styles.fieldFooter}>
+          <small>
+            Entre {MIN_BODY} e {MAX_BODY} caracteres. Não incluas dados
+            pessoais, palavras-passe nem chaves.
+          </small>
+          <small className={styles.charCount}>
+            {bodyLength} / {MAX_BODY}
+          </small>
+        </span>
       </label>
 
       <div className={styles.row}>
