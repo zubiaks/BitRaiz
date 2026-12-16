@@ -1,5 +1,5 @@
 /* Perfil — só o que é próprio desta página.
-   Largura, espaçamento, acções e avisos vêm de globals.css. */
+   Largura, espaçamento, ações e avisos vêm de globals.css. */
 
 .title {
   margin: 0;
@@ -8,17 +8,7 @@
   letter-spacing: -0.03em;
 }
 
-/* Perfil. Painel estreito: um perfil não precisa de largura. */
-
-
-
-
-
-
-
-
-
-.identity {
+.userCard {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -49,7 +39,20 @@
   font-size: 0.95rem;
 }
 
+.handle a {
+  color: inherit;
+  text-decoration: none;
+}
 
+.handle a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.handle a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
 
 .details {
   display: grid;
@@ -76,6 +79,7 @@
   margin: 0;
   font-size: 0.9rem;
   text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .fine {
@@ -84,11 +88,6 @@
   line-height: 1.6;
   color: var(--subtle);
 }
-
-
-
-
-
 
 .back {
   margin: 0;
@@ -105,6 +104,11 @@
   color: var(--text);
 }
 
+.back a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 /* ── Apagar conta ──────────────────────────────────────────────────── */
 
 .danger {
@@ -114,6 +118,7 @@
   padding: 1rem;
   border-radius: 0.6rem;
   border: 1px solid var(--danger);
+  scroll-margin-top: 2rem;
 }
 
 .dangerTitle {
@@ -128,8 +133,6 @@
   line-height: 1.6;
   color: var(--muted);
 }
-
-
 
 .dangerForm {
   display: grid;
@@ -158,7 +161,7 @@
 }
 
 .dangerInput:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -178,4 +181,15 @@
 
 .dangerButton:hover {
   background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+
+.dangerButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 32rem) {
+  .details dd {
+    text-align: left;
+  }
 }
