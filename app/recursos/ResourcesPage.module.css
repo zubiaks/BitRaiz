@@ -6,9 +6,7 @@
   padding: 4rem 0 2rem;
 }
 
-/* ··· Breadcrumb — consistent with the wiki index and laboratórios. */
-
-/* ··· Catalog summary — one row on desktop, stacked on very narrow screens. */
+/* ··· Resumo do catálogo — uma linha no desktop, empilhado em ecrãs estreitos. */
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -17,13 +15,13 @@
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 .stats li {
   display: flex;
   align-items: baseline;
-  gap: .4rem;
+  gap: 0.4rem;
 }
 
 .stats strong {
@@ -38,12 +36,11 @@
   text-transform: lowercase;
 }
 
-/* ··· Empty-state fallback when no resources exist yet. */
 .emptyState {
   margin: 2rem 0 0;
   padding: 2rem;
   border: 1px dashed var(--border);
-  border-radius: .75rem;
+  border-radius: 0.75rem;
   color: var(--muted);
   text-align: center;
 }
