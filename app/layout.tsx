@@ -72,8 +72,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    // Sem conta no X: omitir `site`/`creator` evita declarar um handle que não
-    // existe (o cartão continua a funcionar, sem atribuição).
     title: "BitRaiz",
     description:
       "Conhecimento técnico, ferramentas verificadas e laboratórios práticos.",
@@ -90,7 +88,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark light",
-  themeColor: "#0a0e1a",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#040a12" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
+  ],
 };
 
 export default function RootLayout({

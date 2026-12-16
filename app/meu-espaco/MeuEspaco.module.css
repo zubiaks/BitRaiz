@@ -7,6 +7,40 @@
   color: var(--muted);
 }
 
+.summaryBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.summaryBar a {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.summaryBar strong {
+  color: var(--text);
+}
+
+.summaryBar a:hover {
+  border-color: var(--brand);
+  color: var(--text);
+}
+
+.summaryBar a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .section {
   padding: 2rem 0;
   border-top: 1px solid var(--border);
@@ -15,6 +49,59 @@
 .section h2 {
   margin: 0 0 1rem;
   font-size: 1.2rem;
+  scroll-margin-top: 2rem;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.sectionHeaderRow h2 {
+  margin: 0;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.filterPill {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.filterPill:hover {
+  border-color: var(--brand);
+  color: var(--text);
+}
+
+.filterPill[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface));
+  color: var(--text);
+}
+
+.filterPill:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .empty {
@@ -64,6 +151,23 @@
 .list > li > span:not(.kind) {
   color: var(--subtle);
   font-size: 0.78rem;
+}
+
+.labProgressGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--subtle);
+  font-size: 0.78rem;
+}
+
+.labProgressBar {
+  width: 5rem;
+  height: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-low);
+  accent-color: var(--labs);
 }
 
 .kind {
@@ -164,7 +268,7 @@
 .primary {
   border: 0;
   background: var(--brand);
-  color: #04121f;
+  color: var(--on-brand, #04121f);
 }
 
 .danger {
@@ -184,8 +288,6 @@
   font-size: 1rem;
 }
 
-/* Input de ficheiro: escondido mas focável, com o botão visível a receber
-   o foco visual. Sem isto, o controlo nativo quebra o tema. */
 .fileLabel {
   position: relative;
   display: inline-flex;
@@ -285,12 +387,6 @@
   color: var(--danger);
 }
 
-/* ── Coleções ───────────────────────────────────────────────────────────
-   Um cartão por coleção, grid com mínimo de 20rem para não ficarem
-   colunas demasiado estreitas. O `select` "Adicionar a…" nos favoritos
-   partilha a paleta das `select` de preferências, mas mais compacto
-   porque vive dentro de um `<li>` já com outras peças. */
-
 .collections {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
@@ -334,8 +430,6 @@
   letter-spacing: 0.04em;
 }
 
-/* Dentro de uma coleção, os itens herdam `.list` — só se ajusta o fundo
-   para não competir com o cartão da coleção (card aninhado). */
 .collection .list li {
   background: var(--surface);
 }

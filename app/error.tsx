@@ -39,6 +39,9 @@ export default function Error({ error, reset }: ErrorProps) {
           <Link href="/" className={styles.secondary}>
             Ir para a página inicial
           </Link>
+          <Link href="/contribuir" className={styles.secondary}>
+            Reportar problema
+          </Link>
         </div>
       </div>
     </div>

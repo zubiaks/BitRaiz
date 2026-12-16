@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { formatDateLong } from "@/lib/date";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
 import FavouriteButton from "@/components/personal/FavouriteButton";
 import VisitTracker from "@/components/personal/VisitTracker";
@@ -9,16 +10,18 @@ import EditorialStatus from "@/components/legal/EditorialStatus";
 import { getResource, getResources } from "@/lib/resources";
 import styles from "./ResourceDetail.module.css";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ slug: string[] }>;
 };
 
-// ··· Dedupe between generateMetadata and page render.
+// Deduplica entre `generateMetadata` e o render da página.
 const getResourceCached = cache(getResource);
 
 /**
- * Only allow http/https URLs into an <a href>. `javascript:` and `data:`
- * URIs would execute on click and React does not sanitise href.
+ * Só deixa entrar URLs http/https num `<a href>`. `javascript:` e `data:`
+ * executariam ao clique e o React não sanitiza `href`.
  */
 function isValidHttpUrl(value: string | undefined): value is string {
   if (!value) return false;
@@ -42,7 +45,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!resource) {
     return {
       title: "Recurso não encontrado",
-      // ··· Don't let Google index the 404 slug.
       robots: { index: false, follow: false },
     };
   }
@@ -100,8 +102,6 @@ export default async function Page({ params }: Props) {
     applicationCategory: resource.category,
     inLanguage: "pt-PT",
     ...(platforms.length > 0 && { operatingSystem: platforms.join(", ") }),
-    // ··· Only inject fields we can vouch for — Schema.org validators flag
-    // empty / malformed values as errors.
     ...(hasValidWebsite && { url: resource.website }),
     ...(resource.license && { license: resource.license }),
   };
@@ -111,16 +111,13 @@ export default async function Page({ params }: Props) {
       <VisitTracker kind="recurso" slug={resource.slug.join("/")} />
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resourceJsonLd) }}
       />
 
-      {/* ··· Site navigation — outside <article>, proper <ol>. */}
       <nav aria-label="Navegação estrutural" className="breadcrumb">
         <ol>
           <li>
@@ -145,15 +142,12 @@ export default async function Page({ params }: Props) {
             reviewedAt={resource.reviewedAt}
           />
 
-          {/* Guardar não exige conta: o estado vive no browser e migra para
-              a conta quando ela existir (docs/tecnico/VISAO-COMUNIDADE.md). */}
           <FavouriteButton
             kind="recurso"
             slug={resource.slug.join("/")}
             title={resource.title}
           />
 
-          {/* ··· <dl> has no landmark role — wrap for the accessible name. */}
           <section aria-labelledby="resource-facts-title">
             <h2 id="resource-facts-title" className="sr-only">
               Detalhes do recurso
@@ -167,8 +161,6 @@ export default async function Page({ params }: Props) {
                 <dt>Plataformas</dt>
                 <dd>
                   {platforms.length > 0 ? (
-                    // ··· Real list so AT announces "list, 3 items"
-                    // instead of "Windows comma macOS comma Linux".
                     <ul className={styles.platforms}>
                       {platforms.map((platform) => (
                         <li key={platform}>{platform}</li>
@@ -183,6 +175,14 @@ export default async function Page({ params }: Props) {
                 <dt>Dificuldade</dt>
                 <dd>{resource.difficulty}</dd>
               </div>
+              <div>
+                <dt>Atualizado</dt>
+                <dd>
+                  <time dateTime={resource.updatedAt}>
+                    {formatDateLong(resource.updatedAt)}
+                  </time>
+                </dd>
+              </div>
             </dl>
           </section>
 
@@ -191,13 +191,9 @@ export default async function Page({ params }: Props) {
               className={styles.official}
               href={resource.website}
               target="_blank"
-              // ··· `noopener` prevents the new tab from accessing window.opener
-              // (older Safari didn't imply it from `_blank`); `noreferrer` also
-              // suppresses the Referer header to the vendor. Both are worth having.
               rel="noopener noreferrer"
             >
               Website oficial <span aria-hidden="true">↗</span>
-              {/* ··· WCAG 3.2.5 — warn that the link opens a new window. */}
               <span className="sr-only">(abre numa nova janela)</span>
             </a>
           )}
@@ -208,9 +204,14 @@ export default async function Page({ params }: Props) {
         <footer className={styles.footer}>
           <p>
             Confirma sempre requisitos, termos e integridade do download no
-            website oficial.
+            website oficial.{" "}
+            <Link href="/contribuir" className={styles.reportLink}>
+              Encontrou uma ligação desatualizada? Sugerir correção →
+            </Link>
           </p>
-          <Link href="/recursos">← Voltar aos Recursos</Link>
+          <Link href="/recursos" className={styles.backLink}>
+            ← Voltar aos Recursos
+          </Link>
         </footer>
       </article>
     </div>

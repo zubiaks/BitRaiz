@@ -11,6 +11,35 @@ import { getProjects } from "@/lib/projects";
 import LearningSummary from "@/components/personal/LearningSummary";
 import styles from "./page.module.css";
 
+export const revalidate = 3600;
+
+const LEARNING_PATH_STEPS = [
+  {
+    step: "01",
+    area: "Wiki",
+    title: "Introdução ao Linux",
+    href: "/wiki/linux/introducao-ao-linux",
+  },
+  {
+    step: "02",
+    area: "Recurso",
+    title: "Ubuntu e VirtualBox",
+    href: "/recursos/virtualizacao/virtualbox",
+  },
+  {
+    step: "03",
+    area: "Laboratório",
+    title: "Criar uma máquina virtual",
+    href: "/laboratorios/linux/laboratorio-001-vm-linux",
+  },
+  {
+    step: "04",
+    area: "Laboratório",
+    title: "Primeiros comandos",
+    href: "/laboratorios/linux/laboratorio-002-primeiros-comandos",
+  },
+] as const;
+
 export default async function HomePage() {
   const [articles, resources, labs, projects] = await Promise.all([
     getWikiArticles(),
@@ -37,8 +66,26 @@ export default async function HomePage() {
   const totalContent =
     articles.length + resources.length + publishedLabs.length + projectCount;
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "BitRaiz",
+    inLanguage: "pt-PT",
+    url: "/",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "/wiki?q={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
+
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
@@ -77,7 +124,6 @@ export default async function HomePage() {
             aria-label="Resumo da plataforma"
           >
             <div className={styles.commandBar}>
-              {/* Decorative macOS-style window dots — hide from AT. */}
               <span aria-hidden="true" />
               <span aria-hidden="true" />
               <span aria-hidden="true" />
@@ -177,7 +223,6 @@ export default async function HomePage() {
           />
         </div>
       </section>
-
       <section
         className={`container ${styles.learningPath}`}
         aria-labelledby="path-title"
@@ -189,40 +234,31 @@ export default async function HomePage() {
             Um caminho curto entre teoria, ferramenta e prática. Sem conta, sem
             bloqueios e ao teu ritmo.
           </p>
-          <Link href="/laboratorios/linux/laboratorio-001-vm-linux">
-            Iniciar percurso →
+          <Link
+            className={styles.pathCta}
+            href="/laboratorios/linux/laboratorio-001-vm-linux"
+          >
+            Iniciar percurso <span aria-hidden="true">→</span>
           </Link>
           <LearningSummary />
         </div>
         <ol className={styles.pathSteps}>
-          <li>
-            <span aria-hidden="true">01</span>
-            <div>
-              <small>Wiki</small>
-              <strong>Introdução ao Linux</strong>
-            </div>
-          </li>
-          <li>
-            <span aria-hidden="true">02</span>
-            <div>
-              <small>Recurso</small>
-              <strong>Ubuntu e VirtualBox</strong>
-            </div>
-          </li>
-          <li>
-            <span aria-hidden="true">03</span>
-            <div>
-              <small>Laboratório</small>
-              <strong>Criar uma máquina virtual</strong>
-            </div>
-          </li>
-          <li>
-            <span aria-hidden="true">04</span>
-            <div>
-              <small>Laboratório</small>
-              <strong>Primeiros comandos</strong>
-            </div>
-          </li>
+          {LEARNING_PATH_STEPS.map((item) => (
+            <li key={item.step}>
+              <Link href={item.href} className={styles.pathStepLink}>
+                <span className={styles.stepBadge} aria-hidden="true">
+                  {item.step}
+                </span>
+                <div>
+                  <small>{item.area}</small>
+                  <strong>{item.title}</strong>
+                </div>
+                <span className={styles.stepArrow} aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
         </ol>
       </section>
 
@@ -254,7 +290,6 @@ export default async function HomePage() {
                     {formatDate(article.updatedAt)}
                   </time>
                 </div>
-                {/* Purely typographic ordinal — hide from AT. */}
                 <small aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </small>
@@ -293,12 +328,16 @@ export default async function HomePage() {
                   href={`/recursos/${resource.slug.join("/")}`}
                   key={resource.slug.join("/")}
                 >
-                  <span aria-hidden="true">{resource.title.slice(0, 1)}</span>
+                  <span className={styles.resourceInitial} aria-hidden="true">
+                    {resource.title.slice(0, 1)}
+                  </span>
                   <div>
                     <strong>{resource.title}</strong>
                     <small>{resource.category}</small>
                   </div>
-                  <i aria-hidden="true">→</i>
+                  <span className={styles.resourceArrow} aria-hidden="true">
+                    →
+                  </span>
                 </Link>
               ))}
             </div>
@@ -350,11 +389,7 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <ul
-            className={styles.rail}
-            role="list"
-            aria-label="Camadas da plataforma"
-          >
+          <ul className={styles.rail} aria-label="Camadas da plataforma">
             <li className={styles.railDone}>Wiki</li>
             <li className={styles.railDone}>Recursos</li>
             <li className={styles.railDone}>Laboratórios</li>
