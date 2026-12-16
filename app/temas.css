@@ -14,6 +14,7 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
+  scrollbar-color: var(--border) var(--bg-deep);
 
   --bg: #f6f8fb;
   --bg-deep: #eef2f7;
@@ -64,6 +65,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
+    scrollbar-color: var(--border) var(--bg-deep);
 
     --bg: #f6f8fb;
     --bg-deep: #eef2f7;
@@ -97,6 +99,8 @@
     --link: #0b5fa5;
     --link-hover: #084680;
 
+    --on-brand: #ffffff;
+
     --shadow-sm: 0 0.75rem 2rem rgb(15 23 42 / 8%);
     --shadow: 0 1.25rem 3.5rem rgb(15 23 42 / 12%);
   }
@@ -109,9 +113,8 @@
    porque há leitores que precisam delas.
    ============================================================ */
 
-/* ··· Contraste reforçado: quem ativa esta definição no sistema está a
-   dizer que o contraste normal não chega. Escurece o texto secundário e
-   os limites, sem tocar nas cores de marca. */
+/* ··· Contraste reforçado e espaçamento: quem ativa esta definição no
+   sistema está a dizer que o contraste normal não chega. */
 @media (prefers-contrast: more) {
   :root {
     --muted: #ffffff;
@@ -126,14 +129,18 @@
     --border: #06121e;
     --border-soft: #6b8199;
   }
-}
 
-/* ··· Texto sempre com espaçamento legível: há leitores que alargam as
-   linhas por conta própria, mas quem escreve com dislexia beneficia de
-   mais espaço entre palavras e linhas. */
-@media (prefers-contrast: more) {
   body {
     line-height: 1.75;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --muted: #06121e;
+    --subtle: #1d3348;
+    --border: #06121e;
+    --border-soft: #6b8199;
   }
 }
 
