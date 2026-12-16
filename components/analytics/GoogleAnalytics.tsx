@@ -9,6 +9,13 @@ import {
 } from "@/lib/cookieConsent";
 import { LEGACY_STORAGE_KEYS } from "@/lib/site";
 
+/** Formato oficial de Measurement ID do GA4 / Google Tag (evita injeção no script). */
+const MEASUREMENT_ID_PATTERN = /^(G|GT|AW|DC)-[A-Z0-9]+$/i;
+
+function isValidMeasurementId(value: string | undefined): value is string {
+  return typeof value === "string" && MEASUREMENT_ID_PATTERN.test(value.trim());
+}
+
 function subscribeToConsent(callback: () => void) {
   const handleChange = () => callback();
   window.addEventListener("storage", handleChange);
@@ -32,6 +39,22 @@ function getServerConsentSnapshot() {
   return "";
 }
 
+function clearGaCookies(measurementId: string) {
+  const suffix = measurementId.replace(/^G-/i, "");
+  const cookieNames = ["_ga", `_ga_${suffix}`, "_gid", "_gat"];
+  const hostname = window.location.hostname;
+  const domainParts = hostname.split(".");
+  const rootDomain =
+    domainParts.length >= 2 ? `.${domainParts.slice(-2).join(".")}` : "";
+
+  for (const name of cookieNames) {
+    document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
+    if (rootDomain) {
+      document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${rootDomain}; SameSite=Lax`;
+    }
+  }
+}
+
 type Props = {
   measurementId?: string;
 };
@@ -39,6 +62,10 @@ type Props = {
 export default function GoogleAnalytics({
   measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
 }: Props) {
+  const validId = isValidMeasurementId(measurementId)
+    ? measurementId.trim()
+    : null;
+
   const consentRaw = useSyncExternalStore(
     subscribeToConsent,
     getConsentSnapshot,
@@ -47,34 +74,39 @@ export default function GoogleAnalytics({
   const enabled = Boolean(parseCookieConsent(consentRaw)?.analytics);
 
   useEffect(() => {
-    if (enabled || !measurementId) return;
+    if (!validId) return;
 
-    document.cookie = "_ga=; Max-Age=0; Path=/; SameSite=Lax";
-    const suffix = measurementId.replace(/^G-/, "");
-    document.cookie = `_ga_${suffix}=; Max-Age=0; Path=/; SameSite=Lax`;
-  }, [enabled, measurementId]);
+    const disableFlag = `ga-disable-${validId}`;
+    (window as unknown as Record<string, boolean>)[disableFlag] = !enabled;
 
-  if (!measurementId || !enabled) return null;
+    if (!enabled) {
+      clearGaCookies(validId);
+    }
+  }, [enabled, validId]);
+
+  if (!validId || !enabled) return null;
+
+  const serializedId = JSON.stringify(validId);
 
   return (
     <>
       <Script
         id="google-analytics-loader"
-        src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+        src={`https://googletagmanager.com{encodeURIComponent(validId)}`}
         strategy="afterInteractive"
       />
       <Script id="google-analytics-config" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
           gtag('consent', 'default', {
             analytics_storage: 'granted',
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied'
           });
-          gtag('config', '${measurementId}', {
+          gtag('js', new Date());
+          gtag('config', ${serializedId}, {
             anonymize_ip: true,
             allow_google_signals: false,
             allow_ad_personalization_signals: false

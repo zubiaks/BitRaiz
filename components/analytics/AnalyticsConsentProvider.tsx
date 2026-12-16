@@ -3,11 +3,19 @@
 import CookieConsentBanner from "@/components/cookies/CookieConsentBanner";
 import GoogleAnalytics from "./GoogleAnalytics";
 
-export default function AnalyticsConsentProvider() {
+type Props = {
+  policyHref?: string;
+  measurementId?: string;
+};
+
+export default function AnalyticsConsentProvider({
+  policyHref = "/politica-de-cookies",
+  measurementId,
+}: Props) {
   return (
     <>
-      <GoogleAnalytics />
-      <CookieConsentBanner policyHref="/politica-de-cookies" />
+      <GoogleAnalytics measurementId={measurementId} />
+      <CookieConsentBanner policyHref={policyHref} />
     </>
   );
 }
