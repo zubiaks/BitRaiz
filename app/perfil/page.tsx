@@ -3,18 +3,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { authEnabled, currentUser } from "@/lib/auth";
+import { spacesEnabled } from "@/lib/spaces";
 import styles from "./Perfil.module.css";
 
 export const metadata: Metadata = {
   title: "Perfil",
   description: "O teu perfil na BitRaiz.",
-  // Perfil de uma pessoa não se indexa: não é conteúdo público, é um registo.
   robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";
 
-/** Erros que vêm da rota de apagar conta, em linguagem de gente. */
 const ERROS: Record<string, string> = {
   confirmacao:
     "O nome não corresponde. Escreve o teu handle exatamente como aparece no perfil para confirmar que é mesmo isto que queres.",
@@ -33,11 +32,11 @@ export default async function Page({ searchParams }: Props) {
 
   if (!user) {
     return (
-      <main className="pageNarrow">
+      <div className="pageNarrow">
         <div className="stack">
           <p className="eyebrow">Perfil</p>
           <h1 className={styles.title}>Ainda não tens sessão aberta</h1>
-          <p className="lede">
+          <p className="lead">
             Um perfil precisa de conta, e uma conta precisa de sessão. Podes
             continuar a usar a plataforma sem nenhuma das duas — o espaço
             pessoal funciona no teu browser.
@@ -53,16 +52,21 @@ export default async function Page({ searchParams }: Props) {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
+  const githubProfileUrl = [
+    "https://github.com",
+    encodeURIComponent(user.handle),
+  ].join("/");
+
   return (
-    <main className="pageNarrow">
+    <div className="pageNarrow">
       <div className="stack">
         <p className="eyebrow">Perfil</p>
 
-        <div className={styles.identity}>
+        <div className={styles.userCard}>
           {user.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- avatar de outro domínio, sem otimização do Next
             <img
@@ -81,14 +85,26 @@ export default async function Page({ searchParams }: Props) {
 
           <div>
             <h1 className={styles.title}>{user.displayName}</h1>
-            <p className={styles.handle}>@{user.handle}</p>
+            <p className={styles.handle}>
+              <a
+                href={githubProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @{user.handle}
+              </a>
+            </p>
           </div>
         </div>
 
         <dl className={styles.details}>
           <div>
             <dt>Conta criada</dt>
-            <dd>{formatDateLong(user.createdAt)}</dd>
+            <dd>
+              <time dateTime={user.createdAt}>
+                {formatDateLong(user.createdAt)}
+              </time>
+            </dd>
           </div>
           <div>
             <dt>E-mail</dt>
@@ -108,6 +124,11 @@ export default async function Page({ searchParams }: Props) {
           <Link className="actionSecondary" href="/meu-espaco">
             O meu espaço
           </Link>
+          {spacesEnabled() ? (
+            <Link className="actionSecondary" href="/espacos">
+              Os meus espaços
+            </Link>
+          ) : null}
           <form action="/api/auth/sair" method="post">
             <button className="actionSecondary" type="submit">
               Terminar sessão
@@ -115,26 +136,30 @@ export default async function Page({ searchParams }: Props) {
           </form>
         </div>
 
-        <p className={styles.note}>
+        <p className="note">
           Os favoritos já viajam com a conta. O histórico e o progresso dos
-          laboratórios continuam no browser — e continuam a funcionar sem
-          conta nenhuma.
+          laboratórios continuam no browser — e continuam a funcionar sem conta
+          nenhuma.
         </p>
 
-        <section className={styles.danger} aria-labelledby="apagar-title">
+        <section
+          id="apagar-conta"
+          className={styles.danger}
+          aria-labelledby="apagar-title"
+        >
           <h2 id="apagar-title" className={styles.dangerTitle}>
             Apagar a conta
           </h2>
 
           <p className={styles.dangerText}>
             Apaga a conta, as sessões, os favoritos e os projetos que tenhas
-            aqui. As contribuições que já foram revistas e publicadas ficam,
-            mas deixam de ter autor: passam a dizer «Membro eliminado» e o
-            e-mail é apagado. É imediato e não se desfaz.
+            aqui. As contribuições que já foram revistas e publicadas ficam, mas
+            deixam de ter autor: passam a dizer «Membro eliminado» e o e-mail é
+            apagado. É imediato e não se desfaz.
           </p>
 
           {erroTexto ? (
-            <p className={styles.error} role="alert">
+            <p className="error" role="alert">
               {erroTexto}
             </p>
           ) : null}
@@ -152,7 +177,9 @@ export default async function Page({ searchParams }: Props) {
               id="confirmar-handle"
               name="handle"
               type="text"
+              placeholder={user.handle}
               autoComplete="off"
+              autoCapitalize="none"
               spellCheck={false}
               required
             />
@@ -166,6 +193,6 @@ export default async function Page({ searchParams }: Props) {
           <Link href="/">{SITE.name}</Link>
         </p>
       </div>
-    </main>
+    </div>
   );
 }
