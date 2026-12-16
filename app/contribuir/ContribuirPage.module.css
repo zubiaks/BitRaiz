@@ -47,6 +47,15 @@
   text-decoration: underline;
 }
 
+.stats a.jumpLink {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.stats a.jumpLink:hover {
+  color: var(--text);
+}
+
 .sectionTitle {
   margin: 0 0 1.25rem;
   font-size: 1.35rem;
@@ -65,7 +74,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: step;
 }
 
 .stepList li {
@@ -100,6 +108,7 @@
 .formSection {
   padding: 2.5rem 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 2rem;
 }
 
 .rules {
