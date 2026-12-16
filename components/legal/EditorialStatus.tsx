@@ -1,3 +1,4 @@
+import { formatDateLong } from "@/lib/date";
 import styles from "./EditorialStatus.module.css";
 
 type Props = {
@@ -21,7 +22,7 @@ export default function EditorialStatus({
       {peerReviewed ? (
         <span>
           <strong>Revisão por pares</strong> {reviewer} ·{" "}
-          <time dateTime={reviewedAt}>{reviewedAt}</time>
+          <time dateTime={reviewedAt}>{formatDateLong(reviewedAt)}</time>
         </span>
       ) : (
         <span>

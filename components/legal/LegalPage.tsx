@@ -28,19 +28,19 @@ export function legalMetadata(key: string): Metadata {
 
   return {
     title: meta.title,
-    description: `${meta.title} do BitRaiz — regras, privacidade e cookies da plataforma, em português europeu.`,
+    description: `${meta.title} da BitRaiz — regras, privacidade e cookies da plataforma, em português europeu.`,
     alternates: { canonical: meta.route },
     openGraph: {
       type: "article",
       locale: "pt_PT",
       url: meta.route,
       title: `${meta.title} · BitRaiz`,
-      description: `${meta.title} do BitRaiz, em português europeu.`,
+      description: `${meta.title} da BitRaiz, em português europeu.`,
     },
     twitter: {
       card: "summary_large_image",
       title: `${meta.title} · BitRaiz`,
-      description: `${meta.title} do BitRaiz, em português europeu.`,
+      description: `${meta.title} da BitRaiz, em português europeu.`,
     },
   };
 }
@@ -53,6 +53,7 @@ export default async function LegalPage({ documentKey }: Props) {
   }
 
   const { meta, content } = doc;
+  const allDocs = Object.entries(LEGAL_DOCUMENTS);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -80,9 +81,33 @@ export default async function LegalPage({ documentKey }: Props) {
           </ol>
         </nav>
 
+        <nav aria-label="Documentos legais" className={styles.docNav}>
+          <ul>
+            {allDocs.map(([key, item]) => {
+              const isCurrent = key === documentKey;
+              return (
+                <li key={key}>
+                  <Link
+                    href={item.route}
+                    aria-current={isCurrent ? "page" : undefined}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
         <article className={`doc ${styles.document}`}>
           <MarkdownContent source={content} />
         </article>
+
+        <footer className={styles.footer}>
+          <Link href="/" className={styles.backLink}>
+            ← Voltar ao início
+          </Link>
+        </footer>
       </div>
     </>
   );

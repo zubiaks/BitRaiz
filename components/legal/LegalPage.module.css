@@ -3,10 +3,71 @@
   padding: 2.5rem 0 6rem;
 }
 
+.docNav {
+  margin-bottom: 2rem;
+}
+
+.docNav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docNav a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.docNav a:hover {
+  border-color: var(--brand);
+  color: var(--text);
+}
+
+.docNav a[aria-current="page"] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  color: var(--text);
+}
+
+.docNav a:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .document {
   padding: 0;
 }
 
 .document :global(h1) {
   margin-top: 0;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.backLink {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
 }
