@@ -36,7 +36,6 @@ function subscribeToConsent(callback: () => void) {
 }
 
 function getConsentSnapshot() {
-  // A chave antiga conta: uma decisão já tomada não se repete.
   return (
     window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ??
     window.localStorage.getItem(LEGACY_STORAGE_KEYS.cookieConsent) ??
@@ -76,6 +75,8 @@ export default function CookieConsentBanner({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     dialog.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -106,7 +107,10 @@ export default function CookieConsentBanner({
     };
 
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [dialogOpen]);
 
   function saveConsent(allowPreferences: boolean, allowAnalytics: boolean) {
@@ -150,7 +154,6 @@ export default function CookieConsentBanner({
     saveConsent(allowPreferences, allowAnalytics);
     closeDialog();
   }
-
   return (
     <>
       {!consent && (
@@ -198,15 +201,17 @@ export default function CookieConsentBanner({
               </button>
             </div>
           </div>
-          <p className={styles.feedback} role="status" aria-live="polite">
-            {feedback}
-          </p>
+          {feedback ? (
+            <p className={styles.feedback} role="status" aria-live="polite">
+              {feedback}
+            </p>
+          ) : null}
         </section>
       )}
 
       {consent && (
         <button
-          className={`${styles.button} ${styles.quiet} ${styles.settingsButton}`}
+          className={`${styles.button} ${styles.settingsButton}`}
           type="button"
           onClick={openDialog}
         >
@@ -221,6 +226,9 @@ export default function CookieConsentBanner({
           aria-modal="true"
           aria-labelledby="cookie-dialog-title"
           aria-describedby="cookie-dialog-description"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeDialog();
+          }}
         >
           <div className={styles.dialogPanel} ref={dialogRef} tabIndex={-1}>
             <h2 id="cookie-dialog-title">Definições de cookies</h2>
