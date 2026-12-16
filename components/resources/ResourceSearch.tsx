@@ -18,6 +18,7 @@ export type SearchableResource = {
   updatedAt: string;
   href: string;
 };
+
 export default function ResourceSearch({
   resources,
 }: {
@@ -26,17 +27,20 @@ export default function ResourceSearch({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todas");
   const [platform, setPlatform] = useState("Todas");
+  const [license, setLicense] = useState("Todas");
   const [difficulty, setDifficulty] = useState("Todas");
   const [difficultySource, setDifficultySource] = useState<"auto" | "manual">(
     "auto",
   );
-  const { ready, state } = usePersonal();
+  const { ready, state, isFavourite } = usePersonal();
+
   const effectiveDifficulty =
     difficultySource === "manual"
       ? difficulty
       : ready && state.preferences.level !== "todos"
         ? state.preferences.level
         : "Todas";
+
   const categories = useMemo(
     () =>
       [...new Set(resources.map((i) => i.category))].sort((a, b) =>
@@ -44,6 +48,7 @@ export default function ResourceSearch({
       ),
     [resources],
   );
+
   const platforms = useMemo(
     () =>
       [...new Set(resources.flatMap((i) => i.platforms))].sort((a, b) =>
@@ -51,10 +56,20 @@ export default function ResourceSearch({
       ),
     [resources],
   );
+
+  const licenses = useMemo(
+    () =>
+      [...new Set(resources.map((i) => i.license).filter(Boolean))].sort(
+        (a, b) => a.localeCompare(b, "pt-PT"),
+      ),
+    [resources],
+  );
+
   const featured = useMemo(
     () => resources.filter((i) => i.featured).slice(0, 6),
     [resources],
   );
+
   const filtered = useMemo(() => {
     const term = normalise(query.trim());
     return resources.filter(
@@ -73,22 +88,31 @@ export default function ResourceSearch({
         (category === "Todas" || i.category === category) &&
         (effectiveDifficulty === "Todas" ||
           i.difficulty === effectiveDifficulty) &&
-        (platform === "Todas" || i.platforms.includes(platform)),
+        (platform === "Todas" || i.platforms.includes(platform)) &&
+        (license === "Todas" || i.license === license),
     );
-  }, [resources, query, category, effectiveDifficulty, platform]);
+  }, [resources, query, category, effectiveDifficulty, platform, license]);
+
   const clear = () => {
     setQuery("");
     setCategory("Todas");
     setPlatform("Todas");
+    setLicense("Todas");
     setDifficulty("Todas");
-    setDifficultySource("auto");
+    setDifficultySource("manual");
   };
+
   const active = Boolean(
     query ||
     category !== "Todas" ||
     platform !== "Todas" ||
+    license !== "Todas" ||
     effectiveDifficulty !== "Todas",
   );
+
+  const checkSaved = (href: string) =>
+    ready && isFavourite("recurso", href.replace(/^\/recursos\//, ""));
+
   return (
     <>
       <section
@@ -135,6 +159,18 @@ export default function ResourceSearch({
             </select>
           </label>
           <label>
+            <span>Licença</span>
+            <select
+              value={license}
+              onChange={(e) => setLicense(e.target.value)}
+            >
+              <option>Todas</option>
+              {licenses.map((i) => (
+                <option key={i}>{i}</option>
+              ))}
+            </select>
+          </label>
+          <label>
             <span>Dificuldade</span>
             <select
               value={effectiveDifficulty}
@@ -166,6 +202,7 @@ export default function ResourceSearch({
           .
         </p>
       </section>
+
       <section className={styles.stats} aria-label="Estatísticas">
         <div>
           <strong>{resources.length}</strong>
@@ -180,13 +217,16 @@ export default function ResourceSearch({
           <span>Plataformas</span>
         </div>
       </section>
+
       {!active && featured.length > 0 && (
         <ResourceSection
           title="Recursos destacados"
           eyebrow="Seleção inicial"
           items={featured}
+          isSaved={checkSaved}
         />
       )}
+
       <section className={styles.section} aria-labelledby="all-resources">
         <div className={styles.heading}>
           <div>
@@ -204,7 +244,7 @@ export default function ResourceSearch({
         {filtered.length ? (
           <div className={styles.grid}>
             {filtered.map((i) => (
-              <ResourceCard item={i} key={i.href} />
+              <ResourceCard item={i} saved={checkSaved(i.href)} key={i.href} />
             ))}
           </div>
         ) : (
@@ -225,14 +265,17 @@ export default function ResourceSearch({
     </>
   );
 }
+
 function ResourceSection({
   title,
   eyebrow,
   items,
+  isSaved,
 }: {
   title: string;
   eyebrow: string;
   items: SearchableResource[];
+  isSaved: (href: string) => boolean;
 }) {
   return (
     <section className={styles.section}>
@@ -244,13 +287,20 @@ function ResourceSection({
       </div>
       <div className={styles.grid}>
         {items.map((i) => (
-          <ResourceCard item={i} key={i.href} />
+          <ResourceCard item={i} saved={isSaved(i.href)} key={i.href} />
         ))}
       </div>
     </section>
   );
 }
-function ResourceCard({ item }: { item: SearchableResource }) {
+
+function ResourceCard({
+  item,
+  saved,
+}: {
+  item: SearchableResource;
+  saved: boolean;
+}) {
   return (
     <article className={styles.card}>
       <div className={styles.cardTop}>
@@ -258,7 +308,12 @@ function ResourceCard({ item }: { item: SearchableResource }) {
           {item.title.slice(0, 1)}
         </span>
         <div>
-          <span className={styles.category}>{item.category}</span>
+          <div className={styles.cardMetaTop}>
+            <span className={styles.category}>{item.category}</span>
+            {saved ? (
+              <span className={styles.savedBadge}>★ Guardado</span>
+            ) : null}
+          </div>
           <h3>
             <Link href={item.href}>{item.title}</Link>
           </h3>
