@@ -1,11 +1,10 @@
-import { formatDateLong } from "@/lib/date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
   getAcceptedContributions,
   getContributionStats,
 } from "@/lib/community";
-import { typeLabel } from "@/lib/contributions";
+import MuralFilterList from "./MuralFilterList";
 import styles from "./MuralPage.module.css";
 
 export const revalidate = 600;
@@ -125,39 +124,10 @@ export default async function Page() {
         </section>
       ) : (
         <>
-          <ul className={styles.filters} aria-label="Distribuição por tipo">
-            {stats.byType
-              .filter((item) => item.count > 0)
-              .map((item) => (
-                <li key={item.type}>
-                  <strong>{item.count}</strong> {item.label.toLowerCase()}
-                </li>
-              ))}
-          </ul>
-
-          <ol className={styles.list}>
-            {accepted.map((entry) => (
-              <li key={entry.id} className={styles.item}>
-                <article>
-                  <p className={styles.type}>{typeLabel(entry.type)}</p>
-                  <h2>{entry.title}</h2>
-                  <p className={styles.body}>{entry.body}</p>
-                  <footer className={styles.meta}>
-                    <span>{entry.author}</span>
-                    <time dateTime={entry.createdAt}>
-                      {formatDateLong(entry.createdAt)}
-                    </time>
-                    {entry.target && (
-                      <span className={styles.target}>{entry.target}</span>
-                    )}
-                  </footer>
-                </article>
-              </li>
-            ))}
-          </ol>
+          <MuralFilterList entries={accepted} statsByType={stats.byType} />
 
           <p className={styles.footer}>
-            <Link href="/contribuir">Enviar uma contribuição</Link>
+            <Link href="/contribuir">Enviar uma contribuição →</Link>
           </p>
         </>
       )}
