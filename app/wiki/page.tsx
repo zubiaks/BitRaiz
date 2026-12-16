@@ -7,31 +7,27 @@ import WikiSearch, {
 import { getWikiArticles } from "@/lib/wiki";
 import styles from "./WikiPage.module.css";
 
-// ··· The wiki list is not user-specific — an ISR shell refreshed hourly
-// gives you cheap static delivery without stale content. Tune to taste.
+// ISR — a lista pública é atualizada a cada hora.
 export const revalidate = 3600;
 
-// ··· Per-page OG/Twitter is mandatory: Next only inherits `openGraph`
-// from the root layout, so without this a shared /wiki link previews
-// as "BitRaiz" regardless of the page title.
+const DESCRIPTION =
+  "Pesquisa e explora a base pública de conhecimento informático da BitRaiz.";
+
 export const metadata: Metadata = {
   title: "Núcleo — Wiki pública",
-  description:
-    "Pesquisa e explora a base pública de conhecimento informático do BitRaiz.",
+  description: DESCRIPTION,
   alternates: { canonical: "/wiki" },
   openGraph: {
     type: "website",
     locale: "pt_PT",
     url: "/wiki",
     title: "Núcleo — Wiki pública · BitRaiz",
-    description:
-      "Pesquisa e explora a base pública de conhecimento informático do BitRaiz.",
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
     title: "Núcleo — Wiki pública · BitRaiz",
-    description:
-      "Pesquisa e explora a base pública de conhecimento informático do BitRaiz.",
+    description: DESCRIPTION,
   },
 };
 
@@ -48,11 +44,8 @@ export default async function WikiPage() {
     href: `/wiki/${a.slug.join("/")}`,
   }));
 
-  // ··· Unique category count is cheap and user-friendly.
   const categoryCount = new Set(articles.map((a) => a.category)).size;
 
-  // ··· BreadcrumbList structured data — search engines and some social
-  // scrapers render this in the SERP. Only a couple of lines of JSON.
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -66,12 +59,10 @@ export default async function WikiPage() {
     <div className={`container ${styles.page}`}>
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <header className={styles.hero}>
-        {/* ··· Landmark + list gives AT users a clear "where am I" cue. */}
         <nav aria-label="Caminho" className="breadcrumb">
           <ol>
             <li>
@@ -102,8 +93,6 @@ export default async function WikiPage() {
         )}
       </header>
 
-      {/* Rede de segurança: se o carregamento falhar, a página diz isso em
-          vez de mostrar uma lista vazia sem explicação. */}
       {articles.length === 0 ? (
         <p className={styles.emptyState}>
           A wiki ainda não tem artigos publicados.

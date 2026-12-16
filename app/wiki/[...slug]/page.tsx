@@ -12,14 +12,23 @@ import VisitTracker from "@/components/personal/VisitTracker";
 import EditorialStatus from "@/components/legal/EditorialStatus";
 import styles from "./WikiArticle.module.css";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ slug: string[] }>;
 };
 
-// ··· Deduplicates getWikiArticle() between generateMetadata and the page.
-// Next.js render passes share a React cache — this makes the DB/FS hit once
-// per request instead of twice.
 const getArticle = cache(getWikiArticle);
+
+function estimateReadingMinutes(markdown: string): number {
+  const plainText = markdown
+    .replace(/```[\s\(\S\)]*?```/g, " ")
+    .replace(/[#>*_`\-[\]()]/g, " ")
+    .trim();
+  if (!plainText) return 1;
+  const words = plainText.split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+}
 
 export async function generateStaticParams() {
   const articles = await getWikiArticles();
@@ -31,7 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await getArticle(slug);
 
   if (!a) {
-    // ··· 404 slug — tell crawlers not to index it.
     return {
       title: "Artigo não encontrado",
       robots: { index: false, follow: false },
@@ -52,8 +60,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${a.title} · BitRaiz`,
       description: a.description,
       siteName: "BitRaiz",
-      // ··· `article:modified_time` is what social platforms surface as
-      // "updated X ago" on the card.
       modifiedTime: a.updatedAt,
       section: a.category,
       tags: a.tags,
@@ -68,10 +74,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const a = await getArticle(slug);
+  const [a, allArticles] = await Promise.all([
+    getArticle(slug),
+    getWikiArticles(),
+  ]);
   if (!a) notFound();
 
+  const currentSlug = a.slug.join("/");
   const href = `/wiki/${slug.join("/")}`;
+  const readingMinutes = estimateReadingMinutes(a.content);
+
+  // Seleciona até 3 artigos relacionados (priorizando mesma categoria + etiquetas em comum).
+  const tagSet = new Set(a.tags);
+  const relatedArticles = allArticles
+    .filter((candidate) => candidate.slug.join("/") !== currentSlug)
+    .map((candidate) => {
+      const sameCategory = candidate.category === a.category ? 2 : 0;
+      const sharedTags = candidate.tags.filter((t) => tagSet.has(t)).length;
+      return { candidate, score: sameCategory + sharedTags };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, 3)
+    .map((entry) => entry.candidate);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -82,7 +107,7 @@ export default async function Page({ params }: Props) {
     inLanguage: "pt-PT",
     articleSection: a.category,
     keywords: a.tags.join(", "),
-    author: { "@type": "Person", name: "Zubiaks" },
+    author: { "@type": "Person", name: a.author || "Zubiaks" },
     publisher: { "@type": "Organization", name: "BitRaiz" },
     mainEntityOfPage: { "@type": "WebPage", "@id": href },
   };
@@ -97,27 +122,21 @@ export default async function Page({ params }: Props) {
     ],
   };
 
-  // ··· Um id por artigo: dois artigos nunca partilham marcador, e o id é
-  // estável entre renders para o observador não ser recriado.
   const readMarkerId = `fim-do-artigo-${a.slug.join("-")}`;
 
   return (
     <>
-      <VisitTracker kind="artigo" slug={a.slug.join("/")} />
+      <VisitTracker kind="artigo" slug={currentSlug} />
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className={`container ${styles.article}`}>
-        {/* ··· Breadcrumb is site navigation, not article content — moved
-            outside <article> and converted to a proper <ol>. */}
         <nav aria-label="Navegação estrutural" className="breadcrumb">
           <ol>
             <li>
@@ -145,16 +164,20 @@ export default async function Page({ params }: Props) {
             <div className={styles.actions}>
               <FavouriteButton
                 kind="artigo"
-                slug={a.slug.join("/")}
+                slug={currentSlug}
                 title={a.title}
               />
-              <ArticleReadStatus slug={a.slug.join("/")} title={a.title} />
+              <ArticleReadStatus slug={currentSlug} title={a.title} />
             </div>
 
             <dl className={styles.details}>
               <div>
                 <dt>Dificuldade</dt>
                 <dd>{a.difficulty}</dd>
+              </div>
+              <div>
+                <dt>Leitura</dt>
+                <dd>~{readingMinutes} min</dd>
               </div>
               <div>
                 <dt>Atualizado</dt>
@@ -176,7 +199,7 @@ export default async function Page({ params }: Props) {
               )}
               {a.reviewedAt && (
                 <div>
-                  <dt>Revisado em</dt>
+                  <dt>Revisto em</dt>
                   <dd>
                     <time dateTime={a.reviewedAt}>
                       {formatDateLong(a.reviewedAt)}
@@ -187,8 +210,6 @@ export default async function Page({ params }: Props) {
               <div>
                 <dt>Etiquetas</dt>
                 <dd>
-                  {/* ··· Real list so screen readers announce "list, 3 items"
-                      instead of "linux comma redes comma git". */}
                   <ul className={styles.tags}>
                     {a.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
@@ -201,13 +222,35 @@ export default async function Page({ params }: Props) {
 
           <MarkdownContent source={a.content} />
 
-          {/* ··· Fim do texto: quando este marcador entra no ecrã, o artigo
-              conta como lido. Ver ArticleReadWatcher. */}
           <div id={readMarkerId} aria-hidden="true" />
-          <ArticleReadWatcher targetId={readMarkerId} slug={a.slug.join("/")} />
+          <ArticleReadWatcher targetId={readMarkerId} slug={currentSlug} />
+
+          {relatedArticles.length > 0 && (
+            <section
+              className={styles.related}
+              aria-labelledby="wiki-related-title"
+            >
+              <h2 id="wiki-related-title">Continuar a explorar</h2>
+              <div className={styles.relatedGrid}>
+                {relatedArticles.map((item) => (
+                  <Link
+                    key={item.slug.join("/")}
+                    href={`/wiki/${item.slug.join("/")}`}
+                    className={styles.relatedCard}
+                  >
+                    <small>{item.category}</small>
+                    <strong>{item.title}</strong>
+                    <span>{item.description}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           <footer className={styles.footer}>
-            <Link href="/wiki">← Voltar à Wiki</Link>
+            <Link href="/wiki" className={styles.backLink}>
+              ← Voltar à Wiki
+            </Link>
           </footer>
         </article>
       </div>

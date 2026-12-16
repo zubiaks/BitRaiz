@@ -3,8 +3,6 @@
   padding: 2.5rem 0 6rem;
 }
 
-/* ··· Breadcrumb — now a real <ol>, so reset and lay out horizontally. */
-
 .details {
   display: flex;
   flex-wrap: wrap;
@@ -13,8 +11,6 @@
 }
 
 .details div {
-  /* ··· min-width: 0 lets flex children shrink below content width so a
-      long tag list can wrap instead of overflowing. */
   min-width: 0;
   flex: 1 1 10rem;
   padding: 0.75rem 1rem;
@@ -29,12 +25,11 @@
 }
 
 .details dd {
-  margin: 0;
+  margin: 0.2rem 0 0;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-/* ··· Tag pills — inherit colour from the card, no list chrome. */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -54,16 +49,84 @@
   font-weight: 500;
 }
 
+.related {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.related h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.8rem;
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--wiki) 38%, var(--border));
+  border-radius: 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.relatedCard:hover {
+  border-color: var(--wiki);
+  transform: translateY(-2px);
+}
+
+.relatedCard:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.relatedCard small {
+  color: var(--wiki);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.relatedCard span {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
 .footer {
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
+.backLink {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 40rem) {
   .details {
     display: grid;
   }
+
   .details div {
     flex: initial;
   }
