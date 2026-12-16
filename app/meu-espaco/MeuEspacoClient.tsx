@@ -1,17 +1,7 @@
 "use client";
 
-/**
- * BitRaiz
- *
- * Responsabilidade:
- * Página «O meu espaço»: o que este leitor guardou, viu e prefere.
- *
- * Não há contas. Tudo vive no browser. A página diz isso de forma clara e dá
- * ao leitor o controlo dos seus dados: exportar e apagar.
- */
-
 import Link from "next/link";
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import { useAccountFavourites } from "@/components/personal/useAccountFavourites";
 import { usePersonal } from "@/components/personal/PersonalProvider";
@@ -21,10 +11,7 @@ import { clearState, exportState, importState } from "@/lib/personal/store";
 import type { PersonalKind, SavedItem } from "@/lib/personal/types";
 import styles from "./MeuEspaco.module.css";
 
-/** Um estado pessoal real tem alguns KB. 1 MB é margem com folga. */
 const MAX_IMPORT_BYTES = 1024 * 1024;
-
-/** Tamanho máximo do nome de uma coleção — o mesmo que `maxLength` no input. */
 const MAX_COLLECTION_NAME = 80;
 
 const KIND_LABEL: Record<PersonalKind, string> = {
@@ -59,10 +46,30 @@ export default function MeuEspacoClient() {
     removeFromCollection,
   } = usePersonal();
   const conta = useAccountFavourites();
+  const [favFilter, setFavFilter] = useState<PersonalKind | "all">("all");
   const [feedback, setFeedback] = useState<{
     tone: "success" | "error";
     text: string;
   } | null>(null);
+
+  const { favourites, history, labs, collections, preferences } = state;
+
+  const availableFavKinds = useMemo(() => {
+    const present = new Set(favourites.map((item) => item.kind));
+    return (Object.keys(KIND_LABEL) as PersonalKind[]).filter((kind) =>
+      present.has(kind),
+    );
+  }, [favourites]);
+
+  const activeFavFilter: PersonalKind | "all" =
+    favFilter !== "all" && !availableFavKinds.includes(favFilter)
+      ? "all"
+      : favFilter;
+
+  const filteredFavourites = useMemo(() => {
+    if (activeFavFilter === "all") return favourites;
+    return favourites.filter((item) => item.kind === activeFavFilter);
+  }, [favourites, activeFavFilter]);
 
   if (!ready) {
     return (
@@ -72,7 +79,6 @@ export default function MeuEspacoClient() {
     );
   }
 
-  const { favourites, history, labs, collections, preferences } = state;
   const empty =
     favourites.length === 0 &&
     history.length === 0 &&
@@ -98,10 +104,19 @@ export default function MeuEspacoClient() {
     window.location.reload();
   }
 
+  function handleClearHistory() {
+    if (
+      !window.confirm(
+        "Limpar apenas o histórico de páginas vistas neste browser?",
+      )
+    ) {
+      return;
+    }
+    replaceState({ ...state, history: [] });
+  }
+
   async function handleImport(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
-    // O input é reutilizável: sem isto, importar o mesmo ficheiro duas vezes
-    // seguidas não dispara o evento.
     event.target.value = "";
     if (!file) return;
 
@@ -124,7 +139,6 @@ export default function MeuEspacoClient() {
       return;
     }
 
-    // Importar substitui: é a única leitura honesta de «recuperar o que tinha».
     if (
       !window.confirm(
         "Importar substitui o que está guardado neste browser. Continuar?",
@@ -139,8 +153,6 @@ export default function MeuEspacoClient() {
       text: "Importado. Os teus favoritos e histórico estão de volta.",
     });
   }
-
-  // ── Coleções ───────────────────────────────────────────────────────────
 
   function handleCreateCollection(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -172,9 +184,29 @@ export default function MeuEspacoClient() {
     }
     deleteCollection(id);
   }
-
   return (
     <div className={styles.page}>
+      {!empty ? (
+        <nav aria-label="Resumo rápido" className={styles.summaryBar}>
+          <a href="#favoritos-title">
+            <strong>{favourites.length}</strong>{" "}
+            {favourites.length === 1 ? "favorito" : "favoritos"}
+          </a>
+          <a href="#colecoes-title">
+            <strong>{collections.length}</strong>{" "}
+            {collections.length === 1 ? "coleção" : "coleções"}
+          </a>
+          <a href="#progresso-title">
+            <strong>{labs.length}</strong>{" "}
+            {labs.length === 1 ? "laboratório" : "laboratórios"}
+          </a>
+          <a href="#historico-title">
+            <strong>{history.length}</strong>{" "}
+            {history.length === 1 ? "visto" : "vistos"}
+          </a>
+        </nav>
+      ) : null}
+
       <section aria-labelledby="conta-title" className={styles.section}>
         <h2 id="conta-title">Conta</h2>
 
@@ -232,6 +264,39 @@ export default function MeuEspacoClient() {
       <section aria-labelledby="favoritos-title" className={styles.section}>
         <h2 id="favoritos-title">Favoritos</h2>
 
+        {availableFavKinds.length > 1 ? (
+          <div
+            className={styles.filterGroup}
+            role="group"
+            aria-label="Filtrar favoritos por tipo"
+          >
+            <button
+              type="button"
+              className={styles.filterPill}
+              aria-pressed={activeFavFilter === "all"}
+              onClick={() => setFavFilter("all")}
+            >
+              Todos ({favourites.length})
+            </button>
+            {availableFavKinds.map((kind) => {
+              const count = favourites.filter(
+                (item) => item.kind === kind,
+              ).length;
+              return (
+                <button
+                  key={kind}
+                  type="button"
+                  className={styles.filterPill}
+                  aria-pressed={activeFavFilter === kind}
+                  onClick={() => setFavFilter(kind)}
+                >
+                  {KIND_LABEL[kind]} ({count})
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
         {favourites.length === 0 ? (
           <p className={styles.empty}>
             Ainda não guardaste nada. Em cada recurso, artigo ou laboratório há
@@ -239,44 +304,56 @@ export default function MeuEspacoClient() {
           </p>
         ) : (
           <ul className={styles.list}>
-            {favourites.map((item) => (
-              <li key={`${item.kind}:${item.slug}`}>
-                <span className={styles.kind}>{KIND_LABEL[item.kind]}</span>
-                <Link href={hrefFor(item)}>{item.slug}</Link>
-                <time dateTime={item.savedAt}>{formatDate(item.savedAt)}</time>
-                {collections.length > 0 && (
-                  <select
-                    className={styles.collectionSelect}
-                    aria-label={`Adicionar ${item.slug} a uma coleção`}
-                    value=""
-                    onChange={(event) => {
-                      const id = event.currentTarget.value;
-                      if (id) addToCollection(id, item.kind, item.slug);
-                      event.currentTarget.value = "";
-                    }}
+            {filteredFavourites.map((item) => {
+              const eligibleCollections = collections.filter(
+                (col) =>
+                  !col.items.some(
+                    (existing) =>
+                      existing.kind === item.kind &&
+                      existing.slug === item.slug,
+                  ),
+              );
+
+              return (
+                <li key={`${item.kind}:${item.slug}`}>
+                  <span className={styles.kind}>{KIND_LABEL[item.kind]}</span>
+                  <Link href={hrefFor(item)}>{item.slug}</Link>
+                  <time dateTime={item.savedAt}>
+                    {formatDate(item.savedAt)}
+                  </time>
+                  {eligibleCollections.length > 0 && (
+                    <select
+                      className={styles.collectionSelect}
+                      aria-label={`Adicionar ${item.slug} a uma coleção`}
+                      value=""
+                      onChange={(event) => {
+                        const id = event.currentTarget.value;
+                        if (id) addToCollection(id, item.kind, item.slug);
+                        event.currentTarget.value = "";
+                      }}
+                    >
+                      <option value="">Adicionar a…</option>
+                      {eligibleCollections.map((collection) => (
+                        <option key={collection.id} value={collection.id}>
+                          {collection.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                  <button
+                    type="button"
+                    className={styles.remove}
+                    onClick={() => toggleFavourite(item.kind, item.slug)}
                   >
-                    <option value="">Adicionar a…</option>
-                    {collections.map((collection) => (
-                      <option key={collection.id} value={collection.id}>
-                        {collection.name}
-                      </option>
-                    ))}
-                  </select>
-                )}
-                <button
-                  type="button"
-                  className={styles.remove}
-                  onClick={() => toggleFavourite(item.kind, item.slug)}
-                >
-                  Remover
-                  <span className="sr-only"> {item.slug} dos favoritos</span>
-                </button>
-              </li>
-            ))}
+                    Remover
+                    <span className="sr-only"> {item.slug} dos favoritos</span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
-
       <section aria-labelledby="colecoes-title" className={styles.section}>
         <h2 id="colecoes-title">Coleções</h2>
         <p className={styles.note}>
@@ -387,7 +464,18 @@ export default function MeuEspacoClient() {
       </section>
 
       <section aria-labelledby="historico-title" className={styles.section}>
-        <h2 id="historico-title">Visto recentemente</h2>
+        <div className={styles.sectionHeaderRow}>
+          <h2 id="historico-title">Visto recentemente</h2>
+          {history.length > 0 ? (
+            <button
+              type="button"
+              className={styles.remove}
+              onClick={handleClearHistory}
+            >
+              Limpar histórico
+            </button>
+          ) : null}
+        </div>
 
         {history.length === 0 ? (
           <p className={styles.empty}>
@@ -420,11 +508,19 @@ export default function MeuEspacoClient() {
               <li key={lab.slug}>
                 <span className={styles.kind}>Laboratório</span>
                 <Link href={`/laboratorios/${lab.slug}`}>{lab.slug}</Link>
-                <span>
-                  {lab.completedAt
-                    ? `Concluído · ${lab.steps.length}/3 passos`
-                    : `${lab.steps.length}/3 passos concluídos`}
-                </span>
+                <div className={styles.labProgressGroup}>
+                  <progress
+                    className={styles.labProgressBar}
+                    value={lab.steps.length}
+                    max={3}
+                    aria-label={`Progresso de ${lab.slug}: ${lab.steps.length} de 3 passos`}
+                  />
+                  <span>
+                    {lab.completedAt
+                      ? `Concluído · ${lab.steps.length}/3 passos`
+                      : `${lab.steps.length}/3 passos concluídos`}
+                  </span>
+                </div>
               </li>
             ))}
           </ul>
@@ -483,8 +579,6 @@ export default function MeuEspacoClient() {
           </button>
         </div>
 
-        {/* Importar é a outra metade: exportar sem importar é uma cópia de
-            segurança que nunca se restaura. */}
         <h3 className={styles.subheading}>Recuperar de um ficheiro</h3>
         <p className={styles.note}>
           Se limpaste o browser, mudaste de computador ou guardaste um ficheiro
