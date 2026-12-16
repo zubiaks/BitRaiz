@@ -29,14 +29,19 @@
 }
 
 .button[data-active="true"] {
-  border-color: rgb(46 160 67 / 55%);
-  background: rgb(46 160 67 / 10%);
+  border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+  background: color-mix(in srgb, var(--success) 12%, transparent);
   color: var(--text);
 }
 
 .button:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.6;
 }
 
 .icon {

@@ -23,13 +23,35 @@ export default function LabProgress({ slug }: Props) {
   const done = progress?.steps ?? [];
   const complete = STEPS.every(({ step }) => done.includes(step));
 
+  function handleToggleAll() {
+    const targetDone = !complete;
+    for (const item of STEPS) {
+      if (done.includes(item.step) !== targetDone) {
+        setLabStep(slug, item.step, targetDone);
+      }
+    }
+  }
+
   return (
     <section className={styles.progress} aria-labelledby="lab-progress-title">
-      <header>
-        <p className="eyebrow">O teu progresso</p>
-        <h2 id="lab-progress-title">
-          {complete ? "Laboratório concluído" : "Marca o que já fizeste"}
-        </h2>
+      <header className={styles.header}>
+        <div>
+          <p className="eyebrow">
+            O teu progresso · {done.length}/{STEPS.length} passos
+          </p>
+          <h2 id="lab-progress-title">
+            {complete ? "Laboratório concluído" : "Marca o que já fizeste"}
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          className={styles.toggleAllBtn}
+          onClick={handleToggleAll}
+          disabled={!ready}
+        >
+          {complete ? "Reiniciar progresso" : "Concluir laboratório"}
+        </button>
       </header>
       <ol>
         {STEPS.map((item) => {

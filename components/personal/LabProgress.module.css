@@ -4,13 +4,55 @@
   border: 1px solid color-mix(in srgb, var(--labs) 38%, var(--border));
   border-radius: 1rem;
   background:
-    radial-gradient(circle at 100% 0, rgb(245 158 11 / 8%), transparent 14rem),
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--labs) 10%, transparent),
+      transparent 14rem
+    ),
     var(--surface);
 }
 
-.progress header h2 {
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.header h2 {
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.6rem);
+}
+
+.toggleAllBtn {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--labs) 45%, var(--border));
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--labs);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.toggleAllBtn:hover:not(:disabled) {
+  border-color: var(--labs);
+  background: color-mix(in srgb, var(--labs) 10%, transparent);
+}
+
+.toggleAllBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.toggleAllBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .progress ol {
@@ -36,11 +78,19 @@
   border-radius: 0.75rem;
   background: var(--surface-low);
   cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .progress label:has(input:checked) {
   border-color: var(--labs);
-  background: rgb(245 158 11 / 8%);
+  background: color-mix(in srgb, var(--labs) 9%, transparent);
+}
+
+.progress label:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .progress input {

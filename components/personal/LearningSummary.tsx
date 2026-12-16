@@ -25,11 +25,30 @@ export default function LearningSummary() {
 
   const resume = recentLab ?? recentContent;
 
+  const resumeHref = resume
+    ? resume.kind === "laboratorio"
+      ? `/laboratorios/${resume.slug}`
+      : resume.kind === "artigo"
+        ? `/wiki/${resume.slug}`
+        : `/recursos/${resume.slug}`
+    : null;
+
+  const resumeLabel = resume
+    ? resume.kind === "laboratorio"
+      ? "Continuar último laboratório"
+      : resume.kind === "artigo"
+        ? "Continuar última leitura"
+        : "Rever último recurso"
+    : null;
+
   return (
     <div className={styles.summary}>
       <div className={styles.counts}>
         <span>
-          <strong>{labCompleted}</strong> laboratórios concluídos
+          <strong>{labCompleted}</strong>{" "}
+          {labCompleted === 1
+            ? "laboratório concluído"
+            : "laboratórios concluídos"}
         </span>
         <span>
           <strong>{articlesRead}</strong>{" "}
@@ -40,17 +59,9 @@ export default function LearningSummary() {
           {favourites === 1 ? "favorito guardado" : "favoritos guardados"}
         </span>
       </div>
-      {resume ? (
-        <Link
-          href={
-            resume.kind === "laboratorio"
-              ? `/laboratorios/${resume.slug}`
-              : resume.kind === "artigo"
-                ? `/wiki/${resume.slug}`
-                : `/recursos/${resume.slug}`
-          }
-        >
-          Continuar onde estavas <span aria-hidden="true">→</span>
+      {resumeHref && resumeLabel ? (
+        <Link href={resumeHref}>
+          {resumeLabel} <span aria-hidden="true">→</span>
         </Link>
       ) : (
         <span>O teu percurso começa no primeiro laboratório.</span>

@@ -29,8 +29,8 @@
 }
 
 .button[data-active="true"] {
-  border-color: rgb(244 63 140 / 55%);
-  background: rgb(244 63 140 / 10%);
+  border-color: color-mix(in srgb, var(--community) 55%, var(--border));
+  background: color-mix(in srgb, var(--community) 12%, transparent);
   color: var(--community);
 }
 
