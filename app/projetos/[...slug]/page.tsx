@@ -2,22 +2,26 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { formatDateLong } from "@/lib/date";
 import MarkdownContent from "@/components/wiki/MarkdownContent";
+import FavouriteButton from "@/components/personal/FavouriteButton";
 import VisitTracker from "@/components/personal/VisitTracker";
 import EditorialStatus from "@/components/legal/EditorialStatus";
 import { getProject, getProjects } from "@/lib/projects";
 import styles from "./ProjectDetail.module.css";
 
+export const revalidate = 3600;
+
 type Props = {
   params: Promise<{ slug: string[] }>;
 };
 
-// ··· Dedupe entre generateMetadata e o render da página.
+// Deduplica entre `generateMetadata` e o render da página.
 const getProjectCached = cache(getProject);
 
 /**
- * Só deixa entrar URLs http/https num <a href>. `javascript:` e `data:`
- * executariam ao clique e o React não sanitiza href.
+ * Só deixa entrar URLs http/https num `<a href>`. `javascript:` e `data:`
+ * executariam ao clique e o React não sanitiza `href`.
  */
 function isValidHttpUrl(value: string | undefined): value is string {
   if (!value) return false;
@@ -29,12 +33,13 @@ function isValidHttpUrl(value: string | undefined): value is string {
   }
 }
 
-const STATUS_CLASS: Record<string, string> = {
-  "Em desenvolvimento": "em-desenvolvimento",
-  Concluído: "concluido",
-  "Em pausa": "em-pausa",
-  Arquivado: "arquivado",
-};
+function statusSlug(status: string): string {
+  return status
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
+}
 
 export async function generateStaticParams() {
   const projects = await getProjects();
@@ -113,8 +118,6 @@ export default async function Page({ params }: Props) {
     inLanguage: "pt-PT",
     datePublished: project.publishedAt,
     dateModified: project.updatedAt,
-    // ··· Só injetamos o que podemos garantir — validadores marcam
-    // valores vazios ou malformados como erro.
     ...(project.stack.length > 0 && {
       programmingLanguage: project.stack.join(", "),
     }),
@@ -153,7 +156,7 @@ export default async function Page({ params }: Props) {
             <p className="eyebrow">{project.category}</p>
             <p
               className={styles.status}
-              data-status={STATUS_CLASS[project.status] ?? "arquivado"}
+              data-status={statusSlug(project.status)}
             >
               {project.status}
             </p>
@@ -166,6 +169,12 @@ export default async function Page({ params }: Props) {
             author={project.author}
             reviewer={project.reviewer}
             reviewedAt={project.reviewedAt}
+          />
+
+          <FavouriteButton
+            kind="projeto"
+            slug={project.slug.join("/")}
+            title={project.title}
           />
 
           <section aria-labelledby="project-facts-title">
@@ -194,7 +203,9 @@ export default async function Page({ params }: Props) {
               <div>
                 <dt>Última atualização</dt>
                 <dd>
-                  <time dateTime={project.updatedAt}>{project.updatedAt}</time>
+                  <time dateTime={project.updatedAt}>
+                    {formatDateLong(project.updatedAt)}
+                  </time>
                 </dd>
               </div>
             </dl>
@@ -235,7 +246,9 @@ export default async function Page({ params }: Props) {
             O estado e as limitações descritas são os do momento da última
             atualização.
           </p>
-          <Link href="/projetos">← Voltar aos Projetos</Link>
+          <Link href="/projetos" className={styles.backLink}>
+            ← Voltar aos Projetos
+          </Link>
         </footer>
       </article>
     </div>
