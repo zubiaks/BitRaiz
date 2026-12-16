@@ -3,37 +3,34 @@
   padding: 2.5rem 0 6rem;
 }
 
-/* ··· Now a real <ol> — reset list chrome and use ::before for "/". */
-
 .details {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8rem;
   margin: 2rem 0;
 }
 
 .details div {
-  padding: .75rem 1rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--border);
-  border-radius: .75rem;
+  border-radius: 0.75rem;
   background: var(--surface);
 }
 
 .details dt {
   color: var(--muted);
-  font-size: .82rem;
+  font-size: 0.82rem;
 }
 
 .details dd {
-  margin: .2rem 0 0;
+  margin: 0.2rem 0 0;
   font-weight: 700;
 }
 
-/* ··· Platform pills — replaces the comma-joined string. */
 .platforms {
   display: flex;
   flex-wrap: wrap;
-  gap: .35rem;
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -41,11 +38,11 @@
 }
 
 .platforms li {
-  padding: .05rem .5rem;
+  padding: 0.05rem 0.5rem;
   border: 1px solid var(--border-soft);
   border-radius: 999px;
   color: var(--muted);
-  font-size: .8rem;
+  font-size: 0.8rem;
   font-weight: 500;
 }
 
@@ -53,20 +50,20 @@
   display: inline-flex;
   min-height: 2.8rem;
   align-items: center;
-  gap: .35rem;
-  padding: .65rem 1rem;
-  border-radius: .7rem;
+  gap: 0.35rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.7rem;
   background: var(--blue);
-  color: var(--bg-deep);
+  color: var(--on-brand, #04121f);
   font-weight: 800;
   text-decoration: none;
-  /* ··· Previously no hover state — felt static on desktop. */
-  transition: background .2s ease, transform .2s ease;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
 }
 
 .official:hover {
-  background: #4aa8ff;
-  color: var(--bg-deep);
+  filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
@@ -74,9 +71,10 @@
   transform: translateY(0);
 }
 
-/* ··· focus-visible inherited from globals gives the yellow ring, but the
-   bright blue background makes it a bit low-contrast — bump offset. */
-.official:focus-visible {
+.official:focus-visible,
+.backLink:focus-visible,
+.reportLink:focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -84,4 +82,29 @@
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
+}
+
+.reportLink {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.reportLink:hover {
+  color: var(--text);
+}
+
+.backLink {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 48rem) {
+  .detail {
+    padding-top: 1.5rem;
+  }
 }
