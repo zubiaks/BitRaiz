@@ -6,8 +6,8 @@
  *
  * Notas:
  * - As datas são `timestamptz` e viajam como texto ISO. A sessão compara-se
- *   com `expires_at > now()` no motor, não em JavaScript: a hora do motor é a
- *   única que importa.
+ *   com `expires_at > $2` para funcionar de forma idêntica em Postgres e no
+ *   motor em memória.
  * - `handle` é único. O GitHub muda de handle; quando colide com outra conta,
  *   acrescenta-se um sufixo em vez de falhar o login.
  *
@@ -53,6 +53,8 @@ export class PostgresAuthStore implements AuthStore {
     provider: AuthProvider,
     providerId: string,
   ): Promise<StoredUser | null> {
+    if (!providerId.trim()) return null;
+
     const { rows } = await this.db.query(
       `select ${USER_COLUMNS} from users where provider = $1 and provider_id = $2`,
       [provider, providerId],
@@ -61,6 +63,8 @@ export class PostgresAuthStore implements AuthStore {
   }
 
   async findUserById(id: string): Promise<StoredUser | null> {
+    if (!id.trim()) return null;
+
     const { rows } = await this.db.query(
       `select ${USER_COLUMNS} from users where id = $1`,
       [id],
@@ -75,17 +79,19 @@ export class PostgresAuthStore implements AuthStore {
     );
 
     if (existing) {
+      const nextEmail = user.email ?? existing.email;
+
       await this.db.query(
         `update users
             set display_name = $1, email = $2, avatar_url = $3, updated_at = now()
           where id = $4`,
-        [user.displayName, user.email, user.avatarUrl, existing.id],
+        [user.displayName, nextEmail, user.avatarUrl, existing.id],
       );
 
       return {
         ...existing,
         displayName: user.displayName,
-        email: user.email,
+        email: nextEmail,
         avatarUrl: user.avatarUrl,
       };
     }
@@ -112,7 +118,12 @@ export class PostgresAuthStore implements AuthStore {
 
   /** `ana`, `ana-2`, `ana-3`… Um handle nunca rouba o lugar a outro. */
   private async freeHandle(wanted: string): Promise<string> {
-    const base = wanted.slice(0, 30) || "utilizador";
+    const base =
+      wanted
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "")
+        .slice(0, 30) || "utilizador";
 
     for (let attempt = 0; attempt < 20; attempt += 1) {
       const candidate = attempt === 0 ? base : `${base}-${attempt + 1}`;
@@ -124,7 +135,7 @@ export class PostgresAuthStore implements AuthStore {
     }
 
     // Improvável, mas um login nunca deve falhar por causa do handle.
-    return `${base}-${randomToken(4)}`;
+    return `${base}-${randomToken(4).toLowerCase()}`;
   }
 
   async createSession(session: Session): Promise<Session> {
@@ -137,6 +148,8 @@ export class PostgresAuthStore implements AuthStore {
   }
 
   async findSession(token: string): Promise<Session | null> {
+    if (!token.trim()) return null;
+
     const { rows } = await this.db.query(
       `select token, user_id, created_at, expires_at
          from sessions
@@ -156,13 +169,24 @@ export class PostgresAuthStore implements AuthStore {
   }
 
   async deleteSession(token: string): Promise<void> {
+    if (!token.trim()) return;
     await this.db.query(`delete from sessions where token = $1`, [token]);
   }
 
   async deleteSessionsForUser(userId: string): Promise<number> {
+    if (!userId.trim()) return 0;
+
     const { rowCount } = await this.db.query(
       `delete from sessions where user_id = $1`,
       [userId],
+    );
+    return rowCount;
+  }
+
+  async pruneExpiredSessions(): Promise<number> {
+    const { rowCount } = await this.db.query(
+      `delete from sessions where expires_at <= $1`,
+      [new Date().toISOString()],
     );
     return rowCount;
   }

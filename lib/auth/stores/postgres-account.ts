@@ -47,6 +47,16 @@ export async function eraseAccount(
   db: Dialect,
   userId: string,
 ): Promise<ErasedAccount> {
+  if (!userId.trim()) {
+    return {
+      user: false,
+      sessions: 0,
+      favourites: 0,
+      projects: 0,
+      contributionsAnonymised: 0,
+    };
+  }
+
   const favourites = await count(
     db,
     `delete from favourites where user_id = $1`,
@@ -72,14 +82,15 @@ export async function eraseAccount(
     `select email from users where id = $1`,
     [userId],
   );
-  const email = account[0]?.email == null ? null : String(account[0].email);
+  const email =
+    account[0]?.email == null ? null : String(account[0].email).trim();
 
   const contributionsAnonymised = email
     ? await count(
         db,
         `update contributions
             set author_name = $1, author_email = null
-          where author_email = $2`,
+          where lower(author_email) = $2`,
         [DELETED_MEMBER, email.toLowerCase()],
       )
     : 0;
