@@ -107,6 +107,15 @@ function parseCreateTable(sql: string): {
     if (/\bdefault\s+'\{\}'/i.test(rest)) {
       defaults[columnName] = () => [];
     }
+    if (/\bdefault\s+(true|false)\b/i.test(rest)) {
+      const boolValue =
+        rest.match(/\bdefault\s+(true|false)\b/i)?.[1]?.toLowerCase() ===
+        "true";
+      defaults[columnName] = () => boolValue;
+    }
+    if (/\bdefault\s+null\b/i.test(rest)) {
+      defaults[columnName] = () => null;
+    }
     // `default 0`, `default 1` — números simples. Sem isto, uma coluna
     // `uses integer not null default 0` ficava sem default e um insert que
     // não a nomeasse era recusado, ao contrário do que o Postgres faria.
@@ -298,7 +307,7 @@ export class MemoryDialect implements Dialect {
     // uma leitura antes. Vale a pena suportá-la: é o que faz uma importação
     // poder ser repetida sem duplicar.
     const match = sql.match(
-      /^insert into (\w+) \(([^)]+)\) values \(([^)]+)\)(?: on conflict(?: \(([^)]+)\))? do nothing)?(?: returning (\w+))?$/i,
+      /^insert into (\w+) \(([^)]+)\) values \(([^)]+)\)(?: on conflict(?: \(([^)]+)\))? do nothing)?(?: returning (\*|\w+))?$/i,
     );
     if (!match) throw new UnsupportedSqlError(sql);
 
@@ -313,6 +322,10 @@ export class MemoryDialect implements Dialect {
       if (placeholder) return params[Number(placeholder[1]) - 1] ?? null;
       const literal = token.match(/^'([^']*)'$/);
       if (literal) return literal[1];
+      if (/^null$/i.test(token)) return null;
+      if (/^true$/i.test(token)) return true;
+      if (/^false$/i.test(token)) return false;
+      if (/^-?\d+(\.\d+)?$/.test(token)) return Number(token);
       throw new UnsupportedSqlError(`valor: ${token}`);
     });
 
@@ -347,8 +360,14 @@ export class MemoryDialect implements Dialect {
     }
 
     table.rows.push(row);
+    const returnedRows =
+      returning === "*"
+        ? [{ ...row }]
+        : returning
+          ? [{ [returning]: row[returning] }]
+          : [];
     return {
-      rows: returning ? [{ [returning]: row[returning] }] : [],
+      rows: returnedRows,
       rowCount: 1,
     };
   }
@@ -380,14 +399,16 @@ export class MemoryDialect implements Dialect {
           const left = a[column];
           const right = b[column];
           if (left === right) continue;
-          // ··· Números comparam-se como números; datas como strings ISO
-          // (comparáveis); o resto como string. `10 < 9` em `String()` era
-          // `true` — o sort ficava errado em silêncio.
+          // ··· Números e datas comparam-se numericamente; datas ISO como
+          // string são comparáveis lexicograficamente; o resto como string.
+          const leftVal = left instanceof Date ? left.getTime() : left;
+          const rightVal = right instanceof Date ? right.getTime() : right;
           let comparison: number;
-          if (typeof left === "number" && typeof right === "number") {
-            comparison = left < right ? -1 : 1;
+          if (typeof leftVal === "number" && typeof rightVal === "number") {
+            comparison = leftVal < rightVal ? -1 : 1;
           } else {
-            comparison = String(left ?? "") < String(right ?? "") ? -1 : 1;
+            comparison =
+              String(leftVal ?? "") < String(rightVal ?? "") ? -1 : 1;
           }
           return desc ? -comparison : comparison;
         }
