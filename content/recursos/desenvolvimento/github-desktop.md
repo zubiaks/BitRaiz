@@ -4,12 +4,15 @@ description: Interface gráfica para Git e GitHub, orientada a commits, branches
 category: Desenvolvimento
 license: MIT
 platforms: Windows, macOS
-website: https://desktop.github.com/
+website: https://github.com
 difficulty: Iniciação
 tags: github, git, interface gráfica
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -33,17 +36,14 @@ janela, e mostra o diff por linha, o que torna óbvio o que vais commitar.
 
 ## Para quem é útil?
 
-- **Quem está a começar com Git** e ainda confunde staging com commit — o
-  interface torna o conceito visível: as caixas de seleção _são_ o staging area;
+- **Quem está a começar com Git** e ainda confunde staging com commit — a
+  interface torna o conceito visível: as caixas de seleção _são_ a staging area;
 - **Quem usa o Git esporadicamente** e não quer decorar comandos;
 - **Quem revê código no GitHub** e quer ver as alterações com contexto local.
 
-Não é para quem trabalha em Linux (não existe versão), nem para fluxos que
-exijam operações avançadas: `rebase -i`, `cherry-pick` ou `reflog` continuam a
-precisar do terminal.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+Não é para quem trabalha em Linux (não existe versão oficial), nem para fluxos
+que exijam operações avançadas: `rebase -i`, `cherry-pick` ou `reflog` continuam
+a precisar do terminal.
 
 ## Pontos fortes
 
@@ -55,10 +55,7 @@ precisar do terminal.- Pessoas que estão a aprender e precisam de uma ferrament
 | Pull requests integrados | Abrir e acompanhar revisões sem trocar de janela                             |
 | Desfazer claro           | «Discard changes» diz o que vai perder — ao contrário de `git checkout -- .` |
 
-A grande vantagem sobre o terminal não é a velocidade: é **ver antes de agir**.- Disponibilidade e documentação no website oficial;
-
-- Integração com fluxos de trabalho comuns da área **Desenvolvimento**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+A grande vantagem sobre o terminal não é a velocidade: é **ver antes de agir**.
 
 ## Cuidados e limitações
 
@@ -72,7 +69,8 @@ A grande vantagem sobre o terminal não é a velocidade: é **ver antes de agir*
 
 A armadilha mais comum: clicar em «Discard changes» a pensar que guarda. Essa
 ação **apaga** as alterações não commitadas — não há recuperação fora do
-histórico.Revê sempre os ficheiros selecionados e confirma a branch antes de publicar.
+histórico. Revê sempre os ficheiros selecionados e confirma a branch antes de
+publicar.
 
 ## Alternativas
 
@@ -85,11 +83,11 @@ histórico.Revê sempre os ficheiros selecionados e confirma a branch antes de p
 | **GitHub web**               | Alteração pequena, sem clonar nada                      |
 
 O GitHub Desktop é o mais simples dos clientes gráficos; é uma escolha para
-aprender, não para ficar.GitKraken, Sourcetree, terminal Git. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+aprender, não para ficar.
 
 ## Instalação segura
 
-**Windows e macOS:** descarrega de `desktop.github.com` (assinado pela GitHub,
+**Windows e macOS:** descarrega de `https://github.com` (assinado pela GitHub,
 Inc.) e instala. O Git vem incluído.
 
 No primeiro arranque:
@@ -105,9 +103,9 @@ correto, para os commits aparecerem associados à tua conta.
 Para usar com GitLab ou outro servidor: **File → Clone repository → URL** e cola
 o endereço HTTPS do repositório.
 
-Depois, segue o [Laboratório 002 — branches](/laboratorios/git/laboratorio-002-branches),
-que pode ser feito na UI ou no terminal.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+Depois, segue o [Laboratório 002 — branches](/laboratorios/git/laboratorio-002-branches-git),
+que pode ser feito na UI ou no terminal.
 
 ## Website oficial
 
-[https://desktop.github.com/](https://desktop.github.com/)
+[https://github.com](https://github.com)

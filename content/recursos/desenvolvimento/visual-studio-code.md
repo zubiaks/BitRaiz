@@ -4,12 +4,15 @@ description: Editor de código extensível da Microsoft para desenvolvimento, do
 category: Desenvolvimento
 license: Licença Microsoft; código base Code - OSS sob MIT
 platforms: Windows, macOS, Linux, Web
-website: https://code.visualstudio.com/
+website: https://visualstudio.com
 difficulty: Iniciação
 tags: editor, código, extensões, programação
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -35,7 +38,6 @@ construído sobre o Code - OSS. O **Visual Studio** é o IDE da Microsoft para
 A licença tem uma consequência prática: o binário oficial da Microsoft **não** é
 livre, embora o código-fonte base seja. Distribuições como o VSCodium compilam
 esse código sem a marca e sem telemetria.
-Editor leve com terminal, Git, depuração e extensões.
 
 ## Para quem é útil?
 
@@ -49,10 +51,6 @@ Não é a melhor escolha em máquinas muito limitadas, nem para quem prefere um
 editor que não se configure: nesse caso, o Notepad++ ou o Sublime Text dão menos
 trabalho.
 
-- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
-
 ## Pontos fortes
 
 | Ponto                     | Consequência prática                                        |
@@ -63,10 +61,6 @@ trabalho.
 | Depurador integrado       | Pontos de interrupção e inspeção de variáveis               |
 | Configuração versionável  | `.vscode/` partilhado garante regras iguais na equipa       |
 | Remoto                    | Editar ficheiros numa VM ou contentor como se fossem locais |
-
-- Disponibilidade e documentação no website oficial;
-- Integração com fluxos de trabalho comuns da área **Desenvolvimento**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
 
 ## Cuidados e limitações
 
@@ -82,7 +76,6 @@ trabalho.
 A regra de segurança mais útil: **uma extensão instalada tem os mesmos acessos
 que tu tens**. Num contexto profissional, a lista de extensões deve ser
 justificada, não acumulada.
-Excelente opção geral. Revê a telemetria, instala apenas extensões necessárias e confirma a confiança no autor.
 
 ## Alternativas
 
@@ -96,11 +89,10 @@ Excelente opção geral. Revê a telemetria, instala apenas extensões necessár
 
 Para quem já usa VS Code, mudar raramente compensa — exceto por requisito de
 licença ou de privacidade.
-VSCodium, Notepad++, JetBrains IDEs. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
 
 ## Instalação segura
 
-**Instalação:** `code.visualstudio.com` (assinado pela Microsoft). Em Linux,
+**Instalação:** `https://visualstudio.com` (assinado pela Microsoft). Em Linux,
 prefere o repositório oficial da Microsoft a um pacote de terceiros.
 
 **Windows com `winget`:**
@@ -125,13 +117,6 @@ Linux — o mesmo que esta plataforma documenta em `.gitattributes`.
 Instala extensões uma a uma, e só quando sentires falta. Um editor com 40
 extensões é mais lento e menos seguro do que um com seis.
 
-1. Abre o website oficial através da ligação apresentada nesta página;
-2. Confirma o sistema operativo e arquitetura;
-3. Lê requisitos, licença e notas da versão;
-4. Verifica assinatura ou checksum quando disponibilizado;
-5. Mantém o instalador e a aplicação atualizados;
-6. Em organizações, valida a instalação com a equipa responsável.
-
 ## Website oficial
 
-[https://code.visualstudio.com/](https://code.visualstudio.com/)
+[https://visualstudio.com](https://visualstudio.com)

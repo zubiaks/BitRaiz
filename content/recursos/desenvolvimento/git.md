@@ -4,12 +4,15 @@ description: Sistema distribuído de controlo de versões para acompanhar altera
 category: Desenvolvimento
 license: GPL-2.0
 platforms: Windows, macOS, Linux
-website: https://git-scm.com/
+website: https://git-scm.com
 difficulty: Iniciação
 tags: git, versionamento, código, colaboração
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -83,7 +86,7 @@ limpar o histórico depois.
 | **Subversion (SVN)** | Repositório centralizado com ficheiros grandes e binários                           | Trabalho offline e branches frequentes         |
 | **Git LFS + Git**    | Ficheiros grandes que têm de estar no repositório                                   | Não é alternativa, é complemento               |
 
-Na prática, a escolha raramente é técnica: é o que a equipa e o alojamento já
+Na prática, a escolha raramente é técnica: é o que a equipa e a alojamento já
 usam. Migrar de Git para Mercurial para ganhar simplicidade custa mais do que
 aprender Git.
 
@@ -129,4 +132,4 @@ e no artigo [Introdução ao Git](/wiki/git/introducao-ao-git).
 
 ## Website oficial
 
-[https://git-scm.com/](https://git-scm.com/)
+[https://git-scm.com](https://git-scm.com)
