@@ -1,7 +1,7 @@
 # Estado Atual
 
 **Versão:** ver [`package.json`](../package.json) → `version`
-**Última atualização:** 2026-12-11
+**Última atualização:** 2026-12-16
 **Mantenedor atual:** Zubiaks
 **Idioma de referência:** pt-PT
 
@@ -9,19 +9,19 @@
 
 ## Módulos
 
-| Módulo              | Rota                         | Conteúdo                                                                                                             | Estado              |
-| ------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Homepage            | `app/page.tsx`               | —                                                                                                                    | ✅ operacional      |
-| Wiki                | `app/wiki/`                  | 18 artigos (git: 6, hardware: 1, linux: 5, redes: 6), todos revistos                                                 | ✅ ativo            |
-| Recursos            | `app/recursos/`              | 22 recursos (desenvolvimento: 5, redes: 5, sistemas-operativos: 4, utilitarios: 5, virtualizacao: 3), todos revistos | ✅ ativo            |
-| Laboratórios        | `app/laboratorios/`          | 13 publicados (git: 3, linux: 6, redes: 4), todos revistos                                                           | ✅ ativo            |
-| Projetos            | `app/projetos/`              | 1 publicado (plataforma)                                                                                             | ✅ ativo            |
-| Legal               | `app/*/page.tsx`             | 4 páginas                                                                                                            | ✅ operacional      |
-| Cookies / Analytics | `app/layout.tsx`             | —                                                                                                                    | ✅ operacional      |
-| Contribuições       | `app/contribuir/`            | Formulário + mural; revisão humana, nada publica sem `Aceite`                                                        | ✅ ativo            |
-| O meu espaço        | `app/meu-espaco/`            | Favoritos, histórico, preferências; exportar/importar JSON; ligação à conta                                          | ✅ ativo            |
-| Entrar / Perfil     | `app/entrar/`, `app/perfil/` | OAuth com GitHub; sem chaves OAuth, `/entrar` diz «não disponível»                                                   | ✅ ativo (opcional) |
-| Espaços fechados    | `app/espacos/`               | Anel 3: grupos por convite, com materiais; invisíveis fora do grupo                                                  | ✅ ativo (opcional) |
+| Módulo              | Rota                         | Conteúdo / Estado funcional                                                                      | Estado              |
+| ------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------ | ------------------- |
+| Homepage            | `app/page.tsx`               | Entrada principal com dados reais e navegação por camadas                                        | ✅ operacional      |
+| Wiki                | `app/wiki/`                  | 17 artigos revistos (git, hardware, linux, redes), com pesquisa                                  | ✅ ativo            |
+| Recursos            | `app/recursos/`              | 22 recursos revistos (desenvolvimento, redes, sistemas-operativos, utilitarios, virtualizacao)   | ✅ ativo            |
+| Laboratórios        | `app/laboratorios/`          | 13 laboratórios publicados e revistos (git, linux, redes), com pesquisa e percursos              | ✅ ativo            |
+| Projetos            | `app/projetos/`              | 1 projeto publicado (plataforma)                                                                 | ✅ ativo            |
+| Legal               | `app/*/page.tsx`             | 4 páginas legais na v1.3, com fonte única em `docs/legal/`                                       | ✅ operacional      |
+| Cookies / Analytics | `app/layout.tsx`             | Consentimento granular; GA4 só carrega após consentimento                                        | ✅ operacional      |
+| Contribuições       | `app/contribuir/`            | Formulário sem conta + mural de contribuições aceites; revisão humana, nada publica sem `Aceite` | ✅ ativo            |
+| O meu espaço        | `app/meu-espaco/`            | Favoritos, histórico, coleções, preferências; exportar/importar JSON; ligação à conta            | ✅ ativo            |
+| Entrar / Perfil     | `app/entrar/`, `app/perfil/` | OAuth GitHub com PKCE S256, sessões em tabela, eliminação de conta; sem chaves, diz indisponível | ✅ ativo (opcional) |
+| Espaços fechados    | `app/espacos/`               | Anel 3: grupos fechados por convite, CRUD de materiais em Markdown, autorização no storage       | ✅ ativo (opcional) |
 
 **Legenda**
 
@@ -30,11 +30,10 @@
 - **estrutura preparada** — rotas e componentes existem, sem conteúdo publicado.
 - **planeado** — sem código.
 
-Contagens exatas: `npm run manifest`.
+Contagens exatas de ficheiros: `npm run manifest` (e `npm run check:a11y` / `npm test` para totais de páginas e testes).
 
-O que mudou em cada versão: [`CHANGELOG.md`](../CHANGELOG.md). Este ficheiro diz
-onde o projeto está; o CHANGELOG diz como aqui chegou. Contagens e números de
-testes não se repetem aqui — vivem no `output` do `npm run check`.
+O que mudou em cada versão: [`CHANGELOG.md`](../CHANGELOG.md) e [`ROADMAP.md`](./ROADMAP.md). Este ficheiro diz
+onde o projeto está; o `CHANGELOG` diz como aqui chegou.
 
 ## Infraestrutura
 
@@ -51,13 +50,13 @@ testes não se repetem aqui — vivem no `output` do `npm run check`.
 | `cache()` em loaders de detalhe                                                                    | ✅                                                              |
 | Timezone-safe dates (`lib/date.ts`)                                                                | ✅                                                              |
 | Acessibilidade (landmarks, `<ol>` breadcrumbs, listas de tags)                                     | ✅                                                              |
-| `scripts/check-a11y.mjs`                                                                           | ✅ no `npm run check` — audita o build                          |
+| `scripts/check-a11y.mjs`                                                                           | ✅ no `npm run check` — audita páginas estáticas do build       |
 | `scripts/check-docs.mjs`                                                                           | ✅                                                              |
 | `scripts/check-images.mjs`                                                                         | ✅                                                              |
 | `scripts/generate-manifest.mjs`                                                                    | ✅                                                              |
-| `scripts/gen-diagrams.mjs` (8 diagramas SVG + PNG)                                                 | ✅                                                              |
+| `scripts/gen-diagrams.mjs` + `scripts/generate-assets.mjs` (diagramas SVG → PNG e assets)          | ✅ `npm run diagrams` e `npm run assets`                        |
 | `scripts/db-migrate.mjs`                                                                           | ✅ `npm run db:migrate` / `db:status`                           |
-| `scripts/espaco.mjs` (gestão local de espaços e convites)                                          | ✅                                                              |
+| `scripts/espaco.mjs` (gestão local de espaços e convites)                                          | ✅ `npm run espaco criar\|convidar\|listar`                     |
 | `lib/loader-utils.ts` (regras de ficheiros e referências partilhadas)                              | ✅                                                              |
 | `react-markdown` / `remark-gfm` em `deps`                                                          | ✅                                                              |
 | `favicon.ico`                                                                                      | ✅                                                              |
@@ -67,17 +66,17 @@ testes não se repetem aqui — vivem no `output` do `npm run check`.
 | `scripts/check-futuro.mjs`                                                                         | ✅ no `check:fast`                                              |
 | `scripts/revisao.mjs` (fila de revisão local)                                                      | ✅                                                              |
 | `lib/community/` — contrato de armazenamento de contribuições                                      | ✅                                                              |
-| `lib/db/` — camada SQL (`Dialect`), migrações `0001` e `0002`, motor em memória                    | ✅                                                              |
-| `lib/auth/` — OAuth GitHub com PKCE + `state`, sessões em tabela, apagar conta                     | ✅                                                              |
-| `lib/spaces/` — Anel 3, contrato e implementação (ficheiro e Postgres)                             | ✅                                                              |
-| `lib/personal/` — favoritos, histórico, preferências (browser) + `favourites-api.ts` (conta)       | ✅                                                              |
+| `lib/db/` — camada SQL (`Dialect`), migrações `0001` a `0003`, motor em memória e Postgres         | ✅                                                              |
+| `lib/auth/` — OAuth GitHub com PKCE S256 + `state`, sessões em tabela, apagar conta                | ✅                                                              |
+| `lib/spaces/` — Anel 3, contrato, CRUD de materiais e implementação Postgres                       | ✅                                                              |
+| `lib/personal/` — favoritos, histórico, coleções, preferências (browser) + `favourites-api.ts`     | ✅                                                              |
 | `app/api/auth/`, `app/api/espacos/`, `app/api/favoritos/` — rotas API server-side                  | ✅                                                              |
 | PostgreSQL — esquema, migrações e adaptadores                                                      | ✅ opcional — via `COMMUNITY_DATABASE_URL`                      |
-| OAuth GitHub — PKCE + `state`, sessões em tabela                                                   | ✅ opcional — via chaves OAuth no servidor                      |
+| OAuth GitHub — PKCE S256 + `state`, sessões em tabela                                              | ✅ opcional — via chaves OAuth no servidor                      |
 | Fontes: pilha do sistema (Inter / Space Grotesk se instaladas, sem webfont)                        | ✅ assumido — zero pedidos a fontes externas                    |
 | Google Search Console: meta `google-site-verification` em `app/layout.tsx`                         | ✅ no ar — falta confirmar a propriedade na conta Google        |
 | GA4: `NEXT_PUBLIC_GA_MEASUREMENT_ID` (código pronto, carrega só com consentimento)                 | ⏳ falta criar a propriedade GA4 e definir a variável na Vercel |
-| `app/not-found.tsx`                                                                                | ✅                                                              |
+| `app/not-found.tsx` e `app/global-error.tsx`                                                       | ✅                                                              |
 | `app/error.tsx`                                                                                    | ✅                                                              |
 | `app/sitemap.ts`                                                                                   | ✅                                                              |
 | `app/robots.ts`                                                                                    | ✅                                                              |
@@ -87,7 +86,7 @@ testes não se repetem aqui — vivem no `output` do `npm run check`.
 
 ## Convenções
 
-- Codificação: UTF-8 sem BOM.
+- Codificação: UTF-8 sem BOM, LF.
 - Idioma: pt-PT.
 - Frontmatter obrigatório por `.md` — validado em `lib/*.ts`.
 - CSS Modules por módulo.
@@ -104,7 +103,7 @@ testes não se repetem aqui — vivem no `output` do `npm run check`.
 
 ## Próximo passo
 
-Ver [`ROADMAP.md`](./ROADMAP.md) → secção "Próximo".
+Ver [`ROADMAP.md`](./ROADMAP.md) → secção "Próximo" e [`HANDOFF-v0.18.0.md`](./HANDOFF-v0.18.0.md) → secção "6. O que fazer a seguir".
 
 ## Ver também
 
