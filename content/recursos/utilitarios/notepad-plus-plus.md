@@ -4,12 +4,15 @@ description: Editor de texto e código leve para Windows, com pesquisa avançada
 category: Utilitários
 license: GPL-3.0 com clarificações
 platforms: Windows
-website: https://notepad-plus-plus.org/
+website: https://notepad-plus-plus.org
 difficulty: Iniciação
 tags: editor, texto, código, windows
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -29,7 +32,7 @@ configuração sem alterar codificação nem fins de linha.
 | Linguagens destacadas | Mais de 80, configuráveis                 |
 | Codificações          | UTF-8, UTF-16, ANSI, conversão entre elas |
 | Fins de linha         | CRLF, LF, CR — conversão e visualização   |
-| Extras                | Comparação de ficheiros, macros, plugins  | Útil para logs, configuração, pesquisa e pequenas edições de código. |
+| Extras                | Comparação de ficheiros, macros, plugins  |
 
 ## Para quem é útil?
 
@@ -40,10 +43,7 @@ configuração sem alterar codificação nem fins de linha.
 - **Quem lida com codificações e fins de linha** que o Notepad altera.
 
 Para programar a sério, um IDE (VS Code) é melhor. Para abrir e corrigir um
-ficheiro, o Notepad++ é mais rápido e mais previsível.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+ficheiro, o Notepad++ é mais rápido e mais previsível.
 
 ## Pontos fortes
 
@@ -55,10 +55,7 @@ ficheiro, o Notepad++ é mais rápido e mais previsível.- Pessoas que estão a 
 | Pesquisa com regex      | Substituições em massa com pré-visualização          |
 | Comparação de ficheiros | Plugin Compare: diferenças lado a lado               |
 | Macros                  | Gravar uma sequência e repeti-la em muitos ficheiros |
-| Leve                    | Abre instantaneamente, mesmo em ficheiros grandes    | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Utilitários**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Leve                    | Abre instantaneamente, mesmo em ficheiros grandes    |
 
 ## Cuidados e limitações
 
@@ -73,7 +70,7 @@ ficheiro, o Notepad++ é mais rápido e mais previsível.- Pessoas que estão a 
 
 O detalhe que já quebrou muitos scripts: um `.sh` editado no Windows e enviado
 para Linux com CRLF falha com `bad interpreter: /bin/bash^M`. O Notepad++ mostra
-e converte — **Edit → EOL Conversion → Unix (LF)**.Instala plugins apenas de fontes confiáveis e confirma codificação e fins de linha.
+e converte — **Edit → EOL Conversion → Unix (LF)**.
 
 ## Alternativas
 
@@ -87,7 +84,7 @@ e converte — **Edit → EOL Conversion → Unix (LF)**.Instala plugins apenas 
 | **Notepad** do Windows | Só para texto simples                       |
 
 Para editar ficheiros em servidores remotos, `nano` e `vim` são o que está lá;
-o Notepad++ serve para o que está no teu computador.Visual Studio Code, Notepad, Kate. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+o Notepad++ serve para o que está no teu computador.
 
 ## Instalação segura
 
@@ -116,8 +113,8 @@ Format-Hex -Path ficheiro.conf -Count 64
 ```
 
 Se aparecer `0D 0A`, o ficheiro tem CRLF. Em ficheiros de configuração de
-serviços Linux, isso pode impedir o arranque.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+serviços Linux, isso pode impedir o arranque.
 
 ## Website oficial
 
-[https://notepad-plus-plus.org/](https://notepad-plus-plus.org/)
+[https://notepad-plus-plus.org](https://notepad-plus-plus.org)

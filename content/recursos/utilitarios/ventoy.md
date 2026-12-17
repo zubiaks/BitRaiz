@@ -4,12 +4,15 @@ description: Ferramenta para criar uma unidade USB multiboot copiando imagens IS
 category: Utilitários
 license: GPLv3+ e licenças dos componentes
 platforms: Windows, Linux
-website: https://www.ventoy.net/en/download.html
+website: https://ventoy.net
 difficulty: Intermédio
 tags: usb, boot, iso, multiboot
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -32,7 +35,7 @@ expõe-na como se fosse um CD, ou descompacta-a para memória conforme o tipo.
 | Atualização    | Basta trocar os ficheiros ISO, sem reformatar       |
 
 O que muda no dia a dia: uma pen com Ubuntu, Debian, Windows e uma ferramenta de
-diagnóstico deixa de ser um problema de logística.Permite manter várias imagens na mesma unidade e escolher no arranque.
+diagnóstico deixa de ser um problema de logística.
 
 ## Para quem é útil?
 
@@ -43,10 +46,7 @@ diagnóstico deixa de ser um problema de logística.Permite manter várias image
 - **Quem faz formação** e precisa de arrancar máquinas diferentes.
 
 Para uma única instalação, o Rufus é mais direto. O Ventoy compensa a partir da
-segunda ISO.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+segunda ISO.
 
 ## Pontos fortes
 
@@ -57,10 +57,7 @@ segunda ISO.- Pessoas que estão a aprender e precisam de uma ferramenta bem doc
 | UEFI e Legacy            | Funciona em máquinas antigas e recentes           |
 | Secure Boot              | Suportado com a chave do projeto, ou desativado   |
 | Persistência opcional    | Guardar alterações de um sistema _live_           |
-| Código aberto            | Sem componentes opacos no arranque                | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Utilitários**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Código aberto            | Sem componentes opacos no arranque                |
 
 ## Cuidados e limitações
 
@@ -75,7 +72,7 @@ segunda ISO.- Pessoas que estão a aprender e precisam de uma ferramenta bem doc
 
 O erro clássico e irreversível: escolher o disco errado na instalação do Ventoy.
 O instalador **formata** o dispositivo escolhido. Antes de confirmar, confirma o
-tamanho e a letra da unidade.A instalação altera a tabela de partições do USB. Confirma o disco e faz cópia dos dados.
+tamanho e a letra da unidade.
 
 ## Alternativas
 
@@ -87,7 +84,7 @@ tamanho e a letra da unidade.A instalação altera a tabela de partições do US
 | **Windows Media Creation Tool** | Instalar Windows oficialmente                  |
 | **Easy2Boot**                   | Alternativa mais antiga, com mais configuração |
 
-Para uso pontual, Rufus. Para uma pen de ferramentas, Ventoy.Rufus, balenaEtcher. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+Para uso pontual, Rufus. Para uma pen de ferramentas, Ventoy.
 
 ## Instalação segura
 
@@ -117,8 +114,8 @@ arranques com ela.
 arranque é bloqueado e parece que a pen não funciona.
 
 Para praticar a instalação de um sistema, segue o
-[Laboratório 001 — VM Linux](/laboratorios/linux/laboratorio-001-vm-linux).1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+[Laboratório 001 — VM Linux](/laboratorios/linux/laboratorio-001-vm-linux).
 
 ## Website oficial
 
-[https://www.ventoy.net/en/download.html](https://www.ventoy.net/en/download.html)
+[https://ventoy.net](https://ventoy.net)

@@ -1,15 +1,18 @@
 ---
 title: Windows Terminal
 description: Emulador moderno de terminal para PowerShell, CMD e ambientes WSL no Windows.
-category: Utilitarios
+category: Utilitários
 license: MIT
 platforms: Windows
-website: https://aka.ms/windowster
+website: https://aka.ms
 difficulty: Iniciação
 tags: windows, terminal, powershell, wsl
 publishedAt: 2026-12-11
 updatedAt: 2026-12-11
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -57,4 +60,4 @@ que executa os comandos.
 
 ## Website oficial
 
-https://aka.ms/windowster
+[https://aka.ms](https://aka.ms)

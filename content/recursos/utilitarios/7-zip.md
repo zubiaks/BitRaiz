@@ -4,12 +4,15 @@ description: Compactador e gestor de arquivos com suporte amplo de formatos e ci
 category: Utilitários
 license: LGPL, BSD e restrições unRAR em componentes
 platforms: Windows, Linux CLI, macOS CLI
-website: https://www.7-zip.org/
+website: https://7-zip.org
 difficulty: Iniciação
 tags: compressão, arquivos, 7z, zip
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -30,7 +33,7 @@ em texto, e pequena em ficheiros já comprimidos como JPEG ou MP4.
 | Formatos de leitura | 7z, ZIP, RAR, TAR, GZ, BZ2, XZ, ISO, DMG, MSI, WIM  |
 | Formatos de escrita | 7z, ZIP, TAR, GZ, BZ2, XZ                           |
 | Cifra               | AES-256 no 7z e no ZIP                              |
-| Interface           | Gráfica no Windows; `7z` em linha de comandos       | Cria e extrai 7z, ZIP, TAR, GZIP e muitos outros formatos. |
+| Interface           | Gráfica no Windows; `7z` em linha de comandos       |
 
 ## Para quem é útil?
 
@@ -40,10 +43,7 @@ em texto, e pequena em ficheiros já comprimidos como JPEG ou MP4.
 - **Quem automatiza** compressão em scripts, com `7z` na linha de comandos.
 
 Para uso diário no Windows 11, o Explorer já abre ZIP. O 7-Zip compensa pelos
-outros formatos, pela cifra e pela compressão melhor.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+outros formatos, pela cifra e pela compressão melhor.
 
 ## Pontos fortes
 
@@ -55,10 +55,7 @@ outros formatos, pela cifra e pela compressão melhor.- Pessoas que estão a apr
 | AES-256                 | Cópias de segurança cifradas com norma séria            |
 | Muitos formatos         | Um só programa para RAR, ISO, DMG, MSI                  |
 | Linha de comandos       | `7z a`, `7z x`, integrável em scripts                   |
-| Código aberto           | Auditável; sem risco de versão modificada               | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Utilitários**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Código aberto           | Auditável; sem risco de versão modificada               |
 
 ## Cuidados e limitações
 
@@ -73,7 +70,7 @@ outros formatos, pela cifra e pela compressão melhor.- Pessoas que estão a apr
 
 A limitação de segurança mais séria: **um arquivo comprimido é conteúdo de
 terceiros**. Extrair um `.exe` de um arquivo descarregado e executá-lo é o mesmo
-risco que descarregá-lo diretamente — o arquivador não verifica nada.Não abras arquivos inesperados; cifra com palavra-passe forte e guarda-a separadamente.
+risco que descarregá-lo diretamente — o arquivador não verifica nada.
 
 ## Alternativas
 
@@ -87,7 +84,7 @@ risco que descarregá-lo diretamente — o arquivador não verifica nada.Não ab
 | **`zstd`**                | Velocidade em pipelines e contentores               |
 
 Se só precisas de ZIP, não instales nada. Se precisas de RAR, 7z e ISO, o 7-Zip
-resolve tudo exceto criar RAR.PeaZip, WinRAR, ferramentas do sistema. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+resolve tudo exceto criar RAR.
 
 ## Instalação segura
 
@@ -117,8 +114,8 @@ Verificar a integridade de um arquivo:
 ```
 
 Um teste depois de criar uma cópia de segurança vale mais do que a cópia em
-si — é o que distingue uma cópia de uma esperança.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+si — é o que distingue uma cópia de uma esperança.
 
 ## Website oficial
 
-[https://www.7-zip.org/](https://www.7-zip.org/)
+[https://7-zip.org](https://7-zip.org)

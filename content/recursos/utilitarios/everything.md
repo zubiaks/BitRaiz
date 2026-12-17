@@ -4,12 +4,15 @@ description: Pesquisa de ficheiros por nome extremamente rápida para volumes Wi
 category: Utilitários
 license: Licença permissiva semelhante a MIT
 platforms: Windows
-website: https://www.voidtools.com/
+website: https://voidtools.com
 difficulty: Iniciação
 tags: pesquisa, ficheiros, windows, ntfs
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -30,7 +33,7 @@ milissegundos, porque não procura — consulta um índice.
 | Sistemas de ficheiros | NTFS (índice completo); FAT e rede em modo limitado    |
 | Pesquisa              | Nome, caminho, expressões com `*`, `?`, tamanho e data |
 | Índice                | Construído uma vez, atualizado pelo `USN Journal`      |
-| Consumo               | Poucos MB de RAM para milhões de ficheiros             | Indexa nomes e caminhos com baixo consumo e filtros avançados. |
+| Consumo               | Poucos MB de RAM para milhões de ficheiros             |
 
 ## Para quem é útil?
 
@@ -41,10 +44,7 @@ milissegundos, porque não procura — consulta um índice.
   segundos.
 
 Não substitui a pesquisa **dentro** dos ficheiros: o Everything indexa nomes e
-metadados, não conteúdo. Para conteúdo há o Windows Search ou o `ripgrep`.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+metadados, não conteúdo. Para conteúdo há o Windows Search ou o `ripgrep`.
 
 ## Pontos fortes
 
@@ -55,10 +55,7 @@ metadados, não conteúdo. Para conteúdo há o Windows Search ou o `ripgrep`.- 
 | Filtros combináveis  | `*.log tamanho:>100mb data:hoje`                       |
 | Exportação           | Lista de resultados para CSV                           |
 | Monitorização        | Vê alterações em tempo real numa pasta                 |
-| HTTP/FTP opcional    | Pesquisar a partir de outro dispositivo, na rede local | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Utilitários**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| HTTP/FTP opcional    | Pesquisar a partir de outro dispositivo, na rede local |
 
 ## Cuidados e limitações
 
@@ -73,7 +70,7 @@ metadados, não conteúdo. Para conteúdo há o Windows Search ou o `ripgrep`.- 
 
 A limitação que mais surpreende: em discos **não NTFS** (ou em unidades de rede
 mapeadas), o Everything cai para uma pesquisa tradicional — lenta como as
-outras. Não é um problema do programa, é uma limitação do sistema de ficheiros.Os resultados podem revelar nomes de ficheiros sensíveis; restringe serviços e acesso em rede.
+outras. Não é um problema do programa, é uma limitação do sistema de ficheiros.
 
 ## Alternativas
 
@@ -87,7 +84,7 @@ outras. Não é um problema do programa, é uma limitação do sistema de fichei
 | **PowerToys Run**  | Lançador com pesquisa de ficheiros                   |
 
 Para quem trabalha no terminal, `fd` e `ripgrep` fazem o mesmo com uma curva de
-aprendizagem maior e sem interface gráfica.Windows Search, Listary, Agent Ransack. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+aprendizagem maior e sem interface gráfica.
 
 ## Instalação segura
 
@@ -104,7 +101,7 @@ Configuração recomendada:
 
 Exemplos de pesquisa úteis:
 
-```
+```text
 *.log tamanho:>50mb
 ext:psd data:este-ano
 "relatório final" pasta:documentos
@@ -112,8 +109,8 @@ ext:psd data:este-ano
 
 Verificar o estado do índice: a barra inferior mostra o número de objetos
 indexados. Se esse número parar de subir, o `USN Journal` pode ter sido
-redefinido — reindexar resolve.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+redefinido — reindexar resolve.
 
 ## Website oficial
 
-[https://www.voidtools.com/](https://www.voidtools.com/)
+[https://voidtools.com](https://voidtools.com)
