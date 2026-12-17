@@ -130,7 +130,7 @@ docker scout quickview imagem:tag
 O primeiro comando corre a imagem sem escrita no sistema de ficheiros e sem
 capacidades extra; o segundo mostra vulnerabilidades conhecidas na imagem.
 
-Segue o [Laboratório de instalação de software](/laboratorios/linux/laboratorio-005-apt)
+Segue o [Laboratório de instalação de software](/laboratorios/linux/laboratorio-005-instalacao-de-software)
 para praticar gestão de pacotes antes de passar a contentores.
 
 ## Website oficial

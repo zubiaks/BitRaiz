@@ -119,7 +119,7 @@ Verificar a captura em linha de comandos:
 tshark -i any -f "port 53" -c 20
 ```
 
-O mesmo exercício está no [Laboratório de DNS](/laboratorios/redes/laboratorio-002-dns-na-pratica)
+O mesmo exercício está no [Laboratório de DNS](/laboratorios/redes/laboratorio-002-dns)
 e explicado em [DNS explicado](/wiki/redes/dns-explicado).
 
 ## Website oficial

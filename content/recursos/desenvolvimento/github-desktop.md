@@ -103,7 +103,7 @@ correto, para os commits aparecerem associados à tua conta.
 Para usar com GitLab ou outro servidor: **File → Clone repository → URL** e cola
 o endereço HTTPS do repositório.
 
-Depois, segue o [Laboratório 002 — branches](/laboratorios/git/laboratorio-002-branches-git),
+Depois, segue o [Laboratório 002 — branches](/laboratorios/git/laboratorio-002-branches),
 que pode ser feito na UI ou no terminal.
 
 ## Website oficial

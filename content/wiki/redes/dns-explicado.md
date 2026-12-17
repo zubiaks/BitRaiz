@@ -194,7 +194,7 @@ nslookup -type=MX example.com 1.1.1.1
 
 Se os valores diferirem entre resolvedores, o mais provável é TTL em curso, não
 erro de configuração. O laboratório com o passo a passo é o
-[Laboratório Redes 002](/laboratorios/redes/laboratorio-002-dns-na-pratica).
+[Laboratório Redes 002](/laboratorios/redes/laboratorio-002-dns).
 
 ## Fontes
 

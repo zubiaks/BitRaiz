@@ -172,7 +172,7 @@ gateway possível.
 | Gateway possível | `192.168.50.1`                    |
 
 O passo seguinte é dividir esta rede em segmentos menores: [Sub-redes IPv4](/wiki/redes/sub-redes).
-O laboratório correspondente é o [Laboratório Redes 001](/laboratorios/redes/laboratorio-001-diagnostico-ipv4).
+O laboratório correspondente é o [Laboratório Redes 001](/laboratorios/redes/laboratorio-001-ipv4).
 
 ## Fontes
 

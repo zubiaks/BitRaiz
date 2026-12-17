@@ -151,7 +151,7 @@ Para descobrir quem atribui os endereços, consulta o gateway em
 o próprio router, é ele que gere as concessões — ver [DHCP](/wiki/redes/dhcp).
 
 O laboratório correspondente é o
-[Laboratório Redes 001](/laboratorios/redes/laboratorio-001-diagnostico-ipv4).
+[Laboratório Redes 001](/laboratorios/redes/laboratorio-001-ipv4).
 
 Para perceber como o gateway é convertido em endereço local na Ethernet, consulta
 [ARP explicado](/wiki/redes/arp-explicado).

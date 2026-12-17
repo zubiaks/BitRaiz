@@ -227,7 +227,7 @@ cd ~
 rm -r ~/laboratorio-bitraiz
 ```
 
-O procedimento completo está no [Laboratório Linux 002](/laboratorios/linux/laboratorio-002-primeiros-comandos).
+O procedimento completo está no [Laboratório Linux 002](/laboratorios/linux/laboratorio-002-comandos-basicos).
 
 Para continuar a entender o sistema em execução, consulta
 [Processos e serviços Linux](/wiki/linux/processos-e-servicos).
