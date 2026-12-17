@@ -22,6 +22,9 @@ nextLab:
   - lab-linux-005
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -100,10 +103,10 @@ ficheiros ficam no disco com um UID que já não corresponde a ninguém.
 
 ## Validação
 
-- [ ] `id formando-lab` mostrou o grupo;
-- [ ] A sessão temporária funcionou;
-- [ ] A conta foi removida;
-- [ ] `getent group camada-lab` já não devolve resultado.
+- `id formando-lab` mostrou o grupo;
+- A sessão temporária funcionou;
+- A conta foi removida;
+- `getent group camada-lab` já não devolve resultado.
 
 ## Problemas comuns
 
@@ -117,11 +120,11 @@ O grupo ainda é o grupo principal de alguma conta. Confirma com
 `userdel` remove a conta, não encerra sessões abertas. Verifica com `who` e, se
 necessário, termina os processos com `pkill -u formando-lab`.
 
-## Segurança
+## Segurança e reversão
 
-Nunca cries contas de laboratório em servidores de produção sem autorização,
-registo e plano de remoção. Uma conta esquecida com palavra-passe temporária é
-uma porta aberta; o passo 5 não é opcional.
+- Nunca cries contas de laboratório em servidores de produção sem autorização, registo e plano de remoção;
+- Uma conta esquecida com palavra-passe temporária é uma porta aberta — o passo 5 (`userdel --remove` e `groupdel`) é obrigatório para reverter o ambiente;
+- Se algo ficar inconsistente na VM de testes, restaura o snapshot criado no Laboratório Linux 001.
 
 ## O que aprendeste
 
@@ -132,5 +135,5 @@ uma porta aberta; o passo 5 não é opcional.
 
 ## Fontes
 
-- [useradd(8)](https://manpages.ubuntu.com/manpages/noble/en/man8/useradd.8.html)
-- [usermod(8)](https://manpages.ubuntu.com/manpages/noble/en/man8/usermod.8.html)
+- [useradd(8)](https://ubuntu.com)
+- [usermod(8)](https://ubuntu.com)

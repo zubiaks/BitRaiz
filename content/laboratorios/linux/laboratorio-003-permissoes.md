@@ -22,6 +22,9 @@ nextLab:
   - lab-linux-004
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -105,10 +108,10 @@ escrita ao dono, mas mantém a execução.
 
 ## Validação
 
-- [ ] Observaste a falha inicial;
-- [ ] Interpretaste a saída de `ls -l`;
-- [ ] O script executa depois de `chmod u+x`;
-- [ ] Não usaste `chmod 777`.
+- Observaste a falha inicial;
+- Interpretaste a saída de `ls -l`;
+- O script executa depois de `chmod u+x`;
+- Não usaste `chmod 777`.
 
 ## Problemas comuns
 
@@ -122,14 +125,17 @@ ele. Confirma com `namei -l ./ola.sh`, que mostra as permissões de cada nível.
 O ficheiro pertence a outro utilizador. Só o dono ou `root` altera permissões —
 usa `sudo` apenas quando é mesmo necessário.
 
-## Boas práticas
+## Segurança e reversão
 
-- Aplicar o mínimo privilégio: `750` em vez de `777`;
-- `chmod -R` propaga o modo a tudo o que está dentro — revê o que vais afetar
-  com `ls -lR` antes;
-- `777` dá escrita a qualquer conta do sistema e é aceite por atacantes como
-  sinal de configuração descuidada;
-- Usar `sudo` apenas quando necessário.
+- Aplica sempre o princípio do mínimo privilégio: `750` ou `640` em vez de `777`;
+- `777` dá escrita a qualquer conta do sistema e compromete a integridade dos ficheiros;
+- `chmod -R` propaga o modo a tudo o que está dentro — revê o que vais afetar com `ls -lR` antes;
+- Para limpar a pasta deste laboratório no final, regressa a `~` e remove-a:
+
+```bash
+cd ~
+rm -r ~/bitraiz/lab-linux-003
+```
 
 ## O que aprendeste
 
@@ -140,5 +146,5 @@ usa `sudo` apenas quando é mesmo necessário.
 
 ## Fontes
 
-- [chmod — coreutils manual](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
-- [Ubuntu — Command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners)
+- [chmod — coreutils manual](https://gnu.org)
+- [Ubuntu — Command line for beginners](https://ubuntu.com)

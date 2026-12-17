@@ -18,9 +18,13 @@ relatedResources:
   - ubuntu
 prerequisites:
   - lab-linux-004
-nextLab: []
+nextLab:
+  - lab-linux-006
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -99,10 +103,12 @@ confirmar: em sistemas antigos pode propor remover pacotes que ainda queres.
 
 ## Validação
 
-- [ ] O índice foi atualizado;
-- [ ] Consultaste a informação do pacote;
-- [ ] `tree` executou;
-- [ ] O pacote foi removido.
+- O índice foi atualizado;
+- Consultaste a informação do pacote;
+- `tree` executou;
+- O pacote foi removido.
+
+## Problemas comuns
 
 ### `E: Could not get lock /var/lib/dpkg/lock-frontend`
 
@@ -116,12 +122,12 @@ O gestor ficou a meio de uma operação anterior. O próprio `apt` indica o coma
 a correr — normalmente `sudo dpkg --configure -a`. Corre-o antes de tentar
 instalar mais alguma coisa.
 
-## Boas práticas
+## Segurança e reversão
 
-- Preferir repositórios oficiais;
-- Rever pacotes e espaço antes de confirmar;
-- Não adicionar PPAs aleatórios: um PPA é confiança permanente numa chave;
-- Não interromper o gestor de pacotes durante alterações.
+- Prefere repositórios oficiais e revê sempre a lista de pacotes e espaço antes de confirmar;
+- Não adiciones PPAs aleatórios: um PPA concede confiança permanente a uma chave externa;
+- Nunca interrompas o gestor de pacotes durante alterações;
+- Para reverter completamente a instalação de um pacote (incluindo ficheiros de configuração), usa `sudo apt purge <pacote>`.
 
 ## O que aprendeste
 
@@ -132,5 +138,5 @@ instalar mais alguma coisa.
 
 ## Fontes
 
-- [Ubuntu — AptGet HowTo](https://help.ubuntu.com/community/AptGet/Howto)
-- [apt(8)](https://manpages.ubuntu.com/manpages/noble/en/man8/apt.8.html)
+- [Ubuntu — AptGet HowTo](https://ubuntu.com)
+- [apt(8)](https://ubuntu.com)

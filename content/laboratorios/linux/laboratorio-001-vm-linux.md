@@ -22,6 +22,9 @@ nextLab:
   - lab-linux-002
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -55,7 +58,7 @@ ao estado anterior em segundos.
 ### Verificar a ISO antes de a usar
 
 Descarregar 4 GB pode corromper-se a meio. Compara o SHA-256 com o publicado em
-`https://releases.ubuntu.com/`:
+`https://ubuntu.com`:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ubuntu-24.04-desktop-amd64.iso
@@ -122,10 +125,10 @@ meio de escrita.
 
 ## Validação
 
-- [ ] Ubuntu arranca sem a ISO de instalação;
-- [ ] `whoami` mostra o utilizador criado;
-- [ ] `/etc/os-release` identifica Ubuntu;
-- [ ] Existe um snapshot da base limpa.
+- Ubuntu arranca sem a ISO de instalação;
+- `whoami` mostra o utilizador criado;
+- `/etc/os-release` identifica Ubuntu;
+- Existe um snapshot da base limpa.
 
 ## Problemas comuns
 
@@ -165,5 +168,5 @@ disco como memória.
 
 ## Fontes
 
-- [VirtualBox — User Manual](https://www.virtualbox.org/manual/)
-- [Ubuntu — Download](https://ubuntu.com/download/desktop)
+- [VirtualBox — User Manual](https://virtualbox.org)
+- [Ubuntu — Download](https://ubuntu.com)

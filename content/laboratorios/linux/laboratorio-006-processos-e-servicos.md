@@ -60,7 +60,7 @@ Sair de `top` com `q`. Não alteres valores nem mates processos neste momento.
 
 ```bash
 sleep 300 &
-echo $!
+echo \$!
 jobs
 ```
 
@@ -69,8 +69,8 @@ jobs
 ### 3. Confirmar o processo
 
 ```bash
-ps -fp "$!"
-ps -o pid,ppid,user,stat,comm -p "$!"
+ps -fp "\$!"
+ps -o pid,ppid,user,stat,comm -p "\$!"
 ```
 
 Anota o PID, utilizador e estado.
@@ -78,21 +78,21 @@ Anota o PID, utilizador e estado.
 ### 4. Enviar uma suspensão temporária
 
 ```bash
-kill -STOP "$!"
-ps -o pid,stat,comm -p "$!"
+kill -STOP "\$!"
+ps -o pid,stat,comm -p "\$!"
 ```
 
 O estado deve incluir `T`. Continua o processo:
 
 ```bash
-kill -CONT "$!"
+kill -CONT "\$!"
 ```
 
 ### 5. Terminar com TERM
 
 ```bash
-kill -TERM "$!"
-wait "$!"
+kill -TERM "\$!"
+wait "\$!"
 jobs
 ```
 
@@ -112,12 +112,12 @@ serviço do resultado anterior e substitui o nome.
 
 ## Validação
 
-- [ ] O PID do processo temporário foi registado;
-- [ ] O processo apareceu em `ps`;
-- [ ] A suspensão mudou o estado para `T`;
-- [ ] `CONT` retomou o processo;
-- [ ] `TERM` terminou o processo;
-- [ ] Consultaste o estado e o log de um serviço.
+- O PID do processo temporário foi registado;
+- O processo apareceu em `ps`;
+- A suspensão mudou o estado para `T`;
+- `CONT` retomou o processo;
+- `TERM` terminou o processo;
+- Consultaste o estado e o log de um serviço.
 
 ## Problemas comuns
 
@@ -145,5 +145,5 @@ serviço do resultado anterior e substitui o nome.
 
 ## Fontes
 
-- [systemd](https://systemd.io/)
-- [Ubuntu Server — systemd](https://documentation.ubuntu.com/server/reference/service-management/systemd/)
+- [systemd](https://systemd.io)
+- [Ubuntu Server — systemd](https://ubuntu.com)

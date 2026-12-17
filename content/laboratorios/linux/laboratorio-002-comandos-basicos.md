@@ -22,6 +22,9 @@ nextLab:
   - lab-linux-003
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -138,10 +141,10 @@ Duas precauções que evitam desastres:
 
 ## Validação
 
-- [ ] Criaste `notas.txt`;
-- [ ] Copiaste e mudaste o nome;
-- [ ] `find` encontrou o ficheiro;
-- [ ] Eliminaste apenas a pasta do laboratório.
+- Criaste `notas.txt`;
+- Copiaste e mudaste o nome;
+- `find` encontrou o ficheiro;
+- Eliminaste apenas a pasta do laboratório.
 
 ## Problemas comuns
 
@@ -159,6 +162,12 @@ completo.
 Estás fora da tua pasta pessoal ou a tentar escrever num sítio do sistema. Volta
 a `~/` com `cd ~` — os laboratórios não precisam de `sudo`.
 
+## Segurança e reversão
+
+- Nunca executes `rm -r` sem verificar primeiro `pwd` e o caminho completo do alvo;
+- Mantém todas as experiências dentro de `~/bitraiz/` para nunca afetar ficheiros pessoais ou do sistema;
+- Se apagares por engano um ficheiro dentro da VM, podes restaurar o snapshot criado no Laboratório Linux 001.
+
 ## O que aprendeste
 
 - `pwd`, `ls -la` e `cd` dão-te orientação no sistema de ficheiros;
@@ -169,5 +178,5 @@ a `~/` com `cd ~` — os laboratórios não precisam de `sudo`.
 
 ## Fontes
 
-- [GNU Coreutils — rm](https://www.gnu.org/software/coreutils/manual/html_node/rm-invocation.html)
-- [Ubuntu — Command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners)
+- [GNU Coreutils — rm](https://gnu.org)
+- [Ubuntu — Command line for beginners](https://ubuntu.com)
