@@ -7,6 +7,9 @@ difficulty: Intermédio
 tags: linux, permissoes, chmod, chown, octal
 publishedAt: 2026-12-06
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que são permissões?
@@ -49,7 +52,7 @@ ls -l script.sh
 
 ![Anatomia da coluna de permissões de ls -l](/assets/wiki/linux/permissoes-octal.png)
 
-```
+```text
 -rwxr-xr--  1 ana developers 1234 dez  8 10:00 script.sh
 │└┬┘└┬┘└┬┘
 │ │  │  └── outros: r--  (só leitura)
@@ -188,6 +191,6 @@ find pasta -type f -exec chmod 644 {} \;
 
 ## Fontes
 
-- [Ubuntu — File permissions](https://ubuntu.com/tutorials/command-line-for-beginners#4-file-permissions)
-- [GNU Coreutils — chmod](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html)
-- [GNU Coreutils — chown](https://www.gnu.org/software/coreutils/manual/html_node/chown-invocation.html)
+- [Ubuntu — File permissions](https://ubuntu.com)
+- [GNU Coreutils — chmod](https://gnu.org)
+- [GNU Coreutils — chown](https://gnu.org)

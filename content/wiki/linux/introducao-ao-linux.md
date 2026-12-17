@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: linux, kernel, distribuição, sistema operativo
 publishedAt: 2026-12-03
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Linux, kernel e distribuição
@@ -100,7 +103,7 @@ Para uma comparação mais detalhada, consulta [Distribuições Linux](/wiki/lin
 | Instalar atualizações                   | Correções de segurança chegam por aí       |
 | Usar conta normal com `sudo` pontual    | Um erro destrutivo deixa de ser total      |
 | Instalar dos repositórios oficiais      | Pacotes assinados e com origem verificável |
-| Confirmar comandos antes de colar       | Um `curl …                                 | sh` corre código arbitrário como tu |
+| Confirmar comandos antes de colar       | Um `curl … \| sh` corre código arbitrário  |
 | Fazer cópias de segurança               | Nenhuma configuração substitui um backup   |
 | Evitar scripts desconhecidos com `sudo` | Dão ao autor controlo total da máquina     |
 
@@ -145,5 +148,5 @@ Depois de instalar, aprende a observar o sistema em
 
 ## Fontes
 
-- [The Linux Kernel documentation](https://docs.kernel.org/)
-- [Ubuntu documentation — Command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners)
+- [The Linux Kernel documentation](https://kernel.org)
+- [Ubuntu documentation — Command line for beginners](https://ubuntu.com)

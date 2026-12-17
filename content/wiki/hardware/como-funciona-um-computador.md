@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: computador, cpu, ram, ssd, hardware
 publishedAt: 2026-12-03
 updatedAt: 2026-12-03
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ![Diagrama dos componentes e do fluxo de dados num computador](/assets/wiki/computador-componentes.png)
@@ -150,5 +153,5 @@ nem sobreaquecimento: nesses casos, o problema volta em semanas.
 
 ## Fontes
 
-- [Computer Basics — What is a Computer?](https://edu.gcfglobal.org/en/computerbasics/what-is-a-computer/1/)
+- [Computer Basics — What is a Computer?](https://gcfglobal.org)
 - Documentação do fabricante dos componentes utilizados.

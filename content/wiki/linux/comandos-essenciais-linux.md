@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: linux, bash, terminal, comandos
 publishedAt: 2026-12-03
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Antes de começar
@@ -84,21 +87,12 @@ antes de o fazer, usa `cp -i` (pergunta) ou confirma o destino com `ls`.
 
 ## Permissões
 
--Cada ficheiro tem três grupos de permissões — dono, grupo e outros — cada um com leitura (`r`), escrita (`w`) e execução (`x`).
--
+Cada ficheiro tem três grupos de permissões — dono, grupo e outros — cada um
+com leitura (`r`), escrita (`w`) e execução (`x`). `chmod` altera permissões,
+`chown` altera dono. Para ver as permissões atuais, usa `ls -l`.
 
-| -   | Valor | Notação | Significado típico          |
-| --- | ----- | ------- | --------------------------- |
-| -   | `7`   | `rwx`   | Leitura, escrita e execução |
-| -   | `6`   | `rw-`   | Leitura e escrita           |
-| -   | `5`   | `r-x`   | Leitura e execução          |
-| -   | `4`   | `r--`   | Apenas leitura              |
-| -   | `0`   | `---`   | Sem permissões              |
-
--
-
--Exemplos: `chmod 644 ficheiro.txt` (dono lê/escreve, resto lê) e `chmod 755 script.sh` (dono tudo, resto lê/executa). +`chmod` altera permissões, `chown` altera dono. Para ver as permissões atuais, usa `ls -l`. +
-+Os detalhes — dono/grupo/outros, notação octal, permissões especiais e casos práticos — estão em [Permissões Linux](/wiki/linux/permissoes-linux).
+Os detalhes — dono/grupo/outros, notação octal, permissões especiais e casos
+práticos — estão em [Permissões Linux](/wiki/linux/permissoes-linux).
 
 ## Pesquisa e filtragem
 
@@ -233,11 +227,11 @@ cd ~
 rm -r ~/laboratorio-bitraiz
 ```
 
-O procedimento completo está no [Laboratório Linux 002](/laboratorios/linux/laboratorio-002-comandos-basicos).
+O procedimento completo está no [Laboratório Linux 002](/laboratorios/linux/laboratorio-002-primeiros-comandos).
 
 Para continuar a entender o sistema em execução, consulta
 [Processos e serviços Linux](/wiki/linux/processos-e-servicos).
 
 ## Fontes
 
-- [Ubuntu — The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners)
+- [Ubuntu — The Linux command line for beginners](https://ubuntu.com)

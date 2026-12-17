@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: linux, ubuntu, debian, fedora, mint
 publishedAt: 2026-12-03
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Porque existem tantas distribuições?
@@ -139,7 +142,7 @@ Depois de escolheres, o passo seguinte é instalar numa máquina virtual:
 
 ## Fontes
 
-- [Ubuntu — Release cycle](https://ubuntu.com/about/release-cycle)
-- [Debian — Releases](https://www.debian.org/releases/)
-- [Fedora — Releases documentation](https://docs.fedoraproject.org/en-US/releases/)
-- [Arch Linux Wiki](https://wiki.archlinux.org/title/Arch_Linux)
+- [Ubuntu — Release cycle](https://ubuntu.com)
+- [Debian — Releases](https://debian.org)
+- [Fedora — Releases documentation](https://fedoraproject.org)
+- [Arch Linux Wiki](https://archlinux.org)
