@@ -24,18 +24,23 @@ import type { SpaceStore } from "@/lib/spaces/store";
 let cached: Promise<SpaceStore> | null = null;
 
 export function spacesEnabled(): boolean {
-  return Boolean(process.env.COMMUNITY_DATABASE_URL);
+  return Boolean(process.env.COMMUNITY_DATABASE_URL?.trim());
 }
 
 export async function getSpaceStore(): Promise<SpaceStore> {
   if (!cached) {
     cached = (async () => {
-      const [{ getPostgresDialect }, { PostgresSpaceStore }] =
-        await Promise.all([
-          import("@/lib/db/postgres"),
-          import("@/lib/spaces/stores/postgres-spaces"),
-        ]);
-      return new PostgresSpaceStore(await getPostgresDialect());
+      try {
+        const [{ getPostgresDialect }, { PostgresSpaceStore }] =
+          await Promise.all([
+            import("@/lib/db/postgres"),
+            import("@/lib/spaces/stores/postgres-spaces"),
+          ]);
+        return new PostgresSpaceStore(await getPostgresDialect());
+      } catch (error) {
+        cached = null;
+        throw error;
+      }
     })();
   }
   return cached;
