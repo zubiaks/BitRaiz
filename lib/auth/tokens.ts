@@ -26,7 +26,7 @@ import "server-only";
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
-/** Nome da cookie de sessão. `__Host-` só existe em HTTPS — daí o `Secure`. */
+/** Nome da cookie de sessão. */
 export const SESSION_COOKIE = "bitraiz_sessao";
 /** Rascunho de OAuth: `state`, `verifier` e para onde voltar. Vive 10 minutos. */
 export const OAUTH_COOKIE = "bitraiz_oauth";
@@ -46,6 +46,11 @@ export function codeChallenge(verifier: string): string {
   return createHash("sha256").update(verifier).digest("base64url");
 }
 
+/** Hash SHA-256 em hexadecimal para armazenar tokens de sessão com segurança. */
+export function hashSessionToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
 /** Comparação em tempo constante — `===` numa string de segredo é um oráculo. */
 export function safeEqual(a: string, b: string): boolean {
   const left = Buffer.from(a, "utf8");
@@ -57,15 +62,24 @@ export function safeEqual(a: string, b: string): boolean {
 export type OAuthDraft = {
   state: string;
   verifier: string;
-  /** Só caminhos internos. Um `returnTo` com `//` é um open redirect. */
+  /** Só caminhos internos. Um `returnTo` com `//` ou `/\` é um open redirect. */
   returnTo: string;
 };
 
-/** Um `returnTo` só é aceite se for um caminho da própria plataforma. */
+/** Um `returnTo` só é aceite se for um caminho relativo da própria plataforma. */
 export function safeReturnTo(value: string | null | undefined): string {
   if (!value) return "/perfil";
-  if (!value.startsWith("/") || value.startsWith("//")) return "/perfil";
-  return value;
+  const trimmed = value.trim();
+  if (
+    trimmed.length > 512 ||
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\") ||
+    /[\r\n\0]/.test(trimmed)
+  ) {
+    return "/perfil";
+  }
+  return trimmed;
 }
 
 export function encodeDraft(draft: OAuthDraft): string {
@@ -78,9 +92,11 @@ export function decodeDraft(value: string | undefined): OAuthDraft | null {
   try {
     const parsed = JSON.parse(
       Buffer.from(value, "base64url").toString("utf8"),
-    ) as Partial<OAuthDraft>;
+    ) as Partial<OAuthDraft> | null;
 
     if (
+      !parsed ||
+      typeof parsed !== "object" ||
       typeof parsed.state !== "string" ||
       typeof parsed.verifier !== "string" ||
       parsed.state.length < 16 ||
@@ -108,4 +124,9 @@ export function cookieOptions(maxAgeSeconds: number) {
     path: "/",
     maxAge: maxAgeSeconds,
   };
+}
+
+/** Opções para expirar/apagar imediatamente uma cookie de autenticação. */
+export function expiredCookieOptions() {
+  return cookieOptions(0);
 }

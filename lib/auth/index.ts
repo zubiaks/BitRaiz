@@ -10,6 +10,7 @@
  *
  * Dependências:
  * - next/headers (cookies)
+ * - react (cache)
  * - lib/auth/store (contrato)
  * - lib/auth/stores/postgres-store
  *
@@ -22,6 +23,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { randomUUID } from "node:crypto";
 import {
   SESSION_COOKIE,
@@ -33,11 +35,11 @@ import type { AuthStore } from "@/lib/auth/store";
 import type { FavouriteStore } from "@/lib/auth/favourites";
 import type { ErasedAccount } from "@/lib/auth/store";
 import type { AuthUser, StoredUser } from "@/lib/auth/types";
-import { toAuthUser } from "@/lib/auth/types";
+import { isSessionExpired, toAuthUser } from "@/lib/auth/types";
 
 /** Sem base de dados não há contas — e dizê-lo é melhor que rebentar. */
 export function authEnabled(): boolean {
-  return Boolean(process.env.COMMUNITY_DATABASE_URL);
+  return Boolean(process.env.COMMUNITY_DATABASE_URL?.trim());
 }
 
 let cachedStore: Promise<AuthStore> | null = null;
@@ -52,7 +54,10 @@ export async function getAuthStore(): Promise<AuthStore> {
         ],
       );
       return new PostgresAuthStore(await getPostgresDialect());
-    })();
+    })().catch((error) => {
+      cachedStore = null;
+      throw error;
+    });
   }
   return cachedStore;
 }
@@ -64,7 +69,7 @@ export function resetAuthStore(): void {
 }
 
 /** O utilizador da sessão atual, ou `null`. Nunca lança. */
-export async function currentUser(): Promise<AuthUser | null> {
+export const currentUser = cache(async (): Promise<AuthUser | null> => {
   if (!authEnabled()) return null;
 
   const jar = await cookies();
@@ -74,7 +79,7 @@ export async function currentUser(): Promise<AuthUser | null> {
   try {
     const store = await getAuthStore();
     const session = await store.findSession(token);
-    if (!session) return null;
+    if (!session || isSessionExpired(session)) return null;
 
     const user = await store.findUserById(session.userId);
     return user ? toAuthUser(user) : null;
@@ -83,7 +88,7 @@ export async function currentUser(): Promise<AuthUser | null> {
     // ler um artigo continua a poder lê-lo, só não aparece como autenticado.
     return null;
   }
-}
+});
 
 /** Cria a sessão e devolve o token para a rota pôr na cookie. */
 export async function startSession(user: StoredUser): Promise<string> {
@@ -102,10 +107,13 @@ export async function startSession(user: StoredUser): Promise<string> {
     expiresAt: expiresAt.toISOString(),
   });
 
+  // Limpeza oportunista de sessões expiradas sem bloquear o login.
+  void store.pruneExpiredSessions?.().catch(() => {});
+
   return token;
 }
 
-/** Termina a sessão do token e devolve os dados da cookie para a apagar. */
+/** Termina a sessão do token. */
 export async function endSession(token: string): Promise<void> {
   const store = await getAuthStore();
   await store.deleteSession(token);
@@ -122,7 +130,10 @@ export async function getFavouriteStore(): Promise<FavouriteStore> {
           import("@/lib/auth/stores/postgres-favourites"),
         ]);
       return new PostgresFavouriteStore(await getPostgresDialect());
-    })();
+    })().catch((error) => {
+      cachedFavourites = null;
+      throw error;
+    });
   }
   return cachedFavourites;
 }

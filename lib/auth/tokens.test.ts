@@ -3,6 +3,8 @@ import {
   codeChallenge,
   decodeDraft,
   encodeDraft,
+  expiredCookieOptions,
+  hashSessionToken,
   randomToken,
   safeEqual,
   safeReturnTo,
@@ -38,6 +40,14 @@ describe("lib/auth/tokens", () => {
     expect(codeChallenge("a")).not.toBe(codeChallenge("b"));
   });
 
+  it("hashSessionToken produz SHA-256 hexadecimal determinístico", () => {
+    const hashA = hashSessionToken("token-secreto");
+    const hashB = hashSessionToken("token-secreto");
+    expect(hashA).toBe(hashB);
+    expect(hashA).toMatch(/^[a-f0-9]{64}$/);
+    expect(hashA).not.toBe(hashSessionToken("outro-token"));
+  });
+
   it("safeEqual compara sem sair cedo", () => {
     expect(safeEqual("abc", "abc")).toBe(true);
     expect(safeEqual("abc", "abd")).toBe(false);
@@ -60,6 +70,7 @@ describe("lib/auth/tokens", () => {
     expect(decodeDraft("")).toBeNull();
     expect(decodeDraft("nao-e-base64url-valido")).toBeNull();
     expect(decodeDraft(Buffer.from("{}").toString("base64url"))).toBeNull();
+    expect(decodeDraft(Buffer.from("null").toString("base64url"))).toBeNull();
   });
 
   it("recusa um rascunho com campos curtos (state ou verifier fracos)", () => {
@@ -74,15 +85,18 @@ describe("lib/auth/tokens", () => {
     expect(decodeDraft(weak)).toBeNull();
   });
 
-  it("returnTo só aceita caminhos internos", () => {
+  it("returnTo só aceita caminhos internos seguros", () => {
     expect(safeReturnTo("/perfil")).toBe("/perfil");
     expect(safeReturnTo("/meu-espaco?tab=favoritos")).toBe(
       "/meu-espaco?tab=favoritos",
     );
 
-    // Open redirect: um caminho que começa por `//` é outro domínio.
+    // Open redirect: `//`, `/\`, URL absoluto ou caracteres de controlo.
     expect(safeReturnTo("//evil.example")).toBe("/perfil");
+    expect(safeReturnTo("/\\evil.example")).toBe("/perfil");
     expect(safeReturnTo("https://evil.example")).toBe("/perfil");
+    expect(safeReturnTo("/perfil\r\nSet-Cookie: x=1")).toBe("/perfil");
+    expect(safeReturnTo(`/${"a".repeat(600)}`)).toBe("/perfil");
     expect(safeReturnTo(null)).toBe("/perfil");
     expect(safeReturnTo("")).toBe("/perfil");
   });
@@ -97,6 +111,13 @@ describe("lib/auth/tokens", () => {
     ).toString("base64url");
 
     expect(decodeDraft(hostile)?.returnTo).toBe("/perfil");
+  });
+
+  it("expiredCookieOptions limpa a cookie com maxAge 0", () => {
+    const opts = expiredCookieOptions();
+    expect(opts.maxAge).toBe(0);
+    expect(opts.httpOnly).toBe(true);
+    expect(opts.path).toBe("/");
   });
 
   it("as cookies não colidem com nomes genéricos", () => {

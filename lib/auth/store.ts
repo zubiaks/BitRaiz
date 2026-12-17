@@ -49,6 +49,9 @@ export interface AuthStore {
 
   /** Sessões de um utilizador — para o "terminar sessão em todo o lado". */
   deleteSessionsForUser(userId: string): Promise<number>;
+
+  /** Remove sessões expiradas acumuladas, devolvendo quantas foram limpas. */
+  pruneExpiredSessions?(): Promise<number>;
 }
 
 /**

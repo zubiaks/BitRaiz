@@ -60,6 +60,21 @@ export type GithubProfile = {
   avatarUrl: string | null;
 };
 
+function safeAvatarUrl(raw: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" || parsed.protocol === "http:"
+      ? trimmed
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 /** O que a interface recebe: nunca o token, nunca o id do provedor. */
 export function toAuthUser(user: StoredUser): AuthUser {
   return {
@@ -67,7 +82,17 @@ export function toAuthUser(user: StoredUser): AuthUser {
     handle: user.handle,
     displayName: user.displayName,
     email: user.email,
-    avatarUrl: user.avatarUrl,
+    avatarUrl: safeAvatarUrl(user.avatarUrl),
     createdAt: user.createdAt,
   };
+}
+
+/** `true` quando a sessão já expirou ou tem data inválida. */
+export function isSessionExpired(
+  session: Pick<Session, "expiresAt">,
+  nowMs = Date.now(),
+): boolean {
+  const expiresAtMs = Date.parse(session.expiresAt);
+  if (Number.isNaN(expiresAtMs)) return true;
+  return expiresAtMs <= nowMs;
 }
