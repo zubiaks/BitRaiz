@@ -19,9 +19,6 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { register, registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";
 
-// O projeto usa TypeScript com o alias `@/`; para correr fora do Next é
-// preciso ensinar ao Node a resolvê-los. Mesmo arranque que `db-migrate.mjs`:
-// um sítio só a saber disto seria um sítio só a poder partir.
 if (typeof registerHooks === "function") {
   const { resolve } = await import("./ts-alias-loader.mjs");
   registerHooks({ resolve });
@@ -39,13 +36,25 @@ const command = args[0];
 
 function flag(name, fallback = null) {
   const index = args.indexOf(`--${name}`);
-  if (index === -1) return fallback;
-  return args[index + 1] ?? fallback;
+  if (index === -1 || index + 1 >= args.length) return fallback;
+  const candidate = args[index + 1];
+  return candidate.startsWith("--") ? fallback : candidate;
 }
 
 function fail(message) {
   console.error(`✗ ${message}`);
   process.exit(1);
+}
+
+function parsePositiveInt(raw, label) {
+  if (raw === null || raw === undefined || String(raw).trim() === "") {
+    return null;
+  }
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1) {
+    fail(`${label} tem de ser um número inteiro ≥ 1.`);
+  }
+  return value;
 }
 
 if (!process.env.COMMUNITY_DATABASE_URL && !process.env.DATABASE_URL) {
@@ -58,8 +67,9 @@ const db = await getPostgresDialect();
 
 try {
   if (command === "criar") {
-    const slug = flag("slug");
-    const name = flag("nome");
+    const slug = flag("slug")?.trim().toLowerCase() ?? "";
+    const name = flag("nome")?.trim() ?? "";
+    const description = flag("descricao", "")?.trim() ?? "";
 
     if (!slug || !name) fail("Uso: criar --slug <endereco> --nome <nome>");
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
@@ -69,12 +79,13 @@ try {
     const existing = await db.query(`select id from spaces where slug = $1`, [
       slug,
     ]);
-    if (existing.rows.length > 0)
+    if (existing.rows.length > 0) {
       fail(`Já existe um espaço com o slug "${slug}".`);
+    }
 
     await db.query(
       `insert into spaces (id, slug, name, description) values ($1, $2, $3, $4)`,
-      [randomUUID(), slug, name, flag("descricao", "")],
+      [randomUUID(), slug, name, description],
     );
 
     console.log(`✓ Espaço "${name}" criado em /espacos/${slug}`);
@@ -84,35 +95,35 @@ try {
         " --papel gestor`.",
     );
   } else if (command === "convidar") {
-    const slug = flag("espaco");
-    if (!slug)
+    const slug = flag("espaco")?.trim().toLowerCase() ?? "";
+    if (!slug) {
       fail(
         "Uso: convidar --espaco <slug> [--usos 1] [--dias 30] [--papel membro]",
       );
+    }
 
     const { rows } = await db.query(
       `select id, name from spaces where slug = $1`,
       [slug],
     );
-    if (rows.length === 0)
+    if (rows.length === 0) {
       fail(`Não existe nenhum espaço com o slug "${slug}".`);
+    }
 
-    const spaceId = rows[0].id;
-    const maxUses = Number(flag("usos", "1"));
-    const days = flag("dias", null);
-    const role = flag("papel", "membro");
+    const spaceId = String(rows[0].id);
+    const maxUses = parsePositiveInt(flag("usos", "1"), "--usos") ?? 1;
+    const days = parsePositiveInt(flag("dias", null), "--dias");
+    const role = (flag("papel", "membro") ?? "membro").trim().toLowerCase();
 
-    if (!Number.isInteger(maxUses) || maxUses < 1)
-      fail("--usos tem de ser ≥ 1.");
-    if (!["membro", "gestor"].includes(role))
+    if (!["membro", "gestor"].includes(role)) {
       fail("--papel é 'membro' ou 'gestor'.");
+    }
 
     // 16 bytes em base64url: 22 caracteres. Um convite que se adivinha é uma
     // porta aberta; 128 bits não se adivinham.
     const code = randomBytes(16).toString("base64url");
-    const expiresAt = days
-      ? new Date(Date.now() + Number(days) * 24 * 60 * 60 * 1000)
-      : null;
+    const expiresAt =
+      days !== null ? new Date(Date.now() + days * 24 * 60 * 60 * 1000) : null;
 
     await db.query(
       `insert into space_invites (code, space_id, role, max_uses, expires_at)
@@ -135,7 +146,8 @@ try {
     const { rows } = await db.query(
       `select s.slug, s.name,
               (select count(*) from space_members m where m.space_id = s.id) as membros,
-              (select count(*) from space_materials t where t.space_id = s.id) as materiais
+              (select count(*) from space_materials t where t.space_id = s.id) as materiais,
+              (select count(*) from space_invites i where i.space_id = s.id) as convites
          from spaces s
         order by s.name`,
     );
@@ -147,7 +159,7 @@ try {
     } else {
       for (const row of rows) {
         console.log(
-          `  ${row.slug.padEnd(24)} ${row.name} — ${row.membros} membro(s), ${row.materiais} material(is)`,
+          `  ${String(row.slug).padEnd(24)} ${row.name} — ${row.membros} membro(s), ${row.materiais} material(is), ${row.convites} convite(s)`,
         );
       }
     }
