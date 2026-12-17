@@ -65,8 +65,9 @@ export class PostgresSpaceStore implements SpaceStore {
   private async membership(
     userId: string,
     spaceId: string,
+    db: Dialect = this.db,
   ): Promise<SpaceMember | null> {
-    const { rows } = await this.db.query(
+    const { rows } = await db.query(
       `select space_id, user_id, role, joined_at
          from space_members
         where space_id = $1 and user_id = $2`,
@@ -114,22 +115,23 @@ export class PostgresSpaceStore implements SpaceStore {
       [userId],
     );
 
-    const result: Array<Space & { role: SpaceRole }> = [];
+    const entries = await Promise.all(
+      memberships.map(async (membership) => {
+        const { rows } = await this.db.query(
+          `select id, slug, name, description, created_at from spaces where id = $1`,
+          [String(membership.space_id)],
+        );
+        if (rows.length === 0) return null;
+        return {
+          ...toSpace(rows[0]),
+          role: membership.role as SpaceRole,
+        };
+      }),
+    );
 
-    for (const membership of memberships) {
-      const { rows } = await this.db.query(
-        `select id, slug, name, description, created_at from spaces where id = $1`,
-        [String(membership.space_id)],
-      );
-      if (rows.length === 0) continue;
-
-      result.push({
-        ...toSpace(rows[0]),
-        role: membership.role as SpaceRole,
-      });
-    }
-
-    return result.sort((a, b) => a.name.localeCompare(b.name, "pt"));
+    return entries
+      .filter((entry): entry is Space & { role: SpaceRole } => entry !== null)
+      .sort((a, b) => a.name.localeCompare(b.name, "pt"));
   }
 
   async listMaterials(
@@ -266,53 +268,56 @@ export class PostgresSpaceStore implements SpaceStore {
     userId: string,
     code: string,
   ): Promise<{ space: Space; role: SpaceRole } | null> {
-    const { rows } = await this.db.query(
-      `select code, space_id, role, max_uses, uses, expires_at
-         from space_invites
-        where code = $1`,
-      [code],
-    );
+    return this.db.transaction(async (tx) => {
+      const { rows } = await tx.query(
+        `select code, space_id, role, max_uses, uses, expires_at
+           from space_invites
+          where code = $1`,
+        [code],
+      );
 
-    if (rows.length === 0) return null;
-    const invite = rows[0];
+      if (rows.length === 0) return null;
+      const invite = rows[0];
 
-    const expiresAt = invite.expires_at == null ? null : iso(invite.expires_at);
-    if (expiresAt && new Date(expiresAt).getTime() < Date.now()) return null;
-    if (Number(invite.uses) >= Number(invite.max_uses)) return null;
+      const expiresAt =
+        invite.expires_at == null ? null : iso(invite.expires_at);
+      if (expiresAt && new Date(expiresAt).getTime() < Date.now()) return null;
+      if (Number(invite.uses) >= Number(invite.max_uses)) return null;
 
-    const spaceId = String(invite.space_id);
-    const role = invite.role as SpaceRole;
+      const spaceId = String(invite.space_id);
+      const role = invite.role as SpaceRole;
 
-    // Já é membro: o convite não é consumido outra vez. Um convite gasto por
-    // quem já lá estava seria um convite perdido para outra pessoa.
-    const existing = await this.membership(userId, spaceId);
-    if (existing) {
-      const { rows: spaceRows } = await this.db.query(
+      // Já é membro: o convite não é consumido outra vez. Um convite gasto por
+      // quem já lá estava seria um convite perdido para outra pessoa.
+      const existing = await this.membership(userId, spaceId, tx);
+      if (existing) {
+        const { rows: spaceRows } = await tx.query(
+          `select id, slug, name, description, created_at from spaces where id = $1`,
+          [spaceId],
+        );
+        if (spaceRows.length === 0) return null;
+        return { space: toSpace(spaceRows[0]), role: existing.role };
+      }
+
+      const now = new Date();
+      await tx.query(
+        `insert into space_members (space_id, user_id, role, joined_at)
+         values ($1, $2, $3, $4)`,
+        [spaceId, userId, role, now],
+      );
+
+      await tx.query(
+        `update space_invites set uses = uses + 1 where code = $1`,
+        [code],
+      );
+
+      const { rows: spaceRows } = await tx.query(
         `select id, slug, name, description, created_at from spaces where id = $1`,
         [spaceId],
       );
       if (spaceRows.length === 0) return null;
-      return { space: toSpace(spaceRows[0]), role: existing.role };
-    }
 
-    const now = new Date();
-    await this.db.query(
-      `insert into space_members (space_id, user_id, role, joined_at)
-       values ($1, $2, $3, $4)`,
-      [spaceId, userId, role, now],
-    );
-
-    await this.db.query(
-      `update space_invites set uses = uses + 1 where code = $1`,
-      [code],
-    );
-
-    const { rows: spaceRows } = await this.db.query(
-      `select id, slug, name, description, created_at from spaces where id = $1`,
-      [spaceId],
-    );
-    if (spaceRows.length === 0) return null;
-
-    return { space: toSpace(spaceRows[0]), role };
+      return { space: toSpace(spaceRows[0]), role };
+    });
   }
 }
