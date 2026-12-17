@@ -1,13 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import { useAccountFavourites } from "@/components/personal/useAccountFavourites";
 import { usePersonal } from "@/components/personal/PersonalProvider";
 import { formatDate } from "@/lib/date";
 import { SITE } from "@/lib/site";
 import { clearState, exportState, importState } from "@/lib/personal/store";
+import { syncPersonalStateLocalFirst } from "@/lib/personal/sync-client";
 import type { PersonalKind, SavedItem } from "@/lib/personal/types";
 import styles from "./MeuEspaco.module.css";
 
@@ -47,10 +55,30 @@ export default function MeuEspacoClient() {
   } = usePersonal();
   const conta = useAccountFavourites();
   const [favFilter, setFavFilter] = useState<PersonalKind | "all">("all");
+  const [syncingProgress, setSyncingProgress] = useState(false);
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{
     tone: "success" | "error";
     text: string;
   } | null>(null);
+
+  const autoSyncedRef = useRef(false);
+
+  useEffect(() => {
+    if (!ready || conta.signedIn !== true || autoSyncedRef.current) return;
+    autoSyncedRef.current = true;
+
+    let cancelled = false;
+    void (async () => {
+      const outcome = await syncPersonalStateLocalFirst(state);
+      if (cancelled || !outcome.synced) return;
+      replaceState(outcome.state);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, conta.signedIn, state, replaceState]);
 
   const { favourites, history, labs, collections, preferences } = state;
 
@@ -84,6 +112,32 @@ export default function MeuEspacoClient() {
     history.length === 0 &&
     labs.length === 0 &&
     collections.length === 0;
+
+  async function handleManualSync() {
+    setSyncingProgress(true);
+    setSyncMessage(null);
+    try {
+      const outcome = await syncPersonalStateLocalFirst(state);
+      if (outcome.synced) {
+        replaceState(outcome.state);
+        setSyncMessage("Progresso sincronizado com a tua conta.");
+      } else if (outcome.reason === "offline") {
+        setSyncMessage("Sem ligação. Os dados continuam guardados localmente.");
+      } else if (outcome.reason === "unavailable") {
+        setSyncMessage(
+          "Sincronização indisponível neste ambiente. Tudo continua neste browser.",
+        );
+      } else if (outcome.reason === "unauthorized") {
+        setSyncMessage("Inicia sessão novamente para sincronizar.");
+      } else {
+        setSyncMessage(
+          "Não foi possível sincronizar agora. Nada se perdeu neste browser.",
+        );
+      }
+    } finally {
+      setSyncingProgress(false);
+    }
+  }
 
   function handleExport() {
     const blob = new Blob([exportState(state)], { type: "application/json" });
@@ -184,6 +238,7 @@ export default function MeuEspacoClient() {
     }
     deleteCollection(id);
   }
+
   return (
     <div className={styles.page}>
       {!empty ? (
@@ -220,8 +275,8 @@ export default function MeuEspacoClient() {
         ) : conta.signedIn ? (
           <div className={styles.accountBox}>
             <p className={styles.accountText}>
-              Tens sessão aberta. Os favoritos da conta aparecem aqui quando
-              voltares noutro computador.
+              Tens sessão aberta. Os favoritos e o progresso da conta aparecem
+              aqui quando voltares noutro computador.
             </p>
 
             {conta.pending.length > 0 ? (
@@ -247,6 +302,14 @@ export default function MeuEspacoClient() {
                   ? "A copiar…"
                   : "Copiar os favoritos deste browser para a conta"}
               </button>
+              <button
+                type="button"
+                className={styles.actionSecondary}
+                onClick={() => void handleManualSync()}
+                disabled={syncingProgress}
+              >
+                {syncingProgress ? "A sincronizar…" : "Sincronizar progresso"}
+              </button>
               <Link className={styles.actionSecondary} href="/perfil">
                 O meu perfil
               </Link>
@@ -255,6 +318,12 @@ export default function MeuEspacoClient() {
             {conta.message ? (
               <p className={styles.feedback} role="status">
                 {conta.message}
+              </p>
+            ) : null}
+
+            {syncMessage ? (
+              <p className={styles.feedback} role="status" aria-live="polite">
+                {syncMessage}
               </p>
             ) : null}
           </div>
@@ -354,6 +423,7 @@ export default function MeuEspacoClient() {
           </ul>
         )}
       </section>
+
       <section aria-labelledby="colecoes-title" className={styles.section}>
         <h2 id="colecoes-title">Coleções</h2>
         <p className={styles.note}>

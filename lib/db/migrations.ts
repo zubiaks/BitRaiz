@@ -241,6 +241,86 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0004_progresso_e_colecoes",
+    async up(db) {
+      // ── Progresso de leitura por utilizador e artigo.
+      await db.query(`
+        create table if not exists user_reading_progress (
+          user_id       uuid        not null references users(id) on delete cascade,
+          article_slug  text        not null,
+          first_read_at timestamptz not null default now(),
+          last_read_at  timestamptz not null default now(),
+          read_count    integer     not null default 1 check (read_count >= 1),
+          updated_at    timestamptz not null default now(),
+          deleted_at    timestamptz,
+          primary key (user_id, article_slug)
+        )
+      `);
+      await db.query(`
+        create index if not exists user_reading_progress_user_updated_idx
+          on user_reading_progress (user_id, updated_at desc)
+      `);
+
+      // ── Progresso de laboratórios por utilizador.
+      await db.query(`
+        create table if not exists user_lab_progress (
+          user_id         uuid        not null references users(id) on delete cascade,
+          lab_slug        text        not null,
+          status          text        not null default 'in_progress'
+                            check (status in ('in_progress', 'completed')),
+          completed_steps jsonb       not null default '[]'::jsonb,
+          started_at      timestamptz not null default now(),
+          completed_at    timestamptz,
+          updated_at      timestamptz not null default now(),
+          deleted_at      timestamptz,
+          primary key (user_id, lab_slug)
+        )
+      `);
+      await db.query(`
+        create index if not exists user_lab_progress_user_updated_idx
+          on user_lab_progress (user_id, updated_at desc)
+      `);
+
+      // ── Coleções criadas pelo utilizador.
+      await db.query(`
+        create table if not exists user_collections (
+          id          text        not null,
+          user_id     uuid        not null references users(id) on delete cascade,
+          title       text        not null,
+          description text        not null default '',
+          sort_order  integer     not null default 0,
+          created_at  timestamptz not null default now(),
+          updated_at  timestamptz not null default now(),
+          deleted_at  timestamptz,
+          primary key (user_id, id)
+        )
+      `);
+      await db.query(`
+        create index if not exists user_collections_user_updated_idx
+          on user_collections (user_id, updated_at desc)
+      `);
+
+      // ── Itens guardados dentro de cada coleção.
+      await db.query(`
+        create table if not exists user_collection_items (
+          user_id       uuid        not null references users(id) on delete cascade,
+          collection_id text        not null,
+          item_slug     text        not null,
+          added_at      timestamptz not null default now(),
+          updated_at    timestamptz not null default now(),
+          deleted_at    timestamptz,
+          primary key (user_id, collection_id, item_slug),
+          foreign key (user_id, collection_id)
+            references user_collections (user_id, id) on delete cascade
+        )
+      `);
+      await db.query(`
+        create index if not exists user_collection_items_user_updated_idx
+          on user_collection_items (user_id, updated_at desc)
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

@@ -24,6 +24,7 @@
 ./.husky/_/pre-rebase
 ./.husky/_/prepare-commit-msg
 ./.husky/pre-commit
+./.husky/pre-push
 ./.nvmrc
 ./CHANGELOG.md
 ./CONTRIBUTING.md
@@ -42,6 +43,8 @@
 ./app/api/espacos/materiais/[id]/route.ts
 ./app/api/espacos/materiais/route.ts
 ./app/api/favoritos/route.ts
+./app/api/progresso/sync/route.test.ts
+./app/api/progresso/sync/route.ts
 ./app/codigo-de-conduta/page.tsx
 ./app/contribuir/ContribuirPage.module.css
 ./app/contribuir/mural/MuralFilterList.tsx
@@ -282,6 +285,8 @@
 ./lib/personal/favourites-api.ts
 ./lib/personal/import.test.ts
 ./lib/personal/store.ts
+./lib/personal/sync-client.test.ts
+./lib/personal/sync-client.ts
 ./lib/personal/theme.test.ts
 ./lib/personal/theme.ts
 ./lib/personal/types.test.ts
@@ -341,6 +346,7 @@
 ./scripts/gen-diagrams.mjs
 ./scripts/generate-assets.mjs
 ./scripts/generate-manifest.mjs
+./scripts/repo-summary.mjs
 ./scripts/revisao.mjs
 ./scripts/ts-alias-loader.mjs
 ./tests/content-fixtures.ts
