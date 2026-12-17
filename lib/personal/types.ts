@@ -121,7 +121,7 @@ export const EMPTY_STATE: PersonalState = {
   labs: [],
   articles: [],
   collections: [],
-  // ··· Cópia, não referência: se um dia alguém mutar
+  // Cópia, não referência: se um dia alguém mutar
   // `EMPTY_STATE.preferences`, não muta `DEFAULT_PREFERENCES` para toda a app.
   preferences: { ...DEFAULT_PREFERENCES },
 };
