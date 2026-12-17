@@ -23,14 +23,22 @@ export function normalise(value: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
+/** Divide uma pesquisa em termos normalizados, ignorando espaços repetidos. */
+export function tokeniseQuery(query: string): string[] {
+  const cleaned = normalise(query.trim());
+  if (!cleaned) return [];
+  return cleaned.split(/\s+/).filter(Boolean);
+}
+
 /**
  * `true` quando todos os termos escritos aparecem no texto, em qualquer
  * ordem. Pesquisar "linux permissoes" encontra "Permissões no Linux".
  */
 export function matchesTerms(terms: string[], ...fields: string[]): boolean {
-  if (terms.length === 0) return true;
+  const normalisedTerms = terms.map(normalise).filter(Boolean);
+  if (normalisedTerms.length === 0) return true;
 
   const haystack = normalise(fields.join(" "));
 
-  return terms.every((term) => haystack.includes(term));
+  return normalisedTerms.every((term) => haystack.includes(term));
 }

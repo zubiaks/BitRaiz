@@ -1,9 +1,9 @@
 /**
- * Responsabilidade: formatação de datas timezone-safe.
+ * BitRaiz
+ *
+ * Responsabilidade: formatação de datas timezone-safe (`Europe/Lisbon`).
  * Dependências: nenhuma.
- * Utilizado por: todas as páginas que mostram uma data. Uma data
- * formatada em cinco sítios diferentes é uma data que aparece de cinco
- * maneiras diferentes.
+ * Utilizado por: todas as páginas e componentes que mostram uma data.
  */
 
 const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
@@ -14,9 +14,7 @@ const DATE_FMT = new Intl.DateTimeFormat("pt-PT", {
 });
 
 /**
- * O mesmo, por extenso ("8 de dezembro de 2026"). Era o formato que cinco
- * páginas reimplementavam com o seu próprio `Intl.DateTimeFormat` — cada uma
- * com um fuso diferente e uma forma diferente de tratar datas inválidas.
+ * O mesmo, por extenso ("8 de dezembro de 2026").
  */
 const LONG_FMT = new Intl.DateTimeFormat("pt-PT", {
   day: "numeric",
@@ -25,12 +23,34 @@ const LONG_FMT = new Intl.DateTimeFormat("pt-PT", {
   timeZone: "Europe/Lisbon",
 });
 
-export function formatDateLong(value: string | undefined | null): string {
-  if (!value) return "—";
-  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
+/**
+ * Data curta com hora e minutos ("17 de dez. de 2026, 14:30") para
+ * publicações de espaços, comentários e atividade recente.
+ */
+const DATE_TIME_FMT = new Intl.DateTimeFormat("pt-PT", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Lisbon",
+});
+
+function parseDateValue(value: string | undefined | null): Date | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+    ? `${trimmed}T00:00:00Z`
+    : trimmed;
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
-  return LONG_FMT.format(d);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+export function formatDateLong(value: string | undefined | null): string {
+  const d = parseDateValue(value);
+  return d ? LONG_FMT.format(d) : "—";
 }
 
 /**
@@ -42,9 +62,14 @@ export function formatDateLong(value: string | undefined | null): string {
  *   - "—" se inválida, vazia ou undefined
  */
 export function formatDate(value: string | undefined | null): string {
-  if (!value) return "—";
-  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
-  return DATE_FMT.format(d);
+  const d = parseDateValue(value);
+  return d ? DATE_FMT.format(d) : "—";
+}
+
+/**
+ * Formata um timestamp ISO com data curta e hora em `Europe/Lisbon`.
+ */
+export function formatDateTime(value: string | undefined | null): string {
+  const d = parseDateValue(value);
+  return d ? DATE_TIME_FMT.format(d) : "—";
 }

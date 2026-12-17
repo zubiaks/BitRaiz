@@ -8,6 +8,7 @@
  * Dependências:
  * - node:fs/promises
  * - node:path
+ * - react (cache)
  * - js-yaml
  * - server-only
  *
@@ -28,6 +29,7 @@ import "server-only";
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 import { load } from "js-yaml";
 
 import { shouldIgnoreFile } from "./loader-utils";
@@ -43,45 +45,25 @@ export type LabDifficulty = "Iniciação" | "Intermédio" | "Avançado";
 
 export type Lab = {
   id: string;
-
   title: string;
-
   description: string;
-
   category: string;
-
   difficulty: LabDifficulty;
-
   estimatedTime: number;
-
   status: LabStatus;
-
   featured: boolean;
-
   tags: string[];
-
   relatedArticles: string[];
-
   relatedResources: string[];
-
   prerequisites: string[];
-
   nextLab: string[];
-
   publishedAt: string;
-
   updatedAt: string;
-
   author: string;
-
   reviewer: string;
-
   reviewedAt: string;
-
   slug: string[];
-
   content: string;
-
   sourcePath: string;
 };
 
@@ -108,15 +90,20 @@ function parseFrontmatter(source: string, sourcePath: string) {
 
   if (!match) {
     throw new Error(
-      `O laboratório "${sourcePath}" não contém frontmatter válido.`,
+      `O laboratório “${sourcePath}” não contém frontmatter válido.`,
     );
   }
 
   const metadata = (load(match[1]) ?? {}) as Record<string, unknown>;
+  const content = match[2].trim();
+
+  if (!content) {
+    throw new Error(`O laboratório “${sourcePath}” não possui conteúdo.`);
+  }
 
   return {
     metadata,
-    content: match[2].trim(),
+    content,
   };
 }
 
@@ -126,28 +113,46 @@ function toStringArray(value: unknown): string[] {
   }
 
   if (Array.isArray(value)) {
-    return value
-      .map(String)
-      .map((item) => item.trim())
-      .filter(Boolean);
+    return [
+      ...new Set(
+        value
+          .map(String)
+          .map((item) => item.trim())
+          .filter(Boolean),
+      ),
+    ];
   }
 
   if (typeof value === "string") {
-    return value
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
+    return [
+      ...new Set(
+        value
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean),
+      ),
+    ];
   }
 
   return [];
 }
 
-function isValidDate(value: unknown): boolean {
-  if (!value || typeof value !== "string") {
+function toIsoDateString(value: unknown): string {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  if (typeof value === "string") {
+    return value.trim();
+  }
+  return "";
+}
+
+function isValidDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
 
-  return !Number.isNaN(Date.parse(value));
+  return !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
 }
 
 function required(
@@ -159,13 +164,12 @@ function required(
 
   if (value === undefined || value === null || String(value).trim() === "") {
     throw new Error(
-      `Falta o metadado obrigatório "${field}" no laboratório "${sourcePath}".`,
+      `Falta o metadado obrigatório “${field}” no laboratório “${sourcePath}”.`,
     );
   }
 
   return value;
 }
-
 function toLab(source: string, slug: string[]): Lab {
   const sourcePath = `${slug.join("/")}.md`;
 
@@ -192,13 +196,17 @@ function toLab(source: string, slug: string[]): Lab {
     10,
   );
 
-  if (Number.isNaN(estimatedTime)) {
+  if (Number.isNaN(estimatedTime) || estimatedTime <= 0) {
     throw new Error(`Tempo estimado inválido em ${sourcePath}.`);
   }
 
-  const publishedAt = String(required(metadata, "publishedAt", sourcePath));
+  const publishedAt = toIsoDateString(
+    required(metadata, "publishedAt", sourcePath),
+  );
 
-  const updatedAt = String(required(metadata, "updatedAt", sourcePath));
+  const updatedAt = toIsoDateString(
+    required(metadata, "updatedAt", sourcePath),
+  );
 
   if (!isValidDate(publishedAt)) {
     throw new Error(`publishedAt inválido em ${sourcePath}.`);
@@ -208,12 +216,22 @@ function toLab(source: string, slug: string[]): Lab {
     throw new Error(`updatedAt inválido em ${sourcePath}.`);
   }
 
+  if (
+    Date.parse(`${updatedAt}T00:00:00Z`) <
+    Date.parse(`${publishedAt}T00:00:00Z`)
+  ) {
+    throw new Error(
+      `updatedAt não pode ser anterior a publishedAt em ${sourcePath}.`,
+    );
+  }
+
   const author =
-    typeof metadata.author === "string" ? metadata.author.trim() : "Zubiaks";
+    typeof metadata.author === "string" && metadata.author.trim()
+      ? metadata.author.trim()
+      : "Zubiaks";
   const reviewer =
     typeof metadata.reviewer === "string" ? metadata.reviewer.trim() : "";
-  const reviewedAt =
-    typeof metadata.reviewedAt === "string" ? metadata.reviewedAt.trim() : "";
+  const reviewedAt = toIsoDateString(metadata.reviewedAt);
 
   if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
     throw new Error(
@@ -236,46 +254,26 @@ function toLab(source: string, slug: string[]): Lab {
   }
 
   return {
-    id: String(required(metadata, "id", sourcePath)),
-
-    title: String(required(metadata, "title", sourcePath)),
-
-    description: String(required(metadata, "description", sourcePath)),
-
-    category: String(required(metadata, "category", sourcePath)),
-
+    id: String(required(metadata, "id", sourcePath)).trim(),
+    title: String(required(metadata, "title", sourcePath)).trim(),
+    description: String(required(metadata, "description", sourcePath)).trim(),
+    category: String(required(metadata, "category", sourcePath)).trim(),
     difficulty,
-
     estimatedTime,
-
     status,
-
     featured: metadata.featured === true,
-
     tags: toStringArray(metadata.tags),
-
     relatedArticles: toStringArray(metadata.relatedArticles),
-
     relatedResources: toStringArray(metadata.relatedResources),
-
     prerequisites: toStringArray(metadata.prerequisites),
-
     nextLab: toStringArray(metadata.nextLab),
-
     publishedAt,
-
     updatedAt,
-
     author,
-
     reviewer,
-
     reviewedAt,
-
     slug,
-
     content,
-
     sourcePath,
   };
 }
@@ -288,7 +286,7 @@ function validateUniqueIds(labs: Lab[]) {
 
     if (existing) {
       throw new Error(
-        `ID duplicado "${lab.id}" encontrado em "${existing}" e "${lab.sourcePath}".`,
+        `ID duplicado “${lab.id}” encontrado em “${existing}” e “${lab.sourcePath}”.`,
       );
     }
 
@@ -317,7 +315,7 @@ async function walk(
         ]);
       }
 
-      if (!entry.name.endsWith(".md")) {
+      if (!entry.isFile() || !entry.name.toLowerCase().endsWith(".md")) {
         return [];
       }
 
@@ -337,7 +335,7 @@ async function walk(
   return labs.flat();
 }
 
-export async function getLabs(): Promise<Lab[]> {
+export const getLabs = cache(async (): Promise<Lab[]> => {
   try {
     const labs = await walk(LABS_ROOT);
 
@@ -353,9 +351,13 @@ export async function getLabs(): Promise<Lab[]> {
 
     throw error;
   }
-}
+});
 
-export async function getLab(slug: string[]): Promise<Lab | null> {
+export const getLab = cache(async (slug: string[]): Promise<Lab | null> => {
+  if (slug.length === 0) {
+    return null;
+  }
+
   const safeSegments = slug.filter((segment) => /^[a-z0-9-]+$/.test(segment));
 
   if (safeSegments.length !== slug.length) {
@@ -381,4 +383,4 @@ export async function getLab(slug: string[]): Promise<Lab | null> {
 
     throw error;
   }
-}
+});

@@ -9,7 +9,7 @@ import {
   typeLabel,
 } from "@/lib/contributions";
 
-const STORE = path.join(process.cwd(), "content", "contribuicoes.json");
+const STORE = path.join(process.cwd(), "content", "contributions.json");
 
 function valid(overrides: Record<string, unknown> = {}) {
   return {
@@ -39,6 +39,23 @@ describe("lib/contributions", () => {
     expect(entry).not.toBeNull();
     expect(entry?.id).toBe("abc-123");
     expect(entry?.status).toBe("Aceite");
+  });
+
+  it("normaliza timestamps ISO para YYYY-MM-DD", () => {
+    const entry = normalise(
+      valid({
+        createdAt: "2026-12-09T14:30:00.000Z",
+        reviewedAt: "2026-12-10T09:15:00.000Z",
+      }),
+    );
+    expect(entry?.createdAt).toBe("2026-12-09");
+    expect(entry?.reviewedAt).toBe("2026-12-10");
+  });
+
+  it("rejeita datas createdAt inválidas ou em falta", () => {
+    expect(normalise(valid({ createdAt: "" }))).toBeNull();
+    expect(normalise(valid({ createdAt: "invalida" }))).toBeNull();
+    expect(normalise(valid({ createdAt: "2026-99-99" }))).toBeNull();
   });
 
   it("assume o estado Nova quando não é indicado", () => {

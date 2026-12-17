@@ -9,8 +9,11 @@
  * não conteúdo editorial da plataforma.
  */
 
+import "server-only";
+
 import fs from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 
 export type LegalDocument = {
   /** Caminho da rota, ex.: `/regulamento`. */
@@ -52,24 +55,31 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocument> = {
 
 const LEGAL_ROOT = path.join(process.cwd(), "docs", "legal");
 
-export async function getLegalDocument(key: string): Promise<{
-  meta: LegalDocument;
-  content: string;
-} | null> {
-  const meta = LEGAL_DOCUMENTS[key];
-
-  if (!meta) {
-    return null;
-  }
-
-  try {
-    const source = await fs.readFile(path.join(LEGAL_ROOT, meta.file), "utf8");
-    return { meta, content: source.replace(/^\uFEFF/, "").trim() };
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+export const getLegalDocument = cache(
+  async (
+    key: string,
+  ): Promise<{
+    meta: LegalDocument;
+    content: string;
+  } | null> => {
+    if (!Object.hasOwn(LEGAL_DOCUMENTS, key)) {
       return null;
     }
 
-    throw error;
-  }
-}
+    const meta = LEGAL_DOCUMENTS[key];
+
+    try {
+      const source = await fs.readFile(
+        path.join(LEGAL_ROOT, meta.file),
+        "utf8",
+      );
+      return { meta, content: source.replace(/^\uFEFF/, "").trim() };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        return null;
+      }
+
+      throw error;
+    }
+  },
+);

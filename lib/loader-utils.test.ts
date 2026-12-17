@@ -1,5 +1,5 @@
 /**
- * Testes unitários — `matchesReference` (lib/loader-utils.ts).
+ * Testes unitários — `matchesReference` e `shouldIgnoreFile` (lib/loader-utils.ts).
  *
  * Regressão de 0.5.0: a comparação por sufixo fazia `lab-1`
  * corresponder a `lab-11`.
@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from "vitest";
 
-import { matchesReference, shouldIgnoreFile } from "../lib/loader-utils";
+import { matchesReference, shouldIgnoreFile } from "@/lib/loader-utils";
 
 describe("matchesReference", () => {
   const slug = ["linux", "laboratorio-001-vm-linux"];
@@ -15,6 +15,15 @@ describe("matchesReference", () => {
 
   it("aceita o caminho de slug completo", () => {
     expect(matchesReference("linux/laboratorio-001-vm-linux", slug, id)).toBe(
+      true,
+    );
+  });
+
+  it("normaliza barras iniciais/finais e separadores Windows", () => {
+    expect(matchesReference("/linux/laboratorio-001-vm-linux/", slug, id)).toBe(
+      true,
+    );
+    expect(matchesReference("linux\\laboratorio-001-vm-linux", slug, id)).toBe(
       true,
     );
   });
@@ -47,9 +56,10 @@ describe("matchesReference", () => {
     expect(matchesReference("linux", slug, id)).toBe(false);
   });
 
-  it("devolve false para referências vazias", () => {
+  it("devolve false para referências vazias ou slug vazio", () => {
     expect(matchesReference("", slug, id)).toBe(false);
     expect(matchesReference("   ", slug, id)).toBe(false);
+    expect(matchesReference("lab-linux-001", [], id)).toBe(false);
   });
 
   it("funciona sem id", () => {
@@ -59,13 +69,15 @@ describe("matchesReference", () => {
 });
 
 describe("shouldIgnoreFile", () => {
-  it("ignora README, templates e ficheiros com underscore", () => {
+  it("ignora README, templates, ficheiros com underscore e ocultos", () => {
     expect(shouldIgnoreFile("README.md")).toBe(true);
     expect(shouldIgnoreFile("readme.md")).toBe(true);
     expect(shouldIgnoreFile("TEMPLATE-ARTIGO.md.txt")).toBe(true);
     expect(shouldIgnoreFile("template-recurso.md")).toBe(true);
     expect(shouldIgnoreFile("_templates")).toBe(true);
     expect(shouldIgnoreFile("_privado.md")).toBe(true);
+    expect(shouldIgnoreFile(".DS_Store")).toBe(true);
+    expect(shouldIgnoreFile(".gitkeep")).toBe(true);
   });
 
   it("não ignora conteúdo normal", () => {

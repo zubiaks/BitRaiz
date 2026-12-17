@@ -8,6 +8,7 @@
  * Dependências:
  * - node:fs/promises
  * - node:path
+ * - react (cache)
  * - js-yaml
  * - server-only
  *
@@ -28,6 +29,7 @@ import "server-only";
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 import { load } from "js-yaml";
 
 import { shouldIgnoreFile } from "./loader-utils";
@@ -37,44 +39,26 @@ export type ProjectStatus =
 
 export type Project = {
   id: string;
-
   title: string;
-
   description: string;
-
   category: string;
-
   status: ProjectStatus;
-
   featured: boolean;
-
   tags: string[];
-
   stack: string[];
-
   repository: string;
-
   website: string;
-
   license: string;
-
   relatedArticles: string[];
-
   relatedResources: string[];
-
   relatedLabs: string[];
-
   publishedAt: string;
-
   updatedAt: string;
   author: string;
   reviewer: string;
   reviewedAt: string;
-
   slug: string[];
-
   content: string;
-
   sourcePath: string;
 };
 
@@ -93,29 +77,42 @@ function parseFrontmatter(source: string, sourcePath: string) {
   const match = cleanSource.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
 
   if (!match) {
-    throw new Error(`O projeto "${sourcePath}" não contém frontmatter válido.`);
+    throw new Error(`O projeto “${sourcePath}” não contém frontmatter válido.`);
   }
 
   const metadata = (load(match[1]) ?? {}) as Record<string, unknown>;
+  const content = match[2].trim();
 
-  return { metadata, content: match[2].trim() };
+  if (!content) {
+    throw new Error(`O projeto “${sourcePath}” não possui conteúdo.`);
+  }
+
+  return { metadata, content };
 }
 
 function toStringArray(value: unknown): string[] {
   if (!value) return [];
 
   if (Array.isArray(value)) {
-    return value
-      .map(String)
-      .map((item) => item.trim())
-      .filter(Boolean);
+    return [
+      ...new Set(
+        value
+          .map(String)
+          .map((item) => item.trim())
+          .filter(Boolean),
+      ),
+    ];
   }
 
   if (typeof value === "string") {
-    return value
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
+    return [
+      ...new Set(
+        value
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean),
+      ),
+    ];
   }
 
   return [];
@@ -125,9 +122,21 @@ function optionalString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function isValidDate(value: unknown): boolean {
-  if (!value || typeof value !== "string") return false;
-  return !Number.isNaN(Date.parse(value));
+function toIsoDateString(value: unknown): string {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  if (typeof value === "string") {
+    return value.trim();
+  }
+  return "";
+}
+
+function isValidDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+  return !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
 }
 
 function required(
@@ -139,7 +148,7 @@ function required(
 
   if (value === undefined || value === null || String(value).trim() === "") {
     throw new Error(
-      `Falta o metadado obrigatório "${field}" no projeto "${sourcePath}".`,
+      `Falta o metadado obrigatório “${field}” no projeto “${sourcePath}”.`,
     );
   }
 
@@ -157,8 +166,12 @@ function toProject(source: string, slug: string[]): Project {
     throw new Error(`Estado inválido em ${sourcePath}.`);
   }
 
-  const publishedAt = String(required(metadata, "publishedAt", sourcePath));
-  const updatedAt = String(required(metadata, "updatedAt", sourcePath));
+  const publishedAt = toIsoDateString(
+    required(metadata, "publishedAt", sourcePath),
+  );
+  const updatedAt = toIsoDateString(
+    required(metadata, "updatedAt", sourcePath),
+  );
 
   if (!isValidDate(publishedAt)) {
     throw new Error(`publishedAt inválido em ${sourcePath}.`);
@@ -168,62 +181,64 @@ function toProject(source: string, slug: string[]): Project {
     throw new Error(`updatedAt inválido em ${sourcePath}.`);
   }
 
+  if (
+    Date.parse(`${updatedAt}T00:00:00Z`) <
+    Date.parse(`${publishedAt}T00:00:00Z`)
+  ) {
+    throw new Error(
+      `updatedAt não pode ser anterior a publishedAt em ${sourcePath}.`,
+    );
+  }
+
   const author =
-    typeof metadata.author === "string" ? metadata.author.trim() : "Zubiaks";
+    typeof metadata.author === "string" && metadata.author.trim()
+      ? metadata.author.trim()
+      : "Zubiaks";
   const reviewer =
     typeof metadata.reviewer === "string" ? metadata.reviewer.trim() : "";
-  const reviewedAt =
-    typeof metadata.reviewedAt === "string" ? metadata.reviewedAt.trim() : "";
+  const reviewedAt = toIsoDateString(metadata.reviewedAt);
 
   if ((reviewer && !reviewedAt) || (!reviewer && reviewedAt)) {
     throw new Error(
       `Revisão incompleta em ${sourcePath}: reviewer e reviewedAt devem ser usados em conjunto.`,
     );
   }
-  if (reviewedAt && !isValidDate(reviewedAt)) {
-    throw new Error(`reviewedAt inválido em ${sourcePath}.`);
+  if (reviewedAt) {
+    if (!isValidDate(reviewedAt)) {
+      throw new Error(`reviewedAt inválido em ${sourcePath}.`);
+    }
+    if (
+      Date.parse(`${reviewedAt}T00:00:00Z`) <
+      Date.parse(`${publishedAt}T00:00:00Z`)
+    ) {
+      throw new Error(
+        `reviewedAt não pode ser anterior a publishedAt em ${sourcePath}.`,
+      );
+    }
   }
 
   return {
-    id: String(required(metadata, "id", sourcePath)),
-
-    title: String(required(metadata, "title", sourcePath)),
-
-    description: String(required(metadata, "description", sourcePath)),
-
-    category: String(required(metadata, "category", sourcePath)),
-
+    id: String(required(metadata, "id", sourcePath)).trim(),
+    title: String(required(metadata, "title", sourcePath)).trim(),
+    description: String(required(metadata, "description", sourcePath)).trim(),
+    category: String(required(metadata, "category", sourcePath)).trim(),
     status,
-
     featured: metadata.featured === true,
-
     tags: toStringArray(metadata.tags),
-
     stack: toStringArray(metadata.stack),
-
     repository: optionalString(metadata.repository),
-
     website: optionalString(metadata.website),
-
     license: optionalString(metadata.license),
-
     relatedArticles: toStringArray(metadata.relatedArticles),
-
     relatedResources: toStringArray(metadata.relatedResources),
-
     relatedLabs: toStringArray(metadata.relatedLabs),
-
     publishedAt,
-
     updatedAt,
     author,
     reviewer,
     reviewedAt,
-
     slug,
-
     content,
-
     sourcePath,
   };
 }
@@ -236,7 +251,7 @@ function validateUniqueIds(projects: Project[]) {
 
     if (existing) {
       throw new Error(
-        `ID duplicado "${project.id}" encontrado em "${existing}" e "${project.sourcePath}".`,
+        `ID duplicado “${project.id}” encontrado em “${existing}” e “${project.sourcePath}”.`,
       );
     }
 
@@ -261,7 +276,9 @@ async function walk(
         ]);
       }
 
-      if (!entry.name.endsWith(".md")) return [];
+      if (!entry.isFile() || !entry.name.toLowerCase().endsWith(".md")) {
+        return [];
+      }
 
       const slug = [...segments, entry.name.replace(/\.md$/i, "")];
 
@@ -277,7 +294,7 @@ async function walk(
   return projects.flat();
 }
 
-export async function getProjects(): Promise<Project[]> {
+export const getProjects = cache(async (): Promise<Project[]> => {
   try {
     const projects = await walk(PROJECTS_ROOT);
 
@@ -290,27 +307,31 @@ export async function getProjects(): Promise<Project[]> {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw error;
   }
-}
+});
 
-export async function getProject(slug: string[]): Promise<Project | null> {
-  const safeSegments = slug.filter((segment) => /^[a-z0-9-]+$/.test(segment));
+export const getProject = cache(
+  async (slug: string[]): Promise<Project | null> => {
+    if (slug.length === 0) return null;
 
-  if (safeSegments.length !== slug.length) return null;
+    const safeSegments = slug.filter((segment) => /^[a-z0-9-]+$/.test(segment));
 
-  const filePath = path.resolve(PROJECTS_ROOT, ...safeSegments) + ".md";
+    if (safeSegments.length !== slug.length) return null;
 
-  const relativePath = path.relative(PROJECTS_ROOT, filePath);
+    const filePath = path.resolve(PROJECTS_ROOT, ...safeSegments) + ".md";
 
-  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
-    return null;
-  }
+    const relativePath = path.relative(PROJECTS_ROOT, filePath);
 
-  try {
-    const source = await fs.readFile(filePath, "utf8");
+    if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+      return null;
+    }
 
-    return toProject(source, safeSegments);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw error;
-  }
-}
+    try {
+      const source = await fs.readFile(filePath, "utf8");
+
+      return toProject(source, safeSegments);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+      throw error;
+    }
+  },
+);

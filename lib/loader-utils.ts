@@ -4,7 +4,7 @@
  * Módulo: utilitários partilhados dos loaders de conteúdo.
  *
  * Responsabilidade:
- * - Normalizar nomes de ficheiros a ignorar (README, templates, `_`);
+ * - Normalizar nomes de ficheiros a ignorar (README, templates, `_`, ocultos);
  * - Comparar identificadores de referências entre módulos.
  *
  * Regras:
@@ -14,8 +14,8 @@
 
 /**
  * Ficheiros que nunca são conteúdo publicável:
- * README.md, ficheiros template-* / TEMPLATE-*, e qualquer nome que
- * comece por `_`.
+ * README.md, ficheiros template-* / TEMPLATE-*, ficheiros ocultos (`.`)
+ * e qualquer nome que comece por `_`.
  */
 export function shouldIgnoreFile(fileName: string): boolean {
   const lower = fileName.toLowerCase();
@@ -23,7 +23,8 @@ export function shouldIgnoreFile(fileName: string): boolean {
   return (
     lower === "readme.md" ||
     lower.startsWith("template-") ||
-    lower.startsWith("_")
+    lower.startsWith("_") ||
+    lower.startsWith(".")
   );
 }
 
@@ -43,9 +44,12 @@ export function matchesReference(
   slug: string[],
   id?: string,
 ): boolean {
-  const value = reference.trim();
+  const value = reference
+    .trim()
+    .replace(/\\/g, "/")
+    .replace(/^\/+|\/+$/g, "");
 
-  if (!value) {
+  if (!value || slug.length === 0) {
     return false;
   }
 

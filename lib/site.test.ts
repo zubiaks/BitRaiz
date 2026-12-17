@@ -1,7 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { SITE, STORAGE_KEYS, LEGACY_STORAGE_KEYS } from "@/lib/site";
+import {
+  SITE,
+  STORAGE_KEYS,
+  LEGACY_STORAGE_KEYS,
+  getSiteUrl,
+} from "@/lib/site";
 
 /**
  * Identidade.
@@ -13,11 +18,17 @@ import { SITE, STORAGE_KEYS, LEGACY_STORAGE_KEYS } from "@/lib/site";
 
 const ROOT = process.cwd();
 
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 describe("lib/site", () => {
   it("a identidade está num só sítio", () => {
     expect(SITE.name).toBe("BitRaiz");
     expect(SITE.slug).toBe("bitraiz");
     expect(SITE.description.length).toBeGreaterThan(20);
+    expect(SITE.locale).toBe("pt_PT");
+    expect(SITE.repoUrl).toMatch(/^https:\/\/github\.com\//);
   });
 
   it("as chaves de armazenamento derivam do nome atual", () => {
@@ -40,6 +51,38 @@ describe("lib/site", () => {
   });
 });
 
+describe("getSiteUrl", () => {
+  it("usa localhost por omissão fora de produção", () => {
+    vi.stubEnv("NODE_ENV", "test");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("VERCEL_URL", "");
+
+    expect(getSiteUrl()).toBe("http://localhost:3000");
+  });
+
+  it("remove barras finais de NEXT_PUBLIC_SITE_URL", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://bitraiz.pt");
+
+    expect(getSiteUrl()).toBe("https://bitraiz.pt");
+  });
+
+  it("usa VERCEL_URL como fallback quando NEXT_PUBLIC_SITE_URL não está definida", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("VERCEL_URL", "bitraiz-git-preview.vercel.app");
+
+    expect(getSiteUrl()).toBe("https://vercel.app");
+  });
+
+  it("rejeita protocolos não http(s) em produção", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "ftp://bitraiz.pt");
+
+    expect(() => getSiteUrl()).toThrow(/not a valid URL/);
+  });
+});
+
 describe("identidade na interface", () => {
   it("o manifest usa o nome atual", () => {
     const manifest = readFileSync(
@@ -56,8 +99,12 @@ describe("identidade na interface", () => {
     expect(og).not.toContain("Camada Zero");
   });
 
-  it("o layout e o rodapé não guardam o nome antigo", () => {
-    for (const file of ["app/layout.tsx", "components/layout/SiteFooter.tsx"]) {
+  it("o layout, cabeçalho e rodapé não guardam o nome antigo", () => {
+    for (const file of [
+      "app/layout.tsx",
+      "components/layout/SiteHeader.tsx",
+      "components/layout/SiteFooter.tsx",
+    ]) {
       const text = readFileSync(join(ROOT, file), "utf8");
       expect(text, file).not.toContain("Camada Zero");
       expect(text, file).not.toContain("camada-zero");

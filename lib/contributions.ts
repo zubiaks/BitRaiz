@@ -14,8 +14,9 @@
  *
  * Utilizado por:
  * - lib/community/stores/file-store.ts
+ * - lib/community/stores/postgres-store.ts
  * - app/api/contribuicoes/route.ts
- * - lib/contributions.test.ts
+ * - tests/contributions.test.ts
  *
  * Regras:
  * - `email` nunca sai desta camada para a interface pública
@@ -30,6 +31,17 @@ export const CONTRIBUTION_TYPES = [
 ] as const;
 
 export const CONTRIBUTION_STATUSES = ["Nova", "Aceite", "Arquivada"] as const;
+
+export const CONTRIBUTION_LIMITS = {
+  id: 40,
+  author: 60,
+  email: 200,
+  target: 200,
+  titleMin: 5,
+  titleMax: 120,
+  bodyMin: 20,
+  bodyMax: 4000,
+} as const;
 
 export type ContributionType = (typeof CONTRIBUTION_TYPES)[number];
 export type ContributionStatus = (typeof CONTRIBUTION_STATUSES)[number];
@@ -67,7 +79,7 @@ const TYPE_LABELS: Record<ContributionType, string> = {
 };
 
 export function typeLabel(type: ContributionType): string {
-  return TYPE_LABELS[type];
+  return Object.hasOwn(TYPE_LABELS, type) ? TYPE_LABELS[type] : "Contribuição";
 }
 
 function asString(value: unknown, max = 2000): string {
@@ -75,16 +87,31 @@ function asString(value: unknown, max = 2000): string {
   return value.trim().slice(0, max);
 }
 
-function isType(value: unknown): value is ContributionType {
+function normaliseDate(value: unknown): string {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  if (typeof value !== "string") return "";
+
+  const candidate = value.trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(candidate)) return "";
+  if (Number.isNaN(Date.parse(`${candidate}T00:00:00Z`))) return "";
+
+  return candidate;
+}
+
+export function isContributionType(value: unknown): value is ContributionType {
   return CONTRIBUTION_TYPES.includes(value as ContributionType);
 }
 
-function isStatus(value: unknown): value is ContributionStatus {
+export function isContributionStatus(
+  value: unknown,
+): value is ContributionStatus {
   return CONTRIBUTION_STATUSES.includes(value as ContributionStatus);
 }
 
 /**
- * Normaliza uma entrada do ficheiro. Devolve `null` se a entrada for
+ * Normaliza uma entrada armazenada. Devolve `null` se a entrada for
  * inválida — preferimos perder uma contribuição malformada a publicar
  * algo que não cumpre as regras.
  */
@@ -92,28 +119,33 @@ export function normalise(raw: unknown): StoredContribution | null {
   if (!raw || typeof raw !== "object") return null;
   const entry = raw as Record<string, unknown>;
 
-  const id = asString(entry.id, 40);
+  const id = asString(entry.id, CONTRIBUTION_LIMITS.id);
   const type = entry.type;
   const status = entry.status ?? "Nova";
 
-  if (!id || !isType(type) || !isStatus(status)) return null;
+  if (!id || !isContributionType(type) || !isContributionStatus(status)) {
+    return null;
+  }
 
-  const title = asString(entry.title, 120);
-  const body = asString(entry.body, 4000);
+  const title = asString(entry.title, CONTRIBUTION_LIMITS.titleMax);
+  const body = asString(entry.body, CONTRIBUTION_LIMITS.bodyMax);
 
   if (!title || !body) return null;
+
+  const createdAt = normaliseDate(entry.createdAt);
+  if (!createdAt) return null;
 
   return {
     id,
     type,
     status,
-    author: asString(entry.author, 60) || "Anónimo",
-    email: asString(entry.email, 200),
-    target: asString(entry.target, 200),
+    author: asString(entry.author, CONTRIBUTION_LIMITS.author) || "Anónimo",
+    email: asString(entry.email, CONTRIBUTION_LIMITS.email),
+    target: asString(entry.target, CONTRIBUTION_LIMITS.target),
     title,
     body,
-    createdAt: asString(entry.createdAt, 10),
-    reviewedAt: asString(entry.reviewedAt, 10),
+    createdAt,
+    reviewedAt: normaliseDate(entry.reviewedAt),
   };
 }
 

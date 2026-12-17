@@ -1,4 +1,8 @@
-import { LEGACY_STORAGE_KEYS, STORAGE_KEYS } from "@/lib/site";
+import {
+  LEGACY_STORAGE_KEYS,
+  STORAGE_KEYS,
+  readMigratedStorage,
+} from "@/lib/site";
 
 export const COOKIE_CONSENT_STORAGE_KEY = STORAGE_KEYS.cookieConsent;
 export const COOKIE_CONSENT_VERSION = "1.0";
@@ -16,7 +20,8 @@ export function parseCookieConsent(raw: string | null): CookieConsent | null {
   if (!raw) return null;
 
   try {
-    const parsed = JSON.parse(raw) as Partial<CookieConsent>;
+    const parsed = JSON.parse(raw) as Partial<CookieConsent> | null;
+    if (!parsed || typeof parsed !== "object") return null;
     if (parsed.version !== COOKIE_CONSENT_VERSION) return null;
 
     return {
@@ -38,14 +43,35 @@ export function parseCookieConsent(raw: string | null): CookieConsent | null {
  * de nome.
  */
 export function readCookieConsent(): CookieConsent | null {
-  if (typeof window === "undefined") return null;
-  const raw =
-    window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) ??
-    window.localStorage.getItem(LEGACY_STORAGE_KEYS.cookieConsent);
+  const raw = readMigratedStorage(
+    COOKIE_CONSENT_STORAGE_KEY,
+    LEGACY_STORAGE_KEYS.cookieConsent,
+  );
   return parseCookieConsent(raw);
 }
 
+/**
+ * Guarda e notifica o consentimento de cookies com proteção contra
+ * browsers sem `localStorage` disponível.
+ */
+export function writeCookieConsent(consent: CookieConsent): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.localStorage.setItem(
+      COOKIE_CONSENT_STORAGE_KEY,
+      JSON.stringify(consent),
+    );
+  } catch {
+    // Sem armazenamento persistente: o evento abaixo mantém a sessão atualizada.
+  }
+
+  notifyCookieConsent(consent);
+}
+
 export function notifyCookieConsent(consent: CookieConsent) {
+  if (typeof window === "undefined") return;
+
   window.dispatchEvent(
     new CustomEvent<CookieConsent>(COOKIE_CONSENT_EVENT, { detail: consent }),
   );

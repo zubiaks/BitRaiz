@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { matchesTerms, normalise } from "@/lib/search";
+import { matchesTerms, normalise, tokeniseQuery } from "@/lib/search";
 
 describe("normalise", () => {
   it("passa a minúsculas e tira os acentos", () => {
@@ -13,9 +13,28 @@ describe("normalise", () => {
   });
 });
 
+describe("tokeniseQuery", () => {
+  it("divide em termos normalizados sem espaços extra", () => {
+    expect(tokeniseQuery("  Linux   Permissões  ")).toEqual([
+      "linux",
+      "permissoes",
+    ]);
+  });
+
+  it("devolve lista vazia para texto vazio ou só espaços", () => {
+    expect(tokeniseQuery("   ")).toEqual([]);
+  });
+});
+
 describe("matchesTerms", () => {
   it("aceita qualquer ordem", () => {
     expect(matchesTerms(["linux", "permissoes"], "Permissões no Linux")).toBe(
+      true,
+    );
+  });
+
+  it("normaliza termos passados com maiúsculas ou acentos", () => {
+    expect(matchesTerms(["Linux", "Permissões"], "permissoes linux")).toBe(
       true,
     );
   });

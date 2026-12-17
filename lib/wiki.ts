@@ -25,6 +25,7 @@ import "server-only";
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 
 import { shouldIgnoreFile } from "./loader-utils";
 
@@ -44,6 +45,11 @@ export type WikiArticle = {
   category: string;
   difficulty: ContentDifficulty;
   tags: string[];
+
+  /**
+   * IDs ou slugs de artigos relacionados.
+   */
+  relatedArticles: string[];
 
   /**
    * IDs ou slugs de recursos relacionados.
@@ -194,7 +200,6 @@ function parseFrontmatter(
     content,
   };
 }
-
 function toArticle(source: string, slug: string[]): WikiArticle {
   const sourcePath = `${slug.join("/")}.md`;
 
@@ -293,14 +298,15 @@ function toArticle(source: string, slug: string[]): WikiArticle {
     category,
     difficulty,
     tags: parseList(metadata.tags),
+    relatedArticles: parseList(metadata.relatedArticles),
     relatedResources: parseList(metadata.relatedResources),
     relatedLabs: parseList(metadata.relatedLabs),
     featured: parseBoolean(metadata.featured, false),
     publishedAt,
     updatedAt,
     author: metadata.author?.trim() || "Zubiaks",
-    reviewer: metadata.reviewer?.trim() || "",
-    reviewedAt: metadata.reviewedAt?.trim() || "",
+    reviewer,
+    reviewedAt,
     slug,
     content,
     sourcePath,
@@ -364,7 +370,7 @@ function assertUniqueArticleIds(articles: WikiArticle[]): void {
   }
 }
 
-export async function getWikiArticles(): Promise<WikiArticle[]> {
+export const getWikiArticles = cache(async (): Promise<WikiArticle[]> => {
   try {
     const articles = await walk(WIKI_ROOT);
 
@@ -380,38 +386,38 @@ export async function getWikiArticles(): Promise<WikiArticle[]> {
 
     throw error;
   }
-}
+});
 
-export async function getWikiArticle(
-  slug: string[],
-): Promise<WikiArticle | null> {
-  if (
-    slug.length === 0 ||
-    slug.some((segment) => !/^[a-z0-9-]+$/.test(segment))
-  ) {
-    return null;
-  }
-
-  const filePath = path.resolve(WIKI_ROOT, ...slug) + ".md";
-
-  const relativePath = path.relative(WIKI_ROOT, filePath);
-
-  /*
-   * Impede path traversal e caminhos fora de content/wiki.
-   */
-  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
-    return null;
-  }
-
-  try {
-    const source = await fs.readFile(filePath, "utf8");
-
-    return toArticle(source, slug);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+export const getWikiArticle = cache(
+  async (slug: string[]): Promise<WikiArticle | null> => {
+    if (
+      slug.length === 0 ||
+      slug.some((segment) => !/^[a-z0-9-]+$/.test(segment))
+    ) {
       return null;
     }
 
-    throw error;
-  }
-}
+    const filePath = path.resolve(WIKI_ROOT, ...slug) + ".md";
+
+    const relativePath = path.relative(WIKI_ROOT, filePath);
+
+    /*
+     * Impede path traversal e caminhos fora de content/wiki.
+     */
+    if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+      return null;
+    }
+
+    try {
+      const source = await fs.readFile(filePath, "utf8");
+
+      return toArticle(source, slug);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        return null;
+      }
+
+      throw error;
+    }
+  },
+);
