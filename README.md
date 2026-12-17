@@ -44,7 +44,7 @@ Requisitos:
 - npm `>=10.0.0 <12`
 
 ```bash
-node --version   # confirmar Node 20.9+
+node --version   # confirmar Node >=24.15.0 <27
 npm --version    # confirmar npm 10+
 npm install
 cp .env.example .env.local
@@ -64,24 +64,30 @@ Para ativar as funcionalidades opcionais (contas, espaços), ver
 
 ## Comandos
 
-| Comando                | Duração | O que faz                                           |
-| ---------------------- | ------- | --------------------------------------------------- |
-| `npm run dev`          | —       | Servidor de desenvolvimento                         |
-| `npm run build`        | ~15s    | Build de produção                                   |
-| `npm run start`        | —       | Servir o build                                      |
-| `npm run lint`         | ~3s     | ESLint                                              |
-| `npm run typecheck`    | ~5s     | TypeScript estrito                                  |
-| `npm run format`       | ~5s     | Prettier                                            |
-| `npm run test`         | ~3s     | Vitest — contagem no output, nunca escrita à mão    |
-| `npm run manifest`     | ~1s     | Regenerar manifesto                                 |
-| `npm run diagrams`     | ~1s     | Gerar diagramas técnicos (SVG + PNG)                |
-| `npm run check:docs`   | ~1s     | Validar versões nos docs                            |
-| `npm run check:images` | ~1s     | Validar referências de imagens                      |
-| `npm run check:a11y`   | ~5s     | Acessibilidade do build — contagem no output        |
-| `npm run check:fast`   | ~10s    | lint + typecheck + checks (pré-commit)              |
-| `npm run check`        | ~30s    | check:fast + test + build + check:a11y (CI)         |
-| `npm run db:migrate`   | —       | Aplicar migrações (só com `COMMUNITY_DATABASE_URL`) |
-| `npm run db:status`    | —       | Ver o estado do esquema                             |
+| Comando                  | Duração | O que faz                                           |
+| ------------------------ | ------- | --------------------------------------------------- |
+| `npm run dev`            | —       | Servidor de desenvolvimento                         |
+| `npm run build`          | ~15s    | Build de produção                                   |
+| `npm run start`          | —       | Servir o build                                      |
+| `npm run lint`           | ~3s     | ESLint                                              |
+| `npm run typecheck`      | ~5s     | TypeScript estrito                                  |
+| `npm run format`         | ~5s     | Prettier                                            |
+| `npm run test`           | ~3s     | Vitest — contagem no output, nunca escrita à mão    |
+| `npm run manifest`       | ~1s     | Regenerar manifesto                                 |
+| `npm run check:manifest` | ~1s     | Validar manifesto contra o filesystem               |
+| `npm run diagrams`       | ~1s     | Gerar diagramas técnicos (SVG + PNG)                |
+| `npm run assets`         | ~1s     | Converter diagramas/assets de `public/assets/`      |
+| `npm run check:docs`     | ~1s     | Validar versões nos docs                            |
+| `npm run check:images`   | ~1s     | Validar referências de imagens                      |
+| `npm run check:futuro`   | ~1s     | Verificar dívida técnica e promessas sem data       |
+| `npm run check:a11y`     | ~5s     | Acessibilidade do build — contagem no output        |
+| `npm run check:fast`     | ~10s    | lint + typecheck + checks (pré-commit)              |
+| `npm run check`          | ~30s    | check:fast + test + build + check:a11y (CI)         |
+| `npm run db:migrate`     | —       | Aplicar migrações (só com `COMMUNITY_DATABASE_URL`) |
+| `npm run db:status`      | —       | Ver o estado do esquema                             |
+| `npm run espaco`         | —       | Criar espaços e gerar convites pela CLI             |
+
+````[cite: 5, 7]
 
 Antes de commit: `npm run check:fast`
 Antes de push: `npm run check`
@@ -133,7 +139,7 @@ public/                 Assets públicos
   assets/               imagens organizadas por domínio
 scripts/                Verificação e geração
 types/                  Tipos partilhados
-```
+````
 
 Documentos de referência:
 
@@ -187,19 +193,19 @@ Resumo em [`LICENSE`](./LICENSE).
 
 ## Stack
 
-| Tecnologia        | Versão                                               |
-| ----------------- | ---------------------------------------------------- |
-| Next.js           | 16.5.1 (App Router, Turbopack)                       |
-| React / React DOM | 19.3.1                                               |
-| TypeScript        | 5.9.2 (estrito)                                      |
-| Node.js           | `>=24.15.0 <27` (`.nvmrc` fixa 24.15.0)              |
-| npm               | `>=10.0.0 <12`                                       |
-| ESLint            | 9.39.4 com `eslint-config-next` 16.5.1               |
-| Markdown          | `react-markdown` + `remark-gfm`                      |
-| Frontmatter       | `js-yaml` 4.1.x                                      |
-| Testes            | `vitest` 4.1.x                                       |
-| CSS               | CSS Modules por componente                           |
-| Base de dados     | `pg` 8.23.x (opcional, via `COMMUNITY_DATABASE_URL`) |
+| Tecnologia        | Versão                                                   |
+| ----------------- | -------------------------------------------------------- |
+| Next.js           | 16.5.1 (App Router, Turbopack)                           |
+| React / React DOM | 19.3.1                                                   |
+| TypeScript        | 5.9.3 (estrito)                                          |
+| Node.js           | `>=24.15.0 <27` (`.nvmrc` fixa 24.15.0)                  |
+| npm               | `>=10.0.0 <12`                                           |
+| ESLint            | 10.16.0 com `eslint-config-next` 16.5.1                  |
+| Markdown          | `react-markdown` + `remark-gfm` + `rehype-*`             |
+| Frontmatter       | `js-yaml` ^5.5.1                                         |
+| Testes            | `vitest` 5.1.2                                           |
+| CSS               | CSS Modules por componente + primitivas em `globals.css` |
+| Base de dados     | `pg` ^8.23.1 (opcional, via `COMMUNITY_DATABASE_URL`)    |
 
 Detalhes e justificação em
 [`docs/tecnico/VERSOES-TECNICAS.md`](./docs/tecnico/VERSOES-TECNICAS.md).

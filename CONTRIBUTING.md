@@ -1,16 +1,16 @@
 # Contribuir
 
-**Última atualização:** 2026-12-08
+**Última atualização:** 2026-12-15
 
 ## Setup
 
 ```bash
-git clone https://github.com/zubiaks/BitRaiz
+git clone [https://github.com/zubiaks/BitRaiz](https://github.com/zubiaks/BitRaiz)
 cd BitRaiz
 npm install
 cp .env.example .env.local
 npm run dev
-Requisitos: Node >=20.9.0 <27, npm >=10.0.0 <12.
+Requisitos: Node >=24.15.0 <27, npm >=10.0.0 <12.
 
 Antes de começar
 Lê docs/BOAS-PRATICAS-DE-CODIGO.md.
@@ -60,3 +60,4 @@ Deps novas sem justificação na descrição.
 
 Dúvidas
 Issue pública para perguntas técnicas. Para assuntos sensíveis, ver SECURITY.md.
+```
