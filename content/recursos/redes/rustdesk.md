@@ -4,12 +4,15 @@ description: Ferramenta open source de ambiente de trabalho remoto com opção d
 category: Redes
 license: AGPL-3.0; edição Server Pro com termos próprios
 platforms: Windows, macOS, Linux, Android, iOS
-website: https://rustdesk.com/
+website: https://rustdesk.com
 difficulty: Intermédio
 tags: remote desktop, suporte, self-hosted
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -30,7 +33,7 @@ por um servidor teu.
 | Alternativa a    | TeamViewer, AnyDesk, VNC                                      |
 
 A diferença prática entre usar o servidor público do projeto e um servidor
-próprio não é a velocidade: é **quem consegue ver os metadados da ligação**.Permite assistência remota e pode usar servidor self-hosted.
+próprio não é a velocidade: é **quem consegue ver os metadados da ligação**.
 
 ## Para quem é útil?
 
@@ -40,10 +43,7 @@ próprio não é a velocidade: é **quem consegue ver os metadados da ligação*
 - **Quem quer uma alternativa ao TeamViewer** sem licença comercial.
 
 Para administração de servidores sem interface gráfica, SSH é mais adequado: o
-RustDesk transmite o ecrã, o que é pesado e desnecessário.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+RustDesk transmite o ecrã, o que é pesado e desnecessário.
 
 ## Pontos fortes
 
@@ -54,10 +54,7 @@ RustDesk transmite o ecrã, o que é pesado e desnecessário.- Pessoas que estã
 | Multiplataforma          | Windows, macOS, Linux, Android e iOS com o mesmo protocolo   |
 | Leve                     | Funciona em máquinas modestas e ligações lentas              |
 | Código temporário        | Acesso pontual sem criar conta permanente                    |
-| Sem custo por utilizador | O servidor próprio tem o custo da máquina, não da licença    | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Redes**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Sem custo por utilizador | O servidor próprio tem o custo da máquina, não da licença    |
 
 ## Cuidados e limitações
 
@@ -72,7 +69,7 @@ RustDesk transmite o ecrã, o que é pesado e desnecessário.- Pessoas que estã
 
 A regra de segurança: **um acesso remoto permanente é uma porta aberta**. Se só
 precisas de ajudar alguém de vez em quando, usa o código temporário e fecha o
-acesso depois.Obtém consentimento do utilizador, limita acesso não assistido e protege credenciais permanentes.
+acesso depois.
 
 ## Alternativas
 
@@ -86,11 +83,11 @@ acesso depois.Obtém consentimento do utilizador, limita acesso não assistido e
 | **Moonlight/Sunshine**       | Streaming de baixa latência em rede local              |
 
 Se o objetivo é dar suporte a clientes, confirma primeiro a política da
-organização: a maioria exige registo de sessões e consentimento explícito.Quick Assist, AnyDesk, TeamViewer. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+organização: a maioria exige registo de sessões e consentimento explícito.
 
 ## Instalação segura
 
-**Instalação:** `rustdesk.com/download` — versões assinadas para cada sistema.
+**Instalação:** `https://rustdesk.com` — versões assinadas para cada sistema.
 Em Linux, prefere o pacote `.deb`/`.rpm` oficial aos repositórios de terceiros.
 
 **Com servidor próprio (recomendado para uso sério):**
@@ -110,14 +107,8 @@ Boas práticas mínimas, em qualquer cenário:
 - Palavra-passe longa e diferente por máquina;
 - Desativar «Enable permanent password» em máquinas partilhadas;
 - Confirmar por telefone quem pede acesso antes de aceitar;
-- Encerrar o RustDesk quando não está a ser usado.1. Abre o website oficial através da ligação apresentada nesta página;
-
-2. Confirma o sistema operativo e arquitetura;
-3. Lê requisitos, licença e notas da versão;
-4. Verifica assinatura ou checksum quando disponibilizado;
-5. Mantém o instalador e a aplicação atualizados;
-6. Em organizações, valida a instalação com a equipa responsável.
+- Encerrar o RustDesk quando não está a ser usado.
 
 ## Website oficial
 
-[https://rustdesk.com/](https://rustdesk.com/)
+[https://rustdesk.com](https://rustdesk.com)

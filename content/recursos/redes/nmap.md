@@ -4,12 +4,15 @@ description: Ferramenta para descoberta de hosts, portas e serviços em redes co
 category: Redes
 license: Nmap Public Source License
 platforms: Windows, macOS, Linux
-website: https://nmap.org/
+website: https://nmap.org
 difficulty: Intermédio
 tags: redes, descoberta, portas, serviços, segurança
 publishedAt: 2026-12-11
 updatedAt: 2026-12-11
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -23,7 +26,7 @@ de segurança para inventário e diagnóstico.
 - Administradores que documentam redes autorizadas;
 - Técnicos que confirmam serviços expostos;
 - Estudantes que aprendem modelos de portas e protocolos;
-- Equipes que verificam regras de firewall.
+- Equipas que verificam regras de firewall.
 
 ## Exemplos seguros
 
@@ -38,7 +41,7 @@ Executa apenas em redes próprias ou com autorização escrita.
 ## Limitações
 
 - Firewalls podem fazer portas parecerem fechadas;
-- Detecção de versão é apenas inferência;
+- Deteção de versão é apenas inferência;
 - Algumas sondas podem afetar equipamentos antigos;
 - Um resultado de descoberta não prova vulnerabilidade;
 - Sistemas podem bloquear ou alertar testes repetidos.
@@ -60,4 +63,4 @@ Executa apenas em redes próprias ou com autorização escrita.
 
 ## Website oficial
 
-https://nmap.org/
+[https://nmap.org](https://nmap.org)

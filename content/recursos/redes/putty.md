@@ -4,12 +4,15 @@ description: Cliente SSH e Telnet com utilitários SCP, SFTP, agente e geração
 category: Redes
 license: MIT
 platforms: Windows, Unix
-website: https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+website: https://greenend.org.uk
 difficulty: Intermédio
 tags: ssh, terminal, putty, administração
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -32,7 +35,6 @@ ficheiros, e `puttygen` para chaves.
 O detalhe que confunde quem vem de Linux: o PuTTY usa o seu próprio formato de
 chave, `.ppk`. Uma chave gerada com `ssh-keygen` tem de ser convertida no
 `puttygen` antes de o PuTTY a aceitar.
-Útil para acesso remoto a servidores e equipamentos de rede.
 
 ## Para quem é útil?
 
@@ -47,10 +49,6 @@ No Windows 10 e 11 atuais, o `ssh` já vem incluído (`ssh utilizador@servidor`)
 por isso o PuTTY compensa sobretudo pelas sessões guardadas, pela consola série
 e pelas ferramentas de chave.
 
-- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
-
 ## Pontos fortes
 
 | Ponto             | Consequência prática                                     |
@@ -61,10 +59,6 @@ e pelas ferramentas de chave.
 | `puttygen`        | Converte chaves entre `.ppk` e OpenSSH                   |
 | `pscp` / `psftp`  | Copiar ficheiros em linha de comandos, estilo `scp`      |
 | Leve              | Funciona em máquinas com poucos recursos                 |
-
-- Disponibilidade e documentação no website oficial;
-- Integração com fluxos de trabalho comuns da área **Redes**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
 
 ## Cuidados e limitações
 
@@ -80,7 +74,6 @@ e pelas ferramentas de chave.
 A tentação de usar Telnet porque "é mais rápido de configurar" é a origem de
 muitas credenciais expostas. Se o equipamento só fala Telnet, trata-o como rede
 não confiável.
-Confirma a fingerprint da chave do servidor; evita Telnet em redes não confiáveis.
 
 ## Alternativas
 
@@ -95,7 +88,6 @@ Confirma a fingerprint da chave do servidor; evita Telnet em redes não confiáv
 Para trabalho diário no Windows, o `ssh` nativo é hoje a escolha por omissão. O
 PuTTY fica para consola série, máquinas antigas e para quem já tem sessões
 configuradas.
-OpenSSH, Windows Terminal, Termius. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
 
 ## Instalação segura
 
@@ -119,16 +111,8 @@ plink -v utilizador@servidor "hostname"
 ```
 
 O `-v` mostra a negociação e a chave usada — é o que permite distinguir uma
-falha de rede de uma falha de autenticação. O laboratório de SSH da wiki parte
-do mesmo princípio de diagnóstico por camadas.
-
-1. Abre o website oficial através da ligação apresentada nesta página;
-2. Confirma o sistema operativo e arquitetura;
-3. Lê requisitos, licença e notas da versão;
-4. Verifica assinatura ou checksum quando disponibilizado;
-5. Mantém o instalador e a aplicação atualizados;
-6. Em organizações, valida a instalação com a equipa responsável.
+falha de rede de uma falha de autenticação.
 
 ## Website oficial
 
-[https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
+[https://greenend.org.uk](https://greenend.org.uk)

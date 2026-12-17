@@ -4,12 +4,15 @@ description: Analisador de protocolos para capturar e inspecionar tráfego de re
 category: Redes
 license: GPL-2.0
 platforms: Windows, macOS, Linux, Unix
-website: https://www.wireshark.org/
+website: https://wireshark.org
 difficulty: Avançado
 tags: redes, captura, protocolos, diagnóstico
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -34,7 +37,6 @@ nome — o `Transaction ID` do DNS, o `SYN`/`ACK` do TCP, o certificado do TLS.
 A distinção que importa desde o primeiro dia: os filtros de **captura** decidem
 o que é gravado; os de **visualização** decidem o que é mostrado. Confundi-los
 é a razão pela qual "o filtro não funciona".
-Ajuda a diagnosticar DNS, TCP, TLS, DHCP e centenas de protocolos.
 
 ## Para quem é útil?
 
@@ -48,10 +50,6 @@ Ajuda a diagnosticar DNS, TCP, TLS, DHCP e centenas de protocolos.
 Não é uma ferramenta de monitorização contínua: para isso há NetFlow, Zabbix ou
 Prometheus. O Wireshark é para uma captura com início e fim.
 
-- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
-
 ## Pontos fortes
 
 | Ponto                    | Consequência prática                                         |
@@ -62,10 +60,6 @@ Prometheus. O Wireshark é para uma captura com início e fim.
 | Estatísticas             | «Conversations» mostra quem fala com quem e quanto           |
 | Comparação temporal      | Vês o atraso entre pedido e resposta, ao microssegundo       |
 | `tshark`                 | A mesma descodificação em scripts e servidores sem interface |
-
-- Disponibilidade e documentação no website oficial;
-- Integração com fluxos de trabalho comuns da área **Redes**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
 
 ## Cuidados e limitações
 
@@ -81,7 +75,6 @@ Prometheus. O Wireshark é para uma captura com início e fim.
 A regra legal e ética: **captura apenas em redes que administras ou para as
 quais tens autorização escrita**. Intercetar tráfego de terceiros é crime em
 Portugal, independentemente da intenção.
-Captura apenas em redes autorizadas; ficheiros pcap podem conter credenciais e dados pessoais.
 
 ## Alternativas
 
@@ -96,7 +89,6 @@ Captura apenas em redes autorizadas; ficheiros pcap podem conter credenciais e d
 
 Para diagnóstico de uma aplicação, muitas vezes o proxy HTTP (Fiddler) resolve
 mais depressa do que uma captura de rede completa.
-tcpdump, tshark, Microsoft Message Analyzer legado. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
 
 ## Instalação segura
 
@@ -109,7 +101,7 @@ Em Linux, o grupo `wireshark` permite capturar sem `sudo`:
 
 ```bash
 sudo apt install wireshark
-sudo usermod -aG wireshark "$USER"
+sudo usermod -aG wireshark "\$USER"
 # terminar sessão e entrar de novo
 ```
 
@@ -127,16 +119,9 @@ Verificar a captura em linha de comandos:
 tshark -i any -f "port 53" -c 20
 ```
 
-O mesmo exercício está no [Laboratório de DNS](/laboratorios/redes/laboratorio-002-dns)
+O mesmo exercício está no [Laboratório de DNS](/laboratorios/redes/laboratorio-002-dns-na-pratica)
 e explicado em [DNS explicado](/wiki/redes/dns-explicado).
-
-1. Abre o website oficial através da ligação apresentada nesta página;
-2. Confirma o sistema operativo e arquitetura;
-3. Lê requisitos, licença e notas da versão;
-4. Verifica assinatura ou checksum quando disponibilizado;
-5. Mantém o instalador e a aplicação atualizados;
-6. Em organizações, valida a instalação com a equipa responsável.
 
 ## Website oficial
 
-[https://www.wireshark.org/](https://www.wireshark.org/)
+[https://wireshark.org](https://wireshark.org)

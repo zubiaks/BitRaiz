@@ -4,12 +4,15 @@ description: Cliente gráfico para transferências SFTP, SCP, FTP, WebDAV e S3 e
 category: Redes
 license: GPLv3+; elementos visuais com termos próprios
 platforms: Windows
-website: https://winscp.net/eng/download.php
+website: https://winscp.net
 difficulty: Intermédio
 tags: sftp, scp, ficheiros, windows
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -23,15 +26,14 @@ O que o distingue de um cliente FTP simples: suporta **SFTP sobre SSH**,
 sincronização de pastas, edição remota com o editor que escolheres, e scripts
 para automatizar transferências.
 
-| Característica                                                              | Valor                                                |
-| --------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Licença                                                                     | GPLv3+; alguns elementos visuais com termos próprios |
-| Sistemas                                                                    | Windows                                              |
-| Protocolos                                                                  | SFTP, SCP, FTP, FTPS, WebDAV                         |
-| Edição remota                                                               | Abre o ficheiro no editor local e envia ao guardar   |
-| Sincronização                                                               | Compara e copia só o que mudou                       |
-| Automação                                                                   | Linha de comandos e scripts `.txt`                   |
-| Combina gestão de ficheiros remotos, sincronização, edição e automatização. |
+| Característica | Valor                                                |
+| -------------- | ---------------------------------------------------- |
+| Licença        | GPLv3+; alguns elementos visuais com termos próprios |
+| Sistemas       | Windows                                              |
+| Protocolos     | SFTP, SCP, FTP, FTPS, WebDAV                         |
+| Edição remota  | Abre o ficheiro no editor local e envia ao guardar   |
+| Sincronização  | Compara e copia só o que mudou                       |
+| Automação      | Linha de comandos e scripts `.txt`                   |
 
 ## Para quem é útil?
 
@@ -43,10 +45,6 @@ para automatizar transferências.
 Para transferências automatizadas em servidor Linux, `rsync` e `scp` são mais
 adequados. O WinSCP compensa quando há um humano a decidir o que copiar.
 
-- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
-
 ## Pontos fortes
 
 | Ponto                | Consequência prática                              |
@@ -57,10 +55,6 @@ adequados. O WinSCP compensa quando há um humano a decidir o que copiar.
 | Sincronização        | Copia apenas o que mudou, em vez de tudo          |
 | Scripts              | Automatiza rotinas com um ficheiro de comandos    |
 | Registo de operações | Fica o rasto do que foi transferido               |
-
-- Disponibilidade e documentação no website oficial;
-- Integração com fluxos de trabalho comuns da área **Redes**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
 
 ## Cuidados e limitações
 
@@ -76,7 +70,6 @@ adequados. O WinSCP compensa quando há um humano a decidir o que copiar.
 O erro mais comum em servidores web: enviar um `.sh` ou um `.conf` com fins de
 linha do Windows. O servidor responde `bad interpreter: /bin/bash^M` — o `^M` é
 o `\r` que sobrou.
-Prefere SFTP/SCP/FTPS; confirma host, protocolo e caminho antes de sincronizar ou apagar.
 
 ## Alternativas
 
@@ -91,7 +84,6 @@ Prefere SFTP/SCP/FTPS; confirma host, protocolo e caminho antes de sincronizar o
 
 Para editar código num servidor, o VS Code Remote é hoje mais prático do que
 transferir ficheiros para trás e para a frente.
-FileZilla, Cyberduck, scp. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
 
 ## Instalação segura
 
@@ -115,13 +107,6 @@ com o modo «Local → Remote» e a opção de pré-visualizar. A pré-visualiza
 mostra exatamente o que vai ser enviado antes de enviar — o mesmo princípio do
 `git status` antes do `git add`.
 
-1. Abre o website oficial através da ligação apresentada nesta página;
-2. Confirma o sistema operativo e arquitetura;
-3. Lê requisitos, licença e notas da versão;
-4. Verifica assinatura ou checksum quando disponibilizado;
-5. Mantém o instalador e a aplicação atualizados;
-6. Em organizações, valida a instalação com a equipa responsável.
-
 ## Website oficial
 
-[https://winscp.net/eng/download.php](https://winscp.net/eng/download.php)
+[https://winscp.net](https://winscp.net)
