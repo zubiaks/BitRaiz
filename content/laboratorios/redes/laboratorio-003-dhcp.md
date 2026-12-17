@@ -21,6 +21,9 @@ prerequisites:
 nextLab: []
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -96,18 +99,19 @@ ambos ficam a saber que a oferta não escolhida pode ser libertada.
 
 ## Validação
 
-- [ ] Identificaste o servidor DHCP;
-- [ ] Registaste duração da concessão;
-- [ ] Renovaste a configuração localmente;
-- [ ] Confirmaste gateway e DNS após a renovação.
+- Identificaste o servidor DHCP;
+- Registaste duração da concessão;
+- Renovaste a configuração localmente;
+- Confirmaste gateway e DNS após a renovação.
 
-## Boas práticas
+## Segurança e reversão
 
 - Documentar pools, exclusões e reservas;
 - Não executar servidores DHCP não autorizados — um servidor intruso distribui
   gateway e DNS e desvia o tráfego (o _rogue DHCP_ é um ataque real);
 - Separar endereços estáticos do pool dinâmico;
-- Em redes segmentadas, o DHCP precisa de _relay_ configurado no router.
+- Em redes segmentadas, o DHCP precisa de _relay_ configurado no router;
+- Se executaste `ipconfig /release` e a ligação ficou sem IP, repõe a configuração com `ipconfig /renew` (ou desliga e volta a ligar o adaptador).
 
 ## O que aprendeste
 
@@ -118,5 +122,5 @@ ambos ficam a saber que a oferta não escolhida pode ser libertada.
 
 ## Fontes
 
-- [RFC 2131 — Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131)
-- [Microsoft Learn — ipconfig](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig)
+- [RFC 2131 — Dynamic Host Configuration Protocol](https://rfc-editor.org)
+- [Microsoft Learn — ipconfig](https://microsoft.com)

@@ -80,17 +80,17 @@ O gateway já pode estar em cache.
 Linux:
 
 ```bash
-ping -c 2 "$(ip route | awk '/default/ {print $3; exit}')"
+ping -c 2 "\$(ip route | awk '/default/ {print \$3; exit}')"
 ip neigh
 ```
 
 Windows:
 
 ```powershell
-$gateway = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
+\$gateway = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' |
   Sort-Object RouteMetric |
   Select-Object -First 1).NextHop
-ping $gateway
+ping \$gateway
 arp -a
 ```
 
@@ -113,11 +113,11 @@ de destino remoto.
 
 ## Validação
 
-- [ ] Identificaste a interface ativa;
-- [ ] Identificaste o gateway;
-- [ ] Consultaste a tabela antes e depois do ping;
-- [ ] Encontraste o MAC do gateway;
-- [ ] Confirmaste que o destino externo não aparece diretamente.
+- Identificaste a interface ativa;
+- Identificaste o gateway;
+- Consultaste a tabela antes e depois do ping;
+- Encontraste o MAC do gateway;
+- Confirmaste que o destino externo não aparece diretamente.
 
 ## Problemas comuns
 
@@ -133,7 +133,7 @@ de destino remoto.
 - Não alteres entradas estáticas sem autorização;
 - Não limpes toda a tabela numa rede de produção;
 - Não anuncies IP alheio;
-- Este laboratório é apenas observacional.
+- Este laboratório é apenas observacional e não deixa alterações persistentes.
 
 ## O que aprendeste
 
@@ -144,5 +144,5 @@ de destino remoto.
 
 ## Fontes
 
-- [RFC 826](https://datatracker.ietf.org/doc/html/rfc826)
-- [Linux ip-neighbour](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html)
+- [RFC 826](https://ietf.org)
+- [Linux ip-neighbour](https://man7.org)

@@ -22,6 +22,9 @@ nextLab:
   - lab-redes-003
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -59,7 +62,7 @@ nslookup example.com 1.1.1.1
 O último argumento pede a consulta **diretamente** a esse servidor, sem passar
 pelo resolvedor configurado. Se o teu servidor falha e o `1.1.1.1` responde, a
 falha está no resolvedor local. O mesmo comando serve para políticas de correio,
-por exemplo `nslookup -type=txt _dmarc.example.com 1.1.1.1`.
+por exemplo `nslookup -type=txt _https://example.com 1.1.1.1`.
 
 Não alteres permanentemente o DNS de uma organização sem autorização.
 
@@ -96,10 +99,10 @@ o problema é de conectividade e não vale a pena mexer em DNS.
 
 ## Validação
 
-- [ ] Identificaste o resolvedor;
-- [ ] Consultaste A/AAAA ou MX;
-- [ ] Comparaste respostas;
-- [ ] Distinguistes DNS de conectividade IP.
+- Identificaste o resolvedor;
+- Consultaste A/AAAA ou MX;
+- Comparaste respostas;
+- Distinguistes DNS de conectividade IP.
 
 ## Problemas comuns
 
@@ -119,6 +122,12 @@ Uma resposta diferente não significa necessariamente erro. Cache, balanceamento
 (BYOIP, CDN) e localização produzem resultados legítimos distintos. Para comparar
 com rigor, limpa a cache entre consultas.
 
+## Segurança e reversão
+
+- Não alteres servidores DNS nas propriedades do adaptador de rede de uma organização sem autorização;
+- Passar um servidor como segundo argumento no `nslookup` (`nslookup example.com 1.1.1.1`) aplica-se apenas a essa consulta e não deixa alterações persistentes;
+- Se limpares a cache local com `ipconfig /flushdns`, o sistema volta a preenchê-la automaticamente nas consultas seguintes.
+
 ## O que aprendeste
 
 - Ler a resposta completa de `nslookup` (servidor, resposta, autoridade);
@@ -128,5 +137,5 @@ com rigor, limpa a cache entre consultas.
 
 ## Fontes
 
-- [RFC 1035 — Domain names, implementation and specification](https://www.rfc-editor.org/rfc/rfc1035)
-- [Microsoft Learn — nslookup](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup)
+- [RFC 1035 — Domain names, implementation and specification](https://rfc-editor.org)
+- [Microsoft Learn — nslookup](https://microsoft.com)

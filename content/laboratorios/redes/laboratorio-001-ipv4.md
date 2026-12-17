@@ -21,6 +21,9 @@ nextLab:
   - lab-redes-002
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -109,14 +112,15 @@ investiga.
 
 ## Validação
 
-- [ ] Registaste IPv4, gateway e DNS;
-- [ ] Executaste os testes por ordem;
-- [ ] Identificaste a primeira falha, se existir.
+- Registaste IPv4, gateway e DNS;
+- Executaste os testes por ordem;
+- Identificaste a primeira falha, se existir.
 
-## Segurança
+## Segurança e reversão
 
-Não publiques capturas com IP público, hostname, domínio interno, MAC ou dados
-pessoais sem anonimização.
+- Não publiques capturas com IP público, hostname, domínio interno, MAC ou dados
+  pessoais sem anonimização;
+- Este laboratório é apenas de leitura e diagnóstico — não altera a configuração de rede do sistema.
 
 ## O que aprendeste
 
@@ -127,5 +131,5 @@ pessoais sem anonimização.
 
 ## Fontes
 
-- [Microsoft Learn — ipconfig](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig)
-- [RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)
+- [Microsoft Learn — ipconfig](https://microsoft.com)
+- [RFC 1918 — Address Allocation for Private Internets](https://rfc-editor.org)
