@@ -14,6 +14,163 @@ Versão atual: **0.18.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 - **Coleções no `/meu-espaco`**: organização privada de favoritos no browser, com exportação e importação incluídas.
 - **Alinhamento documental e de manifesto**: sincronização de metadados e verificações automáticas.
 
+## 0.17.1 — concluído · O manifesto que mentia
+
+`MANIFESTO-DE-FICHEIROS.txt` dizia-se gerado e estava desatualizado desde
+antes da `0.11.0`: faltavam as rotas de conta, de favoritos e de espaços, e
+ainda listava `components/ui/`, apagado na `0.17.0`.
+
+- `npm run check:manifest` — compara o manifesto com o filesystem e falha
+  se divergirem, dizendo o que falta e o que sobra.
+- Entrou no `check:fast`, portanto corre em cada verificação e no CI.
+- O hook de pré-commit continua a regenerá-lo (ADR-016).
+
+## 0.17.0 — concluído · Tirar o que não se usa, juntar o que estava partido
+
+Uma limpeza: nada de novo à vista, tudo menos para manter.
+
+- Uma função de datas (`formatDate` / `formatDateLong` em `lib/date.ts`).
+  Estava reimplementada em sete sítios, com três fusos diferentes e três
+  maneiras de tratar uma data inválida.
+- Uma normalização de pesquisa (`lib/search.ts`): minúsculas e sem
+  acentos, em três componentes.
+- Uma primitiva de migalhas (`.breadcrumb`): estava copiada em onze
+  folhas de estilo, em duas variantes.
+- `components/ui/` apagado — 76 linhas de cartões e etiquetas que
+  ninguém importou desde a primeira versão.
+- CSS minificado de uma linha (`MarkdownContent`) dissolvido em
+  `.prose` e `.mdFigure`, onde se consegue encontrar.
+- Código morto fora: três invólucros em `lib/community`, dois
+  `getBy…` e sete classes CSS que nenhum componente usava.
+- `--text-muted` não existia (três usos); passou a `--muted`.
+- `html { overflow-x: clip }` criava um contentor de contenção e o aviso
+  de cookies passou a ser posicionado em relação ao documento em vez da
+  janela. O corte foi para o `body`.
+- Figuras do Markdown com `height: auto`: sem ele o diagrama abria uma
+  caixa alta e vazia.
+
+## 0.16.0 — concluído · Uma linguagem visual, não sete
+
+Oito secções na barra não cabiam: em 1280px a última saía do ecrã. E cada
+página tinha inventado a sua própria escala de títulos, altura de botão e
+largura de leitura.
+
+- `globals.css` com primitivas: `.page`, `.pageNarrow`, `.panel`, `.stack`,
+  `.field`, `.actionPrimary`, `.actionSecondary`, `.note`, `.display`. Uma
+  escala de títulos para o site todo.
+- Cabeçalho em três zonas — marca, módulos, conta + tema + menu — e um
+  painel desdobrável abaixo de `62rem`. Os oito itens continuam acessíveis.
+- Rodapé de quatro colunas, com os sítios que existem (espaços, conta) em
+  vez de «Contas e fórum — sem data».
+- Aviso de cookies discreto (`26rem` no canto) em vez de uma faixa de `64rem`.
+- `--on-brand`: a tinta por cima da cor de marca, que faltava ao tema claro.
+- `overflow-x: clip` na raiz e `100dvw` nas larguras: o telemóvel deixa de
+  deslizar para o lado.
+
+## 0.15.0 — concluído · Anel 3: espaços fechados
+
+A primeira peça que não existe para todos. Um espaço é uma turma, um curso, um
+clube: invisível por omissão, verificado em cada pedido.
+
+- Migração `0003_espacos_e_materiais` — `spaces`, `space_members`,
+  `space_invites`, `space_materials`.
+- `lib/spaces/` — tipos, contrato e implementação. Todos os métodos
+  recebem `userId`: a verificação de pertença não é uma escolha do chamador.
+- `/espacos` e `/espacos/[slug]` — a lista dos teus espaços e o
+  espaço em si, com materiais em Markdown.
+- `/espacos/entrar` — um convite abre a porta. `POST`, não `GET`: um link
+  de e-mail acaba num scanner de correio.
+- `npm run espaco` — criar espaços e gerar convites pela linha de comandos,
+  em vez de uma página de administração que é superfície de ataque permanente
+  para uma tarefa que acontece duas vezes por semestre.
+- `robots.ts` — `Disallow` em `/espacos`, `/perfil` e `/api/`.
+
+## 0.14.0 — concluído · Apagar a conta
+
+O direito que a Política de Privacidade já prometia, exercido por quem o tem.
+
+- `eraseAccount` — conta, sessões, favoritos e projetos pessoais saem;
+  contribuições publicadas ficam com «Membro eliminado» e sem e-mail.
+- `/api/auth/apagar` — `POST` com o handle escrito à mão, porque apagar
+  uma conta não pode ser um clique acidental.
+- Zona de perigo em `/perfil` — diz o que sai, o que fica e porquê, antes
+  do botão.
+- Política de Privacidade v1.3 — a §16 passa a descrever o que existe.
+
+## 0.13.0 — concluído · Guardar escreve nos dois sítios
+
+O botão Guardar deixa de ser um favorito local que um dia se copia: passa
+a escrever no browser e na conta, quando há sessão.
+
+- `lib/personal/favourites-api.ts` — as duas chamadas a `/api/favoritos`,
+  num sítio só.
+- `PersonalProvider` — `toggleFavourite` escreve sempre no browser e
+  tenta a conta em paralelo. Falhar a conta não desfaz nada.
+- O botão aparece nos artigos e nos laboratórios, não só nos recursos.
+
+A importação em `/meu-espaco` fica: é a rede de segurança para quem guardou
+favoritos antes de ter conta, ou enquanto a rede falhava.
+
+## 0.12.0 — concluído · Favoritos ligados à conta
+
+A conta deixou de ser só um nome e um avatar. Os favoritos guardados no
+browser passam a poder ir para a conta — e nada se perde no caminho.
+
+- `lib/auth/favourites.ts` — contrato do armazenamento de favoritos de
+  uma conta. Mesmos pares `(kind, slug)` do browser: migrar é copiar, não
+  traduzir.
+- `PostgresFavouriteStore` — sobre a tabela `favourites` da `0001`.
+  `merge` é idempotente: carregar duas vezes não duplica.
+- `/api/favoritos` — `GET`, `POST` (importar) e `DELETE`.
+- Secção «Conta» em `/meu-espaco` — diz se há sessão, lista o que está na
+  conta e ainda não no browser, e copia com um botão.
+- Motor em memória — `on conflict do nothing` no insert.
+
+Sem sessão, nada muda: os favoritos continuam no browser.
+
+## 0.11.0 — concluído · Contas: entrada com GitHub e perfil
+
+A primeira coisa que a tabela `users` estava à espera. Feita para que entrar
+seja seguro por construção, não por cuidado.
+
+- `lib/auth/` — tipos, tokens (PKCE S256, `state`, cookies), contrato de
+  armazenamento, cliente mínimo do GitHub e as funções que a aplicação usa.
+- `/entrar` e `/perfil` — entrada com GitHub, perfil, terminar sessão.
+- `/api/auth/github`, `/api/auth/callback/github`, `/api/auth/sair`.
+- Migração `0002_contas` — `provider` e `provider_id` em `users`; e-mail
+  passa a opcional, porque o GitHub tem contas sem e-mail público.
+- Sessões em tabela, não JWT: revogam-se.
+- ADR-015 e `docs/tecnico/CONTAS.md` com o que fazer para ligar isto.
+
+Sem `COMMUNITY_DATABASE_URL` e sem as chaves do GitHub, `/entrar` diz que o
+início de sessão não está disponível e o resto da plataforma não muda.
+
+## 0.10.0 — concluído · Base de dados: esquema, migrações e camada SQL
+
+A peça que faltava para as contas existirem. Feita de forma a que o dia em que
+o Postgres real entra em produção não seja o primeiro dia em que o esquema
+corre.
+
+- `lib/db/dialect.ts` — interface `Dialect` (`query`, `transaction`,
+  `close`). Único ponto do projeto que conhece SQL.
+- `lib/db/migrations.ts` — migração `0001_esquema_inicial`: `users`,
+  `sessions`, `favourites`, `projects`, `contributions`, com índices.
+- `lib/db/migrate.ts` — corredor idempotente, cada migração numa transação,
+  registo em `schema_migrations`.
+- `lib/db/memory.ts` — `Dialect` em memória que recusa o SQL que não
+  entende. É o que permite testar esquema e adaptadores na CI.
+- `lib/db/postgres.ts` — implementação com `pg`, ligação preguiçosa e pool
+  de 3 ligações (o pool é do processo, não do servidor).
+- `lib/community/stores/postgres-store.ts` — contribuições em Postgres,
+  escolhidas por `COMMUNITY_DATABASE_URL` na fábrica.
+- `npm run db:migrate` e `npm run db:status`.
+- Testes de contrato contra as duas implementações — a mesma bateria corre
+  contra ficheiro e contra Postgres em memória.
+- ADR-014 e `docs/tecnico/BASE-DE-DADOS.md`.
+
+Sem `COMMUNITY_DATABASE_URL` nada disto é preciso: a plataforma funciona por
+inteiro, como até aqui.
+
 ## 0.9.0 — concluído · Identidade BitRaiz e importação
 
 - **O projeto passa a chamar-se BitRaiz.** O nome vivia em 84 ficheiros; agora
@@ -31,7 +188,7 @@ Versão atual: **0.18.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
   impede de repetir.
 - **Repositório renomeado** para `https://github.com` (o GitHub
   redireciona o nome antigo).
-- **Documentos legais na v1.2** (Regulamento, Código de Conduta, Política de
+- **Documentos legais na v1.3** (Regulamento, Código de Conduta, Política de
   Privacidade, Política de Cookies): identidade atualizada, notas de estado a
   descrever o que existe hoje (contribuições, espaço pessoal no browser, tema),
   e registo de versões em cada um. Nenhuma regra, direito ou obrigação mudou.
@@ -181,243 +338,106 @@ Versão atual: **0.18.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 
 ## 0.5.4 — concluído
 
-• Revisão dos 11 laboratórios: o texto genérico repetido entre
-laboratórios (boas práticas, problemas comuns, validação) passa a conteúdo
-próprio de cada um.
-• Cada passo explica o comando e o resultado esperado, incluindo a saída de
-erro real (Author identity unknown, CONFLICT (content),
-Could not get lock /var/lib/dpkg/lock-frontend, Non-existent domain).
-• Cenários concretos: partilha de ficheiros por grupo, verificação de hash da
-ISO, diagnóstico por camadas.
-• Secções ## O que aprendeste e ## Fontes em todos os laboratórios.
-• Correções: Set-Content com -Encoding utf8; apt remove mantém
-configurações; git branch -d documentado como rede de segurança;
-tabelas de parâmetros com a linha real de ipconfig /all.
+- Revisão dos 11 laboratórios: o texto genérico repetido entre
+  laboratórios (boas práticas, problemas comuns, validação) passa a conteúdo
+  próprio de cada um.
+- Cada passo explica o comando e o resultado esperado, incluindo a saída de
+  erro real (`Author identity unknown`, `CONFLICT (content)`,
+  `Could not get lock /var/lib/dpkg/lock-frontend`, `Non-existent domain`).
+- Cenários concretos: partilha de ficheiros por grupo, verificação de hash da
+  ISO, diagnóstico por camadas.
+- Secções `## O que aprendeste` e `## Fontes` em todos os laboratórios.
+- Correções: `Set-Content` com `-Encoding utf8`; `apt remove` mantém
+  configurações; `git branch -d` documentado como rede de segurança;
+  tabelas de parâmetros com a linha real de `ipconfig /all`.
 
-0.5.3 — concluído
+## 0.5.3 — concluído
 
-• Links internos corrigidos: 21 links em 9 artigos da wiki apontavam
-para /wiki/<artigo> quando o slug é /wiki/<categoria>/<artigo> — todos
-respondiam 404 em produção.
-• Teste de links internos (tests/internal-links.test.ts): rotas
-existentes, imagens em public/, artigos órfãos e âncoras dos documentos
-legais.
-• Wiki interligada: os 6 artigos que não eram referenciados por nenhum
-outro passam a ser.
-• Páginas legais reais: /regulamento, /codigo-de-conduta,
-/politica-de-privacidade e /politica-de-cookies renderizam o Markdown de
-docs/legal/ (antes eram um aviso de "versão integral em docs/legal/").
-• Sitemap: deixa de anunciar README, TEMPLATE-* e laboratórios não
-publicados; robots.txt sem a diretiva Host (não suportada).
-• Âncoras: ## Artigo 1 — Objeto gera #artigo-1-objeto; os índices do
-Regulamento foram corrigidos.
-• Homepage: a versão mostrada vem de package.json (estava fixa em
-v0.5.0).
+- Links internos corrigidos: 21 links em 9 artigos da wiki apontavam
+  para `/wiki/<artigo>` quando o slug é `/wiki/<categoria>/<artigo>` — todos
+  respondiam 404 em produção.
+- Teste de links internos (`tests/internal-links.test.ts`): rotas
+  existentes, imagens em `public/`, artigos órfãos e âncoras dos documentos
+  legais.
+- Wiki interligada: os 6 artigos que não eram referenciados por nenhum
+  outro passam a ser.
+- Páginas legais reais: `/regulamento`, `/codigo-de-conduta`,
+  `/politica-de-privacidade` e `/politica-de-cookies` renderizam o Markdown de
+  `docs/legal/` (antes eram um aviso de "versão integral em `docs/legal/`").
+- Sitemap: deixa de anunciar `README`, `TEMPLATE-*` e laboratórios não
+  publicados; `robots.txt` sem a diretiva `Host` (não suportada).
+- Âncoras: `## Artigo 1 — Objeto` gera `#artigo-1-objeto`; os índices do
+  Regulamento foram corrigidos.
+- Homepage: a versão mostrada vem de `package.json` (estava fixa em
+  `v0.5.0`).
 
-0.5.2 — concluído
+## 0.5.2 — concluído
 
-• lib/loader-utils.ts: shouldIgnoreFile e matchesReference partilhados
-pelos três loaders (fim da duplicação; lib/resources.ts passa a ignorar
-templates e ficheiros com _).
-• Testes de frontmatter sobre content/: wiki, recursos e laboratórios
-(campos obrigatórios, datas, IDs, referências cruzadas, ciclos).
-• Testes unitários de matchesReference (regressão lab-1 → lab-11).
-• .github/workflows/ci.yml: npm ci + npm run check em main e PRs.
-• Total: 351 testes; build com 59 páginas SSG.
+- `lib/loader-utils.ts`: `shouldIgnoreFile` e `matchesReference` partilhados
+  pelos três loaders (fim da duplicação; `lib/resources.ts` passa a ignorar
+  templates e ficheiros com `_`).
+- Testes de frontmatter sobre `content/`: wiki, recursos e laboratórios
+  (campos obrigatórios, datas, IDs, referências cruzadas, ciclos).
+- Testes unitários de `matchesReference` (regressão `lab-1` → `lab-11`).
+- `.github/workflows/ci.yml`: `npm ci` + `npm run check` em `main` e PRs.
+- Total: 351 testes; build com 59 páginas SSG.
 
-0.5.1 — concluído
+## 0.5.1 — concluído
 
-• Módulo de laboratórios completo:
-• Página principal com pesquisa, filtros e percursos
-• Rota de detalhe com pré-requisitos e próximos passos
-• makeMatcher para referências
-• JSON-LD LearningResource
-• 11 laboratórios publicados (git: 3, linux: 5, redes: 3)
+- Módulo de laboratórios completo:
+  - Página principal com pesquisa, filtros e percursos
+  - Rota de detalhe com pré-requisitos e próximos passos
+  - `makeMatcher` para referências
+  - JSON-LD `LearningResource`
+  - 11 laboratórios publicados (git: 3, linux: 5, redes: 3)
 
-0.5.0 — concluído
+## 0.5.0 — concluído
 
-• Homepage temática com dados reais
-• Sistema global de tokens em globals.css
-• SEO por página (canonical, OpenGraph, Twitter)
-• JSON-LD (Article, LearningResource, BreadcrumbList, SoftwareApplication, CollectionPage)
-• ISR (revalidate) em rotas de listagem
-• cache() em loaders de detalhe
-• Correção: makeMatcher (falsos positivos lab-1 → lab-11)
-• Correção: filtro de laboratórios publicados antes de resolver pré-requisitos
-• Correção: formatDate timezone-safe (centralizado em lib/date.ts)
-• Acessibilidade: landmarks, <ol> breadcrumbs, listas de tags/plataformas
+- Homepage temática com dados reais
+- Sistema global de tokens em `globals.css`
+- SEO por página (canonical, OpenGraph, Twitter)
+- JSON-LD (`Article`, `LearningResource`, `BreadcrumbList`, `SoftwareApplication`, `CollectionPage`)
+- ISR (`revalidate`) em rotas de listagem
+- `cache()` em loaders de detalhe
+- Correção: `makeMatcher` (falsos positivos `lab-1` → `lab-11`)
+- Correção: filtro de laboratórios publicados antes de resolver pré-requisitos
+- Correção: `formatDate` timezone-safe (centralizado em `lib/date.ts`)
+- Acessibilidade: landmarks, `<ol>` breadcrumbs, listas de tags/plataformas
 
-0.4.x — concluído
+## 0.4.x — concluído
 
-• 0.4.1: Laboratórios (código) — conteúdo cresceu para 11
-• 0.4.0: Componentes UI base (5) + CSS Modules
-• 0.3.1: Refatoração CSS Modules
+- 0.4.1: Laboratórios (código) — conteúdo cresceu para 11
+- 0.4.0: Componentes UI base (5) + CSS Modules
+- 0.3.1: Refatoração CSS Modules
 
-0.10.0 — Base de dados: esquema, migrações e camada SQL
-
-A peça que faltava para as contas existirem. Feita de forma a que o dia em que
-o Postgres real entra em produção não seja o primeiro dia em que o esquema
-corre.
-• lib/db/dialect.ts — interface Dialect (query, transaction,
-close). Único ponto do projeto que conhece SQL.
-• lib/db/migrations.ts — migração 0001_esquema_inicial: users,
-sessions, favourites, projects, contributions, com índices.
-• lib/db/migrate.ts — corredor idempotente, cada migração numa transação,
-registo em schema_migrations.
-• lib/db/memory.ts — Dialect em memória que recusa o SQL que não
-entende. É o que permite testar esquema e adaptadores na CI.
-• lib/db/postgres.ts — implementação com pg, ligação preguiçosa e pool
-de 3 ligações (o pool é do processo, não do servidor).
-• lib/community/stores/postgres-store.ts — contribuições em Postgres,
-escolhidas por COMMUNITY_DATABASE_URL na fábrica.
-• npm run db:migrate e npm run db:status.
-• Testes de contrato contra as duas implementações — a mesma bateria corre
-contra ficheiro e contra Postgres em memória.
-• ADR-014 e docs/tecnico/BASE-DE-DADOS.md.
-Sem COMMUNITY_DATABASE_URL nada disto é preciso: a plataforma funciona por
-inteiro, como até aqui.
-
-0.11.0 — Contas: entrada com GitHub e perfil
-
-A primeira coisa que a tabela users estava à espera. Feita para que entrar
-seja seguro por construção, não por cuidado.
-• lib/auth/ — tipos, tokens (PKCE S256, state, cookies), contrato de
-armazenamento, cliente mínimo do GitHub e as funções que a aplicação usa.
-• /entrar e /perfil — entrada com GitHub, perfil, terminar sessão.
-• /api/auth/github, /api/auth/callback/github, /api/auth/sair.
-• Migração 0002_contas — provider e provider_id em users; e-mail
-passa a opcional, porque o GitHub tem contas sem e-mail público.
-• Sessões em tabela, não JWT: revogam-se.
-• ADR-015 e docs/tecnico/CONTAS.md com o que fazer para ligar isto.
-Sem COMMUNITY_DATABASE_URL e sem as chaves do GitHub, /entrar diz que o
-início de sessão não está disponível e o resto da plataforma não muda.
-
-0.12.0 — Favoritos ligados à conta
-
-A conta deixou de ser só um nome e um avatar. Os favoritos guardados no
-browser passam a poder ir para a conta — e nada se perde no caminho.
-• lib/auth/favourites.ts — contrato do armazenamento de favoritos de
-uma conta. Mesmos pares (kind, slug) do browser: migrar é copiar, não
-traduzir.
-• PostgresFavouriteStore — sobre a tabela favourites da 0001.
-merge é idempotente: carregar duas vezes não duplica.
-• /api/favoritos — GET, POST (importar) e DELETE.
-• Secção «Conta» em /meu-espaco — diz se há sessão, lista o que está na
-conta e ainda não no browser, e copia com um botão.
-• Motor em memória — on conflict do nothing no insert.
-Sem sessão, nada muda: os favoritos continuam no browser.
-
-0.13.0 — Guardar escreve nos dois sítios
-
-O botão Guardar deixa de ser um favorito local que um dia se copia: passa
-a escrever no browser e na conta, quando há sessão.
-• lib/personal/favourites-api.ts — as duas chamadas a /api/favoritos,
-num sítio só.
-• PersonalProvider — toggleFavourite escreve sempre no browser e
-tenta a conta em paralelo. Falhar a conta não desfaz nada.
-• O botão aparece nos artigos e nos laboratórios, não só nos recursos.
-A importação em /meu-espaco fica: é a rede de segurança para quem guardou
-favoritos antes de ter conta, ou enquanto a rede falhava.
-
-0.14.0 — Apagar a conta
-
-O direito que a Política de Privacidade já prometia, exercido por quem o tem.
-• eraseAccount — conta, sessões, favoritos e projetos pessoais saem;
-contribuições publicadas ficam com «Membro eliminado» e sem e-mail.
-• /api/auth/apagar — POST com o handle escrito à mão, porque apagar
-uma conta não pode ser um clique acidental.
-• Zona de perigo em /perfil — diz o que sai, o que fica e porquê, antes
-do botão.
-• Política de Privacidade v1.3 — a §16 passa a descrever o que existe.
-
-0.15.0 — Anel 3: espaços fechados
-
-A primeira peça que não existe para todos. Um espaço é uma turma, um curso, um
-clube: invisível por omissão, verificado em cada pedido.
-• Migração 0003_espacos_e_materiais — spaces, space_members,
-space_invites, space_materials.
-• lib/spaces/ — tipos, contrato e implementação. Todos os métodos
-recebem userId: a verificação de pertença não é uma escolha do chamador.
-• /espacos e /espacos/[slug] — a lista dos teus espaços e o
-espaço em si, com materiais em Markdown.
-• /espacos/entrar — um convite abre a porta. POST, não GET: um link
-de e-mail acaba num scanner de correio.
-• npm run espaco — criar espaços e gerar convites pela linha de comandos,
-em vez de uma página de administração que é superfície de ataque permanente
-para uma tarefa que acontece duas vezes por semestre.
-• robots.ts — Disallow em /espacos, /perfil e /api/.
-
-0.16.0 — Uma linguagem visual, não sete
-
-Oito secções na barra não cabiam: em 1280px a última saía do ecrã. E cada
-página tinha inventado a sua própria escala de títulos, altura de botão e
-largura de leitura.
-• globals.css com primitivas: .page, .pageNarrow, .panel, .stack,
-.field, .actionPrimary, .actionSecondary, .note, .display. Uma
-escala de títulos para o site todo.
-• Cabeçalho em três zonas — marca, módulos, conta + tema + menu — e um
-painel desdobrável abaixo de 62rem. Os oito itens continuam acessíveis.
-• Rodapé de quatro colunas, com os sítios que existem (espaços, conta) em
-vez de «Contas e fórum — sem data».
-• Aviso de cookies discreto (26rem no canto) em vez de uma faixa de 64rem.
-• --on-brand: a tinta por cima da cor de marca, que faltava ao tema claro.
-• overflow-x: clip na raiz e 100dvw nas larguras: o telemóvel deixa de
-deslizar para o lado.
-
-0.17.0 — Tirar o que não se usa, juntar o que estava partido
-
-Uma limpeza: nada de novo à vista, tudo menos para manter.
-• Uma função de datas (formatDate / formatDateLong em lib/date.ts).
-Estava reimplementada em sete sítios, com três fusos diferentes e três
-maneiras de tratar uma data inválida.
-• Uma normalização de pesquisa (lib/search.ts): minúsculas e sem
-acentos, em três componentes.
-• Uma primitiva de migalhas (.breadcrumb): estava copiada em onze
-folhas de estilo, em duas variantes.
-• components/ui/ apagado — 76 linhas de cartões e etiquetas que
-ninguém importou desde a primeira versão.
-• CSS minificado de uma linha (MarkdownContent) dissolvido em
-.prose e .mdFigure, onde se consegue encontrar.
-• Código morto fora: três invólucros em lib/community, dois
-getBy… e sete classes CSS que nenhum componente usava.
-• --text-muted não existia (três usos); passou a --muted.
-• html { overflow-x: clip } criava um contentor de contenção e o aviso
-de cookies passou a ser posicionado em relação ao documento em vez da
-janela. O corte foi para o body.
-• Figuras do Markdown com height: auto: sem ele o diagrama abria uma
-caixa alta e vazia.
-
-0.17.1 — O manifesto que mentia
-
-MANIFESTO-DE-FICHEIROS.txt dizia-se gerado e estava desatualizado desde
-antes da 0.11.0: faltavam as rotas de conta, de favoritos e de espaços, e
-ainda listava components/ui/, apagado na 0.17.0.
-• npm run check:manifest — compara o manifesto com o filesystem e falha
-se divergirem, dizendo o que falta e o que sobra.
-• Entrou no check:fast, portanto corre em cada verificação e no CI.
-• O hook de pré-commit continua a regenerá-lo (ADR-016).
-
-Próximo
+## Próximo
 
 Qualidade e observabilidade:
-• Cobertura de npm run check:a11y para rotas force-dynamic (/espacos, /perfil, /meu-espaco)
-• Monitorização de erros em produção (Sentry ou equivalente)
-• Campo reviewedAt no frontmatter para alerta automático de frescura técnica
+
+- Cobertura de `npm run check:a11y` para rotas `force-dynamic` (`/espacos`, `/perfil`, `/meu-espaco`)
+- Monitorização de erros em produção (Sentry ou equivalente)
+- Campo `reviewedAt` no frontmatter para alerta automático de frescura técnica
+
 Funcionalidades de conta e espaços:
-• Sincronização de progresso (artigos lidos, passos de laboratórios, coleções) entre dispositivos
-• Projetos de utilizador (Passo 4 da visão comunitária)
-• Organização de materiais nos espaços (categorias, ordenação, destaque)
+
+- Sincronização de progresso (artigos lidos, passos de laboratórios, coleções) entre dispositivos
+- Projetos de utilizador (Passo 4 da visão comunitária)
+- Organização de materiais nos espaços (categorias, ordenação, destaque)
+
 Conteúdo editorial:
-• Revisão humana por pares dos laboratórios e publicação de novos artigos
+
+- Revisão humana por pares dos laboratórios e publicação de novos artigos
+
 Futuro (sem data):
-• Níveis e distintivos (o Regulamento, artigo 17, já os define)
-• Fórum / discussão, quando a condição de COMUNIDADE.md for atingida
 
-Histórico
+- Níveis e distintivos (o Regulamento, artigo 17, já os define)
+- Fórum / discussão, quando a condição de `COMUNIDADE.md` for atingida
 
-• 0.5.3 — links internos, páginas legais e sitemap
-• 0.5.2 — testes de frontmatter, CI e utilitários dos loaders
-• 0.4.2 — relações automáticas + homepage dinâmica (fundido em 0.5.0)
-• 0.4.1 — primeira versão de laboratórios (cresceu para 11)
-• 0.4.0 — componentes UI + módulos preparados
-• 0.3.1 — refatoração CSS Modules
+## Histórico
+
+- 0.5.3 — links internos, páginas legais e sitemap
+- 0.5.2 — testes de frontmatter, CI e utilitários dos loaders
+- 0.4.2 — relações automáticas + homepage dinâmica (fundido em 0.5.0)
+- 0.4.1 — primeira versão de laboratórios (cresceu para 11)
+- 0.4.0 — componentes UI + módulos preparados
+- 0.3.1 — refatoração CSS Modules
