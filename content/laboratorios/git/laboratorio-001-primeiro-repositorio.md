@@ -22,6 +22,9 @@ nextLab:
   - lab-git-002
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -138,34 +141,34 @@ commit.
 
 ## Validação
 
-- [ ] `git --version` devolve uma versão;
-- [ ] A branch chama-se `main`;
-- [ ] Existe um commit no histórico;
-- [ ] `git status` termina com `working tree clean`.
+- `git --version` devolve uma versão;
+- A branch chama-se `main`;
+- Existe um commit no histórico;
+- `git status` termina com `working tree clean`.
 
 ## Problemas comuns
 
 ### `Author identity unknown`
 
-O commit foi recusado porque falta nome ou email. Executa os dois `git config
---global` do passo 2 e repete o commit — nada se perdeu, a staging area continua
-intacta.
+O commit foi recusado porque falta nome ou email. Executa os dois `git config --global` do passo 2 e repete o commit — nada se perdeu, a staging area continua intacta.
 
 ### Ficheiros indesejados na staging area
 
-`git restore --staged <ficheiro>` retira-o do commit sem apagar o ficheiro do
-disco. A seguir, acrescenta o padrão ao `.gitignore` para não voltar a entrar.
+`git restore --staged <ficheiro>` retira-o do commit sem apagar o ficheiro do disco. A seguir, acrescenta o padrão ao `.gitignore` para não voltar a entrar.
 
 ### A branch chama-se `master`
 
-O `git branch -M main` não foi executado, ou falhou por não haver ainda nenhum
-commit. Repete-o depois do primeiro commit.
+O `git branch -M main` não foi executado, ou falhou por não haver ainda nenhum commit. Repete-o depois do primeiro commit.
 
-## Boas práticas
+## Segurança e reversão
 
 - Nunca guardes tokens, palavras-passe ou `.env.local` no Git;
-- Faz commits pequenos e descritivos;
-- Revê `git diff` antes de preparar alterações.
+- Para remover a pasta de teste no final (se não fores fazer o laboratório seguinte), sai da pasta e apaga-a apenas depois de confirmar o caminho atual (`Get-Location`):
+
+```powershell
+Set-Location ..
+Remove-Item -Recurse -Force git-lab
+```
 
 ## O que aprendeste
 
@@ -176,6 +179,6 @@ commit. Repete-o depois do primeiro commit.
 
 ## Fontes
 
-- [git-init](https://git-scm.com/docs/git-init)
-- [git-config](https://git-scm.com/docs/git-config)
-- [git-commit](https://git-scm.com/docs/git-commit)
+- [git-init](https://git-scm.com)
+- [git-config](https://git-scm.com)
+- [git-commit](https://git-scm.com)

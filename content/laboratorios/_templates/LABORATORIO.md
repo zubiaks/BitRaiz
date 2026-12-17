@@ -8,7 +8,10 @@ difficulty: Iniciação
 estimatedTime: 45
 status: Rascunho
 featured: false
-tags: exemplo, linux, comando
+tags:
+  - exemplo
+  - linux
+  - comando
 relatedArticles: []
 relatedResources: []
 prerequisites: []
@@ -44,8 +47,8 @@ Software instalado, VM, hardware, credenciais.
 
 ## Validação
 
-- [ ] Critério verificável 1
-- [ ] Critério verificável 2
+- Critério verificável 1
+- Critério verificável 2
 
 ## Problemas comuns
 

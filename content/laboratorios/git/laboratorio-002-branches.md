@@ -23,6 +23,9 @@ nextLab:
   - lab-git-003
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -109,10 +112,10 @@ topo do ramo novo.
 
 ## Validação
 
-- [ ] A branch `feat/pagina-ajuda` existe;
-- [ ] A alteração tem um commit próprio;
-- [ ] O gráfico mostra as branches;
-- [ ] Conseguiste alternar sem erros.
+- A branch `feat/pagina-ajuda` existe;
+- A alteração tem um commit próprio;
+- O gráfico mostra as branches;
+- Conseguiste alternar sem erros.
 
 ## Problemas comuns
 
@@ -129,11 +132,11 @@ Já existe uma branch com esse nome. Usa `git switch nome` para entrar nela, ou
 escolhe outro nome. `-C` (maiúsculo) recria a branch a partir do commit atual e
 descarta os commits que só ela tinha.
 
-## Boas práticas
+## Segurança e reversão
 
-- Uma branch por tarefa, criada a partir da `main` atualizada;
-- Nomes curtos e descritivos: `fix/login-expirado` diz mais que `teste2`;
-- Branches longas divergem e geram conflitos — integra cedo.
+- Cria sempre uma branch por tarefa a partir da `main` atualizada e evita nomes genéricos como `teste2`;
+- Evita `git branch -D` (maiúsculo) e `git switch -C` sem confirmar antes com `git log` se existem commits não integrados que possas perder;
+- Mantém a branch `feat/pagina-ajuda` criada neste exercício se fores avançar para o Laboratório Git 003.
 
 ## O que aprendeste
 
@@ -144,5 +147,5 @@ descarta os commits que só ela tinha.
 
 ## Fontes
 
-- [git-branch](https://git-scm.com/docs/git-branch)
-- [git-switch](https://git-scm.com/docs/git-switch)
+- [git-branch](https://git-scm.com)
+- [git-switch](https://git-scm.com)

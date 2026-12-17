@@ -22,6 +22,9 @@ prerequisites:
 nextLab: []
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Objetivo
@@ -102,10 +105,10 @@ investiga antes de pensar em `-D`, que apaga sem perguntar.
 
 ## Validação
 
-- [ ] `AJUDA.md` existe na `main` e com o conteúdo esperado;
-- [ ] O histórico mostra a integração (`--graph`);
-- [ ] A branch foi eliminada com `-d`, sem usar `-D`;
-- [ ] `git status` está limpo.
+- `AJUDA.md` existe na `main` e com o conteúdo esperado;
+- O histórico mostra a integração (`--graph`);
+- A branch foi eliminada com `-d`, sem usar `-D`;
+- `git status` está limpo.
 
 ## Problemas comuns
 
@@ -128,15 +131,11 @@ git commit
 
 O `git commit` sem `-m` abre o editor com a mensagem de merge já preparada.
 
-### Abandonar uma integração problemática
+## Segurança e reversão
 
-```powershell
-git merge --abort
-```
-
-Repõe o estado anterior ao merge, desde que ainda não tenhas feito commit da
-resolução. Depois desse commit, desfazer exige `git reset`, que reescreve o
-histórico local.
+- Para abandonar uma integração a meio (antes do commit final de resolução de conflitos), executa `git merge --abort`;
+- Se já fizeste commit do merge mas ainda não enviaste para o repositório remoto, podes recuar um commit com `git reset --hard HEAD~1` (apenas em repositórios locais de teste);
+- Prefere sempre `git branch -d` em vez de `-D` para evitar apagar commits não integrados.
 
 ## O que aprendeste
 
@@ -147,5 +146,5 @@ histórico local.
 
 ## Fontes
 
-- [git-merge](https://git-scm.com/docs/git-merge)
-- [Git Branching — Basic Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+- [git-merge](https://git-scm.com)
+- [Git Branching — Basic Merging](https://git-scm.com)
