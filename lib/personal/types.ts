@@ -126,6 +126,21 @@ export const EMPTY_STATE: PersonalState = {
   preferences: { ...DEFAULT_PREFERENCES },
 };
 
+function createEmptyState(): PersonalState {
+  return {
+    version: 1,
+    favourites: [],
+    history: [],
+    labs: [],
+    articles: [],
+    collections: [],
+    preferences: {
+      ...DEFAULT_PREFERENCES,
+      platforms: [],
+    },
+  };
+}
+
 export function isPersonalKind(value: unknown): value is PersonalKind {
   return PERSONAL_KINDS.includes(value as PersonalKind);
 }
@@ -184,7 +199,7 @@ export function normaliseCollection(raw: unknown): Collection | null {
 
 /** Normaliza o estado completo. Nunca lança: dados maus viram estado vazio. */
 export function normaliseState(raw: unknown): PersonalState {
-  if (!raw || typeof raw !== "object") return { ...EMPTY_STATE };
+  if (!raw || typeof raw !== "object") return createEmptyState();
   const data = raw as Record<string, unknown>;
 
   const items = (value: unknown) =>
