@@ -7,6 +7,9 @@ difficulty: Intermédio
 tags: ipv4, cidr, subnetting, máscara
 publishedAt: 2026-12-06
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Porque dividir uma rede?
@@ -60,7 +63,7 @@ sucessivamente dá-te todas as sub-redes sem fazer conversões binárias.
 
 Rede de origem: `192.168.10.0/24`
 
-```
+```text
 192.168.10.0/24
 ┌────────────────┬────────────────┬────────────────┬────────────────┐
 │  .0   →  .63   │  .64  → .127   │ .128  → .191   │ .192  → .255   │
@@ -108,7 +111,7 @@ Calcular uma sub-rede:
 # Linux (ipcalc)
 ipcalc 192.168.10.0/26
 
-# Online: https://jodies.de/ipcalc
+# Online: https://jodies.de
 ```
 
 | Ferramenta                 | Uso                                        |
@@ -139,8 +142,7 @@ Divide `172.16.50.0/24` em quatro sub-redes iguais. Para cada uma, indica:
 - Endereço de broadcast;
 - Um gateway possível.
 
-<details>
-<summary>Ver resposta</summary>
+### Resposta de referência
 
 Quatro sub-redes iguais num `/24` são `/26`: salto de 64.
 
@@ -153,10 +155,8 @@ Quatro sub-redes iguais num `/24` são `/26`: salto de 64.
 
 Confirmar com `ipcalc 172.16.50.64/26` evita erros de aritmética.
 
-</details>
-
 ## Fontes
 
-- [IETF RFC 4632 — Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632)
-- [IETF RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://www.rfc-editor.org/rfc/rfc3021)
-- [IANA — IPv4 Address Space](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)
+- [IETF RFC 4632 — Classless Inter-domain Routing (CIDR)](https://rfc-editor.org)
+- [IETF RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://rfc-editor.org)
+- [IANA — IPv4 Address Space](https://iana.org)

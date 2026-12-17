@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: redes, lan, router, switch, wifi
 publishedAt: 2026-12-03
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ![Diagrama de uma rede de pequeno escritório](/assets/wiki/rede-pequeno-escritorio.png)
@@ -148,12 +151,12 @@ Para descobrir quem atribui os endereços, consulta o gateway em
 o próprio router, é ele que gere as concessões — ver [DHCP](/wiki/redes/dhcp).
 
 O laboratório correspondente é o
-[Laboratório Redes 001](/laboratorios/redes/laboratorio-001-ipv4).
+[Laboratório Redes 001](/laboratorios/redes/laboratorio-001-diagnostico-ipv4).
 
 Para perceber como o gateway é convertido em endereço local na Ethernet, consulta
 [ARP explicado](/wiki/redes/arp-explicado).
 
 ## Fontes
 
-- [IANA — IPv4 Address Space](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)
+- [IANA — IPv4 Address Space](https://iana.org)
 - Documentação do router, switch ou ponto de acesso instalado.

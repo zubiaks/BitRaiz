@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: ipv4, endereçamento, gateway, rede
 publishedAt: 2026-12-03
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Para que serve um endereço IPv4?
@@ -89,7 +92,7 @@ Um endereço `169.254.x.x` é o sinal clássico de que o cliente não obteve res
 
 Na rede `192.168.1.0/24`:
 
-```
+```text
 192.168.1.0/24
 ├─ .0           endereço de rede  (não atribuir a hosts)
 ├─ .1 – .254    hosts utilizáveis (254 disponíveis)
@@ -159,8 +162,7 @@ ip neighbour
 Para `192.168.50.25/24`, identifica a rede, o intervalo de hosts, o broadcast e um
 gateway possível.
 
-<details>
-<summary>Ver resposta</summary>
+### Resposta de referência
 
 | Elemento         | Valor                             |
 | ---------------- | --------------------------------- |
@@ -169,13 +171,11 @@ gateway possível.
 | Broadcast        | `192.168.50.255`                  |
 | Gateway possível | `192.168.50.1`                    |
 
-</details>
-
 O passo seguinte é dividir esta rede em segmentos menores: [Sub-redes IPv4](/wiki/redes/sub-redes).
-O laboratório correspondente é o [Laboratório Redes 001](/laboratorios/redes/laboratorio-001-ipv4).
+O laboratório correspondente é o [Laboratório Redes 001](/laboratorios/redes/laboratorio-001-diagnostico-ipv4).
 
 ## Fontes
 
-- [IANA — Private-use IP addresses](https://www.iana.org/help/private-addresses)
-- [IANA — IPv4 Address Space](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)
-- [IETF RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)
+- [IANA — Private-use IP addresses](https://iana.org)
+- [IANA — IPv4 Address Space](https://iana.org)
+- [IETF RFC 1918 — Address Allocation for Private Internets](https://rfc-editor.org)

@@ -7,6 +7,9 @@ difficulty: Intermédio
 tags: dhcp, ipv4, configuração automática, dora
 publishedAt: 2026-12-03
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é DHCP?
@@ -19,7 +22,7 @@ Se ainda não estás familiarizado com routers, switches e gateways, vê primeir
 
 ![Processo DORA: Discover, Offer, Request, Acknowledge](/assets/wiki/redes/dhcp-dora.png)
 
-```
+```text
 Cliente                                Servidor DHCP
    │                                        │
    │──── 1. Discover (broadcast) ──────────►│  "há algum servidor?"
@@ -102,7 +105,7 @@ configurado com IP estático caia dentro do intervalo dinâmico.
 
 O `Discover` inicial é broadcast — não atravessa routers. Quando clientes estão em VLANs separadas do servidor DHCP, um **DHCP relay** (ou `helper-address` no router) reencaminha os pedidos para o servidor e devolve a resposta à VLAN de origem.
 
-```
+```text
 [VLAN 10]  Cliente ─── broadcast ───► [Router com relay] ─── unicast ───► [Servidor DHCP]
 [VLAN 20]  Cliente ─── broadcast ───► [Router com relay] ─── unicast ───► [Servidor DHCP]
 ```
@@ -157,8 +160,7 @@ servidor.
 Planeia um pool para 50 clientes numa rede `/24`, deixando endereços separados
 para gateway, switches, impressoras e servidores.
 
-<details>
-<summary>Ver uma proposta</summary>
+### Proposta de organização
 
 | Faixa         | Uso                         |
 | ------------- | --------------------------- |
@@ -172,12 +174,10 @@ para gateway, switches, impressoras e servidores.
 O pool começa depois dos equipamentos fixos e tem exatamente os 50 endereços
 pedidos, deixando o resto livre.
 
-</details>
-
 O laboratório com o passo a passo é o
 [Laboratório Redes 003](/laboratorios/redes/laboratorio-003-dhcp).
 
-## Fonte normativa
+## Fontes
 
-- [IETF RFC 2131 — Dynamic Host Configuration Protocol](https://www.ietf.org/ietf-ftp/rfc/rfc2131.html)
-- [IETF RFC 8415 — DHCPv6](https://www.rfc-editor.org/rfc/rfc8415.html)
+- [IETF RFC 2131 — Dynamic Host Configuration Protocol](https://ietf.org)
+- [IETF RFC 8415 — DHCPv6](https://rfc-editor.org)

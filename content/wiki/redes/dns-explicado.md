@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: dns, resolução de nomes, internet, nslookup
 publishedAt: 2026-12-03
 updatedAt: 2026-12-08
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ![Resolução de um nome DNS: cliente, resolvedor, raiz, TLD e autoritativo](/assets/wiki/redes/dns-resolucao.png)
@@ -30,7 +33,7 @@ Se precisares de rever como os dispositivos obtêm endereço IP, gateway e servi
 
 ## Percurso de uma consulta
 
-```
+```text
 [Cliente] ──1──► [Cache local]  (hit? devolve)
                      │ miss
                      ▼
@@ -62,17 +65,17 @@ O cliente nunca fala com a raiz nem com o TLD: quem faz o trabalho é o
 
 ## Tipos de registo comuns
 
-| Tipo  | Utilização                          | Exemplo                          |
-| ----- | ----------------------------------- | -------------------------------- |
-| A     | Nome para endereço IPv4             | `example.com → 93.184.216.34`    |
-| AAAA  | Nome para endereço IPv6             | `example.com → 2606:2800:...`    |
-| CNAME | Nome alternativo para outro nome    | `www → example.com`              |
-| MX    | Servidores de correio               | `example.com → mail.example.com` |
-| TXT   | Texto, validações e políticas       | SPF, DKIM, DMARC                 |
-| NS    | Servidores autoritativos            | `example.com → ns1.exemplo`      |
-| PTR   | Resolução inversa                   | `34.216.184.93 → example.com`    |
-| CAA   | Que autoridades emitem certificados | `letsencrypt.org`                |
-| SRV   | Serviço e porta                     | `_sip._tcp.example.com`          |
+| Tipo  | Utilização                          | Exemplo                             |
+| ----- | ----------------------------------- | ----------------------------------- |
+| A     | Nome para endereço IPv4             | `example.com → 93.184.216.34`       |
+| AAAA  | Nome para endereço IPv6             | `example.com → 2606:2800:...`       |
+| CNAME | Nome alternativo para outro nome    | `www → example.com`                 |
+| MX    | Servidores de correio               | `example.com → https://example.com` |
+| TXT   | Texto, validações e políticas       | SPF, DKIM, DMARC                    |
+| NS    | Servidores autoritativos            | `example.com → ns1.exemplo`         |
+| PTR   | Resolução inversa                   | `34.216.184.93 → example.com`       |
+| CAA   | Que autoridades emitem certificados | `letsencrypt.org`                   |
+| SRV   | Serviço e porta                     | `_sip._https://example.com`         |
 
 Regras que evitam erros:
 
@@ -191,9 +194,9 @@ nslookup -type=MX example.com 1.1.1.1
 
 Se os valores diferirem entre resolvedores, o mais provável é TTL em curso, não
 erro de configuração. O laboratório com o passo a passo é o
-[Laboratório Redes 002](/laboratorios/redes/laboratorio-002-dns).
+[Laboratório Redes 002](/laboratorios/redes/laboratorio-002-dns-na-pratica).
 
 ## Fontes
 
-- [Cloudflare Learning Center — What is DNS?](https://www.cloudflare.com/learning/dns/what-is-dns/)
-- [Cloudflare Learning Center — DNS Server](https://www.cloudflare.com/learning/dns/what-is-a-dns-server/)
+- [Cloudflare Learning Center — What is DNS?](https://cloudflare.com)
+- [Cloudflare Learning Center — DNS Server](https://cloudflare.com)
