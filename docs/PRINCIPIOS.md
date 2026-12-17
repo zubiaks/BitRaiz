@@ -1,7 +1,7 @@
 # Boas Práticas do Projeto
 
 **Versão:** 2.1
-**Última atualização:** 2026-12-11
+**Última atualização:** 2026-12-16
 **Responsável:** Zubiaks
 
 > **Âmbito:** princípios de projeto (arquitetura, conteúdo, legal, privacidade,
@@ -56,10 +56,10 @@ estar operacional.
 **Permitido:**
 
 - **Placeholder explícito:** rota existe, mostra `EmptyState` ("em preparação"),
-  `robots: { index: false }`. Exemplo: `/projetos`.
+  `robots: { index: false }`.
 - **Código completo, zero conteúdo:** rota existe, código funcional, estado
-  vazio quando não há dados. Exemplo: `/laboratorios` até o primeiro lab
-  ser publicado.
+  vazio quando não há dados. Exemplo: uma área com módulo ativo mas sem itens
+  publicados.
 
 **Proibido:**
 
