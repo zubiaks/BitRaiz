@@ -26,7 +26,7 @@ export const SITE = {
   /** Nome do repositório no GitHub. */
   repo: "BitRaiz",
   /** Endereço público do repositório no GitHub. */
-  repoUrl: "https://github.com",
+  repoUrl: "https://github.com/zubiaks/BitRaiz",
   /** Idioma e região de referência. */
   locale: "pt_PT",
   /** Descrição de uma linha, usada nos metadados. */

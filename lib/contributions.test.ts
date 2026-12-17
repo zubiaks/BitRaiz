@@ -9,7 +9,7 @@ import {
   typeLabel,
 } from "@/lib/contributions";
 
-const STORE = path.join(process.cwd(), "content", "contributions.json");
+const STORE = path.join(process.cwd(), "content", "contribuicoes.json");
 
 function valid(overrides: Record<string, unknown> = {}) {
   return {

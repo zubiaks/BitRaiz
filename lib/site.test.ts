@@ -72,7 +72,7 @@ describe("getSiteUrl", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
     vi.stubEnv("VERCEL_URL", "bitraiz-git-preview.vercel.app");
 
-    expect(getSiteUrl()).toBe("https://vercel.app");
+    expect(getSiteUrl()).toBe("https://bitraiz-git-preview.vercel.app");
   });
 
   it("rejeita protocolos não http(s) em produção", () => {
