@@ -4,12 +4,15 @@ description: Distribuição Linux acessível para desktop, desenvolvimento, serv
 category: Sistemas Operativos
 license: Software livre com componentes sob licenças diversas
 platforms: Desktop, Servidor, Cloud
-website: https://ubuntu.com/download
+website: https://ubuntu.com
 difficulty: Iniciação
 tags: linux, ubuntu, desktop, servidor
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -34,7 +37,7 @@ gestão (MAAS, Landscape, Ubuntu Pro) orientadas a organizações.
 
 A decisão que gera mais discussão: o Ubuntu instala aplicações de desktop como
 Snap por omissão. Não é um detalhe — muda o arranque das aplicações, o consumo
-de disco e a forma como se instala software.Disponibiliza versões LTS e documentação ampla.
+de disco e a forma como se instala software.
 
 ## Para quem é útil?
 
@@ -46,10 +49,7 @@ de disco e a forma como se instala software.Disponibiliza versões LTS e documen
 - **Quem usa hardware recente** e quer drivers incluídos.
 
 Para um servidor minimalista, Alpine ou Debian ocupam menos. Para quem não quer
-Snap, Linux Mint ou Debian evitam o problema.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+Snap, Linux Mint ou Debian evitam o problema.
 
 ## Pontos fortes
 
@@ -60,10 +60,7 @@ Snap, Linux Mint ou Debian evitam o problema.- Pessoas que estão a aprender e p
 | Imagens para nuvem     | Funciona em AWS, Azure, GCP e Proxmox sem ajustes    |
 | Drivers incluídos      | Wi-Fi e gráficas recentes funcionam à primeira       |
 | Ubuntu Pro gratuito    | Até 5 máquinas, com correções de segurança alargadas |
-| Flavors oficiais       | Xubuntu, Kubuntu, Lubuntu com o mesmo núcleo         | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Sistemas Operativos**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Flavors oficiais       | Xubuntu, Kubuntu, Lubuntu com o mesmo núcleo         |
 
 ## Cuidados e limitações
 
@@ -77,7 +74,7 @@ Snap, Linux Mint ou Debian evitam o problema.- Pessoas que estão a aprender e p
 | Pacotes híbridos                        | `.deb` e Snap da mesma aplicação coexistem e confundem             | `snap list` e `apt list --installed` para saber o que tens |
 
 O erro mais comum em servidores: usar a versão intercalar (não-LTS) e ficar sem
-atualizações nove meses depois. Em servidor, usa sempre LTS.Verifica requisitos, checksum da ISO e compatibilidade de hardware antes de instalar.
+atualizações nove meses depois. Em servidor, usa sempre LTS.
 
 ## Alternativas
 
@@ -91,11 +88,11 @@ atualizações nove meses depois. Em servidor, usa sempre LTS.Verifica requisito
 | **Pop!\_OS**          | Desktop com foco em desenvolvimento                |
 
 Para quem administra servidores, Ubuntu LTS e Rocky Linux cobrem a maioria dos
-casos; a escolha depende da ferramenta que a organização já usa.Linux Mint, Debian, Fedora. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+casos; a escolha depende da ferramenta que a organização já usa.
 
 ## Instalação segura
 
-**Instalação:** `ubuntu.com/download` — versão **Desktop** ou **Server**, e
+**Instalação:** `https://ubuntu.com` — versão **Desktop** ou **Server**, e
 sempre **LTS** (24.04, por exemplo).
 
 Depois de instalar um servidor:
@@ -132,8 +129,8 @@ sudo pro attach <token>
 ```
 
 Segue o [Laboratório 001 — VM Linux](/laboratorios/linux/laboratorio-001-vm-linux)
-para praticar numa máquina virtual antes de mexer num servidor real.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+para praticar numa máquina virtual antes de mexer num servidor real.
 
 ## Website oficial
 
-[https://ubuntu.com/download](https://ubuntu.com/download)
+[https://ubuntu.com](https://ubuntu.com)

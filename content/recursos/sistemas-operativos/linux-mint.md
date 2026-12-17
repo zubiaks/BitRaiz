@@ -4,12 +4,15 @@ description: Distribuição Linux orientada ao desktop e a utilizadores vindos d
 category: Sistemas Operativos
 license: Gratuito e maioritariamente open source
 platforms: Desktop
-website: https://www.linuxmint.com/download.php
+website: https://linuxmint.com
 difficulty: Iniciação
 tags: linux, mint, cinnamon, desktop
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -34,7 +37,7 @@ A decisão de design mais visível: o Mint não usa GNOME nem Snap. Usa Cinnamon
 
 O Timeshift é o que faz diferença para quem está a começar: cria pontos de
 restauro do sistema antes das atualizações, o que permite voltar atrás quando
-algo corre mal.As edições Cinnamon, Xfce e MATE oferecem experiências diferentes.
+algo corre mal.
 
 ## Para quem é útil?
 
@@ -45,10 +48,7 @@ algo corre mal.As edições Cinnamon, Xfce e MATE oferecem experiências diferen
 - **Quem quer estabilidade** com atualizações de segurança previsíveis.
 
 Para quem quer as versões mais recentes de tudo, o Mint fica atrás: a base LTS
-tem software mais antigo por desenho.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+tem software mais antigo por desenho.
 
 ## Pontos fortes
 
@@ -59,10 +59,7 @@ tem software mais antigo por desenho.- Pessoas que estão a aprender e precisam 
 | Timeshift incluído        | Ponto de restauro antes de atualizações arriscadas                |
 | Sem Snap                  | Pacotes `.deb` tradicionais; menos serviços em segundo plano      |
 | Update Manager próprio    | Escolhe o nível de risco das atualizações                         |
-| Documentação em português | Guias e fórum ativos, com boa cobertura de pt-PT                  | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Sistemas Operativos**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Documentação em português | Guias e fórum ativos, com boa cobertura de pt-PT                  |
 
 ## Cuidados e limitações
 
@@ -77,7 +74,7 @@ tem software mais antigo por desenho.- Pessoas que estão a aprender e precisam 
 
 O Mint não é «Ubuntu com outro tema»: as ferramentas próprias (Update Manager,
 Timeshift, Driver Manager) existem para reduzir o número de decisões técnicas
-que o utilizador tem de tomar.Verifica a imagem ISO e experimenta em sessão live antes de alterar o disco.
+que o utilizador tem de tomar.
 
 ## Alternativas
 
@@ -90,11 +87,11 @@ que o utilizador tem de tomar.Verifica a imagem ISO e experimenta em sessão liv
 | **LMDE**       | Mint sem depender do Ubuntu                               |
 
 Entre Mint e Ubuntu, a diferença é de filosofia: o Mint decide por ti e explica;
-o Ubuntu dá-te as peças e deixa-te escolher.Ubuntu, Zorin OS, Fedora. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+o Ubuntu dá-te as peças e deixa-te escolher.
 
 ## Instalação segura
 
-**Instalação:** `linuxmint.com/download.php`. Escolhe a edição **Cinnamon** para
+**Instalação:** `https://linuxmint.com`. Escolhe a edição **Cinnamon** para
 um computador moderno; **Xfce** para hardware antigo.
 
 Depois de instalar, o primeiro passo não é instalar software — é configurar o
@@ -122,8 +119,8 @@ A regra prática: **ponto de restauro antes de atualizar**. É o que transforma
 uma atualização que corre mal num contratempo de dez minutos.
 
 Para comparar com as outras famílias, vê a wiki sobre
-[distribuições Linux](/wiki/linux/distribuicoes-linux).1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+[distribuições Linux](/wiki/linux/distribuicoes-linux).
 
 ## Website oficial
 
-[https://www.linuxmint.com/download.php](https://www.linuxmint.com/download.php)
+[https://linuxmint.com](https://linuxmint.com)

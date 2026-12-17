@@ -4,12 +4,15 @@ description: Desktop Linux com GNOME e tecnologias open source recentes.
 category: Sistemas Operativos
 license: Software livre; licenças por componente
 platforms: Desktop
-website: https://fedoraproject.org/workstation/download/
+website: https://fedoraproject.org
 difficulty: Intermédio
 tags: linux, fedora, gnome, desenvolvimento
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -32,7 +35,7 @@ para esquecer durante anos — é um sistema para acompanhar.
 | Atualização entre versões | `dnf system-upgrade`, sem reinstalar                    |
 
 O nome do ciclo confunde muita gente: o Fedora é a montra, o RHEL é o produto
-estável, e o CentOS Stream é o ponto intermédio entre os dois.Experiência atual, boa integração com contentores e virtualização.
+estável, e o CentOS Stream é o ponto intermédio entre os dois.
 
 ## Para quem é útil?
 
@@ -42,10 +45,7 @@ estável, e o CentOS Stream é o ponto intermédio entre os dois.Experiência at
 - **Quem administra RHEL** e quer testar comportamento antes da versão estável.
 
 Não é a melhor escolha para um servidor que deve ficar três anos sem ser
-tocado: para isso existe o Rocky Linux ou o AlmaLinux.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+tocado: para isso existe o Rocky Linux ou o AlmaLinux.
 
 ## Pontos fortes
 
@@ -56,10 +56,7 @@ tocado: para isso existe o Rocky Linux ou o AlmaLinux.- Pessoas que estão a apr
 | `dnf` com histórico              | `dnf history undo` desfaz uma transação inteira          |
 | SELinux ativo por omissão        | Barreira real contra comprometimento de serviços         |
 | Atualização entre versões        | Sem reinstalar o sistema                                 |
-| Wayland por omissão              | Melhor gestão de ecrãs múltiplos e de HiDPI              | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Sistemas Operativos**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Wayland por omissão              | Melhor gestão de ecrãs múltiplos e de HiDPI              |
 
 ## Cuidados e limitações
 
@@ -73,7 +70,7 @@ tocado: para isso existe o Rocky Linux ou o AlmaLinux.- Pessoas que estão a apr
 
 O erro clássico: desativar o SELinux para «resolver» um problema. Isso resolve o
 sintoma e remove a proteção. O comando `setenforce 0` serve para diagnóstico
-temporário, nunca para ficar.O ciclo é mais curto que uma LTS; planeia atualizações regulares e verifica o checksum.
+temporário, nunca para ficar.
 
 ## Alternativas
 
@@ -86,7 +83,7 @@ temporário, nunca para ficar.O ciclo é mais curto que uma LTS; planeia atualiz
 | **Debian Testing**          | Software recente sem o ciclo da Fedora              |
 
 Fedora e Ubuntu são as duas escolhas mais comuns para desktop com software
-recente; a diferença está no ciclo e no ecossistema de pacotes.Ubuntu, openSUSE Tumbleweed, Debian. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+recente; a diferença está no ciclo e no ecossistema de pacotes.
 
 ## Instalação segura
 
@@ -100,8 +97,8 @@ Depois de instalar, três passos úteis:
 sudo dnf upgrade --refresh
 
 # 2. Codecs e software adicional (RPM Fusion)
-sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
-sudo dnf install https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf install https://rpmfusion.org(rpm -E %fedora).noarch.rpm
+sudo dnf install https://rpmfusion.org(rpm -E %fedora).noarch.rpm
 sudo dnf groupupdate multimedia --setop="install_weak_deps=False"
 
 # 3. Estado do SELinux
@@ -119,8 +116,8 @@ sudo dnf system-upgrade reboot
 ```
 
 Segue a wiki sobre [distribuições Linux](/wiki/linux/distribuicoes-linux) para
-comparar com as outras famílias.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+comparar com as outras famílias.
 
 ## Website oficial
 
-[https://fedoraproject.org/workstation/download/](https://fedoraproject.org/workstation/download/)
+[https://fedoraproject.org](https://fedoraproject.org)

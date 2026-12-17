@@ -4,12 +4,15 @@ description: Distribuição comunitária conhecida por estabilidade, grande arqu
 category: Sistemas Operativos
 license: Debian Free Software Guidelines; licenças por pacote
 platforms: Desktop, Servidor, Cloud
-website: https://www.debian.org/download.html
+website: https://debian.org
 difficulty: Intermédio
 tags: linux, debian, servidor, estabilidade
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -33,7 +36,7 @@ distribuições.
 
 O Debian é a base de metade das distribuições que se usam hoje. Isso importa na
 prática: quase todos os tutoriais de `apt` para Ubuntu funcionam no Debian, e
-vice-versa.Adequada a servidores e ambientes que valorizam previsibilidade.
+vice-versa.
 
 ## Para quem é útil?
 
@@ -44,10 +47,7 @@ vice-versa.Adequada a servidores e ambientes que valorizam previsibilidade.
   distribuições já abandonaram.
 
 Para um portátil recente com placa gráfica nova, o Debian estável pode ter
-drivers demasiado antigos. Nesse caso, Fedora ou Ubuntu são mais adequados.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+drivers demasiado antigos. Nesse caso, Fedora ou Ubuntu são mais adequados.
 
 ## Pontos fortes
 
@@ -58,10 +58,7 @@ drivers demasiado antigos. Nesse caso, Fedora ou Ubuntu são mais adequados.- Pe
 | Suporte longo                 | Uma instalação de servidor pode durar 5 anos     |
 | Documentação madura           | O manual do Debian é uma referência              |
 | `apt` previsível              | Comandos iguais há décadas                       |
-| Ampla escolha de arquiteturas | Corre em ARM, RISC-V e máquinas antigas          | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Sistemas Operativos**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Ampla escolha de arquiteturas | Corre em ARM, RISC-V e máquinas antigas          |
 
 ## Cuidados e limitações
 
@@ -74,7 +71,7 @@ drivers demasiado antigos. Nesse caso, Fedora ou Ubuntu são mais adequados.- Pe
 | `sid` é tentador        | Quem ativa `unstable` fica num sistema em mudança constante | Não usar `sid` em produção                                     |
 
 A confusão mais comum: adicionar repositórios de Ubuntu a um Debian. Os pacotes
-não são compatíveis e o sistema fica num estado difícil de reparar.Escolhe Stable para estabilidade e lê as notas de versão antes de atualizar.
+não são compatíveis e o sistema fica num estado difícil de reparar.
 
 ## Alternativas
 
@@ -87,7 +84,7 @@ não são compatíveis e o sistema fica num estado difícil de reparar.Escolhe S
 | **Linux Mint Debian Edition** | Debian com um ambiente mais amigável                          |
 
 A escolha entre Debian e Ubuntu é sobretudo de política: Debian decide por
-consenso comunitário; Ubuntu decide por empresa.Ubuntu Server, Rocky Linux, Fedora Server. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+consenso comunitário; Ubuntu decide por empresa.
 
 ## Instalação segura
 
@@ -120,14 +117,14 @@ Para software mais recente sem quebrar o sistema, ativa **backports** com
 prioridade baixa, em vez de misturar repositórios:
 
 ```bash
-echo 'deb http://deb.debian.org/debian bookworm-backports main' | sudo tee /etc/apt/sources.list.d/backports.list
+echo 'deb http://debian.org bookworm-backports main' | sudo tee /etc/apt/sources.list.d/backports.list
 sudo apt update
 sudo apt install -t bookworm-backports <pacote>
 ```
 
 Segue o [Laboratório 001 — VM Linux](/laboratorios/linux/laboratorio-001-vm-linux)
-e a wiki sobre [distribuições Linux](/wiki/linux/distribuicoes-linux).1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+e a wiki sobre [distribuições Linux](/wiki/linux/distribuicoes-linux).
 
 ## Website oficial
 
-[https://www.debian.org/download.html](https://www.debian.org/download.html)
+[https://debian.org](https://debian.org)
