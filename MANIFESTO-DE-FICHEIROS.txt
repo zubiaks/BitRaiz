@@ -227,6 +227,7 @@
 ./docs/atualizacoes/0.9.0-BITRAIZ.md
 ./docs/atualizacoes/BRAINSTORM-0.8.0.md
 ./docs/atualizacoes/PROPOSTA-CET.md
+./docs/atualizacoes/v0.18.0.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
