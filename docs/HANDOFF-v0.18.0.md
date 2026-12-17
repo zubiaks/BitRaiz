@@ -118,7 +118,7 @@ funcionalidades.
 - ✅ **`/entrar`** com OAuth GitHub + PKCE S256
 - ✅ **`/perfil`** com handle, nome, avatar
 - ✅ **Sessões em tabela** (revogáveis)
-- ✅ **`/api/favoritos`** (GET/POST/DELETE, idempotente)
+- ✅ **`/api/favoritos`** (`GET`/`POST`/`DELETE`, idempotente)
 - ✅ **`/api/auth/apagar`** — eliminação de conta com cascade
 - ✅ **Favoritos na conta** — botão Guardar escreve no browser E na conta
 - ✅ **Copiar favoritos do browser para a conta**
@@ -130,6 +130,7 @@ funcionalidades.
 - ✅ **`/espacos/entrar`** — redenção de convite
 - ✅ **`npm run espaco criar|convidar|listar`** — gestão via CLI
 - ✅ **CRUD de materiais** — criar, editar, apagar (gestores)
+- ✅ **Renderização Markdown nos materiais** — `SpaceMaterialsClient` usa `MarkdownContent`
 - ✅ **Slug gerado do título** (`resolucao-do-exercicio-3`)
 - ✅ **Rascunho distinguido** — borda tracejada + badge "Rascunho"
 - ✅ **Autorização no storage** (nunca na UI) — `membership(userId, spaceId)` + role
@@ -147,16 +148,6 @@ funcionalidades.
 ---
 
 ## 5. O que NÃO funciona / dívidas conhecidas
-
-### 🔴 Crítico
-
-**Materiais de espaço mostram Markdown cru**
-
-- `app/espacos/[slug]/SpaceMaterialsClient.tsx` usa `<pre className={styles.code}>{material.body}</pre>`
-- O form pede "Texto (Markdown)" mas o que se vê são os `**asteriscos**` literais
-- **A plataforma tem `MarkdownContent` (react-markdown)** para wiki — não é usado nos materiais
-- **Fix:** trocar o `<pre>` por `<MarkdownContent>` (~2h)
-- **Porquê urgente:** a turma `CET Redes` vai usar os espaços. Antes de entrar, isto tem de estar corrigido
 
 ### 🟡 Importantes
 
@@ -205,8 +196,8 @@ funcionalidades.
 - **Sem páginas de autor** — frontmatter tem `author` mas não há `/autores/<slug>`
 - **Sem documentação de backup/restore** do Neon (o serviço faz backups, o procedimento não está escrito)
 - **Rate limiting** só em `/api/contribuicoes` — `/api/favoritos` e `/api/espacos/materiais` não têm
-- **CI status desconhecido** — não sei se há workflow que corre `npm run check` em PRs
-- **Search quality** — provavelmente substring matching simples; sem ranking/fuzzy/destaque
+- **CI status desconhecido** — workflow de PR/push existe em `.github/workflows/ci.yml`, convém confirmar execução recente
+- **Search quality** — substring matching simples; sem ranking/fuzzy/destaque
 
 ---
 
@@ -214,13 +205,13 @@ funcionalidades.
 
 ### Curto prazo — esta semana
 
-| #   | Item                                  | Tempo  | Impacto                        |
-| --- | ------------------------------------- | ------ | ------------------------------ |
-| 1   | **Renderizar Markdown nos materiais** | 2h     | 🔴 Bloqueia uso real do Anel 3 |
-| 2   | **GA4 + Search Console**              | 30 min | 🟡 Dados reais de uso          |
-| 3   | **`check:a11y` para `force-dynamic`** | 2-3h   | 🟡 Fecha lacuna de a11y        |
-| 4   | **Bump `VERSOES-TECNICAS`**           | 5 min  | 🟢 Coerência de docs           |
-| 5   | **Testes `spaces store`**             | 2h     | 🟡 Rede de segurança           |
+| #   | Item                                     | Tempo  | Impacto                 |
+| --- | ---------------------------------------- | ------ | ----------------------- |
+| 1   | **GA4 + Search Console**                 | 30 min | 🟡 Dados reais de uso   |
+| 2   | **`check:a11y` para `force-dynamic`**    | 2-3h   | 🟡 Fecha lacuna de a11y |
+| 3   | **Testes `spaces store`**                | 2h     | 🟡 Rede de segurança    |
+| 4   | **Bump `VERSOES-TECNICAS`**              | 5 min  | 🟢 Coerência de docs    |
+| 5   | **Sincronizar docs base com a `0.18.0`** | 1-2h   | 🟡 Evita divergências   |
 
 ### Médio prazo — próxima sessão
 
