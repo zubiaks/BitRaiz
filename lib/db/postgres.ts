@@ -57,6 +57,8 @@ function normaliseParams(params: SqlValue[] = []): unknown[] {
 }
 
 function dialectOver(pool: PgPool | PgClient): Dialect {
+  const isClient = "release" in pool;
+
   return {
     kind: "postgres",
     async query(sql, params) {
@@ -65,7 +67,7 @@ function dialectOver(pool: PgPool | PgClient): Dialect {
     async transaction(fn) {
       // Uma transação sobre um cliente já em transação não é reentrante:
       // devolve o próprio dialect e deixa o `commit` para quem abriu.
-      if ("release" in pool) return fn(dialectOver(pool));
+      if (isClient) return fn(dialectOver(pool));
 
       const client = await pool.connect();
       try {
@@ -81,8 +83,9 @@ function dialectOver(pool: PgPool | PgClient): Dialect {
       }
     },
     async close() {
-      if ("release" in pool) pool.release();
-      else await pool.end();
+      // Só o pool global encerra ligações; um cliente dentro de uma transação
+      // é libertado no `finally` do `transaction`.
+      if (!isClient) await pool.end();
     },
   };
 }
@@ -108,9 +111,14 @@ export function getPostgresDialect(): Promise<Dialect> {
   }
 
   cached = (async () => {
-    const pg = (await import("pg")) as unknown as PgModule;
-    const pool = new pg.Pool({ connectionString, max: 3 });
-    return dialectOver(pool);
+    try {
+      const pg = (await import("pg")) as unknown as PgModule;
+      const pool = new pg.Pool({ connectionString, max: 3 });
+      return dialectOver(pool);
+    } catch (error) {
+      cached = null;
+      throw error;
+    }
   })();
 
   return cached;
