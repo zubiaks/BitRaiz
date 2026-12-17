@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+Todas as versões publicadas, da mais recente para a mais antiga. O formato segue
+[Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e a versão segue
+[SemVer](https://semver.org/lang/pt/).
+
+**Regra de escrita:** uma entrada descreve o que mudou para quem usa a
+plataforma e para quem a mantém — não quantos ficheiros foram tocados. Números
+de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
+desatualizados.
+
 ## [0.18.0] — 2026-12-17
 
 ### Acrescentado
@@ -14,19 +23,32 @@
   registar leitura de artigos, progresso de laboratórios e coleções de
   utilizador na base de dados Postgres/Neon, mantendo o suporte a execução
   em memória nos testes automatizados.
-- **Neon em produção.** Base de dados Postgres gerida (Neon) ligada à
-  plataforma (`COMMUNITY_DATABASE_URL` na Vercel), ativando o Anel 2
-  (contas OAuth GitHub) e o Anel 3 (espaços fechados) em produção, com
-  `/entrar` disponível e espaços visíveis a quem tem convite.
-- **CRUD de materiais nos espaços (Anel 3).** Gestores podem criar, editar
-  (título, texto, publicado) e apagar materiais, com geração automática do
-  `slug` a partir do título.
 - **Resumo de repositório e validação antes do _push_.** Comando
   `npm run repo:summary` para inspecionar contagens de conteúdo e testes e
   comando `npm run check:push` ligado ao _hook_ `pre-push` para garantir
   manifesto e verificações completas antes de enviar alterações.
+- **Neon em produção.** Base de dados Postgres gerida (Neon) ligada à
+  plataforma: `COMMUNITY_DATABASE_URL` na Vercel, 3 migrações aplicadas
+  (`0001_esquema_inicial`, `0002_contas`, `0003_espacos_e_materiais`),
+  `npm run db:status` verde. O Anel 2 (contas OAuth GitHub) e o Anel 3
+  (espaços fechados) passam a estar **ativos em produção** — o `/entrar`
+  deixa de dizer «não disponível» e os espaços aparecem a quem tem convite.
+- **CRUD de materiais nos espaços (Anel 3).** Um gestor pode **criar**,
+  **editar** (título, texto, publicado) e **apagar** materiais. O `slug` do
+  material é **gerado do título** — o campo «Endereço» desapareceu do
+  formulário: o leitor escreve texto livre no título, o sistema faz o slug
+  (`resolucao-do-exercicio-3`). Slug não editável (não quebra links).
+- **Rascunho distinguido de publicado.** Um material rascunho tem borda
+  tracejada e badge «Rascunho» — visível ao primeiro olhar. Publicar ou
+  despublicar é um clique no form.
+- **`neon.ts` na raiz** — política de branches do Neon declarada no projeto:
+  branches `dev-*` com TTL de 7 dias e computa até zero. O `neon config plan`
+  confirma «No changes». Descreve o estado real, não toca em produção.
+- **`lib/personal/collections.test.ts`** — testes para Coleções (criar com
+  trim, vazio, cap 50, apagar, renomear, adicionar, duplicado, cap 100,
+  remover, `normaliseCollection`, isolamento do estado).
 
-### Alterado
+### Mudado
 
 - **Fluxo de _hooks_ e execução de testes.** O _hook_ `pre-commit` passa a
   focar-se no `lint-staged` e a configuração do Vitest desativa o
@@ -35,6 +57,45 @@
 - **Documentação técnica e manifesto.** Atualização da documentação de
   estado e de base de dados para refletir a sincronização _local-first_ e a
   migração `0004`, com o manifesto de ficheiros sincronizado.
+- **`npm run assets` converte os diagramas de `public/assets/`.** Antes, o
+  `gen-diagrams.mjs` só escrevia SVG e os PNGs eram convertidos à mão — o
+  que significava que `npm run diagrams` deixava os PNGs velhos. Agora o
+  `generate-assets.mjs` varre `public/assets/**/*.svg` e gera o `.png` ao
+  lado, com as dimensões que o SVG declara.
+- **`npm run db:migrate`, `db:status` e `espaco` carregam `.env.local`
+  automaticamente.** A flag `--env-file-if-exists` do Node 22+ (o projeto usa
+  24.15) resolve o que o `next dev` já fazia — antes os scripts corriam fora
+  do Next e não viam as variáveis. O Neon está operacional localmente: 3
+  migrações aplicadas.
+- **`.gitignore` limpo:** `.env*` com exceção de `.env.example` (que é o
+  contrato — não pode ser excluído); `.neon/`, `.vercel/`, `AGENTS.md`
+  ignorados. `docs/MANIFESTO-DE-FICHEIROS.txt` stale removido.
+- **`scripts/generate-manifest.mjs`:** `.neon`, `.vercel` e `AGENTS.md` no
+  IGNORE. O `next dev` auto-gera `AGENTS.md` em cada arranque, e o `neon
+env pull`/`vercel link` criam `.neon/`/`.vercel/` — sem isto, o manifesto
+  mudava conforme a última vez que se correu uma ferramenta.
+
+### Corrigido
+
+- **Erro do servidor visível no formulário de material.** Quando a rota
+  devolve `400` com `{error: "titulo-invalido"}`, o form mostra o erro real
+  (`(titulo-invalido)`) em vez da mensagem genérica «Verifica a ligação».
+- **`event.currentTarget` depois do `await`.** Em React, `event.currentTarget`
+  só é válido durante a execução **síncrona** do handler. Depois de um
+  `await fetch`, é `null` — e `formEl.reset()` apanhava um `TypeError` que
+  caía no `catch` e mostrava «não consegui publicar» mesmo quando o POST
+  tinha corrido bem. A referência é capturada antes do `await`.
+- **`<main>` aninhado no `page.tsx` do espaço.** O `app/layout.tsx` já tem
+  `<main id="conteudo">`, e o `/espacos/[slug]` tinha um segundo `<main>` —
+  inválido. Corrigido para `<div>`.
+- **`lib/db/memory.ts`:** as comparações `>`, `>=`, `<`, `<=` comparavam
+  **tudo como string** (por exemplo, `10` contra `9`). Corrigido: números
+  comparam-se como números, datas como epoch, o resto como string. O `order by`
+  tinha o mesmo problema — corrigido.
+- **`wiki/dns-resolucao.png` órfã removida.** Colidia em nome com
+  `wiki/redes/dns-resolucao.png` — a que é de facto referenciada.
+- **`.gitignore` limpo:** `# Editor swap files` duplicado e `.env.local`
+  repetido no fundo.
 
 ## [0.17.2] — 2026-12-13
 
