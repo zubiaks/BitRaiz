@@ -84,7 +84,7 @@ export default async function Page({ params }: Props) {
   const href = `/wiki/${slug.join("/")}`;
   const readingMinutes = estimateReadingMinutes(a.content);
 
-  // Seleciona até 3 artigos relacionados (priorizando mesma categoria + etiquetas em comum).
+  // Seleciona até três artigos relacionados (priorizando mesma categoria + etiquetas em comum).
   const tagSet = new Set(a.tags);
   const relatedArticles = allArticles
     .filter((candidate) => candidate.slug.join("/") !== currentSlug)
