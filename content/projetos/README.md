@@ -4,7 +4,7 @@ Esta pasta contém os projetos publicados em `/projetos`.
 
 ## Estrutura
 
-```
+```text
 content/projetos/
 ├── README.md                       ← este ficheiro (ignorado)
 ├── TEMPLATE-PROJETO.md.txt         ← modelo, não publicado
@@ -35,6 +35,9 @@ O `slug` do projeto é o caminho relativo sem a extensão:
 | `relatedLabs`      | não         | Slugs de laboratórios, ex.: `redes/laboratorio-002-dns`    |
 | `publishedAt`      | sim         | `YYYY-MM-DD`                                               |
 | `updatedAt`        | sim         | `YYYY-MM-DD`                                               |
+| `author`           | não         | Autor do registo (por omissão `Zubiaks`)                   |
+| `reviewer`         | não         | Revisor por pares                                          |
+| `reviewedAt`       | não         | Data da revisão (`YYYY-MM-DD`)                             |
 
 ## Corpo
 
@@ -55,5 +58,3 @@ sobre datas que não dependem de ti.
 - `repository` e `website` têm de ser `http` ou `https` — são validados no
   render, mas vale a pena escrevê-los bem.
 - Um projeto em `Arquivado` continua publicado: o histórico é conteúdo.
-- Ao adicionar o primeiro projeto, remover `robots: { index: false }` de
-  `app/projetos/page.tsx` e a entrada `/projetos` de `app/robots.ts`.

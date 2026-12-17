@@ -1,17 +1,20 @@
 ---
 id: bitraiz
 title: BitRaiz
-description: Plataforma estática de conhecimento de informática em português europeu, com wiki, laboratórios e recursos revistos.
+description: Plataforma modular de conhecimento de informática em português europeu, com wiki, laboratórios e recursos revistos.
 category: Educação
 status: Em desenvolvimento
 featured: true
 tags: Next.js, TypeScript, acessibilidade, conteúdo técnico
 stack: Next.js 16, React 19, TypeScript, CSS Modules, Markdown
-repository: https://github.com/zubiaks/BitRaiz
-website: https://camada-zero-one.vercel.app
-license: Código aberto
+repository: https://github.com
+website: https://vercel.app
+license: MIT / CC BY-NC-SA 4.0
 publishedAt: 2026-12-09
-updatedAt: 2026-12-09
+updatedAt: 2026-12-17
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O problema
@@ -30,8 +33,7 @@ algo falha.
 
 ## O que a plataforma faz hoje
 
-Quatro áreas, cada uma com uma pergunta própria. Nenhuma delas se chama
-«comunidade» — e isso é deliberado, como se explica mais abaixo.
+Quatro áreas de conteúdo e um canal aberto de contribuição:
 
 | Área         | Responde a                                             |
 | ------------ | ------------------------------------------------------ |
@@ -43,7 +45,7 @@ Quatro áreas, cada uma com uma pergunta própria. Nenhuma delas se chama
 
 O número de artigos, laboratórios e recursos está calculado a partir do
 conteúdo, não escrito à mão — assim não mente quando um ficheiro novo entra. A
-comunidade é o único canal sem contas: ver [Contribuir](/contribuir).
+comunidade é aberta sem conta obrigatória: ver [Contribuir](/contribuir).
 
 Cada artigo tem uma secção **Fonte** e cada laboratório tem **Fontes**. Não é
 formalismo: é a diferença entre uma explicação e uma opinião.
@@ -52,9 +54,9 @@ formalismo: é a diferença entre uma explicação e uma opinião.
 
 **Conteúdo estático e serviços opcionais.** A Wiki, os recursos, os laboratórios
 e os projetos são Markdown com frontmatter, compilados em tempo de build.
-Contas, favoritos sincronizados e espaços fechados são opcionais e só ativam
-uma base de dados PostgreSQL quando as variáveis de ambiente correspondentes
-estão configuradas.
+Contas OAuth GitHub, favoritos sincronizados, contribuições persistidas e
+espaços fechados são opcionais e ativam-se via PostgreSQL quando as variáveis
+de ambiente correspondentes estão configuradas.
 
 **Português europeu de referência.** Termos técnicos em inglês quando são os
 usados na prática (`commit`, `switch`, `kernel`), mas a explicação é em pt-PT.
@@ -72,32 +74,28 @@ gerados por código (`npm run diagrams`), não desenhados à mão.
 ## A decisão difícil: comunidade
 
 O Regulamento e o Código de Conduta já descrevem contas, perfis, mensagens
-privadas, moderação e espaços privados. Contas e espaços fechados já têm uma
-implementação opcional; fórum, mensagens privadas e níveis de participação
-continuam fora da versão pública.
+privadas, moderação e espaços fechados. Contas OAuth GitHub, perfis, favoritos
+sincronizados e espaços fechados por convite já estão implementados como
+camadas opcionais; fórum, mensagens privadas e níveis de participação continuam
+fora da versão pública.
 
-Um fórum exige contas, o que muda a natureza do projeto: passa a haver dados
-pessoais a proteger, autenticação a manter, moderação a fazer todos os dias e
-uma superfície de ataque que hoje não existe. Um fórum vazio é pior do que
-nenhum: quem chega e não encontra resposta não volta, e o motor de busca
-registra isso.
+Um fórum exige moderação diária e volume inicial de participantes. Um fórum
+vazio é pior do que nenhum: quem chega e não encontra resposta não volta, e o
+motor de busca regista isso.
 
-A forma atual da comunidade é o canal de contribuições em `/contribuir`: qualquer
+A forma aberta da comunidade é o canal de contribuições em `/contribuir`: qualquer
 pessoa pode enviar um erro, uma correção, uma sugestão ou uma proposta de
 artigo, sem conta e sem registo. O que é aceite entra no mural com o nome de
 quem contribuiu.
 
 ## O que ainda não está feito
 
-- **Domínio próprio**: `bitraiz.pt` não está registado.
-- **Analytics**: o código do GA4 está pronto e testado; falta ativar a
-  propriedade em produção.
-- **Contacto**: falta um endereço de correio para o formulário de acessibilidade.
-- **Persistência da comunidade**: em produção, um envio no formulário não fica
-  guardado (a Vercel tem o sistema de ficheiros só de leitura). O modelo está em
-  `docs/tecnico/DECISOES-ARQUITETURA.md` → ADR-004.
-- **Contas, perfis, fórum e espaços privados**: fora até haver tração que os
-  justifique.
+- **Domínio próprio**: `bitraiz.pt` ainda não está registado.
+- **Serviços de produção**: o código do GA4, OAuth GitHub, PostgreSQL e espaços
+  fechados está pronto; falta configurar as variáveis de ambiente (`COMMUNITY_DATABASE_URL`,
+  `GITHUB_CLIENT_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`) no ambiente de produção.
+- **Contacto**: falta um endereço de correio dedicado para pedidos de privacidade e acessibilidade.
+- **Fórum e mensagens privadas**: fora até haver tração que os justifique.
 - **Pesquisa global**: hoje a pesquisa é por área, não no sítio inteiro.
 
 ## Ligações
