@@ -18,6 +18,7 @@ import "server-only";
 
 import fs from "node:fs/promises";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import {
   CONTRIBUTION_TYPES,
   normalise,
@@ -53,11 +54,14 @@ async function readFile(file: string): Promise<FileShape> {
 }
 
 async function writeFile(file: string, store: FileShape): Promise<void> {
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  const tempFile = `${file}.${randomUUID()}.tmp`;
   await fs.writeFile(
-    file,
+    tempFile,
     `${JSON.stringify({ version: 1, ...store }, null, 2)}\n`,
     "utf8",
   );
+  await fs.rename(tempFile, file);
 }
 
 function readAll(store: FileShape): StoredContribution[] {
@@ -86,6 +90,7 @@ export class FileContributionStore implements ContributionStore {
   }
 
   async find(id: string): Promise<StoredContribution | null> {
+    if (!id.trim()) return null;
     const all = readAll(await readFile(this.file));
     return all.find((entry) => entry.id === id) ?? null;
   }
@@ -109,6 +114,8 @@ export class FileContributionStore implements ContributionStore {
     status: ContributionStatus,
     reviewedAt: string,
   ): Promise<StoredContribution | null> {
+    if (!id.trim()) return null;
+
     const store = await readFile(this.file);
     const existing = Array.isArray(store.contributions)
       ? store.contributions

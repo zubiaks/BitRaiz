@@ -104,6 +104,8 @@ export class PostgresContributionStore implements ContributionStore {
   }
 
   async find(id: string): Promise<StoredContribution | null> {
+    if (!id.trim()) return null;
+
     const { rows } = await this.db.query(
       `select ${COLUMNS} from contributions where id = $1`,
       [id],
@@ -138,6 +140,8 @@ export class PostgresContributionStore implements ContributionStore {
     status: ContributionStatus,
     reviewedAt: string,
   ): Promise<StoredContribution | null> {
+    if (!id.trim()) return null;
+
     const { rowCount } = await this.db.query(
       `update contributions set status = $1, reviewed_at = $2 where id = $3`,
       [status, reviewedAt || null, id],
@@ -169,48 +173,53 @@ export class PostgresContributionStore implements ContributionStore {
   }
 
   async stats(): Promise<ContributionStats> {
-    const total = await this.db.query(
-      `select count(*) as n from contributions`,
-    );
-    const accepted = await this.db.query(
-      `select count(*) as n from contributions where status = $1`,
-      ["Aceite"],
-    );
-    const pending = await this.db.query(
-      `select count(*) as n from contributions where status = $1`,
-      ["Nova"],
-    );
-
-    const byType: ContributionStats["byType"] = [];
-    const pendingByType: ContributionStats["pendingByType"] = [];
-    for (const type of CONTRIBUTION_TYPES) {
-      const { rows } = await this.db.query(
-        `select count(*) as n from contributions where type = $1`,
-        [type],
-      );
-      byType.push({
-        type,
-        label: typeLabel(type),
-        count: Number(rows[0]?.n ?? 0),
-      });
-      const pendingRows = await this.db.query(
-        `select count(*) as n from contributions
-          where status = $1 and type = $2`,
-        ["Nova", type],
-      );
-      pendingByType.push({
-        type,
-        label: typeLabel(type),
-        count: Number(pendingRows.rows[0]?.n ?? 0),
-      });
-    }
+    const [total, accepted, pending, perType] = await Promise.all([
+      this.db.query(`select count(*) as n from contributions`),
+      this.db.query(
+        `select count(*) as n from contributions where status = $1`,
+        ["Aceite"],
+      ),
+      this.db.query(
+        `select count(*) as n from contributions where status = $1`,
+        ["Nova"],
+      ),
+      Promise.all(
+        CONTRIBUTION_TYPES.map(async (type) => {
+          const [allType, pendingType] = await Promise.all([
+            this.db.query(
+              `select count(*) as n from contributions where type = $1`,
+              [type],
+            ),
+            this.db.query(
+              `select count(*) as n from contributions
+                where status = $1 and type = $2`,
+              ["Nova", type],
+            ),
+          ]);
+          return {
+            type,
+            label: typeLabel(type),
+            totalCount: Number(allType.rows[0]?.n ?? 0),
+            pendingCount: Number(pendingType.rows[0]?.n ?? 0),
+          };
+        }),
+      ),
+    ]);
 
     return {
       total: Number(total.rows[0]?.n ?? 0),
       accepted: Number(accepted.rows[0]?.n ?? 0),
       pending: Number(pending.rows[0]?.n ?? 0),
-      byType,
-      pendingByType,
+      byType: perType.map((entry) => ({
+        type: entry.type,
+        label: entry.label,
+        count: entry.totalCount,
+      })),
+      pendingByType: perType.map((entry) => ({
+        type: entry.type,
+        label: entry.label,
+        count: entry.pendingCount,
+      })),
     };
   }
 }
