@@ -7,6 +7,9 @@ difficulty: Intermédio
 tags: git, branches, fluxo de trabalho, github
 publishedAt: 2026-12-03
 updatedAt: 2026-12-03
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Porque usar branches?
@@ -101,6 +104,6 @@ A primeira linha mostra o que a branch tem e a `main` não; a segunda, os
 ficheiros que a integração vai tocar. Se a lista for maior do que esperavas, algo
 entrou na branch por engano.
 
-## Fonte
+## Fontes
 
-- [Git Branching documentation](https://git-scm.com/docs/git-branch)
+- [Git Branching documentation](https://git-scm.com)

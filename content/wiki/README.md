@@ -1,6 +1,6 @@
 # content/wiki/
 
-Artigos da Wiki. Categorias ativas: `git`, `hardware`, `linux`, `redes`.
+Artigos da Wiki. Pastas ativas: `git/`, `hardware/`, `linux/`, `redes/` (com categorias editoriais `Git e GitHub`, `Hardware`, `Linux` e `Redes`).
 
 Cada ficheiro é um artigo. Frontmatter obrigatório — ver [`content/README.md`](../README.md).
 

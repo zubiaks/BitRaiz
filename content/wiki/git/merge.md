@@ -7,6 +7,9 @@ difficulty: Intermédio
 tags: git, merge
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é um merge
@@ -66,7 +69,7 @@ eliminar com segurança (`git branch -d`).
 - Antes de integrar: [Branches no Git](/wiki/git/branches-git);
 - Quando falha: [Conflitos no Git](/wiki/git/conflitos-git).
 
-## Fonte
+## Fontes
 
-- [git-merge](https://git-scm.com/docs/git-merge)
-- [Git Branching — Basic Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+- [git-merge](https://git-scm.com)
+- [Git Branching — Basic Merging](https://git-scm.com)

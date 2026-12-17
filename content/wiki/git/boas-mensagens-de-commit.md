@@ -2,7 +2,7 @@
 id: article-git-boas-mensagens
 title: Boas mensagens de commit
 description: Escreve commits que explicam a intenção da alteração e facilitam revisão, reversão e documentação.
-category: Git
+category: Git e GitHub
 difficulty: Iniciação
 tags: git, commits, colaboração, revisão
 publishedAt: 2026-12-11
@@ -86,13 +86,13 @@ git commit
 
 ## Antes de confirmar
 
-- [ ] O diff contém apenas a intenção desta mensagem;
-- [ ] O teste relevante passa;
-- [ ] Não existem credenciais ou dados pessoais;
-- [ ] O corpo explica o motivo quando necessário;
-- [ ] O histórico continua legível.
+- O diff contém apenas a intenção desta mensagem;
+- O teste relevante passa;
+- Não existem credenciais ou dados pessoais;
+- O corpo explica o motivo quando necessário;
+- O histórico continua legível.
 
 ## Fontes
 
-- [Git — Commit Guidelines](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project)
-- [Conventional Commits](https://www.conventionalcommits.org/)
+- [Git — Commit Guidelines](https://git-scm.com)
+- [Conventional Commits](https://conventionalcommits.org)

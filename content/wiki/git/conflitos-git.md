@@ -7,6 +7,9 @@ difficulty: Intermédio
 tags: git, conflitos, merge, resolução
 publishedAt: 2026-12-03
 updatedAt: 2026-12-03
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é um conflito?
@@ -108,7 +111,7 @@ problema de conflitos: é um problema de fluxo de trabalho.
 | Apagar marcadores e deixar código duplicado | Compila, mas o comportamento é imprevisível | Ler o diff completo do ficheiro          |
 | Fazer commit sem compilar                   | O conflito "resolvido" é uma regressão      | `npm run check` antes de `git add`       |
 | Resolver ficheiros gerados                  | A alteração perde-se no próximo build       | Resolver a fonte e regerar               |
-| `git push --force`                          | Escreve por cima do trabalho dos outros     | `git revert` ou coordenar com a equipa   |
+| `git push --force`                          | Escreve por cima o trabalho dos outros      | `git revert` ou coordenar com a equipa   |
 
 `git checkout --ours <ficheiro>` e `--theirs` existem e são úteis — mas como
 atalho depois de já teres lido a diferença, não em vez de a ler.
@@ -119,7 +122,7 @@ atalho depois de já teres lido a diferença, não em vez de a ler.
 - Antes do conflito: [Branches no Git](/wiki/git/branches-git);
 - Visão geral do merge: [Integrar com merge](/wiki/git/merge).
 
-## Fonte
+## Fontes
 
-- [git-merge — CONFLICT](https://git-scm.com/docs/git-merge)
-- [Git Tools — Advanced Merging](https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging)
+- [git-merge — CONFLICT](https://git-scm.com)
+- [Git Tools — Advanced Merging](https://git-scm.com)

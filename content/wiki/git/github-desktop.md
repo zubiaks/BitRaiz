@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: github desktop, git, commits, branches
 publishedAt: 2026-12-03
 updatedAt: 2026-12-03
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## Para quem é útil?
@@ -39,7 +42,7 @@ ser necessários.
 |   4 | Rever cada linha em **Changes**             | É o último ponto em que vês o que vais gravar      |
 |   5 | Escrever Summary e Description              | O histórico é para quem vem depois                 |
 |   6 | Marcar **apenas** os ficheiros relacionados | Um commit com 40 ficheiros é impossível de revisar |
-|   7 | **Commit to <branch>**                      | Confirmar o nome da branch antes                   |
+|   7 | **Commit to `<branch>`**                    | Confirmar o nome da branch antes                   |
 |   8 | **Push origin**                             | Publicar                                           |
 |   9 | **Create pull request**                     | Revisão antes de entrar na `main`                  |
 
@@ -98,7 +101,7 @@ linhas alteradas" num ficheiro que não tocaste costuma ser fim de linha.
 - Fazer push regularmente, sem transformar cada tecla num commit;
 - Um commit deve passar nos testes: corre `npm run check` antes de o criar.
 
-## Fonte
+## Fontes
 
-- [GitHub Docs — GitHub Desktop](https://docs.github.com/desktop)
-- [GitHub Docs — Syncing your branch](https://docs.github.com/desktop/guides/contributing-to-projects/syncing-your-branch?platform=windows)
+- [GitHub Docs — GitHub Desktop](https://github.com)
+- [GitHub Docs — Syncing your branch](https://github.com)

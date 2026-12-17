@@ -7,6 +7,9 @@ difficulty: Iniciação
 tags: git, controlo de versões, github, commits
 publishedAt: 2026-12-03
 updatedAt: 2026-12-03
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é o Git?
@@ -149,5 +152,5 @@ histórico útil a outras pessoas.
 
 ## Fontes
 
-- [Git Reference](https://git-scm.com/docs)
-- [GitHub Docs — About Git](https://docs.github.com/get-started/using-git/about-git)
+- [Git Reference](https://git-scm.com)
+- [GitHub Docs — About Git](https://github.com)
