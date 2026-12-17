@@ -4,12 +4,15 @@ description: Hipervisor de virtualização geral para executar máquinas virtuai
 category: Virtualização
 license: Base GPLv3; Extension Pack sob PUEL ou termos comerciais
 platforms: Windows, macOS, Linux, Solaris
-website: https://www.virtualbox.org/wiki/Downloads
+website: https://virtualbox.org
 difficulty: Intermédio
 tags: virtualização, máquinas virtuais, laboratório
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -32,7 +35,7 @@ macOS, Linux e até em modo _headless_ num servidor.
 | Extension Pack     | USB 2.0/3.0, RDP, cifra de disco (licença PUEL, gratuita para uso pessoal) |
 
 A distinção importante: o **Extension Pack** não é software livre. É gratuito
-para uso pessoal e educacional, mas exige aceitação de termos.Adequado para laboratórios isolados, testes de sistemas e snapshots.
+para uso pessoal e educacional, mas exige aceitação de termos.
 
 ## Para quem é útil?
 
@@ -44,10 +47,7 @@ para uso pessoal e educacional, mas exige aceitação de termos.Adequado para la
 - **Quem ensina**: instantâneos permitem voltar ao estado inicial.
 
 Para VMs com bom desempenho em Windows Pro, o Hyper-V é melhor. Para uso
-doméstico e educacional, o VirtualBox é mais simples.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+doméstico e educacional, o VirtualBox é mais simples.
 
 ## Pontos fortes
 
@@ -59,10 +59,7 @@ doméstico e educacional, o VirtualBox é mais simples.- Pessoas que estão a ap
 | Rede configurável  | NAT, bridge, rede interna e só-anfitrião           |
 | Clonagem           | Duplicar uma VM configurada para outro teste       |
 | `VBoxManage`       | Automatizar criação e arranque de VMs              |
-| Gratuito           | Sem custo para uso pessoal e educacional           | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Virtualização**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Gratuito           | Sem custo para uso pessoal e educacional           |
 
 ## Cuidados e limitações
 
@@ -78,7 +75,7 @@ doméstico e educacional, o VirtualBox é mais simples.- Pessoas que estão a ap
 
 O erro mais comum em laboratórios: configurar a VM com 2 GB de RAM e 1 CPU e
 depois concluir que «Linux é lento». A VM precisa de recursos reais — e o
-anfitrião precisa de os ter.A licença do Extension Pack difere da base; verifica virtualização na UEFI e recursos disponíveis.
+anfitrião precisa de os ter.
 
 ## Alternativas
 
@@ -92,7 +89,7 @@ anfitrião precisa de os ter.A licença do Extension Pack difere da base; verifi
 | **UTM**                       | macOS com Apple Silicon                         |
 
 Para quem quer aprender Linux, o VirtualBox continua a ser a porta de entrada
-com menos fricção.Hyper-V, VMware Workstation, GNOME Boxes. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+com menos fricção.
 
 ## Instalação segura
 
@@ -116,7 +113,7 @@ VM não tem rede.
 
 ```bash
 sudo apt update
-sudo apt install build-essential dkms linux-headers-$(uname -r)
+sudo apt install build-essential dkms linux-headers-\$(uname -r)
 # Devices → Insert Guest Additions CD image
 sudo mount /dev/cdrom /mnt
 sudo /mnt/VBoxLinuxAdditions.run
@@ -133,8 +130,8 @@ VBoxManage list vms
 ```
 
 Segue o [Laboratório 001 — VM Linux](/laboratorios/linux/laboratorio-001-vm-linux)
-para o exercício completo.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+para o exercício completo.
 
 ## Website oficial
 
-[https://www.virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads)
+[https://virtualbox.org](https://virtualbox.org)

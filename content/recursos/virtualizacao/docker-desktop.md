@@ -4,12 +4,15 @@ description: Ambiente para desenvolver e executar contentores com Docker Engine,
 category: Virtualização
 license: Subscrição Docker; utilização gratuita condicionada pelos termos
 platforms: Windows, macOS, Linux
-website: https://www.docker.com/products/docker-desktop/
+website: https://docker.com
 difficulty: Intermédio
 tags: docker, contentores, desenvolvimento, devops
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: true
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -35,7 +38,7 @@ contentores.
 
 O ponto a confirmar antes de instalar numa empresa: **o Docker Desktop exige
 licença paga** em organizações com mais de 250 funcionários ou mais de 10
-milhões de dólares de receita anual.Facilita imagens, contentores, volumes, redes e ambientes locais reproduzíveis.
+milhões de dólares de receita anual.
 
 ## Para quem é útil?
 
@@ -47,10 +50,7 @@ milhões de dólares de receita anual.Facilita imagens, contentores, volumes, re
   desenvolvimento.
 
 Para produção, o Docker Desktop não é a ferramenta: usa-se o Docker Engine em
-Linux, ou um orquestrador (Kubernetes, ECS).- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+Linux, ou um orquestrador (Kubernetes, ECS).
 
 ## Pontos fortes
 
@@ -61,10 +61,7 @@ Linux, ou um orquestrador (Kubernetes, ECS).- Pessoas que estão a aprender e pr
 | Serviços descartáveis | Uma base de dados sobe e desce em segundos         |
 | Interface e CLI       | Ver contentores e volumes sem decorar comandos     |
 | Volumes               | Os dados persistem entre reinícios                 |
-| Imagens oficiais      | Muitas ferramentas publicam imagens mantidas       | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Virtualização**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Imagens oficiais      | Muitas ferramentas publicam imagens mantidas       |
 
 ## Cuidados e limitações
 
@@ -79,7 +76,7 @@ Linux, ou um orquestrador (Kubernetes, ECS).- Pessoas que estão a aprender e pr
 | Volumes sem cópia            | `docker volume rm` apaga dados                        | Cópias de segurança dos volumes com dados   |
 
 A confusão mais perigosa: **um contentor não é uma sandbox de segurança**. Código
-malicioso num contentor com acesso ao socket do Docker controla a máquina.Confirma os termos para uso empresarial; não guardes segredos nas imagens e usa imagens confiáveis.
+malicioso num contentor com acesso ao socket do Docker controla a máquina.
 
 ## Alternativas
 
@@ -93,11 +90,11 @@ malicioso num contentor com acesso ao socket do Docker controla a máquina.Confi
 | **Dev Containers (VS Code)** | Ambiente de desenvolvimento isolado por projeto |
 
 Se o requisito é «sem licença comercial», o Podman é o caminho mais direto e usa
-os mesmos comandos na maioria dos casos.Podman Desktop, Rancher Desktop. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+os mesmos comandos na maioria dos casos.
 
 ## Instalação segura
 
-**Instalação:** `docker.com/products/docker-desktop` — confirma primeiro a
+**Instalação:** `https://docker.com` — confirma primeiro a
 licença para o teu contexto.
 
 **Windows:** ativa o WSL 2 antes de instalar:
@@ -133,9 +130,9 @@ docker scout quickview imagem:tag
 O primeiro comando corre a imagem sem escrita no sistema de ficheiros e sem
 capacidades extra; o segundo mostra vulnerabilidades conhecidas na imagem.
 
-Segue o [Laboratório de instalação de software](/laboratorios/linux/laboratorio-005-instalacao-de-software)
-para praticar gestão de pacotes antes de passar a contentores.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+Segue o [Laboratório de instalação de software](/laboratorios/linux/laboratorio-005-apt)
+para praticar gestão de pacotes antes de passar a contentores.
 
 ## Website oficial
 
-[https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
+[https://docker.com](https://docker.com)

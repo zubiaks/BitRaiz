@@ -4,12 +4,15 @@ description: Plataforma de virtualização integrada em edições profissionais 
 category: Virtualização
 license: Componente do Windows; sujeito à licença do sistema
 platforms: Windows Pro, Windows Enterprise, Windows Server
-website: https://learn.microsoft.com/pt-pt/windows-server/virtualization/hyper-v/host-hardware-requirements
+website: https://microsoft.com
 difficulty: Intermédio
 tags: hyper-v, virtualização, windows, servidor
 publishedAt: 2026-12-03
 updatedAt: 2026-12-09
 featured: false
+author: Zubiaks
+reviewer:
+reviewedAt:
 ---
 
 ## O que é?
@@ -33,7 +36,7 @@ desenvolvimento Android.
 | Instantâneos        | Sim, com pontos de verificação                      |
 
 A limitação que exclui muita gente: **as edições Home do Windows não incluem o
-Hyper-V**.Inclui switches virtuais, checkpoints e gestão por PowerShell.
+Hyper-V**.
 
 ## Para quem é útil?
 
@@ -44,10 +47,7 @@ Hyper-V**.Inclui switches virtuais, checkpoints e gestão por PowerShell.
 - **Quem precisa de snapshots** antes de mudanças arriscadas.
 
 Para testar Linux num portátil doméstico com Windows Home, o VirtualBox é a
-escolha. Para servidores Windows, o Hyper-V é o caminho natural.- Pessoas que estão a aprender e precisam de uma ferramenta bem documentada;
-
-- Técnicos que procuram uma solução prática para tarefas recorrentes;
-- Equipas que queiram avaliar a ferramenta antes de a adotar.
+escolha. Para servidores Windows, o Hyper-V é o caminho natural.
 
 ## Pontos fortes
 
@@ -58,10 +58,7 @@ escolha. Para servidores Windows, o Hyper-V é o caminho natural.- Pessoas que e
 | Switch virtual         | Rede isolada ou partilhada, configurável                |
 | Pontos de verificação  | Voltar atrás depois de um teste falhado                 |
 | PowerShell             | Criar e gerir VMs por script                            |
-| Integração com Windows | Arranque mais rápido de VMs Windows                     | - Disponibilidade e documentação no website oficial; |
-
-- Integração com fluxos de trabalho comuns da área **Virtualização**;
-- Comunidade, atualizações ou suporte adequados ao seu público.
+| Integração com Windows | Arranque mais rápido de VMs Windows                     |
 
 ## Cuidados e limitações
 
@@ -76,7 +73,7 @@ escolha. Para servidores Windows, o Hyper-V é o caminho natural.- Pessoas que e
 
 O detalhe que trava muitos tutoriais: com o Hyper-V ativo, o VirtualBox pode
 recusar arrancar VMs de 64 bits. Não é um erro do VirtualBox — os dois
-hipervisores não partilham o mesmo acesso às extensões de virtualização.Requer edição compatível, SLAT, virtualização ativa e memória suficiente para host e convidados.
+hipervisores não partilham o mesmo acesso às extensões de virtualização.
 
 ## Alternativas
 
@@ -89,7 +86,7 @@ hipervisores não partilham o mesmo acesso às extensões de virtualização.Req
 | **QEMU/KVM**                  | Linux com controlo total                          |
 
 Para laboratórios de redes, o VirtualBox é mais fácil; para servidores Windows, o
-Hyper-V.VirtualBox, VMware Workstation. A melhor escolha depende do sistema, política da organização, licença, requisitos e experiência da equipa.
+Hyper-V.
 
 ## Instalação segura
 
@@ -121,8 +118,8 @@ não o suportar, e memória suficiente — 2 GB é o mínimo prático para um Li
 interface gráfica.
 
 Segue o [Laboratório 001 — VM Linux](/laboratorios/linux/laboratorio-001-vm-linux)
-para o processo completo, passo a passo.1. Abre o website oficial através da ligação apresentada nesta página; 2. Confirma o sistema operativo e arquitetura; 3. Lê requisitos, licença e notas da versão; 4. Verifica assinatura ou checksum quando disponibilizado; 5. Mantém o instalador e a aplicação atualizados; 6. Em organizações, valida a instalação com a equipa responsável.
+para o processo completo, passo a passo.
 
 ## Website oficial
 
-[https://learn.microsoft.com/pt-pt/windows-server/virtualization/hyper-v/host-hardware-requirements](https://learn.microsoft.com/pt-pt/windows-server/virtualization/hyper-v/host-hardware-requirements)
+[https://microsoft.com](https://microsoft.com)
