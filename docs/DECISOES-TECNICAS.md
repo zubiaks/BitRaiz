@@ -1,7 +1,7 @@
 # Decisões Técnicas
 
 **Versão:** 3.0
-**Última atualização:** 2026-12-11
+**Última atualização:** 2026-12-16
 **Responsável:** Zubiaks
 
 ---
@@ -29,8 +29,9 @@
 10. **Loaders deduplicados**: `cache()` do React envolve `getWikiArticle`, `getResource`,
     `getLab` — evita dupla leitura entre `generateMetadata` e o componente da página.
 11. **`lib/db/`**: abstracção `Dialect` com migrações versionadas
-    (`0001_esquema_inicial`, `0002_contas`) e duas implementações (`memory`, `postgres`).
-    Tabelas novas entram sempre como migração — nunca em SQL ad-hoc.
+    (`0001_esquema_inicial`, `0002_contas`, `0003_espacos_e_materiais`) e duas
+    implementações (`memory`, `postgres`). Tabelas novas entram sempre como
+    migração — nunca em SQL ad-hoc.
 12. **`lib/spaces/`**: domínio dos espaços fechados. Visibilidade fora do grupo:
     `noindex` + resposta 404 genérica (não revela a existência). Autorização sempre
     validada no servidor.
