@@ -167,7 +167,7 @@ const summary = buildSummary();
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(summary, null, 2));
 } else {
-  const target = getArgValue("--target", "docs/ESTADO.md");
+  const target = getArgValue("--target", "docs/ESTADO-ATUAL.md");
   const checkOnly = process.argv.includes("--check");
   const block = renderBlock(summary);
   updateMarkdownFile(target, block, checkOnly);
