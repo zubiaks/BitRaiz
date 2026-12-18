@@ -37,6 +37,7 @@ const moduleItems: NavigationItem[] = [
   { href: "/recursos", label: "Recursos", tone: "resources" },
   { href: "/laboratorios", label: "Laboratórios", tone: "labs" },
   { href: "/projetos", label: "Projetos", tone: "projects" },
+  { href: "/forum", label: "Fórum", tone: "community" },
   { href: "/contribuir", label: "Contribuir", tone: "community" },
 ];
 

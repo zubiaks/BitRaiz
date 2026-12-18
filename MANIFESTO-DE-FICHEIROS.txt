@@ -108,6 +108,7 @@
 ./components/cookies/CookieConsentBanner.tsx
 ./components/forum/BbCodeRenderer.test.tsx
 ./components/forum/BbCodeRenderer.tsx
+./components/forum/Forum.module.css
 ./components/forum/ForumComposer.tsx
 ./components/forum/ForumThreadActions.tsx
 ./components/labs/LabCommandSandbox.tsx

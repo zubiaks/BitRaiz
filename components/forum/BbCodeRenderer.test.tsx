@@ -7,6 +7,7 @@ import { BbCodeRenderer } from "@/components/forum/BbCodeRenderer";
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe("BbCodeRenderer", () => {
