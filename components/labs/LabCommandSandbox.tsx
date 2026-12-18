@@ -98,7 +98,11 @@ export default function LabCommandSandbox() {
         onSubmit={onRun}
         style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}
       >
+        <label htmlFor="lab-sandbox-input" className="srOnly">
+          Comando do desafio
+        </label>
         <input
+          id="lab-sandbox-input"
           type="text"
           value={command}
           onChange={(e) => setCommand(e.target.value)}

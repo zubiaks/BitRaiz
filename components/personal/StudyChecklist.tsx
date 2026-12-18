@@ -208,7 +208,11 @@ export default function StudyChecklist() {
                 Abrir material →
               </Link>
             </div>
+            <label htmlFor={`study-note-${item.id}`} className="srOnly">
+              Nota rápida para {item.label}
+            </label>
             <input
+              id={`study-note-${item.id}`}
               type="text"
               value={item.note}
               onChange={(e) => updateNote(item.id, e.target.value)}

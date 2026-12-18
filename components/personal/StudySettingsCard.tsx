@@ -72,12 +72,18 @@ export default function StudySettingsCard() {
         </button>
       </div>
 
-      <textarea
-        rows={4}
-        value={importJson}
-        onChange={(e) => setImportJson(e.target.value)}
-        placeholder="Cola aqui um JSON exportado para restaurar o plano de estudo..."
-      />
+      <div style={{ display: "grid", gap: "0.35rem" }}>
+        <label htmlFor="study-import-json" style={{ fontSize: "0.9rem" }}>
+          Importar JSON do plano de estudo
+        </label>
+        <textarea
+          id="study-import-json"
+          rows={4}
+          value={importJson}
+          onChange={(e) => setImportJson(e.target.value)}
+          placeholder="Cola aqui um JSON exportado para restaurar o plano de estudo..."
+        />
+      </div>
       <div>
         <button
           type="button"
