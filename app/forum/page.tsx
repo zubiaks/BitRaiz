@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { currentUser } from "@/lib/auth";
+import { subjectFromAuthUser, userCan } from "@/lib/forum/access";
+import { getForumDirectoryTree } from "@/lib/forum/directory";
+import type { ForumNodeBranch } from "@/lib/forum/tree";
 import { getForumThreads } from "@/lib/forum";
 import { bbcodeToPlainText } from "@/lib/forum/bbcode";
 import {
@@ -6,13 +10,18 @@ import {
   FORUM_CATEGORY_LABELS,
   isForumCategory,
 } from "@/lib/forum/types";
-import ForumComposer from "@/components/forum/ForumComposer";
+import CategoryActionBar from "@/components/forum/CategoryActionBar";
+import ForumNavBar from "@/components/forum/ForumNavBar";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
 
 type PageProps = {
-  searchParams: Promise<{ categoria?: string; q?: string; abertos?: string }>;
+  searchParams: Promise<{
+    categoria?: string;
+    q?: string;
+    abertos?: string;
+  }>;
 };
 
 function buildForumHref(params: {
@@ -28,6 +37,16 @@ function buildForumHref(params: {
   return query ? `/forum?${query}` : "/forum";
 }
 
+function collectDescendantIds(branch: ForumNodeBranch): Set<string> {
+  const ids = new Set<string>([branch.id]);
+  for (const child of branch.children) {
+    for (const id of collectDescendantIds(child)) {
+      ids.add(id);
+    }
+  }
+  return ids;
+}
+
 export default async function ForumPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const activeCategory = isForumCategory(params.categoria)
@@ -36,24 +55,39 @@ export default async function ForumPage({ searchParams }: PageProps) {
   const onlyOpen = params.abertos === "1";
   const q = params.q?.trim() ?? "";
 
-  const threads = await getForumThreads({
-    category: activeCategory,
-    q,
-    onlyOpen,
-  });
+  const user = await currentUser();
+  const subject = subjectFromAuthUser(user);
+  const directoryTree = getForumDirectoryTree(user);
+  const canAccessAdmin = userCan(user, "admin:access");
+
+  const [threads, allThreads] = await Promise.all([
+    getForumThreads({
+      category: activeCategory,
+      q,
+      onlyOpen,
+    }),
+    getForumThreads({}),
+  ]);
 
   const resolvedCount = threads.filter((t) => t.resolved).length;
   const repliesCount = threads.reduce((acc, t) => acc + t.replies.length, 0);
+  const currentCategory = activeCategory ?? "redes";
 
   return (
     <main className={`container ${styles.page}`}>
+      <ForumNavBar
+        breadcrumbs={[{ label: "Fórum" }]}
+        canAccessAdmin={canAccessAdmin}
+        activeTab={onlyOpen ? "open" : "index"}
+      />
+
       <header className={styles.hero}>
         <div>
-          <p className={styles.eyebrow}>Comunidade técnica</p>
-          <h1 className={styles.title}>Fórum da Turma — CET de Redes</h1>
+          <p className={styles.eyebrow}>Comunidade BitRaiz</p>
+          <h1 className={styles.title}>Fórum da Comunidade</h1>
           <p className={styles.subtitle}>
-            Dúvidas de aula, notas de VLAN/DNS, comandos Linux e resolução de
-            laboratórios.
+            Conversas, achados, clips, desafios e notas de lab — entra numa área
+            do diretório ou acompanha os tópicos recentes.
           </p>
         </div>
 
@@ -73,6 +107,88 @@ export default async function ForumPage({ searchParams }: PageProps) {
         </div>
       </header>
 
+      <section className={styles.board} aria-label="Áreas e pastas do fórum">
+        <div className={styles.boardHead}>
+          <span>Áreas do diretório</span>
+          <span>Pastas</span>
+          <span>Último tópico</span>
+        </div>
+
+        {directoryTree.map((area) => {
+          const href = `/forum/node/${encodeURIComponent(area.id)}`;
+          const areaIds = collectDescendantIds(area);
+          const areaThreads = allThreads
+            .filter((t) => {
+              const threadNodeId = (t as { nodeId?: string | null }).nodeId;
+              if (threadNodeId) return areaIds.has(threadNodeId);
+              return area.legacyCategory
+                ? t.category === area.legacyCategory
+                : false;
+            })
+            .sort((a, b) => {
+              const aLast =
+                a.replies[a.replies.length - 1]?.createdAt ?? a.createdAt;
+              const bLast =
+                b.replies[b.replies.length - 1]?.createdAt ?? b.createdAt;
+              return bLast.localeCompare(aLast);
+            });
+          const latestThread = areaThreads[0];
+          const lastReply =
+            latestThread?.replies[latestThread.replies.length - 1];
+          const lastAuthor = lastReply?.author ?? latestThread?.author;
+          const lastDate = (
+            lastReply?.createdAt ?? latestThread?.createdAt
+          )?.slice(0, 10);
+
+          return (
+            <div key={area.id} className={styles.row}>
+              <div>
+                <div className={styles.threadMetaTop}>
+                  <span className={styles.badge}>
+                    {area.visibility === "cohort" ? "Turma" : "Área"}
+                  </span>
+                  {area.isLocked ? (
+                    <span className={styles.badge}>Bloqueada</span>
+                  ) : null}
+                </div>
+                <h2 className={styles.threadTitle}>
+                  <Link href={href}>{area.name}</Link>
+                </h2>
+                <p className={styles.threadExcerpt}>{area.description}</p>
+              </div>
+
+              <div className={styles.countCell}>
+                <strong>{area.children.length}</strong>
+                <span>subnós</span>
+              </div>
+
+              <div className={styles.activityCell}>
+                {latestThread ? (
+                  <>
+                    <Link
+                      href={`/forum/${encodeURIComponent(latestThread.slug)}`}
+                    >
+                      <strong>{latestThread.title}</strong>
+                    </Link>
+                    <span>
+                      {lastAuthor} · {lastDate}
+                    </span>
+                  </>
+                ) : canAccessAdmin ? (
+                  <Link href="/admin">Abrir /admin</Link>
+                ) : (
+                  <span>
+                    {area.visibility === "cohort"
+                      ? "Membros da turma"
+                      : "Sem tópicos"}
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
       <div className={styles.toolbar}>
         <nav className={styles.filters} aria-label="Filtrar tópicos">
           <Link
@@ -84,7 +200,11 @@ export default async function ForumPage({ searchParams }: PageProps) {
           {FORUM_CATEGORIES.map((cat) => (
             <Link
               key={cat}
-              href={buildForumHref({ categoria: cat, q, abertos: onlyOpen })}
+              href={buildForumHref({
+                categoria: cat,
+                q,
+                abertos: onlyOpen,
+              })}
               className={`${styles.filterLink} ${activeCategory === cat ? styles.filterActive : ""}`}
             >
               {FORUM_CATEGORY_LABELS[cat]}
@@ -107,9 +227,7 @@ export default async function ForumPage({ searchParams }: PageProps) {
             <input type="hidden" name="categoria" value={activeCategory} />
           ) : null}
           {onlyOpen ? <input type="hidden" name="abertos" value="1" /> : null}
-          <label htmlFor="forum-search" className={styles.tags && undefined}>
-            Pesquisar
-          </label>
+          <label htmlFor="forum-search">Pesquisar</label>
           <input
             id="forum-search"
             name="q"
@@ -123,6 +241,12 @@ export default async function ForumPage({ searchParams }: PageProps) {
           </button>
         </form>
       </div>
+
+      <CategoryActionBar
+        role={subject.role}
+        category={currentCategory}
+        categoryLabel={FORUM_CATEGORY_LABELS[currentCategory]}
+      />
 
       <section className={styles.board} aria-label="Lista de tópicos">
         <div className={styles.boardHead}>
@@ -147,6 +271,8 @@ export default async function ForumPage({ searchParams }: PageProps) {
               10,
             );
             const tags = thread.tags ?? [];
+            const isPinned = Boolean((thread as { pinned?: boolean }).pinned);
+            const isLocked = Boolean((thread as { locked?: boolean }).locked);
 
             return (
               <article key={thread.id} className={styles.row}>
@@ -155,6 +281,12 @@ export default async function ForumPage({ searchParams }: PageProps) {
                     <span className={styles.badge}>
                       {FORUM_CATEGORY_LABELS[thread.category]}
                     </span>
+                    {isPinned ? (
+                      <span className={styles.badge}>Fixado</span>
+                    ) : null}
+                    {isLocked ? (
+                      <span className={styles.badge}>Bloqueado</span>
+                    ) : null}
                     <span
                       className={`${styles.badge} ${thread.resolved ? "" : styles.badgeOpen}`}
                     >
@@ -208,7 +340,19 @@ export default async function ForumPage({ searchParams }: PageProps) {
         )}
       </section>
 
-      <ForumComposer defaultCategory={activeCategory ?? "redes"} />
+      {!user ? (
+        <section className={styles.composerBox} aria-label="Iniciar sessão">
+          <p className={styles.threadExcerpt}>
+            Inicia sessão para criar posts, anexar mídia ou responder nos
+            tópicos.
+          </p>
+          <div style={{ marginTop: "0.75rem" }}>
+            <Link href="/entrar" className={styles.btnPrimary}>
+              Entrar
+            </Link>
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

@@ -1,12 +1,12 @@
 {
   "name": "bitraiz",
-  "version": "0.18.1",
+  "version": "0.19.0",
   "private": true,
-  "description": "Plataforma comunitária modular de conhecimento informático.",
+  "description": "Plataforma comunitÃ¡ria modular de conhecimento informÃ¡tico.",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
-    "node": ">=24.15.0 <27",
-    "npm": ">=10.0.0 <12"
+    "node": "\u003e=24.15.0 \u003c27",
+    "npm": "\u003e=10.0.0 \u003c12"
   },
   "packageManager": "npm@10.9.4",
   "scripts": {
@@ -30,9 +30,9 @@
     "check:futuro": "node scripts/check-futuro.mjs",
     "revisao": "node scripts/revisao.mjs",
     "repo:summary": "node scripts/repo-summary.mjs",
-    "check:fast": "npm run lint && npm run typecheck && npm run check:docs && npm run check:images && npm run check:futuro && npm run check:manifest",
-    "check": "npm run check:fast && npm run test && npm run build && npm run check:a11y",
-    "check:push": "npm run manifest && npm run check",
+    "check:fast": "npm run lint \u0026\u0026 npm run typecheck \u0026\u0026 npm run check:docs \u0026\u0026 npm run check:images \u0026\u0026 npm run check:futuro \u0026\u0026 npm run check:manifest",
+    "check": "npm run check:fast \u0026\u0026 npm run test \u0026\u0026 npm run build \u0026\u0026 npm run check:a11y",
+    "check:push": "npm run manifest \u0026\u0026 npm run check",
     "prepare": "husky",
     "precommit": "lint-staged",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.mjs",
@@ -43,6 +43,7 @@
   },
   "dependencies": {
     "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.29",
     "js-yaml": "^5.5.1",
     "next": "16.5.1",
     "pg": "^8.23.1",

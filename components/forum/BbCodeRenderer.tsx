@@ -34,15 +34,26 @@ function hasInlineContent(nodes: BbCodeInlineNode[]): boolean {
 function hasBlockContent(blocks: BbCodeBlockNode[]): boolean {
   return blocks.some((block) => {
     switch (block.type) {
+      case "heading":
+        return hasInlineContent(block.children);
+      case "hr":
+      case "video":
+      case "stream":
+        return true;
       case "paragraph":
         return hasInlineContent(block.children);
       case "code":
         return block.code.trim().length > 0;
       case "quote":
+      case "callout":
       case "spoiler":
         return hasBlockContent(block.blocks);
       case "list":
         return block.items.some((item) => hasBlockContent(item));
+      case "table":
+        return block.rows.some((row) =>
+          row.cells.some((cell) => hasBlockContent(cell.blocks)),
+        );
     }
   });
 }
@@ -107,6 +118,8 @@ function renderInlineNodes(
             <img
               src={node.src}
               alt={node.alt}
+              width={node.width}
+              height={node.height}
               loading="lazy"
               className="max-h-96 max-w-full rounded border border-current/20 object-contain"
             />
@@ -169,6 +182,14 @@ function renderBlockNodes(
     const key = `${keyPrefix}-b-${index}`;
 
     switch (block.type) {
+      case "heading":
+        return (
+          <h3 key={key} className="mt-4 text-base font-semibold">
+            {renderInlineNodes(block.children, key)}
+          </h3>
+        );
+      case "hr":
+        return <hr key={key} className="my-3 border-current/20" />;
       case "paragraph":
         return (
           <p key={key} className="whitespace-pre-line leading-relaxed">
@@ -190,6 +211,21 @@ function renderBlockNodes(
               {renderBlockNodes(block.blocks, `${key}-q`, baseId)}
             </div>
           </blockquote>
+        );
+      case "callout":
+        return (
+          <div
+            key={key}
+            data-callout={block.kind}
+            className="my-3 space-y-1.5 rounded border border-current/25 bg-current/5 px-4 py-2.5 text-sm"
+          >
+            <strong className="text-xs uppercase tracking-wide opacity-80">
+              {block.kind}
+            </strong>
+            <div className="space-y-1.5">
+              {renderBlockNodes(block.blocks, `${key}-c`, baseId)}
+            </div>
+          </div>
         );
       case "code":
         return (
@@ -233,6 +269,61 @@ function renderBlockNodes(
           </ListTag>
         );
       }
+      case "video":
+        return (
+          <div key={key} className="my-3">
+            <video
+              controls
+              preload="metadata"
+              src={block.src}
+              className="max-h-96 max-w-full rounded border border-current/20"
+            />
+          </div>
+        );
+      case "stream":
+        return (
+          <div
+            key={key}
+            className="my-3 aspect-video w-full overflow-hidden rounded border border-current/20"
+          >
+            <iframe
+              src={block.embedUrl}
+              title={`Stream ${block.provider}`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+        );
+      case "table":
+        return (
+          <div key={key} className="my-3 overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <tbody>
+                {block.rows.map((row, rowIdx) => (
+                  <tr key={`${key}-r-${rowIdx}`}>
+                    {row.cells.map((cell, cellIdx) => {
+                      const CellTag = cell.header ? "th" : "td";
+                      return (
+                        <CellTag
+                          key={`${key}-r-${rowIdx}-c-${cellIdx}`}
+                          className="border border-current/20 px-3 py-1.5 text-left align-top"
+                        >
+                          {renderBlockNodes(
+                            cell.blocks,
+                            `${key}-r-${rowIdx}-c-${cellIdx}`,
+                            baseId,
+                          )}
+                        </CellTag>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
     }
   });
 }

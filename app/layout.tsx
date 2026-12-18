@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./temas.css";
@@ -6,7 +7,6 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import PersonalProvider from "@/components/personal/PersonalProvider";
 import { getSiteUrl } from "@/lib/site-url";
-import { THEME_SCRIPT } from "@/lib/personal/theme";
 
 const siteUrl = new URL(getSiteUrl());
 
@@ -94,18 +94,23 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const savedTheme = cookieStore.get("bitraiz_theme")?.value;
+  const themeAttr =
+    savedTheme === "light" || savedTheme === "dark" ? savedTheme : undefined;
+
   return (
-    <html lang="pt-PT" suppressHydrationWarning>
-      <head>
-        {/* Aplica o tema antes do primeiro pintar. Sem isto, quem escolheu o
-            tema claro vê um flash escuro em cada navegação. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
+    <html
+      lang="pt-PT"
+      data-theme={themeAttr}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
         <a className="skip-link" href="#conteudo">
           Saltar para o conteúdo principal
