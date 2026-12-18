@@ -51,6 +51,7 @@
 ./app/contribuir/mural/MuralPage.module.css
 ./app/contribuir/mural/page.tsx
 ./app/contribuir/page.tsx
+./app/definicoes/page.tsx
 ./app/entrar/page.tsx
 ./app/error.module.css
 ./app/error.tsx

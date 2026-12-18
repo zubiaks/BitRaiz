@@ -1,11 +1,3 @@
-/* ============================================================
-   CABEÇALHO
-
-   Uma linha: marca · módulos · (meu espaço + espaços + perfil + tema + menu).
-   Abaixo de 82rem a barra de módulos recolhe para o painel e o botão de menu
-   passa a ser a entrada para a mesma navegação.
-   ============================================================ */
-
 .header {
   position: sticky;
   top: 0;
@@ -19,18 +11,13 @@
 
 .bar {
   display: flex;
-  flex-wrap: wrap;
   min-height: 4.25rem;
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
+  gap: 1rem;
   padding-block: 0.55rem;
 }
-
-/* =====================
-   MARCA
-===================== */
 
 .brand {
   display: inline-flex;
@@ -107,10 +94,6 @@
   text-transform: uppercase;
 }
 
-/* =====================
-   NAVEGAÇÃO
-===================== */
-
 .primary {
   flex: 1 1 auto;
   min-width: 0;
@@ -118,18 +101,17 @@
 
 .list {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.45rem;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.list > li {
+.list > li,
+.navItem {
   display: flex;
   flex: 0 0 auto;
-  min-width: 0;
 }
 
 .link {
@@ -141,7 +123,7 @@
   min-height: 2.4rem;
   align-items: center;
   gap: 0.42rem;
-  padding: 0.35rem 0.55rem;
+  padding: 0.35rem 0.6rem;
   border-radius: var(--radius-sm);
   color: var(--muted);
   font-size: 0.85rem;
@@ -160,7 +142,9 @@
 
 .link:focus-visible,
 .brand:focus-visible,
-.menuButton:focus-visible {
+.rightMenuButton:focus-visible,
+.menuButton:focus-visible,
+.searchSubmit:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -193,41 +177,27 @@
   background: var(--tone);
 }
 
-/* =====================
-   CORES DOS MÓDULOS
-===================== */
-
 .wiki {
   --tone: var(--wiki);
 }
-
 .resources {
   --tone: var(--resources);
 }
-
 .labs {
   --tone: var(--labs);
 }
-
 .projects {
   --tone: var(--projects);
 }
-
 .community {
   --tone: var(--community);
 }
-
 .personal {
   --tone: var(--brand);
 }
-
 .account {
   --tone: var(--spaces);
 }
-
-/* =====================
-   DIREITA
-===================== */
 
 .trailing {
   display: flex;
@@ -236,10 +206,119 @@
   gap: 0.55rem;
 }
 
-.secondary {
+.searchForm {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  width: 13.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  overflow: hidden;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.searchForm:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 25%, transparent);
+}
+
+.searchInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--muted);
+}
+
+.searchSubmit {
+  display: inline-flex;
   flex: 0 0 auto;
-  padding-left: 0.65rem;
+  width: 2.25rem;
+  height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
   border-left: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.searchSubmit:hover {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+.searchIcon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.rightMenuWrap {
+  position: relative;
+}
+
+.rightMenuButton {
+  --tone: var(--brand);
+
+  display: inline-flex;
+  min-height: 2.4rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rightMenuButton:hover {
+  border-color: var(--muted);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  z-index: 60;
+  min-width: 13.5rem;
+  padding: 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.dropdownList {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dropdownList .link {
+  width: 100%;
+  min-height: 2.35rem;
+  padding-inline: 0.65rem;
+  font-size: 0.9rem;
 }
 
 .menuButton {
@@ -275,10 +354,6 @@
   box-shadow: none;
 }
 
-/* =====================
-   PAINEL PEQUENO
-===================== */
-
 .panel {
   border-top: 1px solid var(--border-soft);
   background: var(--bg-deep);
@@ -286,6 +361,41 @@
 
 .panelInner {
   padding-block: 0.75rem 1rem;
+}
+
+.mobileSearchForm {
+  display: flex;
+  align-items: center;
+  min-height: 2.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.mobileSearchForm:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 25%, transparent);
+}
+
+.mobileSearchInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.mobileSearchInput::placeholder {
+  color: var(--muted);
+}
+
+.mobileSearchForm .searchSubmit {
+  height: 2.65rem;
 }
 
 .panelList {
@@ -327,14 +437,10 @@
   border: 0;
 }
 
-/* =====================
-   RESPONSIVO
-===================== */
-
-/* Evita aperto entre os 5 módulos + 3 itens pessoais + tema em larguras intermédias. */
-@media (max-width: 82rem) {
+@media (max-width: 72rem) {
   .primary,
-  .secondary {
+  .rightMenuWrap,
+  .searchForm {
     display: none;
   }
 
@@ -347,14 +453,8 @@
   }
 }
 
-@media (min-width: 82.0625rem) {
+@media (min-width: 72.0625rem) {
   .panel {
-    display: none;
-  }
-}
-
-@media (max-width: 46rem) {
-  .trailing > fieldset {
     display: none;
   }
 }
@@ -366,7 +466,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link {
+  .link,
+  .searchForm,
+  .searchSubmit {
     transition: none;
   }
 }

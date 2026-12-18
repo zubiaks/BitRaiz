@@ -17,6 +17,7 @@ import { LEGACY_STORAGE_KEYS } from "@/lib/site";
 type Props = {
   policyHref?: string;
   onConsentChange?: (consent: CookieConsent) => void;
+  showFloatingTrigger?: boolean;
 };
 
 function applyConsent(consent: CookieConsent) {
@@ -50,6 +51,7 @@ function getServerConsentSnapshot() {
 export default function CookieConsentBanner({
   policyHref = "/politica-de-cookies",
   onConsentChange,
+  showFloatingTrigger = false,
 }: Props) {
   const consentRaw = useSyncExternalStore(
     subscribeToConsent,
@@ -154,6 +156,7 @@ export default function CookieConsentBanner({
     saveConsent(allowPreferences, allowAnalytics);
     closeDialog();
   }
+
   return (
     <>
       {!consent && (
@@ -209,7 +212,7 @@ export default function CookieConsentBanner({
         </section>
       )}
 
-      {consent && (
+      {consent && showFloatingTrigger && (
         <button
           className={`${styles.button} ${styles.settingsButton}`}
           type="button"

@@ -15,7 +15,10 @@ export default function AnalyticsConsentProvider({
   return (
     <>
       <GoogleAnalytics measurementId={measurementId} />
-      <CookieConsentBanner policyHref={policyHref} />
+      <CookieConsentBanner
+        policyHref={policyHref}
+        showFloatingTrigger={false}
+      />
     </>
   );
 }

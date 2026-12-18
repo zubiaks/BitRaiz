@@ -4,22 +4,17 @@
  * Responsabilidade:
  * - Apresentar a identidade da plataforma;
  * - Disponibilizar a navegação principal;
+ * - Disponibilizar pesquisa rápida na barra e pesquisa avançada no menu;
  * - Indicar visualmente a rota ativa;
- * - Adaptar a navegação a ecrãs médios e pequenos;
- * - Manter as ações de conta (meu espaço, espaços, perfil, tema) à direita.
- *
- * Acessibilidade: o `<Link>` da brand não tem `aria-label` — o nome
- * acessível é o texto visível ("BitRaiz" + tagline).
- *
- * Estilos:
- * - SiteHeader.module.css
+ * - Reunir conta e preferências num menu à direita;
+ * - Adaptar a navegação a ecrãs médios e pequenos.
  */
 
 "use client";
 
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import styles from "./SiteHeader.module.css";
@@ -37,7 +32,6 @@ type NavigationItem = {
     | "account";
 };
 
-/** Os módulos de conteúdo: os que aparecem sempre. */
 const moduleItems: NavigationItem[] = [
   { href: "/wiki", label: "Wiki", tone: "wiki" },
   { href: "/recursos", label: "Recursos", tone: "resources" },
@@ -46,36 +40,77 @@ const moduleItems: NavigationItem[] = [
   { href: "/contribuir", label: "Contribuir", tone: "community" },
 ];
 
-/** Área pessoal, espaços fechados e conta: à direita, depois de uma linha. */
-const accountItems: NavigationItem[] = [
+const accountMenuItems: NavigationItem[] = [
+  {
+    href: "/pesquisar?avancado=1",
+    label: "Pesquisa avançada",
+    tone: "personal",
+  },
   { href: "/meu-espaco", label: "Meu espaço", tone: "personal" },
   { href: "/espacos", label: "Espaços", tone: "personal" },
   { href: "/perfil", label: "Perfil", tone: "account" },
+  { href: "/definicoes", label: "Definições", tone: "account" },
 ];
 
 function isActiveRoute(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const target = href.split("?")[0] || href;
+  return pathname === target || pathname.startsWith(`${target}/`);
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className={styles.searchIcon}
+      viewBox="0 0 24 24"
+      width="17"
+      height="17"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
 }
 
 export default function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const menuId = useId();
+  const router = useRouter();
+
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [rightMenuOpen, setRightMenuOpen] = useState(false);
+  const [quickQuery, setQuickQuery] = useState("");
+
+  const mobileMenuId = useId();
+  const rightMenuId = useId();
+  const desktopSearchId = useId();
+  const mobileSearchId = useId();
+
   const headerRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const rightToggleRef = useRef<HTMLButtonElement>(null);
 
-  // Mudar de página fecha o painel sem precisar de `setState` num efeito.
   const [openedOn, setOpenedOn] = useState(pathname);
-  const isOpen = open && openedOn === pathname;
+  const isMobileOpen = mobileOpen && openedOn === pathname;
+  const isRightMenuOpen = rightMenuOpen && openedOn === pathname;
 
-  // Escape ou clique fora do cabeçalho fecha o painel mobile/médio.
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isMobileOpen && !isRightMenuOpen) return;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      setOpen(false);
-      toggleRef.current?.focus();
+
+      if (isRightMenuOpen) {
+        setRightMenuOpen(false);
+        rightToggleRef.current?.focus();
+      } else if (isMobileOpen) {
+        setMobileOpen(false);
+        mobileToggleRef.current?.focus();
+      }
     }
 
     function onPointerDown(event: PointerEvent) {
@@ -84,7 +119,8 @@ export default function SiteHeader() {
         event.target instanceof Node &&
         !headerRef.current.contains(event.target)
       ) {
-        setOpen(false);
+        setMobileOpen(false);
+        setRightMenuOpen(false);
       }
     }
 
@@ -94,9 +130,18 @@ export default function SiteHeader() {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [isOpen]);
+  }, [isMobileOpen, isRightMenuOpen]);
 
-  const renderLink = (item: NavigationItem) => {
+  const submitQuickSearch = (rawQuery: string) => {
+    const trimmed = rawQuery.trim();
+    setMobileOpen(false);
+    setRightMenuOpen(false);
+    router.push(
+      trimmed ? `/pesquisar?q=${encodeURIComponent(trimmed)}` : "/pesquisar",
+    );
+  };
+
+  const renderLink = (item: NavigationItem, onSelect?: () => void) => {
     const active = isActiveRoute(pathname, item.href);
 
     return (
@@ -105,6 +150,7 @@ export default function SiteHeader() {
           className={`${styles.link} ${styles[item.tone]} ${active ? styles.active : ""}`}
           href={item.href}
           aria-current={active ? "page" : undefined}
+          onClick={onSelect}
         >
           <span className={styles.dot} aria-hidden="true" />
           <span className={styles.linkText}>{item.label}</span>
@@ -135,49 +181,135 @@ export default function SiteHeader() {
         </nav>
 
         <div className={styles.trailing}>
-          <nav className={styles.secondary} aria-label="Área pessoal e conta">
-            <ul className={styles.list}>
-              {accountItems.map((item) => renderLink(item))}
-            </ul>
-          </nav>
+          <form
+            className={styles.searchForm}
+            role="search"
+            aria-label="Pesquisa rápida"
+            onSubmit={(event) => {
+              event.preventDefault();
+              submitQuickSearch(quickQuery);
+            }}
+          >
+            <label htmlFor={desktopSearchId} className={styles.srOnly}>
+              Pesquisar na plataforma
+            </label>
+            <input
+              id={desktopSearchId}
+              type="search"
+              value={quickQuery}
+              onChange={(event) => setQuickQuery(event.target.value)}
+              placeholder="Pesquisar..."
+              className={styles.searchInput}
+            />
+            <button
+              type="submit"
+              aria-label="Executar pesquisa"
+              className={styles.searchSubmit}
+            >
+              <SearchIcon />
+            </button>
+          </form>
 
-          <ThemeToggle compact />
+          <div className={styles.rightMenuWrap}>
+            <button
+              ref={rightToggleRef}
+              type="button"
+              className={styles.rightMenuButton}
+              aria-expanded={isRightMenuOpen}
+              aria-controls={rightMenuId}
+              onClick={() => {
+                setOpenedOn(pathname);
+                setMobileOpen(false);
+                setRightMenuOpen((value) => !value);
+              }}
+            >
+              <span className={styles.dot} aria-hidden="true" />
+              <span>Menu</span>
+            </button>
+
+            <div
+              id={rightMenuId}
+              className={styles.dropdown}
+              hidden={!isRightMenuOpen}
+            >
+              <nav aria-label="Pesquisa avançada, área pessoal, conta e definições">
+                <ul className={styles.dropdownList}>
+                  {accountMenuItems.map((item) =>
+                    renderLink(item, () => setRightMenuOpen(false)),
+                  )}
+                </ul>
+              </nav>
+            </div>
+          </div>
 
           <button
-            ref={toggleRef}
+            ref={mobileToggleRef}
             type="button"
             className={styles.menuButton}
-            aria-expanded={isOpen}
-            aria-controls={menuId}
+            aria-expanded={isMobileOpen}
+            aria-controls={mobileMenuId}
             onClick={() => {
               setOpenedOn(pathname);
-              setOpen((value) => !value);
+              setRightMenuOpen(false);
+              setMobileOpen((value) => !value);
             }}
           >
             <span
               aria-hidden="true"
               className={styles.menuIcon}
-              data-open={isOpen}
+              data-open={isMobileOpen}
             />
             <span className={styles.srOnly}>
-              {isOpen ? "Fechar menu" : "Abrir menu"}
+              {isMobileOpen ? "Fechar menu" : "Abrir menu"}
             </span>
           </button>
         </div>
       </div>
 
-      {/* Ecrãs médios e pequenos: a mesma navegação, num painel. */}
-      <div id={menuId} className={styles.panel} hidden={!isOpen}>
+      <div id={mobileMenuId} className={styles.panel} hidden={!isMobileOpen}>
         <nav
           aria-label="Navegação principal (menu)"
           className={`container ${styles.panelInner}`}
         >
+          <form
+            className={styles.mobileSearchForm}
+            role="search"
+            aria-label="Pesquisa rápida"
+            onSubmit={(event) => {
+              event.preventDefault();
+              submitQuickSearch(quickQuery);
+            }}
+          >
+            <label htmlFor={mobileSearchId} className={styles.srOnly}>
+              Pesquisar na plataforma
+            </label>
+            <input
+              id={mobileSearchId}
+              type="search"
+              value={quickQuery}
+              onChange={(event) => setQuickQuery(event.target.value)}
+              placeholder="Pesquisar na plataforma..."
+              className={styles.mobileSearchInput}
+            />
+            <button
+              type="submit"
+              aria-label="Executar pesquisa"
+              className={styles.searchSubmit}
+            >
+              <SearchIcon />
+            </button>
+          </form>
+          <hr className={styles.panelDivider} />
           <ul className={styles.panelList}>
-            {moduleItems.map((item) => renderLink(item))}
+            {moduleItems.map((item) =>
+              renderLink(item, () => setMobileOpen(false)),
+            )}
           </ul>
           <hr className={styles.panelDivider} />
           <ul className={styles.panelList}>
-            {accountItems.map((item) => renderLink(item))}
+            {accountMenuItems.map((item) =>
+              renderLink(item, () => setMobileOpen(false)),
+            )}
           </ul>
           <hr className={styles.panelDivider} />
           <div className={styles.panelTheme}>

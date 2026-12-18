@@ -1,0 +1,244 @@
+/**
+ * BitRaiz
+ *
+ * Responsabilidade: persistência em ficheiro (com fallback em memória) para
+ * tópicos e respostas do fórum do CET de Redes.
+ */
+
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import {
+  FORUM_LIMITS,
+  type ForumCategory,
+  type ForumReply,
+  type ForumThread,
+  isForumCategory,
+  SEED_FORUM_THREADS,
+  slugifyForumTitle,
+} from "./types";
+
+const DATA_FILE = resolve(process.cwd(), ".data", "forum-threads.json");
+let memoryFallback: ForumThread[] | null = null;
+
+function cloneSeeds(): ForumThread[] {
+  return SEED_FORUM_THREADS.map((thread) => ({
+    ...thread,
+    tags: thread.tags ? [...thread.tags] : [],
+    replies: thread.replies.map((reply) => ({ ...reply })),
+  }));
+}
+
+function normaliseText(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, max);
+}
+
+function normaliseTags(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const tag = item.trim().slice(0, FORUM_LIMITS.tagMaxLength);
+    if (!tag) continue;
+    const key = tag.toLocaleLowerCase("pt-PT");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(tag);
+    if (out.length >= FORUM_LIMITS.tagsMax) break;
+  }
+
+  return out;
+}
+
+function safeLabHref(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("/")) return undefined;
+  return trimmed.slice(0, 180);
+}
+
+async function readAllThreads(): Promise<ForumThread[]> {
+  if (memoryFallback) {
+    return memoryFallback;
+  }
+
+  try {
+    const raw = await readFile(DATA_FILE, "utf8");
+    const parsed = JSON.parse(raw) as unknown;
+    if (Array.isArray(parsed)) {
+      memoryFallback = parsed as ForumThread[];
+      return memoryFallback;
+    }
+  } catch {
+    // Primeira execução ou ambiente sem ficheiro: semeia em memória.
+  }
+
+  memoryFallback = cloneSeeds();
+  return memoryFallback;
+}
+
+async function writeAllThreads(threads: ForumThread[]): Promise<void> {
+  memoryFallback = threads;
+  try {
+    await mkdir(dirname(DATA_FILE), { recursive: true });
+    await writeFile(DATA_FILE, JSON.stringify(threads, null, 2), "utf8");
+  } catch {
+    // Em ambientes read-only (ex.: serverless sem volume), mantém em memória.
+  }
+}
+
+export type ListForumQuery = {
+  category?: string;
+  q?: string;
+  onlyOpen?: boolean;
+};
+
+export async function listForumThreads(
+  query: ListForumQuery = {},
+): Promise<ForumThread[]> {
+  const threads = await readAllThreads();
+  const q = (query.q ?? "").trim().toLocaleLowerCase("pt-PT");
+
+  return threads
+    .filter((thread) => {
+      if (query.category && isForumCategory(query.category)) {
+        if (thread.category !== query.category) return false;
+      }
+      if (query.onlyOpen && thread.resolved) return false;
+      if (!q) return true;
+
+      const haystack = [
+        thread.title,
+        thread.body,
+        thread.author,
+        thread.category,
+        ...(thread.tags ?? []),
+        ...thread.replies.map((r) => r.body),
+      ]
+        .join(" ")
+        .toLocaleLowerCase("pt-PT");
+
+      return haystack.includes(q);
+    })
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function getForumThreadBySlug(
+  slug: string,
+): Promise<ForumThread | null> {
+  const threads = await readAllThreads();
+  return threads.find((thread) => thread.slug === slug) ?? null;
+}
+
+export type CreateForumThreadInput = {
+  title: unknown;
+  body: unknown;
+  category: unknown;
+  author?: unknown;
+  tags?: unknown;
+  labHref?: unknown;
+};
+
+export async function createForumThread(
+  input: CreateForumThreadInput,
+): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }> {
+  const title = normaliseText(input.title, FORUM_LIMITS.titleMax);
+  const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
+  const category: ForumCategory = isForumCategory(input.category)
+    ? input.category
+    : "duvidas";
+  const author =
+    normaliseText(input.author, FORUM_LIMITS.authorMax) || "Aluno CET";
+
+  if (title.length < FORUM_LIMITS.titleMin) {
+    return { ok: false, error: "O título deve ter pelo menos 5 caracteres." };
+  }
+  if (body.length < FORUM_LIMITS.bodyMin) {
+    return {
+      ok: false,
+      error: "A descrição deve ter pelo menos 10 caracteres.",
+    };
+  }
+
+  const threads = await readAllThreads();
+  const baseSlug = slugifyForumTitle(title);
+  const slugTaken = threads.some((t) => t.slug === baseSlug);
+  const suffix = slugTaken ? `-${Date.now().toString(36).slice(-4)}` : "";
+
+  const thread: ForumThread = {
+    id: `thread-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    slug: `${baseSlug}${suffix}`,
+    category,
+    title,
+    body,
+    author,
+    tags: normaliseTags(input.tags),
+    labHref: safeLabHref(input.labHref),
+    resolved: false,
+    createdAt: new Date().toISOString(),
+    replies: [],
+  };
+
+  await writeAllThreads([thread, ...threads]);
+  return { ok: true, thread };
+}
+
+export async function addForumReply(
+  slug: string,
+  input: { author?: unknown; body: unknown },
+): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }> {
+  const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
+  const author =
+    normaliseText(input.author, FORUM_LIMITS.authorMax) || "Aluno CET";
+
+  if (body.length < 2) {
+    return { ok: false, error: "A resposta está vazia." };
+  }
+
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) {
+    return { ok: false, error: "Tópico não encontrado." };
+  }
+
+  const reply: ForumReply = {
+    id: `reply-${Date.now().toString(36)}`,
+    author,
+    body,
+    createdAt: new Date().toISOString(),
+  };
+
+  const updated: ForumThread = {
+    ...threads[index],
+    replies: [...threads[index].replies, reply],
+  };
+
+  const next = [...threads];
+  next[index] = updated;
+  await writeAllThreads(next);
+  return { ok: true, thread: updated };
+}
+
+export async function toggleForumThreadResolved(
+  slug: string,
+): Promise<ForumThread | null> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) return null;
+
+  const updated: ForumThread = {
+    ...threads[index],
+    resolved: !threads[index].resolved,
+  };
+
+  const next = [...threads];
+  next[index] = updated;
+  await writeAllThreads(next);
+  return updated;
+}
+
+export function resetForumStoreForTests(): void {
+  memoryFallback = null;
+}

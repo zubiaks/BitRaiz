@@ -8,6 +8,7 @@
  */
 
 import type { Metadata } from "next";
+import LabCommandSandbox from "@/components/labs/LabCommandSandbox";
 import LabSearch, { type SearchableLab } from "@/components/labs/LabSearch";
 import { getLabs } from "@/lib/labs";
 import styles from "./page.module.css";
@@ -141,6 +142,10 @@ export default async function LabsPage() {
           </dl>
         </section>
       </header>
+
+      <div style={{ marginBottom: "2rem" }}>
+        <LabCommandSandbox />
+      </div>
 
       {publishedLabs.length === 0 ? (
         <p className={styles.emptyState}>

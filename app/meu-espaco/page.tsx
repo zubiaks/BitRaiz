@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StudyChecklist from "@/components/personal/StudyChecklist";
 import MeuEspacoClient from "./MeuEspacoClient";
 import styles from "./MeuEspaco.module.css";
 
@@ -38,7 +39,15 @@ export default function Page() {
 
       <MeuEspacoClient />
 
+      <div style={{ marginTop: "2rem" }}>
+        <StudyChecklist />
+      </div>
+
       <p className="cluster">
+        <Link href="/forum">Ir ao fórum da turma</Link>
+        {" · "}
+        <Link href="/laboratorios">Ver laboratórios</Link>
+        {" · "}
         <Link href="/">Voltar ao início</Link>
       </p>
     </div>
