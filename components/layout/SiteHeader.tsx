@@ -5,7 +5,7 @@
  * - Apresentar a identidade da plataforma;
  * - Disponibilizar a navegação principal;
  * - Indicar visualmente a rota ativa;
- * - Adaptar a navegação a ecrãs pequenos;
+ * - Adaptar a navegação a ecrãs médios e pequenos;
  * - Manter as ações de conta (meu espaço, espaços, perfil, tema) à direita.
  *
  * Acessibilidade: o `<Link>` da brand não tem `aria-label` — o nome
@@ -68,7 +68,7 @@ export default function SiteHeader() {
   const [openedOn, setOpenedOn] = useState(pathname);
   const isOpen = open && openedOn === pathname;
 
-  // Escape ou clique fora do cabeçalho fecha o painel mobile.
+  // Escape ou clique fora do cabeçalho fecha o painel mobile/médio.
   useEffect(() => {
     if (!isOpen) return;
 
@@ -100,7 +100,7 @@ export default function SiteHeader() {
     const active = isActiveRoute(pathname, item.href);
 
     return (
-      <li key={item.href}>
+      <li key={item.href} className={styles.navItem}>
         <Link
           className={`${styles.link} ${styles[item.tone]} ${active ? styles.active : ""}`}
           href={item.href}

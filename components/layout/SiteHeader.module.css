@@ -2,8 +2,8 @@
    CABEÇALHO
 
    Uma linha: marca · módulos · (meu espaço + espaços + perfil + tema + menu).
-   Abaixo de 76rem a barra de módulos esconde-se e o botão de menu passa a
-   ser a entrada para a mesma navegação.
+   Abaixo de 82rem a barra de módulos recolhe para o painel e o botão de menu
+   passa a ser a entrada para a mesma navegação.
    ============================================================ */
 
 .header {
@@ -19,9 +19,12 @@
 
 .bar {
   display: flex;
+  flex-wrap: wrap;
   min-height: 4.25rem;
+  min-width: 0;
   align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
   padding-block: 0.55rem;
 }
 
@@ -36,6 +39,7 @@
   gap: 0.7rem;
   color: var(--text);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .brand:hover {
@@ -47,6 +51,7 @@
   display: grid;
   width: 2.5rem;
   height: 2.5rem;
+  flex: 0 0 auto;
   grid-template-columns: 1fr 1fr;
   place-items: center;
   overflow: hidden;
@@ -113,15 +118,18 @@
 
 .list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.25rem 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.list li {
+.list > li {
   display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
 }
 
 .link {
@@ -129,13 +137,14 @@
 
   position: relative;
   display: inline-flex;
+  flex: 0 0 auto;
   min-height: 2.4rem;
   align-items: center;
   gap: 0.42rem;
   padding: 0.35rem 0.55rem;
   border-radius: var(--radius-sm);
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
@@ -147,6 +156,13 @@
 .link:hover {
   background: color-mix(in srgb, var(--tone) 10%, transparent);
   color: var(--text);
+}
+
+.link:focus-visible,
+.brand:focus-visible,
+.menuButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .dot {
@@ -217,11 +233,12 @@
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 
 .secondary {
-  padding-left: 0.55rem;
+  flex: 0 0 auto;
+  padding-left: 0.65rem;
   border-left: 1px solid var(--border-soft);
 }
 
@@ -229,6 +246,7 @@
   display: none;
   width: 2.4rem;
   height: 2.4rem;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
@@ -278,7 +296,12 @@
   list-style: none;
 }
 
+.panelList > li {
+  display: flex;
+}
+
 .panelList .link {
+  width: 100%;
   min-height: 2.75rem;
   padding-inline: 0.6rem;
   font-size: 0.95rem;
@@ -308,8 +331,8 @@
    RESPONSIVO
 ===================== */
 
-/* ··· 76rem evita qualquer aperto entre os 5 módulos + 3 itens pessoais + tema. */
-@media (max-width: 76rem) {
+/* Evita aperto entre os 5 módulos + 3 itens pessoais + tema em larguras intermédias. */
+@media (max-width: 82rem) {
   .primary,
   .secondary {
     display: none;
@@ -324,7 +347,7 @@
   }
 }
 
-@media (min-width: 76.0625rem) {
+@media (min-width: 82.0625rem) {
   .panel {
     display: none;
   }
