@@ -106,6 +106,8 @@
 ./components/community/ContributionForm.tsx
 ./components/cookies/CookieConsentBanner.module.css
 ./components/cookies/CookieConsentBanner.tsx
+./components/forum/BbCodeRenderer.test.tsx
+./components/forum/BbCodeRenderer.tsx
 ./components/forum/ForumComposer.tsx
 ./components/forum/ForumThreadActions.tsx
 ./components/labs/LabCommandSandbox.tsx
@@ -286,9 +288,12 @@
 ./lib/db/migrate.ts
 ./lib/db/migrations.ts
 ./lib/db/postgres.ts
+./lib/forum/bbcode.ts
 ./lib/forum/index.ts
 ./lib/forum/store.test.ts
 ./lib/forum/store.ts
+./lib/forum/stores/postgres-store.test.ts
+./lib/forum/stores/postgres-store.ts
 ./lib/forum/types.ts
 ./lib/labs.ts
 ./lib/legal.test.ts

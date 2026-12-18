@@ -17,6 +17,7 @@ describe("MemoryDialect", () => {
       "0002_contas",
       "0003_espacos_e_materiais",
       "0004_progresso_e_colecoes",
+      "0005_forum",
     ]);
 
     const again = await migrate(db);
@@ -26,6 +27,7 @@ describe("MemoryDialect", () => {
       "0002_contas",
       "0003_espacos_e_materiais",
       "0004_progresso_e_colecoes",
+      "0005_forum",
     ]);
   });
 

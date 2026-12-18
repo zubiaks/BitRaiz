@@ -7,24 +7,94 @@
 import "server-only";
 
 import { cache } from "react";
+import { getPostgresDialect } from "@/lib/db/postgres";
+import { PostgresForumStore } from "@/lib/forum/stores/postgres-store";
 import {
-  addForumReply,
-  createForumThread,
-  getForumThreadBySlug,
-  listForumThreads,
-  toggleForumThreadResolved,
+  addForumReply as addLocalForumReply,
+  createForumThread as createLocalForumThread,
+  getForumThreadBySlug as getLocalForumThreadBySlug,
+  listForumThreads as listLocalForumThreads,
+  resetForumStoreForTests,
+  toggleForumThreadResolved as toggleLocalForumThreadResolved,
+  type CreateForumThreadInput,
+  type ListForumQuery,
 } from "./store";
+import type { ForumThread } from "./types";
 import { mapForumThreadToSearchItem } from "@/lib/search-index";
 import type { SearchableItem } from "@/lib/search";
 
-export const getForumThreads = cache(listForumThreads);
-export const getForumThread = cache(getForumThreadBySlug);
+export interface ForumStore {
+  listThreads(query?: ListForumQuery): Promise<ForumThread[]>;
+  getThreadBySlug(slug: string): Promise<ForumThread | null>;
+  createThread(
+    input: CreateForumThreadInput,
+  ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }>;
+  addReply(
+    slug: string,
+    input: { author?: unknown; body: unknown },
+  ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }>;
+  toggleResolved(slug: string): Promise<ForumThread | null>;
+}
+
+const localForumStore: ForumStore = {
+  listThreads: listLocalForumThreads,
+  getThreadBySlug: getLocalForumThreadBySlug,
+  createThread: createLocalForumThread,
+  addReply: addLocalForumReply,
+  toggleResolved: toggleLocalForumThreadResolved,
+};
+
+let cachedStorePromise: Promise<ForumStore> | null = null;
+
+function getForumStore(): Promise<ForumStore> {
+  if (cachedStorePromise) return cachedStorePromise;
+
+  const databaseUrl = process.env.COMMUNITY_DATABASE_URL?.trim();
+  if (!databaseUrl) {
+    cachedStorePromise = Promise.resolve(localForumStore);
+    return cachedStorePromise;
+  }
+
+  cachedStorePromise = getPostgresDialect().then(
+    (dialect) => new PostgresForumStore(dialect),
+  );
+  return cachedStorePromise;
+}
+
+export const getForumThreads = cache(async (query: ListForumQuery = {}) => {
+  const store = await getForumStore();
+  return store.listThreads(query);
+});
+
+export const getForumThread = cache(async (slug: string) => {
+  const store = await getForumStore();
+  return store.getThreadBySlug(slug);
+});
 
 export const getForumSearchItems = cache(
   async (): Promise<SearchableItem[]> => {
-    const threads = await listForumThreads();
+    const store = await getForumStore();
+    const threads = await store.listThreads();
     return threads.map(mapForumThreadToSearchItem);
   },
 );
 
-export { addForumReply, createForumThread, toggleForumThreadResolved };
+export async function createForumThread(input: CreateForumThreadInput) {
+  const store = await getForumStore();
+  return store.createThread(input);
+}
+
+export async function addForumReply(
+  slug: string,
+  input: { author?: unknown; body: unknown },
+) {
+  const store = await getForumStore();
+  return store.addReply(slug, input);
+}
+
+export async function toggleForumThreadResolved(slug: string) {
+  const store = await getForumStore();
+  return store.toggleResolved(slug);
+}
+
+export { resetForumStoreForTests };

@@ -321,6 +321,52 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0005_forum",
+    async up(db) {
+      // ── Fórum da turma: tópicos e respostas com autoria opcional ligada a users.
+      await db.query(`
+        create table if not exists forum_threads (
+          id           text primary key,
+          slug         text not null unique,
+          category     text not null default 'duvidas',
+          title        text not null,
+          body         text not null,
+          author       text not null default 'Aluno CET',
+          author_id    uuid references users(id) on delete set null,
+          tags         jsonb not null default '[]'::jsonb,
+          lab_href     text,
+          resolved     boolean not null default false,
+          created_at   timestamptz not null default now(),
+          updated_at   timestamptz not null default now()
+        )
+      `);
+
+      await db.query(`
+        create table if not exists forum_replies (
+          id           text primary key,
+          thread_id    text not null references forum_threads(id) on delete cascade,
+          author       text not null default 'Aluno CET',
+          author_id    uuid references users(id) on delete set null,
+          body         text not null,
+          created_at   timestamptz not null default now()
+        )
+      `);
+
+      await db.query(`
+        create index if not exists forum_threads_category_created_idx
+          on forum_threads (category, created_at desc)
+      `);
+      await db.query(`
+        create index if not exists forum_threads_resolved_idx
+          on forum_threads (resolved)
+      `);
+      await db.query(`
+        create index if not exists forum_replies_thread_created_idx
+          on forum_replies (thread_id, created_at asc)
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

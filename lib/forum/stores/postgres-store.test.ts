@@ -1,0 +1,318 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import type { Dialect, QueryResult, SqlValue } from "@/lib/db/dialect";
+import { PostgresForumStore } from "@/lib/forum/stores/postgres-store";
+
+type ThreadRecord = {
+  [key: string]: SqlValue;
+  id: string;
+  slug: string;
+  category: string;
+  title: string;
+  body: string;
+  author: string;
+  author_id: string | null;
+  tags: string;
+  lab_href: string | null;
+  resolved: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+type ReplyRecord = {
+  [key: string]: SqlValue;
+  id: string;
+  thread_id: string;
+  author: string;
+  author_id: string | null;
+  body: string;
+  created_at: string;
+};
+
+function createMemoryDialect(): Dialect {
+  const threads: ThreadRecord[] = [];
+  const replies: ReplyRecord[] = [];
+
+  async function execQuery(
+    sql: string,
+    params: SqlValue[] = [],
+  ): Promise<QueryResult> {
+    const normalized = sql.replace(/\s+/g, " ").trim().toLowerCase();
+
+    if (normalized.startsWith("insert into forum_threads")) {
+      const [
+        id,
+        slug,
+        category,
+        title,
+        body,
+        author,
+        tagsJson,
+        labHref,
+        createdAt,
+      ] = params as [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+        string | null,
+        string,
+      ];
+      const record: ThreadRecord = {
+        id,
+        slug,
+        category,
+        title,
+        body,
+        author,
+        author_id: null,
+        tags: tagsJson,
+        lab_href: labHref,
+        resolved: false,
+        created_at: createdAt,
+        updated_at: createdAt,
+      };
+      threads.push(record);
+      return { rows: [record], rowCount: 1 };
+    }
+
+    if (normalized.startsWith("insert into forum_replies")) {
+      const [id, threadId, author, body, createdAt] = params as [
+        string,
+        string,
+        string,
+        string,
+        string,
+      ];
+      const record: ReplyRecord = {
+        id,
+        thread_id: threadId,
+        author,
+        author_id: null,
+        body,
+        created_at: createdAt,
+      };
+      replies.push(record);
+      return { rows: [record], rowCount: 1 };
+    }
+
+    if (
+      normalized.startsWith("update forum_threads set resolved = not resolved")
+    ) {
+      const [updatedAt, slug] = params as [string, string];
+      const thread = threads.find((t) => t.slug === slug);
+      if (!thread) return { rows: [], rowCount: 0 };
+      thread.resolved = !thread.resolved;
+      thread.updated_at = updatedAt;
+      return { rows: [{ id: thread.id }], rowCount: 1 };
+    }
+
+    if (normalized.startsWith("update forum_threads set updated_at")) {
+      const [updatedAt, id] = params as [string, string];
+      const thread = threads.find((t) => t.id === id);
+      if (thread) thread.updated_at = updatedAt;
+      return { rows: [], rowCount: thread ? 1 : 0 };
+    }
+
+    if (
+      normalized.startsWith("select slug from forum_threads where slug = $1")
+    ) {
+      const [slug] = params as [string];
+      const rows = threads
+        .filter((t) => t.slug === slug)
+        .map((t) => ({ slug: t.slug }));
+      return { rows, rowCount: rows.length };
+    }
+
+    if (normalized.startsWith("select id from forum_threads where slug = $1")) {
+      const [slug] = params as [string];
+      const rows = threads
+        .filter((t) => t.slug === slug)
+        .map((t) => ({ id: t.id }));
+      return { rows, rowCount: rows.length };
+    }
+
+    if (
+      normalized.startsWith(
+        "select id, slug, category, title, body, author, tags, lab_href, resolved, created_at from forum_threads where slug = $1",
+      )
+    ) {
+      const [slug] = params as [string];
+      const rows = threads.filter((t) => t.slug === slug);
+      return { rows, rowCount: rows.length };
+    }
+
+    if (
+      normalized.startsWith(
+        "select id, slug, category, title, body, author, tags, lab_href, resolved, created_at from forum_threads",
+      )
+    ) {
+      let result = [...threads];
+      let paramIdx = 0;
+
+      if (normalized.includes("category = $")) {
+        const category = String(params[paramIdx++]);
+        result = result.filter((t) => t.category === category);
+      }
+      if (normalized.includes("resolved = false")) {
+        result = result.filter((t) => !t.resolved);
+      }
+
+      result.sort((a, b) => b.created_at.localeCompare(a.created_at));
+      return { rows: result, rowCount: result.length };
+    }
+
+    if (
+      normalized.startsWith(
+        "select id, thread_id, author, body, created_at from forum_replies where thread_id in",
+      )
+    ) {
+      const ids = new Set(params.map(String));
+      const rows = replies
+        .filter((r) => ids.has(r.thread_id))
+        .sort((a, b) => a.created_at.localeCompare(b.created_at));
+      return { rows, rowCount: rows.length };
+    }
+
+    if (
+      normalized.startsWith(
+        "select id, thread_id, author, body, created_at from forum_replies where thread_id = $1",
+      )
+    ) {
+      const [threadId] = params as [string];
+      const rows = replies
+        .filter((r) => r.thread_id === threadId)
+        .sort((a, b) => a.created_at.localeCompare(b.created_at));
+      return { rows, rowCount: rows.length };
+    }
+
+    return { rows: [], rowCount: 0 };
+  }
+
+  const dialect: Dialect = {
+    kind: "postgres",
+    query: execQuery,
+    transaction: async (fn) => {
+      const threadsSnapshot = threads.map((t) => ({ ...t }));
+      const repliesSnapshot = replies.map((r) => ({ ...r }));
+      try {
+        return await fn(dialect);
+      } catch (err) {
+        threads.splice(0, threads.length, ...threadsSnapshot);
+        replies.splice(0, replies.length, ...repliesSnapshot);
+        throw err;
+      }
+    },
+    close: async () => {},
+  };
+
+  return dialect;
+}
+
+describe("PostgresForumStore", () => {
+  let store: PostgresForumStore;
+
+  beforeEach(() => {
+    store = new PostgresForumStore(createMemoryDialect());
+  });
+
+  it("valida título e corpo na criação de tópicos", async () => {
+    await expect(
+      store.createThread({
+        title: "abc",
+        body: "Descrição suficientemente longa para testar.",
+        category: "duvidas",
+      }),
+    ).resolves.toEqual({
+      ok: false,
+      error: "O título deve ter pelo menos 5 caracteres.",
+    });
+
+    await expect(
+      store.createThread({
+        title: "Título válido",
+        body: "curto",
+        category: "duvidas",
+      }),
+    ).resolves.toEqual({
+      ok: false,
+      error: "A descrição deve ter pelo menos 10 caracteres.",
+    });
+  });
+
+  it("cria tópico normalizando autor, etiquetas duplicadas, labHref e slugs repetidos", async () => {
+    const first = await store.createThread({
+      title: "DNS com dig e PTR",
+      body: "Não consigo resolver o PTR no laboratório.",
+      category: "redes",
+      author: "  Ana  ",
+      tags: ["DNS", "dns", "PTR"],
+      labHref: "/laboratorios/redes/laboratorio-002-dns",
+    });
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+
+    expect(first.thread.author).toBe("Ana");
+    expect(first.thread.tags).toEqual(["DNS", "PTR"]);
+    expect(first.thread.labHref).toBe(
+      "/laboratorios/redes/laboratorio-002-dns",
+    );
+    expect(first.thread.resolved).toBe(false);
+
+    const second = await store.createThread({
+      title: "DNS com dig e PTR",
+      body: "Segundo tópico com o mesmo título.",
+      category: "redes",
+      labHref: "https://exemplo.invalid/fora",
+    });
+    expect(second.ok).toBe(true);
+    if (!second.ok) return;
+
+    expect(second.thread.slug).not.toBe(first.thread.slug);
+    expect(second.thread.labHref).toBeUndefined();
+  });
+
+  it("filtra por categoria, estado aberto e pesquisa textual incluindo respostas", async () => {
+    const created = await store.createThread({
+      title: "Permissões SSH em Ubuntu",
+      body: "Erro ao ligar por chave pública.",
+      category: "linux",
+      author: "Bruno",
+      tags: ["ssh", "chmod"],
+    });
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+
+    const replied = await store.addReply(created.thread.slug, {
+      author: "Carla",
+      body: "Verifica chmod 600 em ~/.ssh/authorized_keys.",
+    });
+    expect(replied.ok).toBe(true);
+
+    const byCategory = await store.listThreads({ category: "linux" });
+    expect(byCategory).toHaveLength(1);
+
+    const byQuery = await store.listThreads({ q: "authorized_keys" });
+    expect(byQuery).toHaveLength(1);
+    expect(byQuery[0]?.slug).toBe(created.thread.slug);
+
+    const toggled = await store.toggleResolved(created.thread.slug);
+    expect(toggled?.resolved).toBe(true);
+
+    const onlyOpen = await store.listThreads({ onlyOpen: true });
+    expect(onlyOpen).toHaveLength(0);
+  });
+
+  it("devolve null ou erro quando o slug não existe", async () => {
+    await expect(store.getThreadBySlug("inexistente")).resolves.toBeNull();
+    await expect(store.toggleResolved("inexistente")).resolves.toBeNull();
+    await expect(
+      store.addReply("inexistente", { body: "Resposta válida." }),
+    ).resolves.toEqual({
+      ok: false,
+      error: "Tópico não encontrado.",
+    });
+  });
+});

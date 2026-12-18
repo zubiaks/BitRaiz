@@ -6,54 +6,70 @@ import {
   toggleForumThreadResolved,
 } from "@/lib/forum";
 
-type Context = { params: Promise<{ slug: string }> };
+type RouteContext = {
+  params: Promise<{ slug: string }>;
+};
 
-function revalidateForumPaths(slug: string) {
-  revalidatePath("/forum");
-  revalidatePath(`/forum/${slug}`);
-  revalidatePath("/pesquisar");
-}
-
-export async function GET(_request: Request, context: Context) {
+export async function GET(_request: Request, context: RouteContext) {
   const { slug } = await context.params;
   const thread = await getForumThread(slug);
+
   if (!thread) {
-    return NextResponse.json({ error: "Não encontrado." }, { status: 404 });
+    return NextResponse.json(
+      { error: "Tópico não encontrado." },
+      { status: 404 },
+    );
   }
+
   return NextResponse.json({ thread });
 }
 
-export async function POST(request: Request, context: Context) {
+export async function POST(request: Request, context: RouteContext) {
   const { slug } = await context.params;
-  let payload: Record<string, unknown>;
+
+  let raw: unknown;
   try {
-    payload = (await request.json()) as Record<string, unknown>;
+    raw = await request.json();
   } catch {
     return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
   }
 
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return NextResponse.json({ error: "Corpo inválido." }, { status: 400 });
+  }
+
+  const payload = raw as Record<string, unknown>;
   const result = await addForumReply(slug, {
     author: payload.author,
     body: payload.body,
   });
 
   if (!result.ok) {
-    return NextResponse.json({ error: result.error }, { status: 400 });
+    const status = result.error === "Tópico não encontrado." ? 404 : 400;
+    return NextResponse.json({ error: result.error }, { status });
   }
 
-  revalidateForumPaths(slug);
+  revalidatePath("/forum");
+  revalidatePath(`/forum/${slug}`);
+  revalidatePath("/pesquisar");
 
   return NextResponse.json({ thread: result.thread }, { status: 201 });
 }
 
-export async function PATCH(_request: Request, context: Context) {
+export async function PATCH(_request: Request, context: RouteContext) {
   const { slug } = await context.params;
   const thread = await toggleForumThreadResolved(slug);
+
   if (!thread) {
-    return NextResponse.json({ error: "Não encontrado." }, { status: 404 });
+    return NextResponse.json(
+      { error: "Tópico não encontrado." },
+      { status: 404 },
+    );
   }
 
-  revalidateForumPaths(slug);
+  revalidatePath("/forum");
+  revalidatePath(`/forum/${slug}`);
+  revalidatePath("/pesquisar");
 
   return NextResponse.json({ thread });
 }
