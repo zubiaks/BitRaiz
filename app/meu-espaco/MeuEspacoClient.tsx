@@ -262,6 +262,22 @@ export default function MeuEspacoClient() {
         </nav>
       ) : null}
 
+      <section aria-labelledby="comunidade-title" className={styles.section}>
+        <h2 id="comunidade-title">Comunidade da turma</h2>
+        <p className={styles.note}>
+          Tira dúvidas, acompanha tópicos resolvidos e pesquisa em todo o
+          catálogo e discussões.
+        </p>
+        <div className={styles.actions}>
+          <Link className={styles.action} href="/forum">
+            Abrir fórum da turma
+          </Link>
+          <Link className={styles.actionSecondary} href="/pesquisar">
+            Pesquisar tudo
+          </Link>
+        </div>
+      </section>
+
       <section aria-labelledby="conta-title" className={styles.section}>
         <h2 id="conta-title">Conta</h2>
 
