@@ -9,6 +9,27 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.18.1] — 2026-12-18
+
+### Acrescentado
+
+- **Fórum da turma (`/forum` e `/forum/[slug]`)** com persistência local
+  híbrida, sementes iniciais, respostas e alternância de estado resolvido,
+  exposto em `/api/forum` e `/api/forum/[slug]`.
+- **Pesquisa global ligada ao fórum (`/pesquisar`)**, com suporte ao tipo
+  `forum`, indexação em `lib/search-index.ts` e invalidação imediata via
+  `revalidatePath` após criação, resposta ou resolução de tópicos.
+- **Plano de estudo local e sandbox de comandos.** `StudyChecklist` em
+  `/meu-espaco` (com `useSyncExternalStore`), `StudySettingsCard` em
+  `/definicoes` para importar/exportar progresso em JSON e
+  `LabCommandSandbox` em `/laboratorios`.
+
+### Corrigido
+
+- **Efeitos síncronos no React 19.** Removidos `setState` dentro de
+  `useEffect` em `StudyChecklist` e `GlobalSearch` para satisfazer as regras
+  do ESLint no `lint-staged`.
+
 ## [0.18.0] — 2026-12-17
 
 ### Acrescentado
@@ -526,7 +547,7 @@ nothing`, que é a forma de dizer «guardar é idempotente» sem uma leitura
 
 - **20 recursos reescritos**: tabela de características, «para quem é útil» (com
   quem **não** é), pontos fortes com consequência prática, limitações com
-  mitigação, alternativas com critério e instalação com comandos verificáveis.
+  mitigação concreta, alternativas com critério e instalação com comandos verificáveis.
 - Conteúdo concreto em vez de genérico: o `.ppk` do PuTTY, o `^M` que quebra
   scripts, a licença do Docker Desktop, o Snap no Ubuntu, o SELinux no Fedora.
 
@@ -630,7 +651,7 @@ nothing`, que é a forma de dizer «guardar é idempotente» sem uma leitura
 - Sistema de tokens em `globals.css`: um só sítio para as cores.
 - SEO por página (canonical, OpenGraph, Twitter) e JSON-LD nas rotas dinâmicas e
   de listagem.
-- ISR nas listagens, `cache()` nos loaders de detalhe.
+- ISR (`revalidate`) nas listagens, `cache()` nos loaders de detalhe.
 
 ### Corrigido
 
@@ -672,7 +693,8 @@ começa em 0.5.2, quando o projeto passou a ter CI. As entradas ficam porque
 dizem o que foi feito, não porque se possa voltar a elas. Ver
 `git log --reverse`.
 
-[Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.18.0...HEAD
+[Não publicado]: https://github.com/zubiaks/BitRaiz/compare/v0.18.1...HEAD
+[0.18.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.18.1
 [0.18.0]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.18.0
 [0.17.2]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.2
 [0.17.1]: https://github.com/zubiaks/BitRaiz/releases/tag/v0.17.1

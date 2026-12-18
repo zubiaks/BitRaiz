@@ -43,6 +43,8 @@
 ./app/api/espacos/materiais/[id]/route.ts
 ./app/api/espacos/materiais/route.ts
 ./app/api/favoritos/route.ts
+./app/api/forum/[slug]/route.ts
+./app/api/forum/route.ts
 ./app/api/progresso/sync/route.test.ts
 ./app/api/progresso/sync/route.ts
 ./app/codigo-de-conduta/page.tsx
@@ -61,6 +63,8 @@
 ./app/espacos/[slug]/page.tsx
 ./app/espacos/entrar/page.tsx
 ./app/espacos/page.tsx
+./app/forum/[slug]/page.tsx
+./app/forum/page.tsx
 ./app/global-error.tsx
 ./app/globals.css
 ./app/laboratorios/[...slug]/LabDetail.module.css
@@ -77,6 +81,7 @@
 ./app/page.tsx
 ./app/perfil/Perfil.module.css
 ./app/perfil/page.tsx
+./app/pesquisar/page.tsx
 ./app/politica-de-cookies/page.tsx
 ./app/politica-de-privacidade/page.tsx
 ./app/projetos/ProjetosPage.module.css
@@ -101,6 +106,9 @@
 ./components/community/ContributionForm.tsx
 ./components/cookies/CookieConsentBanner.module.css
 ./components/cookies/CookieConsentBanner.tsx
+./components/forum/ForumComposer.tsx
+./components/forum/ForumThreadActions.tsx
+./components/labs/LabCommandSandbox.tsx
 ./components/labs/LabSearch.module.css
 ./components/labs/LabSearch.tsx
 ./components/layout/SiteFooter.module.css
@@ -121,12 +129,16 @@
 ./components/personal/LearningSummary.module.css
 ./components/personal/LearningSummary.tsx
 ./components/personal/PersonalProvider.tsx
+./components/personal/StudyChecklist.tsx
+./components/personal/StudySettingsCard.tsx
 ./components/personal/ThemeToggle.module.css
 ./components/personal/ThemeToggle.tsx
 ./components/personal/VisitTracker.tsx
 ./components/personal/useAccountFavourites.ts
 ./components/resources/ResourceSearch.module.css
 ./components/resources/ResourceSearch.tsx
+./components/search/GlobalSearch.module.css
+./components/search/GlobalSearch.tsx
 ./components/wiki/MarkdownContent.tsx
 ./components/wiki/WikiSearch.module.css
 ./components/wiki/WikiSearch.tsx
@@ -274,6 +286,10 @@
 ./lib/db/migrate.ts
 ./lib/db/migrations.ts
 ./lib/db/postgres.ts
+./lib/forum/index.ts
+./lib/forum/store.test.ts
+./lib/forum/store.ts
+./lib/forum/types.ts
 ./lib/labs.ts
 ./lib/legal.test.ts
 ./lib/legal.ts
@@ -295,6 +311,7 @@
 ./lib/personal/types.ts
 ./lib/projects.ts
 ./lib/resources.ts
+./lib/search-index.ts
 ./lib/search.test.ts
 ./lib/search.ts
 ./lib/site-url.ts

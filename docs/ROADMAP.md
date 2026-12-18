@@ -1,7 +1,14 @@
 # Roadmap
 
-Versão atual: **0.18.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
-Última atualização: 2026-12-16.
+Versão atual: **0.18.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Última atualização: 2026-12-18.
+
+## 0.18.1 — concluído · Fórum da turma, pesquisa global e plano de estudo local
+
+- **Fórum da turma (`/forum` e `/forum/[slug]`)**: persistência local híbrida, sementes iniciais, respostas, alternância de estado resolvido e rotas `/api/forum` e `/api/forum/[slug]`.
+- **Pesquisa global ligada ao fórum (`/pesquisar`)**: suporte ao tipo `forum`, indexação em `lib/search-index.ts` e invalidação imediata via `revalidatePath` após criação, resposta ou resolução de tópicos.
+- **Plano de estudo local e sandbox de comandos**: `StudyChecklist` em `/meu-espaco` (com `useSyncExternalStore`), `StudySettingsCard` em `/definicoes` para importar/exportar progresso em JSON e `LabCommandSandbox` em `/laboratorios`.
+- **Efeitos síncronos no React 19**: remoção de `setState` dentro de `useEffect` em `StudyChecklist` e `GlobalSearch` para conformidade com o ESLint no `lint-staged`.
 
 ## 0.18.0 — concluído · Gestão de materiais nos espaços e renderização Markdown
 
