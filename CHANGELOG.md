@@ -9,6 +9,27 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.21.0] — 2026-12-19
+
+### Acrescentado
+
+- **Login por link por e-mail (magic link)** como alternativa ao GitHub em
+  `/entrar`, com envio via Resend. O link é de uso único, vale 15 minutos e é
+  validado por `POST` em `/api/auth/magic-link/verify`; a resposta é JSON com
+  o `returnTo` para o cliente navegar.
+- **Migrações `0010_email_challenges` e `0011_email_rate_limits`**: desafios
+  por e-mail com hash do segredo, expiração e consumo; contadores de limitação
+  por IP/e-mail.
+- **Limites e resposta neutra**: 5 pedidos/IP/15 min, 3/e-mail/15 min e
+  10/e-mail/h; `429` com `Retry-After`; pedido devolve `202` com mensagem
+  igual para e-mails conhecidos e desconhecidos. Um e-mail já associado é
+  recusado na verificação com `409 email_em_uso`, sem fusão silenciosa.
+- **`/entrar` com formulário de e-mail e confirmação do link**, cabeçalhos
+  `no-store`/`no-referrer`, auditoria `email.challenge_requested`,
+  `email.challenge_verified` e `email.challenge_rejected`.
+- **Testes de rota** para envio, validação, limite, uso único, sessão/cookie e
+  conflito de e-mail; documentação técnica e privacidade atualizadas.
+
 ## [0.20.1] — 2026-12-19
 
 ### Acrescentado

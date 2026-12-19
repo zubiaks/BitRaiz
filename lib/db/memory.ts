@@ -151,6 +151,17 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
       return (row) => (negated ? row[column] != null : row[column] == null);
     }
 
+    const loweredParameter = text.match(
+      /^lower\((\w+)\)\s*=\s*lower\((\$\d+)\)$/i,
+    );
+    if (loweredParameter) {
+      const [, column, placeholder] = loweredParameter;
+      const value = params[Number(placeholder.slice(1)) - 1];
+      return (row) =>
+        String(row[column] ?? "").toLowerCase() ===
+        String(value ?? "").toLowerCase();
+    }
+
     const lowered = text.match(/^lower\((\w+)\)\s*=\s*(\$\d+)$/i);
     if (lowered) {
       const [, column, placeholder] = lowered;

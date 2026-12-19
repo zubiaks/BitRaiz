@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { MemoryDialect } from "@/lib/db/memory";
 import { migrate } from "@/lib/db/migrate";
 import {
@@ -126,6 +126,17 @@ describe("sanitização de metadata de auditoria", () => {
 });
 
 describe("sink de auditoria", () => {
+  const databaseUrl = process.env.COMMUNITY_DATABASE_URL;
+
+  beforeAll(() => {
+    delete process.env.COMMUNITY_DATABASE_URL;
+  });
+
+  afterAll(() => {
+    if (databaseUrl === undefined) delete process.env.COMMUNITY_DATABASE_URL;
+    else process.env.COMMUNITY_DATABASE_URL = databaseUrl;
+  });
+
   it("grava eventos na tabela audit_events com metadata sanitizada", async () => {
     const db = new MemoryDialect();
     await migrate(db);

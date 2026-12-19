@@ -72,6 +72,9 @@
 ./app/api/auth/link/challenge/[id]/route.ts
 ./app/api/auth/link/challenge/route.ts
 ./app/api/auth/link/complete/route.ts
+./app/api/auth/magic-link/route.test.ts
+./app/api/auth/magic-link/route.ts
+./app/api/auth/magic-link/verify/route.ts
 ./app/api/auth/route.test.ts
 ./app/api/auth/sair/route.ts
 ./app/api/auth/sessions/route.ts
@@ -142,6 +145,8 @@
 ./components/admin/DirectoryTreePreview.tsx
 ./components/analytics/AnalyticsConsentProvider.tsx
 ./components/analytics/GoogleAnalytics.tsx
+./components/auth/ConfirmMagicLink.tsx
+./components/auth/EmailLoginForm.tsx
 ./components/community/ContributionForm.module.css
 ./components/community/ContributionForm.tsx
 ./components/cookies/CookieConsentBanner.module.css
@@ -311,6 +316,9 @@
 ./lib/admin/node-mutations.test.ts
 ./lib/admin/node-mutations.ts
 ./lib/auth/current-session.ts
+./lib/auth/email-auth.ts
+./lib/auth/email-challenges.ts
+./lib/auth/email-store.ts
 ./lib/auth/favourites.ts
 ./lib/auth/github.ts
 ./lib/auth/identities.ts
@@ -325,13 +333,17 @@
 ./lib/auth/step-up.test.ts
 ./lib/auth/step-up.ts
 ./lib/auth/store.ts
+./lib/auth/stores/memory-email-challenges.ts
+./lib/auth/stores/memory-rate-limit.ts
 ./lib/auth/stores/postgres-account.test.ts
 ./lib/auth/stores/postgres-account.ts
+./lib/auth/stores/postgres-email-challenges.ts
 ./lib/auth/stores/postgres-favourites.test.ts
 ./lib/auth/stores/postgres-favourites.ts
 ./lib/auth/stores/postgres-identity.concurrency.test.ts
 ./lib/auth/stores/postgres-identity.test.ts
 ./lib/auth/stores/postgres-identity.ts
+./lib/auth/stores/postgres-rate-limit.ts
 ./lib/auth/stores/postgres-store.test.ts
 ./lib/auth/stores/postgres-store.ts
 ./lib/auth/test-identity-store.ts
@@ -354,6 +366,7 @@
 ./lib/db/migrate.ts
 ./lib/db/migrations.ts
 ./lib/db/postgres.ts
+./lib/email.ts
 ./lib/forum/access.ts
 ./lib/forum/bbcode.ts
 ./lib/forum/composer-profile.ts

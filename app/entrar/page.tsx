@@ -3,18 +3,20 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { authEnabled, currentUser } from "@/lib/auth";
 import { githubConfig } from "@/lib/auth/github";
+import { safeReturnTo } from "@/lib/auth/tokens";
+import { emailAuthEnabled } from "@/lib/email";
+import { EmailLoginForm } from "@/components/auth/EmailLoginForm";
+import { ConfirmMagicLink } from "@/components/auth/ConfirmMagicLink";
 
 export const metadata: Metadata = {
   title: "Entrar",
   description:
-    "Entrar na BitRaiz com a conta do GitHub, para guardar favoritos e ver o teu perfil.",
-  // Uma página de login não tem o que fazer num motor de busca.
+    "Entrar na BitRaiz com GitHub ou com um link por e-mail, para guardar favoritos e ver o teu perfil.",
   robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";
 
-/** Códigos de erro das rotas de autenticação, em linguagem de gente. */
 const ERROS: Record<string, string> = {
   indisponivel:
     "O início de sessão ainda não está configurado neste servidor. A plataforma funciona sem ele: o espaço pessoal fica guardado no teu browser.",
@@ -23,23 +25,27 @@ const ERROS: Record<string, string> = {
   invalido:
     "O pedido de início de sessão não era válido. Tenta outra vez a partir desta página.",
   expirado:
-    "O pedido de início de sessão demorou demasiado. Um pedido destes vale dez minutos — tenta outra vez.",
+    "O pedido de início de sessão demorou demasiado. Um link destes vale quinze minutos — tenta outra vez.",
   troca: "O GitHub não confirmou o início de sessão. Tenta outra vez.",
   perfil: "Não foi possível ler o teu perfil do GitHub. Tenta outra vez.",
   guardar:
     "Houve um problema ao guardar a conta. Tenta mais tarde — o problema não é do teu lado.",
+  email_em_uso:
+    "Este e-mail já está associado a uma conta. Entra com o método atual.",
 };
 
 type Props = {
-  searchParams: Promise<{ erro?: string; voltar?: string }>;
+  searchParams: Promise<{ erro?: string; voltar?: string; token?: string }>;
 };
 
 export default async function Page({ searchParams }: Props) {
-  const { erro, voltar } = await searchParams;
+  const { erro, voltar, token } = await searchParams;
 
   const user = await currentUser();
-  const pronto = authEnabled() && githubConfig() !== null;
-
+  const githubReady = authEnabled() && githubConfig() !== null;
+  const emailReady = emailAuthEnabled();
+  const showConfirm = Boolean(token) && !erro;
+  const returnTo = safeReturnTo(voltar);
   const erroTexto = erro ? (ERROS[erro] ?? ERROS.invalido) : null;
 
   return (
@@ -73,15 +79,25 @@ export default async function Page({ searchParams }: Props) {
               </p>
             ) : null}
 
-            {pronto ? (
-              <div className="cluster">
-                <a
-                  className="actionPrimary"
-                  href={`/api/auth/github${voltar ? `?voltar=${encodeURIComponent(voltar)}` : ""}`}
-                >
-                  Entrar com o GitHub
-                </a>
-              </div>
+            {showConfirm && token ? (
+              <ConfirmMagicLink token={token} returnTo={returnTo} />
+            ) : githubReady || emailReady ? (
+              <>
+                {githubReady ? (
+                  <div className="cluster">
+                    <a
+                      className="actionPrimary"
+                      href={`/api/auth/github${
+                        voltar ? `?voltar=${encodeURIComponent(voltar)}` : ""
+                      }`}
+                    >
+                      Entrar com o GitHub
+                    </a>
+                  </div>
+                ) : null}
+
+                {emailReady ? <EmailLoginForm /> : null}
+              </>
             ) : (
               <p className="note" role="status">
                 O início de sessão ainda não está disponível neste servidor. O
@@ -91,8 +107,9 @@ export default async function Page({ searchParams }: Props) {
 
             <p>
               Guardamos apenas o nome, o handle, o avatar e um e-mail verificado
-              do GitHub. Sem passwords, sem data de nascimento, sem perguntas de
-              segurança. Podes apagar a conta quando quiseres.
+              (do GitHub ou do link por e-mail). Sem passwords, sem data de
+              nascimento, sem perguntas de segurança. Podes apagar a conta
+              quando quiseres.
             </p>
           </>
         )}

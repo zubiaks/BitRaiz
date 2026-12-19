@@ -26,7 +26,10 @@ export type AuditAction =
   | "account.erased"
   | "link.challenge_created"
   | "link.challenge_completed"
-  | "link.challenge_expired";
+  | "link.challenge_expired"
+  | "email.challenge_requested"
+  | "email.challenge_verified"
+  | "email.challenge_rejected";
 
 export type AuditTargetType =
   | "user"
@@ -36,6 +39,7 @@ export type AuditTargetType =
   | "identity"
   | "session"
   | "challenge"
+  | "email_challenge"
   | "account";
 
 export type AuditMetadataValue =

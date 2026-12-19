@@ -1,8 +1,10 @@
 # Contas — como funcionam e o que tens de fazer
 
-**Estado:** código pronto · 2026-12-19 · versão 0.20.1
+**Estado:** código pronto · 2026-12-19 · versão 0.21.0
 **Decisões:** [ADR-012](DECISOES-ARQUITETURA.md) (OAuth, nunca passwords) e
-[ADR-015](DECISOES-ARQUITETURA.md) (sessões em tabela, PKCE)
+[ADR-015](DECISOES-ARQUITETURA.md) (sessões em tabela, PKCE). O login por
+link é outra via de autenticação, não uma password: o token é de uso único,
+guardado só como hash e com expiração curta.
 
 ---
 
@@ -33,11 +35,19 @@ No `.env.local` (local) e na **Vercel** → Settings → Environment Variables:
 COMMUNITY_DATABASE_URL=postgres://…
 GITHUB_CLIENT_ID=Iv1.abc123…
 GITHUB_CLIENT_SECRET=ghs_…
+RESEND_API_KEY=re_…
+EMAIL_FROM=BitRaiz <no-reply@seudominio.pt>
 ```
 
 O `COMMUNITY_DATABASE_URL` é obrigatório: uma conta sem sítio onde viver não é
 uma conta. Sem ele, `/entrar` explica que o início de sessão não está
 disponível e o resto da plataforma continua a funcionar.
+
+Para o login por e-mail, `RESEND_API_KEY` e `EMAIL_FROM` são também obrigatórios.
+Verifica o domínio em Resend → Domains antes de criar a API key; sem domínio
+verificado, o Resend recusa o envio. `EMAIL_FROM` tem de usar um endereço desse
+domínio. Se faltar qualquer uma destas três coisas, `/entrar` continua a
+oferecer GitHub e esconde o formulário por e-mail.
 
 ### 1.3 Aplicar o esquema
 
@@ -45,8 +55,9 @@ disponível e o resto da plataforma continua a funcionar.
 npm run db:migrate
 ```
 
-Corre a migração `0002_contas`, que acrescenta `provider` e `provider_id` a
-`users` e passa o e-mail a opcional. Seguro de repetir.
+Corre as migrações `0002_contas`, `0010_email_challenges` e
+`0011_email_rate_limits`, que criam as identidades, os desafios por e-mail e
+os contadores de limitação. Seguro de repetir.
 
 ### 1.4 Verificar
 
@@ -68,18 +79,34 @@ github.com/login/oauth     o utilizador autoriza
                            cria ou atualiza a conta, abre a sessão
   ↓  redirect
 /perfil                    (ou o `voltar` que o utilizador pediu)
+
+/entrar                    formulário de e-mail (quando disponível)
+  ↓  POST
+/api/auth/magic-link       cria o desafio, limita por IP/e-mail e envia o link
+  ↓  e-mail
+link único para /entrar?token=…
+  ↓  clique + botão "Entrar"
+/api/auth/magic-link/verify  consome o desafio, cria a sessão e devolve o redirect
 ```
 
-| Ficheiro                            | O que faz                                         |
-| ----------------------------------- | ------------------------------------------------- |
-| `lib/auth/types.ts`                 | `AuthUser`, `StoredUser`, `Session`               |
-| `lib/auth/tokens.ts`                | tokens, PKCE, `state`, cookies, `returnTo`        |
-| `lib/auth/store.ts`                 | contrato do armazenamento de contas               |
-| `lib/auth/stores/postgres-store.ts` | implementação sobre `users` e `sessions`          |
-| `lib/auth/github.ts`                | dois pedidos ao GitHub, nada mais                 |
-| `lib/auth/index.ts`                 | `currentUser()`, `startSession()`, `endSession()` |
-| `app/api/auth/*`                    | as três rotas                                     |
-| `app/entrar/`, `app/perfil/`        | as duas páginas                                   |
+| Ficheiro                             | O que faz                                         |
+| ------------------------------------ | ------------------------------------------------- |
+| `lib/auth/types.ts`                  | `AuthUser`, `StoredUser`, `Session`               |
+| `lib/auth/tokens.ts`                 | tokens, PKCE, `state`, cookies, `returnTo`        |
+| `lib/auth/store.ts`                  | contrato do armazenamento de contas               |
+| `lib/auth/stores/postgres-store.ts`  | implementação sobre `users` e `sessions`          |
+| `lib/auth/github.ts`                 | dois pedidos ao GitHub, nada mais                 |
+| `lib/auth/index.ts`                  | `currentUser()`, `startSession()`, `endSession()` |
+| `lib/auth/email-auth.ts`             | limites, criação do desafio e login por link      |
+| `lib/auth/email-store.ts`            | escolhe Postgres ou memória para desafios/limites |
+| `lib/auth/stores/*-email-challenges` | desafios por e-mail (Postgres ou memória)         |
+| `lib/auth/stores/*-rate-limit`       | limites por IP/e-mail (Postgres ou memória)       |
+| `lib/email.ts`                       | envio Resend e modelos do e-mail                  |
+| `app/api/auth/magic-link/`           | pedido e verificação do link                      |
+| `components/auth/EmailLoginForm`     | formulário de e-mail                              |
+| `components/auth/ConfirmMagicLink`   | confirma o link e navega para `returnTo`          |
+| `app/api/auth/*`                     | as rotas GitHub, sair, apagar e link              |
+| `app/entrar/`, `app/perfil/`         | as duas páginas                                   |
 
 ---
 
@@ -113,6 +140,29 @@ um deles é enviar correio para o endereço de outra pessoa.
 traduz cada falha num código curto (`troca`, `perfil`, `guardar`) e a página
 traduz esse código numa frase.
 
+**O link por e-mail é de uso único e o token só existe como hash.** O link é
+enviado com um segredo aleatório de 32 bytes; a base de dados guarda apenas
+`SHA-256(segredo)`. A verificação consome o desafio antes de abrir sessão, de
+modo que reenviar o link ou repetir a chamada falha. O link vale 15 minutos;
+o código OTP futuro vale 10 minutos e aceita 5 tentativas.
+
+**Os pedidos são limitados por IP e por e-mail.** Até 5 pedidos por IP e 15
+minutos, 3 por e-mail e 15 minutos, e 10 por e-mail por hora. Os limites são
+contadores atómicos no Postgres (ou um store em memória nos testes) e devolvem
+`429` com `Retry-After`.
+
+**A resposta ao pedido é neutra.** O endpoint devolve `202` com a mesma
+mensagem para um e-mail conhecido e para um desconhecido, para não revelar quem
+tem conta. Se o e-mail já pertence a uma conta, o link é validado e a verificação
+devolve `409 email_em_uso`; não se faz fusão silenciosa nem se liga automaticamente
+a outra identidade. A ligação explícita fica para a versão de ligação de contas.
+
+**O token não fica a circular por referência.** `/entrar` é `no-store` e
+`Referrer-Policy: no-referrer`; a verificação é `POST`, não `GET`, para que um
+scanner de e-mail não consuma o link. O token continua na URL até o clique, como
+qualquer link de magic login; por isso o link não deve ser partilhado e o
+dispositivo perdido deve ser tratado como comprometido.
+
 **`POST` para sair, não `GET`.** Um link que termina sessão pode ser disparado
 por uma imagem numa página qualquer. Pela mesma razão, apagar a conta é um
 `POST` com o handle escrito à mão: um `GET` seria apagável por um `<img>`.
@@ -131,4 +181,8 @@ descreve, e é o que `eraseAccount` faz numa instrução só, contada.
 - **Um teste contra Postgres real no CI.** O motor em memória não tem tipos nem
   chaves estrangeiras a sério; um serviço `postgres` no CI fecha essa lacuna.
 - **Segunda via de entrada** (link mágico por e-mail) para quem não tem GitHub.
-  A `PROPOSTA-CET` pergunta isto; a resposta ainda não está dada.
+  Concluído na 0.21.0: `/api/auth/magic-link` e `/api/auth/magic-link/verify`,
+  com limites, uso único e resposta neutra. O código OTP fica para a 0.21.1.
+- **Ligação explícita de contas** entre GitHub e e-mail, com desafios e sem
+  auto-margem: 0.21.2. Enquanto não existir, um e-mail já associado recebe
+  `409 email_em_uso` e o utilizador usa o método atual.

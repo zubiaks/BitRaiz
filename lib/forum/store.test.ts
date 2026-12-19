@@ -1,6 +1,9 @@
+import { rmSync } from "node:fs";
+import { resolve } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const virtualFiles = vi.hoisted(() => new Map<string, string>());
+const forumDataFile = resolve(process.cwd(), ".data/forum-threads.json");
 
 vi.mock("node:fs/promises", () => ({
   mkdir: vi.fn(async () => undefined),
@@ -30,6 +33,7 @@ import { FORUM_LIMITS, SEED_FORUM_THREADS } from "./types";
 
 describe("lib/forum/store", () => {
   beforeEach(() => {
+    rmSync(forumDataFile, { force: true });
     virtualFiles.clear();
     resetForumStoreForTests();
     vi.clearAllMocks();

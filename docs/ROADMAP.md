@@ -1,7 +1,25 @@
 # Roadmap
 
-Versão atual: **0.20.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.21.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-19.
+
+## 0.21.0 — concluído · Login por link (magic link)
+
+- **Entrada por e-mail em `/entrar`** como alternativa ao GitHub, com Resend
+  e um link de uso único. O link vale 15 minutos, é consumido na verificação
+  (`POST`) e devolve JSON para o cliente navegar, sem redirecionar no servidor.
+- **Migrações `0010_email_challenges` e `0011_email_rate_limits`** — desafios
+  por e-mail (hash do segredo, expiração, consumo) e contadores de limitação.
+- **Limites por IP e por e-mail**: 5/15 min por IP, 3/15 min por e-mail e
+  10/h por e-mail; `429` com `Retry-After`.
+- **Resposta neutra ao pedido**: `202` com a mesma mensagem para e-mails
+  conhecidos e desconhecidos; um e-mail já associado recebe `409 email_em_uso`
+  na verificação, sem fusão silenciosa nem auto-ligação.
+- **`/entrar` atualizado** com formulário de e-mail, confirmação do token e
+  cabeçalhos `no-store`/`no-referrer`; auditoria `email.challenge_*`.
+- **Testes de rota** para envio, validação, limite por e-mail, uso único,
+  sessão/cookie e e-mail já em uso. A versão 0.21.1 acrescenta o OTP; a 0.21.2
+  a ligação explícita de contas.
 
 ## 0.20.1 — concluído · Step-up auth e concorrência no Postgres
 

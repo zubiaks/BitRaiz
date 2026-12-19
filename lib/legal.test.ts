@@ -28,7 +28,7 @@ const FILES = readdirSync(DIR).filter((name) => name.endsWith(".md"));
  * mudou mesmo.
  */
 const VERSIONS: Record<string, string> = {
-  "POLITICA-DE-PRIVACIDADE.md": "1.3",
+  "POLITICA-DE-PRIVACIDADE.md": "1.4",
   "REGULAMENTO.md": "1.3",
   "CODIGO-DE-CONDUTA.md": "1.3",
   "POLITICA-DE-COOKIES.md": "1.3",

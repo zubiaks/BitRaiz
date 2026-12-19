@@ -520,6 +520,50 @@ export const MIGRATIONS: Migration[] = [
         `);
     },
   },
+  {
+    name: "0010_email_challenges",
+    async up(db) {
+      await db.query(`
+        create table if not exists auth_email_challenges (
+          id                text        primary key,
+          channel           text        not null,
+          email_normalized  text        not null,
+          secret_hash       text        not null unique,
+          attempts          integer     not null default 0,
+          expires_at        timestamptz not null,
+          consumed_at       timestamptz,
+          ip_hash           text,
+          user_agent_hash   text,
+          created_at        timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists auth_email_challenges_email_channel_idx
+           on auth_email_challenges (email_normalized, channel, created_at desc)`,
+      );
+      await db.query(
+        `create index if not exists auth_email_challenges_expires_idx
+           on auth_email_challenges (expires_at)`,
+      );
+    },
+  },
+  {
+    name: "0011_email_rate_limits",
+    async up(db) {
+      await db.query(`
+        create table if not exists auth_email_rate_limits (
+          key          text        primary key,
+          window_start timestamptz not null,
+          count        integer     not null default 0,
+          updated_at   timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists auth_email_rate_limits_window_idx
+           on auth_email_rate_limits (window_start)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

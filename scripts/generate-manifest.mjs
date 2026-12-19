@@ -21,6 +21,7 @@ const IGNORE = new Set([
   ".env.local",
   "dist",
   "test-results",
+  ".data",
   "playwright-report",
   "coverage",
   ".neon",

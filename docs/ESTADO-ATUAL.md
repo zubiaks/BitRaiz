@@ -1,6 +1,6 @@
 # Estado Atual — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.20.1`)
+- **Versão do pacote:** ver `package.json` (`0.21.0`)
 - **Data de referência:** 2026-12-19
 - **Responsável:** Equipa BitRaiz
 
@@ -8,7 +8,8 @@
 
 - **Sincronização Local-First:** implementada em `lib/personal/sync-client.ts`, integrada em `app/meu-espaco/MeuEspacoClient.tsx` e validada com testes unitários (`lib/personal/sync-client.test.ts`).
 - **Endpoint de sincronização:** `GET` e `POST` em `app/api/progresso/sync/route.ts` com união aditiva para leitura e coleções, progressão monotónica para laboratórios, tratamento de `deleted_at` e _fallback_ silencioso (`offline`, `401`, `503` ou erro de rede).
-- **Base de dados:** migrações `0001_esquema_inicial` a `0005_forum` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
+- **Login por e-mail:** `/api/auth/magic-link` e `/api/auth/magic-link/verify`, com link de uso único (15 min), limites por IP/e-mail, resposta neutra e auditoria; migrações `0010_email_challenges` e `0011_email_rate_limits`.
+- **Base de dados:** migrações `0001_esquema_inicial` a `0011_email_rate_limits` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
 - **Verificação:** suíte de testes, `lint`, `typecheck`, `build` e `check:a11y` a passar sem erros.
 
 ## Métricas do Repositório
