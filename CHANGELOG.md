@@ -9,6 +9,23 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.20.1] — 2026-12-19
+
+### Acrescentado
+
+- **Step-up authentication** nas ações sensíveis: desassociar método, terminar
+  todas as sessões e apagar conta exigem sessão autenticada nos últimos 15
+  minutos. Caso contrário, `403 reauth_required` (JSON) ou redirecionamento
+  para `/perfil?erro=reauth`, com sinal claro na UI.
+- **Teste de concorrência gateado** para `PostgresIdentityStore.deleteIdentity`
+  com `FOR UPDATE`: dois unlinks paralelos com duas identidades, opt-in via
+  `RUN_POSTGRES_CONCURRENCY_TEST` + `COMMUNITY_DATABASE_URL`.
+
+### Corrigido
+
+- **Resolução de papel no `/admin`**: usa `handle` quando `login`/`username`
+  não estão disponíveis.
+
 ## [0.19.0] — 2026-12-19
 
 ### Alterado

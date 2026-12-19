@@ -1,7 +1,19 @@
 # Roadmap
 
-Versão atual: **0.19.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
-Última atualização: 2026-12-18.
+Versão atual: **0.20.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Última atualização: 2026-12-19.
+
+## 0.20.1 — concluído · Step-up auth e concorrência no Postgres
+
+- **Step-up authentication** nas ações sensíveis: desassociar método, terminar
+  todas as sessões e apagar conta exigem sessão autenticada nos últimos 15
+  minutos; caso contrário, `403 reauth_required` (JSON) ou redirecionamento
+  para `/perfil?erro=reauth`, com sinal claro na UI.
+- **Teste de concorrência gateado** para `PostgresIdentityStore.deleteIdentity`
+  com `FOR UPDATE`: dois unlinks paralelos com duas identidades, opt-in via
+  `RUN_POSTGRES_CONCURRENCY_TEST` + `COMMUNITY_DATABASE_URL`.
+- **Correção de papel no `/admin`**: resolução por `handle` quando
+  `login`/`username` não estão disponíveis.
 
 ## 0.18.1 — concluído · Fórum da turma, pesquisa global e plano de estudo local
 

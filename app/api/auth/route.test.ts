@@ -45,6 +45,9 @@ function req(
   const headers = new Headers();
   if (options?.body !== undefined)
     headers.set("content-type", "application/json");
+  if (jar.has(SESSION_COOKIE)) {
+    headers.set("cookie", `${SESSION_COOKIE}=${jar.get(SESSION_COOKIE)}`);
+  }
   return new NextRequest(url, {
     method: options?.method ?? (options?.body !== undefined ? "POST" : "GET"),
     headers,
@@ -58,6 +61,27 @@ function authed() {
   jar.set("bitraiz_sessao", SESSION_TOKEN);
 }
 
+/** Substitui a sessão atual por uma válida mas antiga (mais de 15 min). */
+async function authedStale(db: MemoryDialect) {
+  const staleToken = "sessao-antiga-teste";
+  const staleHash = hashSessionToken(staleToken);
+  await db.query(
+    `insert into auth_sessions
+       (id, user_id, identity_id, token_hash, auth_method, ip_hash, user_agent_hash,
+        created_at, authenticated_at, expires_at)
+     values ($1, $2, null, $3, 'github', null, null, $4, $5, $6)`,
+    [
+      `sess-${staleHash.slice(0, 8)}`,
+      USER_ID,
+      staleHash,
+      new Date().toISOString(),
+      new Date(Date.now() - 20 * 60 * 1000).toISOString(),
+      new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    ],
+  );
+  jar.set(SESSION_COOKIE, staleToken);
+}
+
 async function setupMemoryDb(): Promise<MemoryDialect> {
   const db = new MemoryDialect();
   await migrate(db);
@@ -69,15 +93,18 @@ async function setupMemoryDb(): Promise<MemoryDialect> {
 
   const tokenHash = hashSessionToken(SESSION_TOKEN);
   const sessionId = `sess-${tokenHash.slice(0, 8)}`;
+  const now = new Date().toISOString();
   await db.query(
     `insert into auth_sessions
-       (id, user_id, identity_id, token_hash, auth_method, ip_hash, user_agent_hash, created_at, expires_at)
-     values ($1, $2, null, $3, 'github', null, null, $4, $5)`,
+       (id, user_id, identity_id, token_hash, auth_method, ip_hash, user_agent_hash,
+        created_at, authenticated_at, expires_at)
+     values ($1, $2, null, $3, 'github', null, null, $4, $5, $6)`,
     [
       sessionId,
       USER_ID,
       tokenHash,
-      new Date().toISOString(),
+      now,
+      now,
       new Date(Date.now() + 60 * 60 * 1000).toISOString(),
     ],
   );
@@ -222,6 +249,58 @@ describe("app/api/auth/sessions", () => {
     expect(events[0].metadata.count).toBe(1);
   });
 
+  it("DELETE ?all=1 recusa sessão antiga com reauth_required", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    await authedStale(db);
+
+    const res = await sessionsDELETE(
+      req("http://localhost/api/auth/sessions?all=1"),
+    );
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe("reauth_required");
+
+    const { rows } = await db.query(
+      `select id from auth_sessions where user_id = $1`,
+      [USER_ID],
+    );
+    expect(rows).toHaveLength(2);
+  });
+
+  it("POST /apagar redige para /perfil?erro=reauth com sessão antiga e não apaga", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    await authedStale(db);
+    resetAuditStoreForTests();
+
+    const form = new FormData();
+    form.set("handle", "ana");
+
+    const res = await apagarPOST(
+      new NextRequest("http://localhost/api/auth/apagar", {
+        method: "POST",
+        body: form,
+        headers: {
+          cookie: `${SESSION_COOKIE}=${jar.get(SESSION_COOKIE)}`,
+        },
+      }),
+    );
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toContain("/perfil?erro=reauth");
+
+    const { rows } = await db.query(`select id from users where id = $1`, [
+      USER_ID,
+    ]);
+    expect(rows).toHaveLength(1);
+
+    const events = await (
+      await getAuditStore()
+    ).list({
+      action: "account.erased",
+    });
+    expect(events).toHaveLength(0);
+  });
+
   it("POST /sair regista session.revoked", async () => {
     const db = await setupMemoryDb();
     mockDb(db);
@@ -264,6 +343,9 @@ describe("app/api/auth/sessions", () => {
       new NextRequest("http://localhost/api/auth/apagar", {
         method: "POST",
         body: form,
+        headers: {
+          cookie: `${SESSION_COOKIE}=${jar.get(SESSION_COOKIE)}`,
+        },
       }),
     );
     expect(res.status).toBe(303);

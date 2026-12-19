@@ -73,7 +73,7 @@ export default async function AdminPage() {
 
             <div className={styles.activityCell}>
               <strong>Pronto</strong>
-              <span>v0.19.0 prep</span>
+              <span>v0.20.1</span>
             </div>
           </div>
         ))}

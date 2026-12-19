@@ -1,6 +1,6 @@
 # Base de Dados — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.19.0`)
+- **Versão do pacote:** ver `package.json` (`0.20.1`)
 - **Data de referência:** 2026-12-19
 - **Responsável:** Equipa BitRaiz
 

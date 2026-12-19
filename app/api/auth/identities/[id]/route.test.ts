@@ -1,12 +1,15 @@
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { randomUUID } from "node:crypto";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { MemoryDialect } from "@/lib/db/memory";
 import { migrate } from "@/lib/db/migrate";
 import { PostgresIdentityStore } from "@/lib/auth/stores/postgres-identity";
+import { hashSessionToken, SESSION_COOKIE } from "@/lib/auth/tokens";
 import { DELETE } from "./route";
 
-const db = new MemoryDialect();
-const store = new PostgresIdentityStore(db);
+let db: MemoryDialect;
+let store: PostgresIdentityStore;
+let currentToken = "";
 
 vi.mock("@/lib/auth", () => ({
   authEnabled: () => true,
@@ -26,19 +29,34 @@ const user = {
 };
 
 function req(identityId: string) {
+  const headers = new Headers();
+  if (currentToken) {
+    headers.set("cookie", `${SESSION_COOKIE}=${currentToken}`);
+  }
   return new NextRequest(`http://localhost/api/auth/identities/${identityId}`, {
     method: "DELETE",
+    headers,
   });
 }
 
 describe("DELETE /api/auth/identities/[id]", () => {
-  beforeAll(async () => {
+  beforeEach(async () => {
+    db = new MemoryDialect();
     await migrate(db);
-  });
-
-  beforeEach(() => {
+    store = new PostgresIdentityStore(db);
     vi.mocked(currentUser).mockResolvedValue(user);
     vi.mocked(getIdentityStore).mockResolvedValue(store);
+
+    const token = `sessao-identidade-${randomUUID()}`;
+    const tokenHash = hashSessionToken(token);
+    await store.createSession(
+      "u1",
+      null,
+      "github",
+      tokenHash,
+      new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    );
+    currentToken = token;
   });
 
   it("desassocia e regista identity.unlinked, bloqueando o último método", async () => {
@@ -93,5 +111,41 @@ describe("DELETE /api/auth/identities/[id]", () => {
         (event) => event.targetId === gh.id || event.targetId === gl.id,
       ),
     ).toBe(true);
+  });
+
+  it("exige autenticação recente e não desassocia com sessão antiga", async () => {
+    const staleToken = "sessao-identidade-antiga";
+    const staleHash = hashSessionToken(staleToken);
+    await db.query(
+      `insert into auth_sessions
+         (id, user_id, identity_id, token_hash, auth_method, ip_hash, user_agent_hash,
+          created_at, authenticated_at, expires_at)
+       values ($1, $2, null, $3, 'github', null, null, $4, $5, $6)`,
+      [
+        `sess-${staleHash.slice(0, 8)}`,
+        "u1",
+        staleHash,
+        new Date().toISOString(),
+        new Date(Date.now() - 20 * 60 * 1000).toISOString(),
+        new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+      ],
+    );
+    currentToken = staleToken;
+
+    const gh = await store.createIdentity(
+      "u1",
+      "github",
+      "stale-111",
+      "stale@x.pt",
+    );
+    const res = await DELETE(req(gh.id), {
+      params: Promise.resolve({ id: gh.id }),
+    });
+
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe("reauth_required");
+    expect(
+      await store.findIdentityByProvider("github", "stale-111"),
+    ).not.toBeNull();
   });
 });

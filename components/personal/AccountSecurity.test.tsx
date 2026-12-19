@@ -89,6 +89,37 @@ describe("AccountSecurity", () => {
     );
   });
 
+  it("mostra sinal de reautenticação quando a API pede login novo", async () => {
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (
+          init?.method === "DELETE" &&
+          url.includes("/api/auth/identities/")
+        ) {
+          return response(403, { error: "reauth_required" });
+        }
+        if (url.includes("/api/auth/identities")) {
+          return response(200, { identities: [identity, identity2] });
+        }
+        return response(200, { sessions: [session] });
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<AccountSecurity />);
+
+    const buttons = await screen.findAllByRole("button", {
+      name: /^Desassociar/,
+    });
+    fireEvent.click(buttons[0]);
+
+    expect(await screen.findByText(/autenticação recente/)).toBeTruthy();
+    expect(
+      screen.getAllByRole("button", { name: /^Desassociar/ }),
+    ).toHaveLength(2);
+  });
+
   it("desabilita desassociar quando só há um método", async () => {
     const fetchMock = vi.fn(async () =>
       response(200, { identities: [identity], sessions: [session] }),

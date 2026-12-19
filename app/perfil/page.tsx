@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { authEnabled, currentUser } from "@/lib/auth";
 import { spacesEnabled } from "@/lib/spaces";
+import { REAUTH_MESSAGE } from "@/lib/auth/step-up";
 import styles from "./Perfil.module.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ const ERROS: Record<string, string> = {
     "O nome não corresponde. Escreve o teu handle exatamente como aparece no perfil para confirmar que é mesmo isto que queres.",
   apagar:
     "Não consegui apagar a conta. Nada foi apagado — tenta outra vez, ou escreve para o contacto da Política de Privacidade.",
+  reauth: REAUTH_MESSAGE,
 };
 
 type Props = {
@@ -162,6 +164,12 @@ export default async function Page({ searchParams }: Props) {
             <p className="error" role="alert">
               {erroTexto}
             </p>
+          ) : null}
+
+          {erro === "reauth" ? (
+            <Link className="actionSecondary" href="/entrar?voltar=/perfil">
+              Entrar outra vez
+            </Link>
           ) : null}
 
           <form

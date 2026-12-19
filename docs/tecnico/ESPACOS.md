@@ -1,6 +1,6 @@
 # Espaços (Anel 3) — como funcionam
 
-**Estado:** código pronto e em produção · 2026-12-19 · versão 0.19.0
+**Estado:** código pronto e em produção · 2026-12-19 · versão 0.20.1
 **Decisões:** [PROPOSTA-CET](../atualizacoes/PROPOSTA-CET.md) §3 (três anéis),
 [Regulamento](../legal/REGULAMENTO.md) artigo 14.9 (controlos no servidor)
 

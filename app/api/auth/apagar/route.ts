@@ -12,7 +12,13 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { SESSION_COOKIE, cookieOptions } from "@/lib/auth/tokens";
-import { authEnabled, currentUser, eraseCurrentAccount } from "@/lib/auth";
+import {
+  authEnabled,
+  currentUser,
+  eraseCurrentAccount,
+  getIdentityStore,
+} from "@/lib/auth";
+import { requireRecentSession } from "@/lib/auth/current-session";
 import { recordAuditSafely } from "@/lib/admin/audit";
 
 export const runtime = "nodejs";
@@ -44,6 +50,12 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const identityStore = await getIdentityStore();
+    const session = await requireRecentSession(request, identityStore);
+    if (!session) {
+      return NextResponse.redirect(new URL("/perfil?erro=reauth", origin), 303);
+    }
+
     const erased = await eraseCurrentAccount(user.id);
     await recordAuditSafely({
       action: "account.erased",

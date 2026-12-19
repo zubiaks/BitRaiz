@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { REAUTH_ERROR, REAUTH_MESSAGE } from "@/lib/auth/step-up";
 
 type Identity = {
   id: string;
@@ -31,6 +32,16 @@ const METHOD_LABEL: Record<string, string> = {
   magic_link: "Link mágico",
   email_password: "E-mail e senha",
 };
+
+async function errorMessage(
+  response: Response,
+  fallback: string,
+): Promise<string> {
+  const payload = (await response.json().catch(() => null)) as {
+    error?: string;
+  } | null;
+  return payload?.error === REAUTH_ERROR ? REAUTH_MESSAGE : fallback;
+}
 
 function methodLabel(method: string): string {
   return METHOD_LABEL[method] ?? method;
@@ -120,10 +131,11 @@ export default function AccountSecurity() {
           error: "Não podes desassociar o último método de entrada.",
         }));
       } else if (!response.ok) {
-        setLoad((current) => ({
-          ...current,
-          error: "Não foi possível desassociar esse método.",
-        }));
+        const message = await errorMessage(
+          response,
+          "Não foi possível desassociar esse método.",
+        );
+        setLoad((current) => ({ ...current, error: message }));
       } else {
         await refresh();
       }
@@ -146,10 +158,11 @@ export default function AccountSecurity() {
           error: "Essa sessão já não existe.",
         }));
       } else if (!response.ok) {
-        setLoad((current) => ({
-          ...current,
-          error: "Não foi possível terminar essa sessão.",
-        }));
+        const message = await errorMessage(
+          response,
+          "Não foi possível terminar essa sessão.",
+        );
+        setLoad((current) => ({ ...current, error: message }));
       } else {
         await refresh();
       }
@@ -170,12 +183,7 @@ export default function AccountSecurity() {
       const response = await fetch("/api/auth/sessions?all=1", {
         method: "DELETE",
       });
-      if (!response.ok) {
-        setLoad((current) => ({
-          ...current,
-          error: "Não foi possível terminar todas as sessões.",
-        }));
-      } else {
+      if (response.ok) {
         setLoad({
           identities: [],
           sessions: [],
@@ -183,6 +191,12 @@ export default function AccountSecurity() {
           signedIn: false,
           error: null,
         });
+      } else {
+        const message = await errorMessage(
+          response,
+          "Não foi possível terminar todas as sessões.",
+        );
+        setLoad((current) => ({ ...current, error: message }));
       }
     } finally {
       setBusy(null);

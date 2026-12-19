@@ -16,6 +16,7 @@ export type SessionUserLike = {
   id: string;
   login?: string | null;
   username?: string | null;
+  handle?: string | null;
   role?: unknown;
   cohortIds?: readonly string[];
   moderatedNodeIds?: readonly string[];
@@ -37,7 +38,7 @@ export function toPermissionSubject(
 
   const baseRole: UserRole = isUserRole(user.role) ? user.role : "member";
   const resolvedRole = resolveRoleFromEnv(
-    user.login ?? user.username,
+    user.login ?? user.username ?? user.handle,
     baseRole,
   );
 

@@ -1,6 +1,6 @@
 # Contas — como funcionam e o que tens de fazer
 
-**Estado:** código pronto · 2026-12-19 · versão 0.19.0
+**Estado:** código pronto · 2026-12-19 · versão 0.20.1
 **Decisões:** [ADR-012](DECISOES-ARQUITETURA.md) (OAuth, nunca passwords) e
 [ADR-015](DECISOES-ARQUITETURA.md) (sessões em tabela, PKCE)
 

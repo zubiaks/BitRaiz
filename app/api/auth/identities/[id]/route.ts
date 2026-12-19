@@ -1,12 +1,14 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { authEnabled, currentUser, getIdentityStore } from "@/lib/auth";
+import { requireRecentSession } from "@/lib/auth/current-session";
+import { reauthRequiredResponse } from "@/lib/auth/step-up-response";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function DELETE(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   if (!authEnabled()) {
@@ -28,6 +30,9 @@ export async function DELETE(
 
   try {
     const identityStore = await getIdentityStore();
+    const session = await requireRecentSession(request, identityStore);
+    if (!session) return reauthRequiredResponse();
+
     const result = await identityStore.deleteIdentity(id, user.id);
 
     if (result.ok) {

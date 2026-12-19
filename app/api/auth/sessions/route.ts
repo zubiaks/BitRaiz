@@ -11,6 +11,8 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, hashSessionToken } from "@/lib/auth/tokens";
 import { authEnabled, currentUser, getIdentityStore } from "@/lib/auth";
+import { requireRecentSession } from "@/lib/auth/current-session";
+import { reauthRequiredResponse } from "@/lib/auth/step-up-response";
 import { recordAuditSafely } from "@/lib/admin/audit";
 
 export const runtime = "nodejs";
@@ -94,6 +96,9 @@ export async function DELETE(request: NextRequest) {
     const identityStore = await getIdentityStore();
 
     if (revokeAll) {
+      const session = await requireRecentSession(request, identityStore);
+      if (!session) return reauthRequiredResponse();
+
       const count = await identityStore.deleteSessionsForUser(user.id);
       await recordAuditSafely({
         action: "session.revoked_all",

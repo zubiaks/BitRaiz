@@ -310,6 +310,7 @@
 ./lib/admin/modules.ts
 ./lib/admin/node-mutations.test.ts
 ./lib/admin/node-mutations.ts
+./lib/auth/current-session.ts
 ./lib/auth/favourites.ts
 ./lib/auth/github.ts
 ./lib/auth/identities.ts
@@ -320,11 +321,15 @@
 ./lib/auth/resolve.test.ts
 ./lib/auth/resolve.ts
 ./lib/auth/session-subject.ts
+./lib/auth/step-up-response.ts
+./lib/auth/step-up.test.ts
+./lib/auth/step-up.ts
 ./lib/auth/store.ts
 ./lib/auth/stores/postgres-account.test.ts
 ./lib/auth/stores/postgres-account.ts
 ./lib/auth/stores/postgres-favourites.test.ts
 ./lib/auth/stores/postgres-favourites.ts
+./lib/auth/stores/postgres-identity.concurrency.test.ts
 ./lib/auth/stores/postgres-identity.test.ts
 ./lib/auth/stores/postgres-identity.ts
 ./lib/auth/stores/postgres-store.test.ts
