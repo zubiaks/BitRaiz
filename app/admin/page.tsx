@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { USER_ROLE_LABELS } from "@/lib/auth/permissions";
 import { getAvailableAdminModules } from "@/lib/admin/modules";
-import { listAuditEntries } from "@/lib/admin/audit";
+import { getAuditStore } from "@/lib/admin/audit";
 import { subjectFromAuthUser } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
 import DirectoryTreePreview from "@/components/admin/DirectoryTreePreview";
@@ -21,7 +21,8 @@ export default async function AdminPage() {
   }
 
   const tree = getForumDirectoryTree(user);
-  const recentAudit = listAuditEntries(10);
+  const auditStore = await getAuditStore();
+  const recentAudit = await auditStore.list({ limit: 10 });
 
   return (
     <main className={`container ${styles.page}`}>
@@ -87,6 +88,7 @@ export default async function AdminPage() {
         <div className={styles.boardHead}>
           <span>Evento</span>
           <span>Alvo</span>
+          <span>Ator</span>
           <span>Data</span>
         </div>
 
@@ -101,7 +103,13 @@ export default async function AdminPage() {
             <div key={entry.id} className={styles.row}>
               <div>
                 <h2 className={styles.threadTitle}>{entry.action}</h2>
-                <p className={styles.threadExcerpt}>{entry.summary}</p>
+                <p className={styles.threadExcerpt}>
+                  {Object.keys(entry.metadata).length > 0
+                    ? JSON.stringify(entry.metadata)
+                    : "Sem metadados"}
+                  {entry.requestId ? ` · req ${entry.requestId}` : ""}
+                  {entry.ipHash ? ` · ip ${entry.ipHash}` : ""}
+                </p>
               </div>
 
               <div className={styles.countCell}>
@@ -110,8 +118,13 @@ export default async function AdminPage() {
               </div>
 
               <div className={styles.activityCell}>
-                <strong>{entry.actorRole}</strong>
-                <span>{entry.createdAt.slice(0, 10)}</span>
+                <strong>{entry.actorRole ?? "sistema"}</strong>
+                <span>{entry.actorId}</span>
+              </div>
+
+              <div className={styles.activityCell}>
+                <strong>{entry.createdAt.slice(0, 10)}</strong>
+                <span>{new Date(entry.createdAt).toLocaleTimeString()}</span>
               </div>
             </div>
           ))

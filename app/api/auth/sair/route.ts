@@ -7,8 +7,13 @@
 
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { SESSION_COOKIE, cookieOptions } from "@/lib/auth/tokens";
-import { authEnabled, endSession } from "@/lib/auth";
+import {
+  SESSION_COOKIE,
+  cookieOptions,
+  hashSessionToken,
+} from "@/lib/auth/tokens";
+import { authEnabled, endSession, getIdentityStore } from "@/lib/auth";
+import { recordAuditSafely } from "@/lib/admin/audit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,10 +24,20 @@ export async function POST(request: NextRequest) {
 
   if (token && authEnabled()) {
     try {
+      const identityStore = await getIdentityStore();
+      const current = await identityStore.findSession(hashSessionToken(token));
       await endSession(token);
+      if (current) {
+        await recordAuditSafely({
+          action: "session.revoked",
+          actorId: current.userId,
+          targetType: "session",
+          targetId: current.id,
+          metadata: { authMethod: current.authMethod },
+        });
+      }
     } catch {
-      // A cookie sai de qualquer forma: terminar sessão nunca pode falhar
-      // para quem o pede. A linha órfã na tabela expira sozinha.
+      // A cookie sai de qualquer forma: terminar sessão nunca pode falhar.
     }
   }
 

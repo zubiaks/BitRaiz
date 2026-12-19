@@ -75,4 +75,10 @@ export type ErasedAccount = {
   projects: number;
   /** Contribuições ficam, mas deixam de ter autor. Ver `contributions`. */
   contributionsAnonymised: number;
+  /** Identidades (auth_identities) e sessões (auth_sessions) do modelo 0006. */
+  identitiesDeleted: number;
+  authSessionsRevoked: number;
+  /** Fórum: texto do autor anonimizado para «Membro eliminado». */
+  threadsAnonymised: number;
+  repliesAnonymised: number;
 };

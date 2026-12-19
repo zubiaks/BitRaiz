@@ -306,7 +306,11 @@ export class MemoryDialect implements Dialect {
     // `on conflict do nothing` é a forma de dizer «guardar é idempotente» sem
     // uma leitura antes. Vale a pena suportá-la: é o que faz uma importação
     // poder ser repetida sem duplicar.
-    const match = sql.match(
+    //
+    // O motor de teste não conhece casts de tipo (`$7::jsonb`): remove-os
+    // antes de interpretar os valores. O Postgres resolve esses casts nativo.
+    const castFreeSql = sql.replace(/::[a-z_]+/gi, "");
+    const match = castFreeSql.match(
       /^insert into (\w+) \(([^)]+)\) values \(([^)]+)\)(?: on conflict(?: \(([^)]+)\))? do nothing)?(?: returning (\*|\w+))?$/i,
     );
     if (!match) throw new UnsupportedSqlError(sql);
@@ -416,8 +420,22 @@ export class MemoryDialect implements Dialect {
       });
     }
 
-    const limitMatch = tail.match(/\blimit (\d+)/i);
-    if (limitMatch) limit = Number(limitMatch[1]);
+    const limitMatch = tail.match(/\blimit (?:\$(\d+)|(\d+))/i);
+    if (limitMatch) {
+      limit = Number(
+        limitMatch[1] !== undefined
+          ? params[Number(limitMatch[1]) - 1]
+          : limitMatch[2],
+      );
+    }
+    const offsetMatch = tail.match(/\boffset (?:\$(\d+)|(\d+))/i);
+    const offset = offsetMatch
+      ? Number(
+          offsetMatch[1] !== undefined
+            ? params[Number(offsetMatch[1]) - 1]
+            : offsetMatch[2],
+        )
+      : 0;
 
     const counted = projection.match(/^count\(\*\)(?: as (\w+))?$/i);
     if (counted) {
@@ -427,7 +445,7 @@ export class MemoryDialect implements Dialect {
     }
 
     if (projection.trim() === "*") {
-      const selected = limit ? rows.slice(0, limit) : rows;
+      const selected = rows.slice(offset, limit ? offset + limit : undefined);
       return {
         rows: selected.map((row) => ({ ...row })),
         rowCount: selected.length,
@@ -441,7 +459,7 @@ export class MemoryDialect implements Dialect {
       }
     }
 
-    const selected = limit ? rows.slice(0, limit) : rows;
+    const selected = rows.slice(offset, limit ? offset + limit : undefined);
     return {
       rows: selected.map((row) => {
         const out: Row = {};

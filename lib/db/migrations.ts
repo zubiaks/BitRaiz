@@ -367,6 +367,121 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0006_auth_identidades_sessoes",
+    async up(db) {
+      // ── Identidades canónicas: um utilizador pode ter vários métodos de
+      //    entrada ligados (GitHub, magic link, email/passkey, etc.).
+      await db.query(`
+        create table if not exists auth_identities (
+          id             text        primary key,
+          user_id        text        not null,
+          provider       text        not null,
+          provider_subject text      not null,
+          email_normalized text,
+          password_hash  text,
+          verified_at    timestamptz,
+          last_used_at   timestamptz,
+          created_at     timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create unique index if not exists auth_identities_provider_subject_idx
+           on auth_identities (provider, provider_subject)`,
+      );
+      await db.query(
+        `create index if not exists auth_identities_user_id_idx
+           on auth_identities (user_id)`,
+      );
+      await db.query(
+        `create index if not exists auth_identities_email_idx
+           on auth_identities (email_normalized) where email_normalized is not null`,
+      );
+
+      // ── Sessões opacas no servidor: token hashado, revogáveis individualmente.
+      await db.query(`
+        create table if not exists auth_sessions (
+          id            text       primary key,
+          user_id       text       not null,
+          identity_id   text,
+          token_hash    text       not null unique,
+          auth_method   text       not null,
+          ip_hash       text,
+          user_agent_hash text,
+          created_at    timestamptz not null default now(),
+          last_seen_at  timestamptz not null default now(),
+          expires_at    timestamptz not null,
+          revoked_at    timestamptz,
+          rotated_from_id text
+        )
+      `);
+      await db.query(
+        `create index if not exists auth_sessions_user_active_idx
+           on auth_sessions (user_id) where revoked_at is null`,
+      );
+
+      // ── Desafios de associação: ligação de identidade iniciada já autenticado
+      //    ou por confirmação de email verificado, com expiração curta.
+      await db.query(`
+        create table if not exists account_link_challenges (
+          id            text       primary key,
+          user_id       text       not null,
+          target_provider text     not null,
+          target_subject  text,
+          target_email    text,
+          token_hash      text       not null unique,
+          expires_at      timestamptz not null,
+          consumed_at     timestamptz,
+          created_at      timestamptz not null default now()
+        )
+      `);
+    },
+  },
+  {
+    name: "0007_auth_sessions_authenticated_at",
+    async up(db) {
+      // `authenticated_at` distingue o momento da autenticaÃ§Ã£o do `created_at`
+      // (Ãºtil para refresh) e do `last_seen_at`. Ã‰ o que o step-up auth usa
+      // para exigir reautenticaÃ§Ã£o recente (< 15 min) antes de aÃ§Ãµes sensÃ­veis.
+      // `if not exists` faz de 0007 idempotente para bases onde 0006 jÃ¡ foi
+      // aplicado sem esta coluna.
+      await db.query(`
+        alter table auth_sessions
+          add column if not exists authenticated_at timestamptz
+      `);
+    },
+  },
+  {
+    name: "0008_audit_events",
+    async up(db) {
+      // Trilho de auditoria imutável: quem fez o quê, sobre que alvo, com
+      // metadados já sanitizados (sem e-mails em claro nem segredos). As
+      // duas índices cobrem as duas consultas práticas: o histórico de um
+      //ator e os eventos de um alvo (identidade, sessão, conta).
+      await db.query(`
+        create table if not exists audit_events (
+          id           text primary key,
+          action       text not null,
+          actor_id     text not null,
+          actor_role   text,
+          target_type  text not null,
+          target_id    text not null,
+          metadata     jsonb not null default '{}'::jsonb,
+          request_id   text,
+          ip_hash      text,
+          created_at   timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists audit_events_actor_created_idx
+           on audit_events (actor_id, created_at desc)`,
+      );
+      await db.query(
+        `create index if not exists audit_events_target_idx
+           on audit_events (target_type, target_id)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

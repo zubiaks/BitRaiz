@@ -48,7 +48,11 @@ async function setup() {
   await auth.upsertUser(ANA);
   await auth.upsertUser(BRUNO);
 
-  await favs.add("u-001", { kind: "artigo", slug: "git", savedAt: ANA.createdAt });
+  await favs.add("u-001", {
+    kind: "artigo",
+    slug: "git",
+    savedAt: ANA.createdAt,
+  });
   await favs.add("u-002", {
     kind: "artigo",
     slug: "linux",
@@ -156,5 +160,123 @@ describe("eraseAccount", () => {
     expect(erased.user).toBe(false);
     expect(erased.sessions).toBe(0);
     expect(erased.favourites).toBe(0);
+  });
+});
+
+describe("eraseAccount — modelo auth (0006) e fórum", () => {
+  /** Insere um tópico, resposta, identidade e sessão do utilizador. */
+  async function seed(
+    db: MemoryDialect,
+    userId: string,
+    tag: string,
+    author: string,
+  ) {
+    await db.query(
+      `insert into forum_threads (id, slug, title, body, author, author_id, created_at)
+       values ($1, $2, $3, 'corpo', $4, $5, $6)`,
+      [
+        `t-${tag}`,
+        `slug-${tag}`,
+        `Tópico ${tag}`,
+        author,
+        userId,
+        "2026-12-01T00:00:00.000Z",
+      ],
+    );
+    await db.query(
+      `insert into forum_replies (id, thread_id, author, author_id, body, created_at)
+       values ($1, $2, $3, $4, 'resposta', $5)`,
+      [`r-${tag}`, `t-${tag}`, author, userId, "2026-12-01T00:00:00.000Z"],
+    );
+    await db.query(
+      `insert into auth_identities (id, user_id, provider, provider_subject, created_at)
+       values ($1, $2, 'github', 'sub-${tag}', $4)`,
+      [`id-${tag}`, userId, "2026-12-01T00:00:00.000Z"],
+    );
+    await db.query(
+      `insert into auth_sessions
+         (id, user_id, token_hash, auth_method, created_at, authenticated_at, expires_at)
+       values ($1, $2, $3, 'github', $4, $4, $5)`,
+      [
+        `s-${tag}`,
+        userId,
+        `hash-${tag}`,
+        "2026-12-01T00:00:00.000Z",
+        "2026-12-02T00:00:00.000Z",
+      ],
+    );
+  }
+
+  it("anonimiza o autor do fórum e apaga identidades/sessões, devolvendo contagens", async () => {
+    const { db } = await setup();
+    await seed(db, "u-001", "ana", "Ana");
+    await seed(db, "u-002", "bruno", "Bruno");
+
+    const erased = await eraseAccount(db, "u-001");
+
+    expect(erased).toMatchObject({
+      user: true,
+      sessions: 1, // sessão legada do setup()
+      favourites: 1,
+      identitiesDeleted: 1,
+      authSessionsRevoked: 1,
+      threadsAnonymised: 1,
+      repliesAnonymised: 1,
+      contributionsAnonymised: 1,
+    });
+
+    // Fórum da Ana: texto do autor anonimizado (a ligação author_id passa a
+    // null no Postgres por FK; o motor de memória não a aplica, por isso
+    // verifica-se o texto, que é o objetivo de privacidade).
+    const thread = await db.query(
+      `select author from forum_threads where id = $1`,
+      ["t-ana"],
+    );
+    expect(thread.rows[0].author).toBe(DELETED_MEMBER);
+
+    // Identidade e sessão auth da Ana apagadas.
+    const identities = await db.query(
+      `select id from auth_identities where user_id = $1`,
+      ["u-001"],
+    );
+    expect(identities.rowCount).toBe(0);
+    const sessions = await db.query(
+      `select id from auth_sessions where user_id = $1`,
+      ["u-001"],
+    );
+    expect(sessions.rowCount).toBe(0);
+  });
+
+  it("não toca no fórum nem no modelo auth de outra pessoa", async () => {
+    const { db } = await setup();
+    await seed(db, "u-001", "ana", "Ana");
+    await seed(db, "u-002", "bruno", "Bruno");
+
+    await eraseAccount(db, "u-001");
+
+    const brunoThread = await db.query(
+      `select author from forum_threads where id = $1`,
+      ["t-bruno"],
+    );
+    expect(brunoThread.rows[0].author).toBe("Bruno");
+    expect(brunoThread.rows[0].author).not.toBe(DELETED_MEMBER);
+
+    const brunoReply = await db.query(
+      `select author from forum_replies where id = $1`,
+      ["r-bruno"],
+    );
+    expect(brunoReply.rows[0].author).toBe("Bruno");
+
+    const brunoIdentity = await db.query(
+      `select id from auth_identities where user_id = $1`,
+      ["u-002"],
+    );
+    expect(brunoIdentity.rowCount).toBe(1);
+
+    const brunoSession = await db.query(
+      `select id from auth_sessions where user_id = $1`,
+      ["u-002"],
+    );
+    expect(brunoSession.rowCount).toBe(1);
   });
 });

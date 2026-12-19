@@ -2,11 +2,11 @@
  * BitRaiz — fim do login com GitHub.
  *
  * Verifica o `state` contra o rascunho da cookie, troca o código por um token
- * com o `verifier` do PKCE, lê o perfil, cria ou atualiza a conta e abre a
- * sessão.
- *
- * Tudo o que falha volta para `/entrar` com um código de erro curto — nunca
- * com a mensagem do GitHub, que pode conter o segredo.
+ * com o `verifier` do PKCE, lê o perfil e resolve o resultado com a máquina
+ * de estados (`resolveAuthOrLink`). O que não pode entrar (identidade de
+ * outro utilizador, ou identidade nova que precisa de confirmação) é devolvido
+ * para `/entrar` ou para a página de ligação, com um código curto — nunca com
+ * a mensagem do GitHub.
  */
 
 import type { NextRequest } from "next/server";
@@ -20,17 +20,52 @@ import {
   safeEqual,
 } from "@/lib/auth/tokens";
 import { exchangeCode, fetchProfile, githubConfig } from "@/lib/auth/github";
-import { authEnabled, getAuthStore, newUserId, startSession } from "@/lib/auth";
-import type { StoredUser } from "@/lib/auth/types";
+import {
+  authEnabled,
+  currentUser,
+  getIdentityStore,
+  startSession,
+} from "@/lib/auth";
+import { resolveAuthOrLink } from "@/lib/auth/resolve";
+import { recordAuditSafely } from "@/lib/admin/audit";
+import type { LinkResolution } from "@/lib/auth/identities";
+import type { AuthProvider } from "@/lib/auth/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+const GITHUB_PROVIDER: AuthProvider = "github";
 
 function fail(origin: string, code: string) {
   const response = NextResponse.redirect(
     new URL(`/entrar?erro=${code}`, origin),
   );
   response.cookies.delete(OAUTH_COOKIE);
+  return response;
+}
+
+function linkRedirect(
+  origin: string,
+  resolution: Extract<LinkResolution, { kind: "challenge_required" }>,
+) {
+  const response = NextResponse.redirect(
+    new URL(
+      `/entrar?estado=ligacao&desafio=${encodeURIComponent(
+        resolution.challengeId,
+      )}`,
+      origin,
+    ),
+  );
+  response.cookies.delete(OAUTH_COOKIE);
+  // O token do desafio só vai numa cookie httpOnly: o browser o lê na página
+  // de confirmação e nunca o vê no URL (que acaba em logs e histórico).
+  response.cookies.set("bitraiz_desafio_token", resolution.challengeToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: 600,
+  });
   return response;
 }
 
@@ -61,30 +96,82 @@ export async function GET(request: NextRequest) {
   if (!profile) return fail(origin, "perfil");
 
   try {
-    const store = await getAuthStore();
+    const identityStore = await getIdentityStore();
 
-    const candidate: StoredUser = {
-      id: newUserId(),
-      handle: profile.handle,
-      displayName: profile.displayName,
+    // Sessão atual, se existir — é isto que permite ligar uma identidade nova.
+    const current = await currentUser();
+    const currentUserId = current?.id ?? null;
+
+    const resolution = await resolveAuthOrLink(identityStore, {
+      provider: GITHUB_PROVIDER,
+      providerSubject: profile.providerId,
       email: profile.email,
-      avatarUrl: profile.avatarUrl,
-      createdAt: new Date().toISOString(),
-      provider: "github",
-      providerId: profile.providerId,
-    };
+      currentUserId,
+    });
 
-    const user = await store.upsertUser(candidate);
-    const token = await startSession(user);
+    switch (resolution.kind) {
+      case "conflict":
+        return fail(origin, "conflito");
 
-    const response = NextResponse.redirect(new URL(draft.returnTo, origin));
-    response.cookies.set(
-      SESSION_COOKIE,
-      token,
-      cookieOptions(SESSION_DAYS * 24 * 60 * 60),
-    );
-    response.cookies.delete(OAUTH_COOKIE);
-    return response;
+      case "challenge_required":
+        return linkRedirect(origin, resolution);
+
+      case "signed_in": {
+        const user = {
+          id: resolution.userId,
+          handle: profile.handle,
+          displayName: profile.displayName,
+          email: profile.email,
+          avatarUrl: profile.avatarUrl,
+          createdAt: new Date().toISOString(),
+          provider: GITHUB_PROVIDER,
+          providerId: profile.providerId,
+        };
+
+        const token = await startSession(user);
+
+        const response = NextResponse.redirect(new URL(draft.returnTo, origin));
+        response.cookies.set(
+          SESSION_COOKIE,
+          token,
+          cookieOptions(SESSION_DAYS * 24 * 60 * 60),
+        );
+        response.cookies.delete(OAUTH_COOKIE);
+        return response;
+      }
+
+      case "linked": {
+        await recordAuditSafely({
+          action: "identity.linked",
+          actorId: resolution.userId,
+          targetType: "identity",
+          targetId: resolution.identityId,
+          metadata: { provider: GITHUB_PROVIDER },
+        });
+
+        const user = {
+          id: resolution.userId,
+          handle: profile.handle,
+          displayName: profile.displayName,
+          email: profile.email,
+          avatarUrl: profile.avatarUrl,
+          createdAt: new Date().toISOString(),
+          provider: GITHUB_PROVIDER,
+          providerId: profile.providerId,
+        };
+
+        const token = await startSession(user);
+
+        const response = NextResponse.redirect(new URL(draft.returnTo, origin));
+        response.cookies.set(
+          SESSION_COOKIE,
+          token,
+          cookieOptions(SESSION_DAYS * 24 * 60 * 60),
+        );
+        response.cookies.delete(OAUTH_COOKIE);
+        return response;
+      }
+    }
   } catch {
     // Erro de base de dados: não é culpa de quem tentou entrar.
     return fail(origin, "guardar");

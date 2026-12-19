@@ -1,7 +1,7 @@
 # Decisões Técnicas
 
-**Versão:** 3.0
-**Última atualização:** 2026-12-16
+**Versão:** 3.1
+**Última atualização:** 2026-12-19
 **Responsável:** Zubiaks
 
 ---
@@ -17,7 +17,11 @@
 5. **`pg`** (PostgreSQL) **opcional**, ativado por `COMMUNITY_DATABASE_URL`. Sem esta
    variável, a plataforma opera apenas com memória/ficheiro e as funcionalidades dos
    Anéis 2 e 3 ficam indisponíveis — nunca simuladas (ver §4.18 e §5.28).
-6. **OAuth GitHub** com **PKCE S256**, **opcional**, ativado pelas chaves OAuth no
+6. **Neon** é o provedor Postgres gerido (ADR-011 → Neon escolhido sobre Supabase).
+   `neon.ts` na raiz declara `auth: true` (Neon Auth para Anel 3) e `dataApi: true`
+   (Data API declarada, não usada pelo site). Ligação via `COMMUNITY_DATABASE_URL`
+   gerida com `neon env pull`.
+7. **OAuth GitHub** com **PKCE S256**, **opcional**, ativado pelas chaves OAuth no
    servidor. Sem chaves, `/entrar` responde "não disponível" e o resto da plataforma
    não muda.
 

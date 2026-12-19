@@ -36,21 +36,23 @@ Estas dependências existem no `package.json` mas **só são usadas quando as
 variáveis de ambiente correspondentes estão definidas**. Sem elas, a
 plataforma opera no Anel 1 (ver `DECISOES-TECNICAS.md` §1.5 e §1.6).
 
-| Tecnologia   | Versão (ver `package.json`) | Motivo                                                                                                     |
-| ------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `pg`         | 8.23.1                      | Cliente PostgreSQL para contribuições, contas, favoritos e espaços. Só ativo com `COMMUNITY_DATABASE_URL`. |
-| OAuth GitHub | (sem dep — protocolo HTTP)  | PKCE S256 para entrar com GitHub. Só ativo com `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET`.                |
+| Tecnologia     | Versão (ver `package.json`) | Motivo                                                                                                     |
+| -------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pg`           | 8.23.1                      | Cliente PostgreSQL para contribuições, contas, favoritos e espaços. Só ativo com `COMMUNITY_DATABASE_URL`. |
+| `@neon/config` | linha estável               | Configuração de infraestrutura como código (`neon.ts`) para branches Neon.                                 |
+| `@neon/env`    | linha estável               | Leitura tipada de variáveis de ambiente declaradas em `neon.ts`.                                           |
+| OAuth GitHub   | (sem dep — protocolo HTTP)  | PKCE S256 para entrar com GitHub. Só ativo com `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET`.                |
 
 ## 3. Ferramentas de desenvolvimento
 
 | Tecnologia            | Versão (ver `package.json`) | Motivo                                                                       |
 | --------------------- | --------------------------- | ---------------------------------------------------------------------------- |
-| TypeScript            | 5.9.2                       | Última linha estável suportada pelo `typescript-eslint` incluído.            |
+| TypeScript            | 5.9.3                       | Última linha estável suportada pelo `typescript-eslint` incluído.            |
 | ESLint                | 10.16.0                     | Linha estável atual.                                                         |
 | `eslint-config-next`  | 16.5.1                      | Acompanha o Next.js.                                                         |
 | `vitest`              | 5.1.2                       | Testes. Corre dentro de `npm run check`.                                     |
 | `@vitest/coverage-v8` | 5.1.2                       | Relatório de cobertura.                                                      |
-| `@playwright/test`    | 1.65.2                      | Testes de browser (E2E).                                                     |
+| `@playwright/test`    | 1.66.0                      | Testes de browser (E2E).                                                     |
 | `husky`               | linha estável               | Hook de pré-commit: `check:fast` + `manifest`.                               |
 | `lint-staged`         | linha estável               | Só valida os ficheiros em staging.                                           |
 | `sharp`               | linha estável               | Conversão de ícones (OG, favicon) em `scripts/generate-assets.mjs`.          |
@@ -90,6 +92,12 @@ o build falha em vez de adivinhar.
 | `NEXT_PUBLIC_SITE_URL`          |  Sim (prod)  | Base para canónica, sitemap, OG. `lib/site-url.ts` lança erro de build se faltar em produção. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` |     Não      | ID GA4 (`G-…`). Sem ele, o código não carrega nada — estado seguro.                           |
 | `COMMUNITY_DATABASE_URL`        |     Não      | Ativa Anel 2 e Anel 3. Sem ela, contribuições em ficheiro e sem contas.                       |
+| `DATABASE_URL`                  |     Não      | URL direta (não pooler) do Neon, usada por algumas rotas internas.                            |
+| `NEON_BRANCH`                   |     Não      | Nome da branch Neon ativa (ex: `production`).                                                 |
+| `NEON_BRANCH_ID`                |     Não      | ID da branch Neon.                                                                            |
+| `NEON_AUTH_BASE_URL`            |     Não      | URL base do Neon Auth (quando `auth: true` em `neon.ts`).                                     |
+| `NEON_AUTH_JWKS_URL`            |     Não      | URL JWKS do Neon Auth (validação de tokens).                                                  |
+| `NEON_DATA_API_URL`             |     Não      | URL da Data API do Neon (quando `dataApi: true` em `neon.ts`).                                |
 | `GITHUB_CLIENT_ID`              |     Não      | Par de `COMMUNITY_DATABASE_URL`. Sem ele, `/entrar` diz «não disponível».                     |
 | `GITHUB_CLIENT_SECRET`          |     Não      | Idem. Só existe no servidor.                                                                  |
 
@@ -105,7 +113,7 @@ pelo conjunto de ferramentas.
 **Histórico:**
 
 - TypeScript 7.0 foi considerado e rejeitado — o `typescript-eslint` incluído
-  no `eslint-config-next` ainda não o suporta. Mantido em 5.9.2.
+  no `eslint-config-next` ainda não o suporta. Mantido em 5.9.3.
 - Node 25+ rejeitado — `engines` limita a `<27`, mas CI deve fixar via `.nvmrc`.
 
 ## 7. Atualizações futuras

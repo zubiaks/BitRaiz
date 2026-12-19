@@ -30,12 +30,15 @@ import {
   SESSION_DAYS,
   cookieOptions,
   randomToken,
+  hashSessionToken,
 } from "@/lib/auth/tokens";
 import type { AuthStore } from "@/lib/auth/store";
 import type { FavouriteStore } from "@/lib/auth/favourites";
 import type { ErasedAccount } from "@/lib/auth/store";
 import type { AuthUser, StoredUser } from "@/lib/auth/types";
 import { isSessionExpired, toAuthUser } from "@/lib/auth/types";
+import type { IdentityStore } from "@/lib/auth/identity-store";
+import { resolveAuthOrLink, completeLink } from "@/lib/auth/resolve";
 
 /** Sem base de dados não há contas — e dizê-lo é melhor que rebentar. */
 export function authEnabled(): boolean {
@@ -62,11 +65,42 @@ export async function getAuthStore(): Promise<AuthStore> {
   return cachedStore;
 }
 
-/** Só para testes. */
-export function resetAuthStore(): void {
-  cachedStore = null;
-  cachedFavourites = null;
+let cachedIdentityStore: Promise<IdentityStore> | null = null;
+
+export async function getIdentityStore(): Promise<IdentityStore> {
+  if (!cachedIdentityStore) {
+    cachedIdentityStore = (async () => {
+      const [{ getPostgresDialect }, { PostgresIdentityStore }] =
+        await Promise.all([
+          import("@/lib/db/postgres"),
+          import("@/lib/auth/stores/postgres-identity"),
+        ]);
+      return new PostgresIdentityStore(await getPostgresDialect());
+    })().catch((error) => {
+      cachedIdentityStore = null;
+      throw error;
+    });
+  }
+  return cachedIdentityStore;
 }
+
+/** Id do utilizador da sessão atual, ou `null`. Usado pela máquina de estados. */
+export const currentUserId = cache(async (): Promise<string | null> => {
+  if (!authEnabled()) return null;
+
+  const jar = await cookies();
+  const token = jar.get(SESSION_COOKIE)?.value;
+  if (!token) return null;
+
+  try {
+    const identityStore = await getIdentityStore();
+    const session = await identityStore.findSession(hashSessionToken(token));
+    if (!session || isSessionExpired(session)) return null;
+    return session.userId;
+  } catch {
+    return null;
+  }
+});
 
 /** O utilizador da sessão atual, ou `null`. Nunca lança. */
 export const currentUser = cache(async (): Promise<AuthUser | null> => {
@@ -77,11 +111,20 @@ export const currentUser = cache(async (): Promise<AuthUser | null> => {
   if (!token) return null;
 
   try {
-    const store = await getAuthStore();
-    const session = await store.findSession(token);
-    if (!session || isSessionExpired(session)) return null;
+    const identityStore = await getIdentityStore();
+    const hashed = hashSessionToken(token);
+    const session = await identityStore.findSession(hashed);
 
-    const user = await store.findUserById(session.userId);
+    if (session && !isSessionExpired(session)) {
+      const authStore = await getAuthStore();
+      const user = await authStore.findUserById(session.userId);
+      return user ? toAuthUser(user) : null;
+    }
+
+    const store = await getAuthStore();
+    const legacySession = await store.findSession(token);
+    if (!legacySession || isSessionExpired(legacySession)) return null;
+    const user = await store.findUserById(legacySession.userId);
     return user ? toAuthUser(user) : null;
   } catch {
     // Base de dados em baixo não deve deitar a página abaixo: quem está a
@@ -92,31 +135,41 @@ export const currentUser = cache(async (): Promise<AuthUser | null> => {
 
 /** Cria a sessão e devolve o token para a rota pôr na cookie. */
 export async function startSession(user: StoredUser): Promise<string> {
-  const store = await getAuthStore();
-  const token = randomToken();
+  const authStore = await getAuthStore();
+  await authStore.upsertUser(user);
 
+  const token = randomToken();
+  const identityStore = await getIdentityStore();
   const createdAt = new Date();
   const expiresAt = new Date(
     createdAt.getTime() + SESSION_DAYS * 24 * 60 * 60 * 1000,
   );
 
-  await store.createSession({
-    token,
-    userId: user.id,
-    createdAt: createdAt.toISOString(),
-    expiresAt: expiresAt.toISOString(),
-  });
+  await identityStore.createSession(
+    user.id,
+    null,
+    user.provider,
+    hashSessionToken(token),
+    expiresAt.toISOString(),
+  );
 
   // Limpeza oportunista de sessões expiradas sem bloquear o login.
-  void store.pruneExpiredSessions?.().catch(() => {});
+  void authStore.pruneExpiredSessions?.().catch(() => {});
 
   return token;
 }
 
 /** Termina a sessão do token. */
 export async function endSession(token: string): Promise<void> {
-  const store = await getAuthStore();
-  await store.deleteSession(token);
+  const identityStore = await getIdentityStore();
+  await identityStore.deleteSession(hashSessionToken(token));
+}
+
+/** Só para testes. */
+export function resetAuthStore(): void {
+  cachedStore = null;
+  cachedIdentityStore = null;
+  cachedFavourites = null;
 }
 
 let cachedFavourites: Promise<FavouriteStore> | null = null;
@@ -161,3 +214,5 @@ export function newUserId(): string {
 }
 
 export { SESSION_COOKIE, cookieOptions, SESSION_DAYS };
+export { resolveAuthOrLink, completeLink };
+export type { IdentityStore };

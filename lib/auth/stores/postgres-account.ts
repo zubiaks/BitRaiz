@@ -54,54 +54,89 @@ export async function eraseAccount(
       favourites: 0,
       projects: 0,
       contributionsAnonymised: 0,
+      identitiesDeleted: 0,
+      authSessionsRevoked: 0,
+      threadsAnonymised: 0,
+      repliesAnonymised: 0,
     };
   }
 
-  const favourites = await count(
-    db,
-    `delete from favourites where user_id = $1`,
-    [userId],
-  );
+  // Tudo numa transação: ou sai a conta e fica o conteúdo anónimo, ou fica
+  // exactamente como estava. A ordem é a do esquema — o fórum tem a anonimizar
+  // o `author` ANTES do `delete from users`, porque `author_id` passa a `null`
+  // por `on delete set null` e, depois disso, já não se consegue filtrar por
+  // `userId`. As tabelas auth (0006) não têm FK para `users`, mas apagá-las
+  // aqui, antes, evita ficar com órfãos.
+  return await db.transaction(async (tx) => {
+    // (a) Fórum: o texto do autor fica, a ligação à pessoa sai. Antes do delete.
+    const threadsAnonymised = await count(
+      tx,
+      `update forum_threads set author = $1 where author_id = $2`,
+      [DELETED_MEMBER, userId],
+    );
+    const repliesAnonymised = await count(
+      tx,
+      `update forum_replies set author = $1 where author_id = $2`,
+      [DELETED_MEMBER, userId],
+    );
 
-  const sessions = await count(db, `delete from sessions where user_id = $1`, [
-    userId,
-  ]);
+    // (b) Contribuições por e-mail (ler o e-mail antes de apagar o user).
+    const { rows: account } = await tx.query(
+      `select email from users where id = $1`,
+      [userId],
+    );
+    const email =
+      account[0]?.email == null ? null : String(account[0].email).trim();
+    const contributionsAnonymised = email
+      ? await count(
+          tx,
+          `update contributions
+             set author_name = $1, author_email = null
+           where lower(author_email) = $2`,
+          [DELETED_MEMBER, email.toLowerCase()],
+        )
+      : 0;
 
-  const projects = await count(db, `delete from projects where owner_id = $1`, [
-    userId,
-  ]);
+    // (c) Modelo auth 0006: sessões e identidades do utilizador.
+    const authSessionsRevoked = await count(
+      tx,
+      `delete from auth_sessions where user_id = $1`,
+      [userId],
+    );
+    const identitiesDeleted = await count(
+      tx,
+      `delete from auth_identities where user_id = $1`,
+      [userId],
+    );
 
-  // Contribuições: o texto fica, o autor sai. `author_email` é o único campo
-  // que ligava a linha a uma pessoa — a partir daqui não liga.
-  //
-  // Duas instruções e não uma com subconsulta: o e-mail é lido antes de a
-  // conta desaparecer, e uma subconsulta dentro do `update` obrigaria o motor
-  // de teste a suportar mais SQL do que precisa. Ler e depois apagar é mais
-  // chato de ler e mais fácil de verificar.
-  const { rows: account } = await db.query(
-    `select email from users where id = $1`,
-    [userId],
-  );
-  const email =
-    account[0]?.email == null ? null : String(account[0].email).trim();
+    // (d) Resto — e o `users` por último.
+    const favourites = await count(
+      tx,
+      `delete from favourites where user_id = $1`,
+      [userId],
+    );
+    const sessions = await count(
+      tx,
+      `delete from sessions where user_id = $1`,
+      [userId],
+    );
+    const projects = await count(
+      tx,
+      `delete from projects where owner_id = $1`,
+      [userId],
+    );
+    const user = await count(tx, `delete from users where id = $1`, [userId]);
 
-  const contributionsAnonymised = email
-    ? await count(
-        db,
-        `update contributions
-            set author_name = $1, author_email = null
-          where lower(author_email) = $2`,
-        [DELETED_MEMBER, email.toLowerCase()],
-      )
-    : 0;
-
-  const user = await count(db, `delete from users where id = $1`, [userId]);
-
-  return {
-    user: user > 0,
-    sessions,
-    favourites,
-    projects,
-    contributionsAnonymised,
-  };
+    return {
+      user: user > 0,
+      sessions,
+      favourites,
+      projects,
+      contributionsAnonymised,
+      identitiesDeleted,
+      authSessionsRevoked,
+      threadsAnonymised,
+      repliesAnonymised,
+    };
+  });
 }

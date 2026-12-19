@@ -13,6 +13,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { SESSION_COOKIE, cookieOptions } from "@/lib/auth/tokens";
 import { authEnabled, currentUser, eraseCurrentAccount } from "@/lib/auth";
+import { recordAuditSafely } from "@/lib/admin/audit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,7 +22,10 @@ export async function POST(request: NextRequest) {
   const origin = request.nextUrl.origin;
 
   if (!authEnabled()) {
-    return NextResponse.redirect(new URL("/entrar?erro=indisponivel", origin), 303);
+    return NextResponse.redirect(
+      new URL("/entrar?erro=indisponivel", origin),
+      303,
+    );
   }
 
   const user = await currentUser();
@@ -40,7 +44,20 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await eraseCurrentAccount(user.id);
+    const erased = await eraseCurrentAccount(user.id);
+    await recordAuditSafely({
+      action: "account.erased",
+      actorId: user.id,
+      targetType: "account",
+      targetId: user.id,
+      metadata: {
+        identitiesDeleted: erased.identitiesDeleted,
+        authSessionsRevoked: erased.authSessionsRevoked,
+        threadsAnonymised: erased.threadsAnonymised,
+        repliesAnonymised: erased.repliesAnonymised,
+        contributionsAnonymised: erased.contributionsAnonymised,
+      },
+    });
   } catch {
     return NextResponse.redirect(new URL("/perfil?erro=apagar", origin), 303);
   }

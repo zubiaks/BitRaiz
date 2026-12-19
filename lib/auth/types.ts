@@ -23,7 +23,14 @@
  */
 
 /** Provedores de identidade. Um hoje; a lista existe para haver mais. */
-export const AUTH_PROVIDERS = ["github"] as const;
+export const AUTH_PROVIDERS = [
+  "github",
+  "magic_link",
+  "email_password",
+  "passkey",
+  "gitlab",
+  "google",
+] as const;
 export type AuthProvider = (typeof AUTH_PROVIDERS)[number];
 
 /** Quem está autenticado. O mínimo que a interface precisa. */

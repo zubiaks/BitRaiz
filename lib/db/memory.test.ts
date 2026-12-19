@@ -18,6 +18,9 @@ describe("MemoryDialect", () => {
       "0003_espacos_e_materiais",
       "0004_progresso_e_colecoes",
       "0005_forum",
+      "0006_auth_identidades_sessoes",
+      "0007_auth_sessions_authenticated_at",
+      "0008_audit_events",
     ]);
 
     const again = await migrate(db);
@@ -28,6 +31,9 @@ describe("MemoryDialect", () => {
       "0003_espacos_e_materiais",
       "0004_progresso_e_colecoes",
       "0005_forum",
+      "0006_auth_identidades_sessoes",
+      "0007_auth_sessions_authenticated_at",
+      "0008_audit_events",
     ]);
   });
 

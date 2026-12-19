@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AccountSecurity from "@/components/personal/AccountSecurity";
 import StudySettingsCard from "@/components/personal/StudySettingsCard";
 import ThemeToggle from "@/components/personal/ThemeToggle";
+import { authEnabled } from "@/lib/auth";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,6 +31,23 @@ export default function DefinicoesPage() {
         </section>
 
         <StudySettingsCard />
+
+        <section aria-labelledby="definicoes-conta">
+          <h2 id="definicoes-conta">Conta e sessões</h2>
+          <p>
+            Consulta os métodos de entrada e as sessões abertas. Podes
+            desassociar um método (se não fores o único) ou terminar sessões nos
+            outros dispositivos.
+          </p>
+          {authEnabled() ? (
+            <AccountSecurity />
+          ) : (
+            <p className="note">
+              Contas e sessões só estão disponíveis com autenticação
+              configurada.
+            </p>
+          )}
+        </section>
 
         <section aria-labelledby="definicoes-privacidade">
           <h2 id="definicoes-privacidade">Cookies e privacidade</h2>
