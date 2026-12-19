@@ -21,7 +21,7 @@
 <!-- REPO-SUMMARY:START -->
 
 - **Versão:** `0.21.1`
-- **Branch / Commit:** `main` (`46f07dc`)
+- **Branch / Commit:** `main` (`e17e5ca`)
 - **Wiki (`content/wiki`):** 19
 - **Laboratórios (`content/laboratorios`):** 15
 - **Recursos (`content/recursos`):** 23
