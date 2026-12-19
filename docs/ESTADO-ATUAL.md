@@ -16,13 +16,13 @@
 
 <!-- REPO-SUMMARY:START -->
 
-- **Versão:** `0.20.1`
-- **Branch / Commit:** `main` (`f32cf48`)
+- **Versão:** `0.21.0`
+- **Branch / Commit:** `main` (`e810115`)
 - **Wiki (`content/wiki`):** 19
 - **Laboratórios (`content/laboratorios`):** 15
 - **Recursos (`content/recursos`):** 23
 - **Projetos (`content/projetos`):** 2
 - **Total de conteúdos:** 59
-- **Testes (`tests/`):** 5 | **Módulos:** 23 | **Total:** 28
+- **Testes (`tests/`):** 6 | **Módulos:** 41 | **Total:** 47
 
 <!-- REPO-SUMMARY:END -->
