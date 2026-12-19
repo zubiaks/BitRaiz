@@ -1,6 +1,6 @@
 # Roadmap
 
-Versão atual: **0.18.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.19.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-18.
 
 ## 0.18.1 — concluído · Fórum da turma, pesquisa global e plano de estudo local
