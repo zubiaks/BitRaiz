@@ -387,7 +387,7 @@ inteiro, como até aqui.
   (campos obrigatórios, datas, IDs, referências cruzadas, ciclos).
 - Testes unitários de `matchesReference` (regressão `lab-1` → `lab-11`).
 - `.github/workflows/ci.yml`: `npm ci` + `npm run check` em `main` e PRs.
-- Total: 351 testes; build com 59 páginas SSG.
+- Build SSG e suíte de testes automatizados (contagens verificadas pelo `npm run check`).
 
 ## 0.5.1 — concluído
 

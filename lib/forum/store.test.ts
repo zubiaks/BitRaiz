@@ -105,7 +105,7 @@ describe("lib/forum/store", () => {
     expect(primeiro.ok).toBe(true);
     if (!primeiro.ok) return;
 
-    expect(primeiro.thread.author).toBe("Aluno CET");
+    expect(primeiro.thread.author).toBe("Membro");
     expect(primeiro.thread.slug).toBe("dhcp-relay-entre-vlans");
     expect(primeiro.thread.tags).toHaveLength(FORUM_LIMITS.tagsMax);
     expect(primeiro.thread.labHref).toBe(

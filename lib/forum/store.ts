@@ -2,7 +2,7 @@
  * BitRaiz
  *
  * Responsabilidade: persistência em ficheiro (com fallback em memória) para
- * tópicos e respostas do fórum do CET de Redes.
+ * tópicos e respostas do fórum.
  */
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -20,11 +20,31 @@ import {
 const DATA_FILE = resolve(process.cwd(), ".data", "forum-threads.json");
 let memoryFallback: ForumThread[] | null = null;
 
-function cloneSeeds(): ForumThread[] {
+export const FORUM_VIBES = [
+  "chat",
+  "find",
+  "tip",
+  "challenge",
+  "retro",
+] as const;
+
+export type ForumVibe = (typeof FORUM_VIBES)[number];
+
+export type StoredForumThread = ForumThread & {
+  vibe?: ForumVibe;
+  nodeId?: string;
+  pinned?: boolean;
+  locked?: boolean;
+};
+
+function cloneSeeds(): StoredForumThread[] {
   return SEED_FORUM_THREADS.map((thread) => ({
     ...thread,
     tags: thread.tags ? [...thread.tags] : [],
     replies: thread.replies.map((reply) => ({ ...reply })),
+    vibe: "chat",
+    pinned: false,
+    locked: false,
   }));
 }
 
@@ -52,6 +72,22 @@ function normaliseTags(raw: unknown): string[] {
   return out;
 }
 
+function normaliseVibe(raw: unknown): ForumVibe {
+  if (
+    typeof raw === "string" &&
+    (FORUM_VIBES as readonly string[]).includes(raw)
+  ) {
+    return raw as ForumVibe;
+  }
+  return "chat";
+}
+
+function normaliseNodeId(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim();
+  return trimmed ? trimmed.slice(0, 80) : undefined;
+}
+
 function safeLabHref(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
   const trimmed = raw.trim();
@@ -59,27 +95,27 @@ function safeLabHref(raw: unknown): string | undefined {
   return trimmed.slice(0, 180);
 }
 
-async function readAllThreads(): Promise<ForumThread[]> {
+async function readAllThreads(): Promise<StoredForumThread[]> {
   if (memoryFallback) {
-    return memoryFallback;
+    return memoryFallback as StoredForumThread[];
   }
 
   try {
     const raw = await readFile(DATA_FILE, "utf8");
     const parsed = JSON.parse(raw) as unknown;
     if (Array.isArray(parsed)) {
-      memoryFallback = parsed as ForumThread[];
-      return memoryFallback;
+      memoryFallback = parsed as StoredForumThread[];
+      return memoryFallback as StoredForumThread[];
     }
   } catch {
     // Primeira execução ou ambiente sem ficheiro: semeia em memória.
   }
 
   memoryFallback = cloneSeeds();
-  return memoryFallback;
+  return memoryFallback as StoredForumThread[];
 }
 
-async function writeAllThreads(threads: ForumThread[]): Promise<void> {
+async function writeAllThreads(threads: StoredForumThread[]): Promise<void> {
   memoryFallback = threads;
   try {
     await mkdir(dirname(DATA_FILE), { recursive: true });
@@ -97,7 +133,7 @@ export type ListForumQuery = {
 
 export async function listForumThreads(
   query: ListForumQuery = {},
-): Promise<ForumThread[]> {
+): Promise<StoredForumThread[]> {
   const threads = await readAllThreads();
   const q = (query.q ?? "").trim().toLocaleLowerCase("pt-PT");
 
@@ -114,6 +150,7 @@ export async function listForumThreads(
         thread.body,
         thread.author,
         thread.category,
+        thread.vibe ?? "",
         ...(thread.tags ?? []),
         ...thread.replies.map((r) => r.body),
       ]
@@ -122,12 +159,16 @@ export async function listForumThreads(
 
       return haystack.includes(q);
     })
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    .sort((a, b) => {
+      const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+      if (pinDiff !== 0) return pinDiff;
+      return b.createdAt.localeCompare(a.createdAt);
+    });
 }
 
 export async function getForumThreadBySlug(
   slug: string,
-): Promise<ForumThread | null> {
+): Promise<StoredForumThread | null> {
   const threads = await readAllThreads();
   return threads.find((thread) => thread.slug === slug) ?? null;
 }
@@ -139,18 +180,24 @@ export type CreateForumThreadInput = {
   author?: unknown;
   tags?: unknown;
   labHref?: unknown;
+  vibe?: unknown;
+  nodeId?: unknown;
+  pinned?: unknown;
+  locked?: unknown;
 };
 
 export async function createForumThread(
   input: CreateForumThreadInput,
-): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }> {
+): Promise<
+  { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+> {
   const title = normaliseText(input.title, FORUM_LIMITS.titleMax);
   const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
   const category: ForumCategory = isForumCategory(input.category)
     ? input.category
     : "duvidas";
   const author =
-    normaliseText(input.author, FORUM_LIMITS.authorMax) || "Aluno CET";
+    normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
 
   if (title.length < FORUM_LIMITS.titleMin) {
     return { ok: false, error: "O título deve ter pelo menos 5 caracteres." };
@@ -167,7 +214,7 @@ export async function createForumThread(
   const slugTaken = threads.some((t) => t.slug === baseSlug);
   const suffix = slugTaken ? `-${Date.now().toString(36).slice(-4)}` : "";
 
-  const thread: ForumThread = {
+  const thread: StoredForumThread = {
     id: `thread-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
     slug: `${baseSlug}${suffix}`,
     category,
@@ -176,6 +223,10 @@ export async function createForumThread(
     author,
     tags: normaliseTags(input.tags),
     labHref: safeLabHref(input.labHref),
+    vibe: normaliseVibe(input.vibe),
+    nodeId: normaliseNodeId(input.nodeId),
+    pinned: input.pinned === true,
+    locked: input.locked === true,
     resolved: false,
     createdAt: new Date().toISOString(),
     replies: [],
@@ -188,10 +239,12 @@ export async function createForumThread(
 export async function addForumReply(
   slug: string,
   input: { author?: unknown; body: unknown },
-): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }> {
+): Promise<
+  { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+> {
   const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
   const author =
-    normaliseText(input.author, FORUM_LIMITS.authorMax) || "Aluno CET";
+    normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
 
   if (body.length < 2) {
     return { ok: false, error: "A resposta está vazia." };
@@ -203,6 +256,10 @@ export async function addForumReply(
     return { ok: false, error: "Tópico não encontrado." };
   }
 
+  if (threads[index].locked) {
+    return { ok: false, error: "Este tópico está bloqueado para respostas." };
+  }
+
   const reply: ForumReply = {
     id: `reply-${Date.now().toString(36)}`,
     author,
@@ -210,7 +267,7 @@ export async function addForumReply(
     createdAt: new Date().toISOString(),
   };
 
-  const updated: ForumThread = {
+  const updated: StoredForumThread = {
     ...threads[index],
     replies: [...threads[index].replies, reply],
   };
@@ -223,12 +280,12 @@ export async function addForumReply(
 
 export async function toggleForumThreadResolved(
   slug: string,
-): Promise<ForumThread | null> {
+): Promise<StoredForumThread | null> {
   const threads = await readAllThreads();
   const index = threads.findIndex((t) => t.slug === slug);
   if (index === -1) return null;
 
-  const updated: ForumThread = {
+  const updated: StoredForumThread = {
     ...threads[index],
     resolved: !threads[index].resolved,
   };

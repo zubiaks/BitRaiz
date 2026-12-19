@@ -16,6 +16,10 @@ type ThreadRecord = {
   resolved: boolean;
   created_at: string;
   updated_at: string;
+  vibe: string;
+  node_id: string | null;
+  pinned: boolean;
+  locked: boolean;
 };
 
 type ReplyRecord = {
@@ -39,6 +43,7 @@ function createMemoryDialect(): Dialect {
     const normalized = sql.replace(/\s+/g, " ").trim().toLowerCase();
 
     if (normalized.startsWith("insert into forum_threads")) {
+      const isExtended = params.length >= 13;
       const [
         id,
         slug,
@@ -49,30 +54,29 @@ function createMemoryDialect(): Dialect {
         tagsJson,
         labHref,
         createdAt,
-      ] = params as [
-        string,
-        string,
-        string,
-        string,
-        string,
-        string,
-        string,
-        string | null,
-        string,
-      ];
+        vibe,
+        nodeId,
+        pinned,
+        locked,
+      ] = params as SqlValue[];
+
       const record: ThreadRecord = {
-        id,
-        slug,
-        category,
-        title,
-        body,
-        author,
+        id: String(id ?? ""),
+        slug: String(slug ?? ""),
+        category: String(category ?? ""),
+        title: String(title ?? ""),
+        body: String(body ?? ""),
+        author: String(author ?? ""),
         author_id: null,
-        tags: tagsJson,
-        lab_href: labHref,
+        tags: String(tagsJson ?? "[]"),
+        lab_href: labHref == null ? null : String(labHref),
         resolved: false,
-        created_at: createdAt,
-        updated_at: createdAt,
+        created_at: String(createdAt ?? ""),
+        updated_at: String(createdAt ?? ""),
+        vibe: isExtended ? String(vibe ?? "chat") : "chat",
+        node_id: isExtended && nodeId != null ? String(nodeId) : null,
+        pinned: isExtended ? Boolean(pinned) : false,
+        locked: isExtended ? Boolean(locked) : false,
       };
       threads.push(record);
       return { rows: [record], rowCount: 1 };
@@ -136,8 +140,19 @@ function createMemoryDialect(): Dialect {
 
     if (
       normalized.startsWith(
-        "select id, slug, category, title, body, author, tags, lab_href, resolved, created_at from forum_threads where slug = $1",
+        "select id, locked from forum_threads where slug = $1",
       )
+    ) {
+      const [slug] = params as [string];
+      const rows = threads
+        .filter((t) => t.slug === slug)
+        .map((t) => ({ id: t.id, locked: t.locked }));
+      return { rows, rowCount: rows.length };
+    }
+
+    if (
+      normalized.startsWith("select ") &&
+      normalized.includes(" from forum_threads where slug = $1")
     ) {
       const [slug] = params as [string];
       const rows = threads.filter((t) => t.slug === slug);
@@ -145,9 +160,8 @@ function createMemoryDialect(): Dialect {
     }
 
     if (
-      normalized.startsWith(
-        "select id, slug, category, title, body, author, tags, lab_href, resolved, created_at from forum_threads",
-      )
+      normalized.startsWith("select ") &&
+      normalized.includes(" from forum_threads")
     ) {
       let result = [...threads];
       let paramIdx = 0;
@@ -165,9 +179,8 @@ function createMemoryDialect(): Dialect {
     }
 
     if (
-      normalized.startsWith(
-        "select id, thread_id, author, body, created_at from forum_replies where thread_id in",
-      )
+      normalized.startsWith("select ") &&
+      normalized.includes(" from forum_replies where thread_id in")
     ) {
       const ids = new Set(params.map(String));
       const rows = replies
@@ -177,9 +190,8 @@ function createMemoryDialect(): Dialect {
     }
 
     if (
-      normalized.startsWith(
-        "select id, thread_id, author, body, created_at from forum_replies where thread_id = $1",
-      )
+      normalized.startsWith("select ") &&
+      normalized.includes(" from forum_replies where thread_id = $1")
     ) {
       const [threadId] = params as [string];
       const rows = replies

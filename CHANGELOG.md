@@ -9,6 +9,12 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.19.0] — 2026-12-19
+
+### Alterado
+
+- Fórum em arquitetura multi-rota (/forum, /forum/node/[nodeId], /forum/novo) e metadados iniciais no PostgresForumStore.
+
 ## [0.18.1] — 2026-12-18
 
 ### Acrescentado

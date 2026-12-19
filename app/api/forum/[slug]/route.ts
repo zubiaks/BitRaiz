@@ -1,10 +1,12 @@
 ﻿import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { currentUser } from "@/lib/auth";
 import {
   addForumReply,
   getForumThread,
   toggleForumThreadResolved,
 } from "@/lib/forum";
+import { userCan } from "@/lib/forum/access";
 
 type RouteContext = {
   params: Promise<{ slug: string }>;
@@ -25,6 +27,21 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 export async function POST(request: Request, context: RouteContext) {
+  const user = await currentUser();
+  if (!user) {
+    return NextResponse.json(
+      { error: "Autenticação obrigatória para responder." },
+      { status: 401 },
+    );
+  }
+
+  if (!userCan(user, "forum:post")) {
+    return NextResponse.json(
+      { error: "Sem permissão para responder a tópicos." },
+      { status: 403 },
+    );
+  }
+
   const { slug } = await context.params;
 
   let raw: unknown;
@@ -57,6 +74,23 @@ export async function POST(request: Request, context: RouteContext) {
 }
 
 export async function PATCH(_request: Request, context: RouteContext) {
+  const user = await currentUser();
+  if (!user) {
+    return NextResponse.json(
+      { error: "Autenticação obrigatória para alterar o estado." },
+      { status: 401 },
+    );
+  }
+
+  const canToggle =
+    userCan(user, "forum:moderate") || userCan(user, "forum:resolve_own");
+  if (!canToggle) {
+    return NextResponse.json(
+      { error: "Sem permissão para alterar o estado do tópico." },
+      { status: 403 },
+    );
+  }
+
   const { slug } = await context.params;
   const thread = await toggleForumThreadResolved(slug);
 

@@ -1,0 +1,126 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { currentUser } from "@/lib/auth";
+import { USER_ROLE_LABELS } from "@/lib/auth/permissions";
+import { getAvailableAdminModules } from "@/lib/admin/modules";
+import { listAuditEntries } from "@/lib/admin/audit";
+import { subjectFromAuthUser } from "@/lib/forum/access";
+import { getForumDirectoryTree } from "@/lib/forum/directory";
+import DirectoryTreePreview from "@/components/admin/DirectoryTreePreview";
+import styles from "@/components/forum/Forum.module.css";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage() {
+  const user = await currentUser();
+  const subject = subjectFromAuthUser(user);
+  const modules = getAvailableAdminModules(subject);
+
+  if (!user || modules.length === 0) {
+    notFound();
+  }
+
+  const tree = getForumDirectoryTree(user);
+  const recentAudit = listAuditEntries(10);
+
+  return (
+    <main className={`container ${styles.page}`}>
+      <header className={styles.hero}>
+        <div>
+          <p className={styles.eyebrow}>Ring 0 · Staff Console</p>
+          <h1 className={styles.title}>Painel de Administração</h1>
+          <p className={styles.subtitle}>
+            Sessão ativa: <strong>{user.email ?? user.id}</strong> · Papel:{" "}
+            <strong>{USER_ROLE_LABELS[subject.role]}</strong>
+          </p>
+        </div>
+
+        <div className={styles.stats} aria-label="Resumo administrativo">
+          <div className={styles.statBox}>
+            <strong>{modules.length}</strong>
+            <span>Módulos</span>
+          </div>
+          <div className={styles.statBox}>
+            <strong>{tree.length}</strong>
+            <span>Áreas</span>
+          </div>
+          <div className={styles.statBox}>
+            <strong>{recentAudit.length}</strong>
+            <span>Auditorias</span>
+          </div>
+        </div>
+      </header>
+
+      <section className={styles.board} aria-label="Módulos disponíveis">
+        <div className={styles.boardHead}>
+          <span>Módulo</span>
+          <span>Permissão</span>
+          <span>Estado</span>
+        </div>
+
+        {modules.map((mod) => (
+          <div key={mod.id} className={styles.row}>
+            <div>
+              <h2 className={styles.threadTitle}>{mod.label}</h2>
+              <p className={styles.threadExcerpt}>{mod.description}</p>
+            </div>
+
+            <div className={styles.countCell}>
+              <strong>{mod.requiredPermission}</strong>
+              <span>RBAC</span>
+            </div>
+
+            <div className={styles.activityCell}>
+              <strong>Pronto</strong>
+              <span>v0.19.0 prep</span>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <DirectoryTreePreview branches={tree} />
+
+      <section
+        className={styles.board}
+        aria-label="Registo de auditoria recente"
+      >
+        <div className={styles.boardHead}>
+          <span>Evento</span>
+          <span>Alvo</span>
+          <span>Data</span>
+        </div>
+
+        {recentAudit.length === 0 ? (
+          <div className={styles.row}>
+            <p className={styles.threadExcerpt}>
+              Sem registos de auditoria nesta sessão.
+            </p>
+          </div>
+        ) : (
+          recentAudit.map((entry) => (
+            <div key={entry.id} className={styles.row}>
+              <div>
+                <h2 className={styles.threadTitle}>{entry.action}</h2>
+                <p className={styles.threadExcerpt}>{entry.summary}</p>
+              </div>
+
+              <div className={styles.countCell}>
+                <strong>{entry.targetType}</strong>
+                <span>{entry.targetId}</span>
+              </div>
+
+              <div className={styles.activityCell}>
+                <strong>{entry.actorRole}</strong>
+                <span>{entry.createdAt.slice(0, 10)}</span>
+              </div>
+            </div>
+          ))
+        )}
+      </section>
+
+      <p>
+        <Link href="/forum">Voltar ao fórum</Link>
+      </p>
+    </main>
+  );
+}

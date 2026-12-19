@@ -1,12 +1,17 @@
 import { randomUUID } from "node:crypto";
 import type { Dialect, QueryResult, SqlValue } from "@/lib/db/dialect";
 import type { ForumStore } from "@/lib/forum/index";
-import type { CreateForumThreadInput, ListForumQuery } from "@/lib/forum/store";
+import {
+  FORUM_VIBES,
+  type CreateForumThreadInput,
+  type ForumVibe,
+  type ListForumQuery,
+  type StoredForumThread,
+} from "@/lib/forum/store";
 import {
   FORUM_LIMITS,
   type ForumCategory,
   type ForumReply,
-  type ForumThread,
   isForumCategory,
   slugifyForumTitle,
 } from "@/lib/forum/types";
@@ -62,6 +67,22 @@ function normaliseTags(raw: unknown): string[] {
   return out;
 }
 
+function normaliseVibe(raw: unknown): ForumVibe {
+  if (
+    typeof raw === "string" &&
+    (FORUM_VIBES as readonly string[]).includes(raw)
+  ) {
+    return raw as ForumVibe;
+  }
+  return "chat";
+}
+
+function normaliseNodeId(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim();
+  return trimmed ? trimmed.slice(0, 80) : undefined;
+}
+
 function safeLabHref(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
   const trimmed = raw.trim();
@@ -84,17 +105,40 @@ function parseTagsColumn(raw: unknown): string[] {
 function mapReplyRow(row: DbRow): ForumReply {
   return {
     id: asString(row.id),
-    author: asString(row.author, "Aluno CET"),
+    author: asString(row.author, "Membro"),
     body: asString(row.body),
     createdAt: toIso(row.created_at),
   };
 }
 
-function mapThreadRow(row: DbRow, replies: ForumReply[]): ForumThread {
+function mapThreadRow(
+  row: DbRow,
+  replies: ForumReply[],
+  metaOverride?: {
+    vibe?: ForumVibe;
+    nodeId?: string;
+    pinned?: boolean;
+    locked?: boolean;
+  },
+): StoredForumThread {
   const rawCategory = asString(row.category);
   const category: ForumCategory = isForumCategory(rawCategory)
     ? rawCategory
     : "duvidas";
+
+  const rowVibe = asNullableString(row.vibe);
+  const vibe = rowVibe
+    ? normaliseVibe(rowVibe)
+    : (metaOverride?.vibe ?? "chat");
+  const nodeId = asNullableString(row.node_id) ?? metaOverride?.nodeId;
+  const pinned =
+    typeof row.pinned === "boolean"
+      ? row.pinned
+      : (metaOverride?.pinned ?? false);
+  const locked =
+    typeof row.locked === "boolean"
+      ? row.locked
+      : (metaOverride?.locked ?? false);
 
   return {
     id: asString(row.id),
@@ -102,45 +146,78 @@ function mapThreadRow(row: DbRow, replies: ForumReply[]): ForumThread {
     category,
     title: asString(row.title),
     body: asString(row.body),
-    author: asString(row.author, "Aluno CET"),
+    author: asString(row.author, "Membro"),
     tags: parseTagsColumn(row.tags),
     labHref: asNullableString(row.lab_href),
     resolved: asBoolean(row.resolved),
     createdAt: toIso(row.created_at),
     replies,
+    vibe,
+    ...(nodeId ? { nodeId } : {}),
+    pinned,
+    locked,
   };
 }
 
-async function fetchThreadBySlug(
-  db: Dialect,
-  slug: string,
-): Promise<ForumThread | null> {
-  const { rows }: QueryResult = await db.query(
-    `select id, slug, category, title, body, author, tags, lab_href, resolved, created_at
-       from forum_threads
-       where slug = $1
-       limit 1`,
-    [slug],
-  );
-  const row = rows[0];
-  if (!row) return null;
-
-  const threadId = asString(row.id);
-  const replyRes: QueryResult = await db.query(
-    `select id, thread_id, author, body, created_at
-       from forum_replies
-       where thread_id = $1
-       order by created_at asc`,
-    [threadId],
-  );
-
-  return mapThreadRow(row, replyRes.rows.map(mapReplyRow));
-}
-
 export class PostgresForumStore implements ForumStore {
+  private supportsExtendedCols: boolean | null = null;
+  private readonly metaByThreadId = new Map<
+    string,
+    { vibe: ForumVibe; nodeId?: string; pinned: boolean; locked: boolean }
+  >();
+
   constructor(private readonly db: Dialect) {}
 
-  async listThreads(query: ListForumQuery = {}): Promise<ForumThread[]> {
+  private async hasExtendedColumns(): Promise<boolean> {
+    if (this.supportsExtendedCols !== null) return this.supportsExtendedCols;
+    try {
+      await this.db.query(
+        `select vibe, node_id, pinned, locked from forum_threads limit 0`,
+      );
+      this.supportsExtendedCols = true;
+    } catch {
+      this.supportsExtendedCols = false;
+    }
+    return this.supportsExtendedCols;
+  }
+
+  private async fetchThreadBySlug(
+    db: Dialect,
+    slug: string,
+  ): Promise<StoredForumThread | null> {
+    const ext = await this.hasExtendedColumns();
+    const selectCols = ext
+      ? "id, slug, category, title, body, author, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
+      : "id, slug, category, title, body, author, tags, lab_href, resolved, created_at";
+
+    const { rows }: QueryResult = await db.query(
+      `select ${selectCols}
+         from forum_threads
+         where slug = $1
+         limit 1`,
+      [slug],
+    );
+    const row = rows[0];
+    if (!row) return null;
+
+    const threadId = asString(row.id);
+    const replyRes: QueryResult = await db.query(
+      `select id, thread_id, author, body, created_at
+         from forum_replies
+         where thread_id = $1
+         order by created_at asc`,
+      [threadId],
+    );
+
+    return mapThreadRow(
+      row,
+      replyRes.rows.map(mapReplyRow),
+      this.metaByThreadId.get(threadId),
+    );
+  }
+
+  async listThreads(query: ListForumQuery = {}): Promise<StoredForumThread[]> {
+    const ext = await this.hasExtendedColumns();
     const conditions: string[] = [];
     const params: SqlValue[] = [];
 
@@ -154,8 +231,12 @@ export class PostgresForumStore implements ForumStore {
 
     const where =
       conditions.length > 0 ? `where ${conditions.join(" and ")}` : "";
+    const selectCols = ext
+      ? "id, slug, category, title, body, author, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
+      : "id, slug, category, title, body, author, tags, lab_href, resolved, created_at";
+
     const { rows }: QueryResult = await this.db.query(
-      `select id, slug, category, title, body, author, tags, lab_href, resolved, created_at
+      `select ${selectCols}
          from forum_threads
          ${where}
          order by created_at desc`,
@@ -185,42 +266,57 @@ export class PostgresForumStore implements ForumStore {
     }
 
     const q = (query.q ?? "").trim().toLocaleLowerCase("pt-PT");
-    const threads = rows.map((row) =>
-      mapThreadRow(row, repliesByThread.get(asString(row.id)) ?? []),
-    );
+    const threads = rows.map((row) => {
+      const id = asString(row.id);
+      const mapped = mapThreadRow(
+        row,
+        repliesByThread.get(id) ?? [],
+        this.metaByThreadId.get(id),
+      );
+      return mapped;
+    });
 
-    if (!q) return threads;
+    const filtered = q
+      ? threads.filter((thread) => {
+          const haystack = [
+            thread.title,
+            thread.body,
+            thread.author,
+            thread.category,
+            thread.vibe ?? "",
+            ...(thread.tags ?? []),
+            ...thread.replies.map((r) => r.body),
+          ]
+            .join(" ")
+            .toLocaleLowerCase("pt-PT");
 
-    return threads.filter((thread) => {
-      const haystack = [
-        thread.title,
-        thread.body,
-        thread.author,
-        thread.category,
-        ...(thread.tags ?? []),
-        ...thread.replies.map((r) => r.body),
-      ]
-        .join(" ")
-        .toLocaleLowerCase("pt-PT");
+          return haystack.includes(q);
+        })
+      : threads;
 
-      return haystack.includes(q);
+    return filtered.sort((a, b) => {
+      const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+      if (pinDiff !== 0) return pinDiff;
+      return b.createdAt.localeCompare(a.createdAt);
     });
   }
 
-  async getThreadBySlug(slug: string): Promise<ForumThread | null> {
-    return fetchThreadBySlug(this.db, slug);
+  async getThreadBySlug(slug: string): Promise<StoredForumThread | null> {
+    return this.fetchThreadBySlug(this.db, slug);
   }
 
   async createThread(
     input: CreateForumThreadInput,
-  ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }> {
+  ): Promise<
+    { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+  > {
     const title = normaliseText(input.title, FORUM_LIMITS.titleMax);
     const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
     const category: ForumCategory = isForumCategory(input.category)
       ? input.category
       : "duvidas";
     const author =
-      normaliseText(input.author, FORUM_LIMITS.authorMax) || "Aluno CET";
+      normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
 
     if (title.length < FORUM_LIMITS.titleMin) {
       return { ok: false, error: "O título deve ter pelo menos 5 caracteres." };
@@ -244,52 +340,89 @@ export class PostgresForumStore implements ForumStore {
     const slug = `${baseSlug}${suffix}`;
     const tags = normaliseTags(input.tags);
     const labHref = safeLabHref(input.labHref) ?? null;
+    const vibe = normaliseVibe(input.vibe);
+    const nodeId = normaliseNodeId(input.nodeId);
+    const pinned = input.pinned === true;
+    const locked = input.locked === true;
     const now = new Date().toISOString();
 
-    const { rows } = await this.db.query(
-      `insert into forum_threads (
-         id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at
-       ) values ($1, $2, $3, $4, $5, $6, null, $7::jsonb, $8, false, $9, $9)
-       returning id, slug, category, title, body, author, tags, lab_href, resolved, created_at`,
-      [
-        id,
-        slug,
-        category,
-        title,
-        body,
-        author,
-        JSON.stringify(tags),
-        labHref,
-        now,
-      ],
-    );
+    const ext = await this.hasExtendedColumns();
+    const { rows } = ext
+      ? await this.db.query(
+          `insert into forum_threads (
+             id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at, vibe, node_id, pinned, locked
+           ) values ($1, $2, $3, $4, $5, $6, null, $7::jsonb, $8, false, $9, $9, $10, $11, $12, $13)
+           returning id, slug, category, title, body, author, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked`,
+          [
+            id,
+            slug,
+            category,
+            title,
+            body,
+            author,
+            JSON.stringify(tags),
+            labHref,
+            now,
+            vibe,
+            nodeId ?? null,
+            pinned,
+            locked,
+          ],
+        )
+      : await this.db.query(
+          `insert into forum_threads (
+             id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at
+           ) values ($1, $2, $3, $4, $5, $6, null, $7::jsonb, $8, false, $9, $9)
+           returning id, slug, category, title, body, author, tags, lab_href, resolved, created_at`,
+          [
+            id,
+            slug,
+            category,
+            title,
+            body,
+            author,
+            JSON.stringify(tags),
+            labHref,
+            now,
+          ],
+        );
 
     const row = rows[0];
     if (!row) {
       return { ok: false, error: "Falha ao criar o tópico." };
     }
 
+    if (!ext) {
+      this.metaByThreadId.set(id, { vibe, nodeId, pinned, locked });
+    }
+
     return {
       ok: true,
-      thread: mapThreadRow(row, []),
+      thread: mapThreadRow(row, [], { vibe, nodeId, pinned, locked }),
     };
   }
 
   async addReply(
     slug: string,
     input: { author?: unknown; body: unknown },
-  ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }> {
+  ): Promise<
+    { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+  > {
     const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
     const author =
-      normaliseText(input.author, FORUM_LIMITS.authorMax) || "Aluno CET";
+      normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
 
     if (body.length < 2) {
       return { ok: false, error: "A resposta está vazia." };
     }
 
+    const ext = await this.hasExtendedColumns();
+
     return this.db.transaction(async (tx) => {
       const threadRes = await tx.query(
-        `select id from forum_threads where slug = $1 limit 1`,
+        ext
+          ? `select id, locked from forum_threads where slug = $1 limit 1`
+          : `select id from forum_threads where slug = $1 limit 1`,
         [slug],
       );
       const thread = threadRes.rows[0];
@@ -298,6 +431,19 @@ export class PostgresForumStore implements ForumStore {
       }
 
       const threadId = asString(thread.id);
+      const localMeta = this.metaByThreadId.get(threadId);
+      const isLocked =
+        typeof thread.locked === "boolean"
+          ? thread.locked
+          : Boolean(localMeta?.locked);
+
+      if (isLocked) {
+        return {
+          ok: false,
+          error: "Este tópico está bloqueado para respostas.",
+        };
+      }
+
       const replyId = `reply-${Date.now().toString(36)}-${randomUUID().slice(0, 4)}`;
       const now = new Date().toISOString();
 
@@ -311,7 +457,7 @@ export class PostgresForumStore implements ForumStore {
         threadId,
       ]);
 
-      const updated = await fetchThreadBySlug(tx, slug);
+      const updated = await this.fetchThreadBySlug(tx, slug);
       if (!updated) {
         return { ok: false, error: "Tópico não encontrado." };
       }
@@ -319,7 +465,7 @@ export class PostgresForumStore implements ForumStore {
     });
   }
 
-  async toggleResolved(slug: string): Promise<ForumThread | null> {
+  async toggleResolved(slug: string): Promise<StoredForumThread | null> {
     return this.db.transaction(async (tx) => {
       const now = new Date().toISOString();
       const res = await tx.query(
@@ -330,7 +476,7 @@ export class PostgresForumStore implements ForumStore {
         [now, slug],
       );
       if (res.rows.length === 0) return null;
-      return fetchThreadBySlug(tx, slug);
+      return this.fetchThreadBySlug(tx, slug);
     });
   }
 }
