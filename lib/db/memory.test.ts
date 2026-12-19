@@ -21,6 +21,7 @@ describe("MemoryDialect", () => {
       "0006_auth_identidades_sessoes",
       "0007_auth_sessions_authenticated_at",
       "0008_audit_events",
+      "0009_backfill_auth_identities",
     ]);
 
     const again = await migrate(db);
@@ -34,6 +35,7 @@ describe("MemoryDialect", () => {
       "0006_auth_identidades_sessoes",
       "0007_auth_sessions_authenticated_at",
       "0008_audit_events",
+      "0009_backfill_auth_identities",
     ]);
   });
 

@@ -34,6 +34,9 @@ export interface AuthStore {
 
   findUserById(id: string): Promise<StoredUser | null>;
 
+  /** Conta por e-mail (normalizado na comparação). `null` se não houver. */
+  findUserByEmail(email: string): Promise<StoredUser | null>;
+
   /**
    * Cria a conta ou atualiza o perfil de uma que já existe. Um login repetido
    * atualiza nome e avatar — o GitHub é a fonte da verdade do perfil.

@@ -23,6 +23,7 @@ import { exchangeCode, fetchProfile, githubConfig } from "@/lib/auth/github";
 import {
   authEnabled,
   currentUser,
+  getAuthStore,
   getIdentityStore,
   startSession,
 } from "@/lib/auth";
@@ -97,6 +98,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const identityStore = await getIdentityStore();
+    const authStore = await getAuthStore();
 
     // Sessão atual, se existir — é isto que permite ligar uma identidade nova.
     const current = await currentUser();
@@ -105,8 +107,15 @@ export async function GET(request: NextRequest) {
     const resolution = await resolveAuthOrLink(identityStore, {
       provider: GITHUB_PROVIDER,
       providerSubject: profile.providerId,
+      providerId: profile.providerId,
       email: profile.email,
       currentUserId,
+      // Conta legada em `users` sem identidade (0009): entra nela, não cria
+      // um utilizador órfão. E-mail já registado sem esta identidade → conflito.
+      findUserByProvider: (provider, providerId) =>
+        authStore.findUserByProvider(provider, providerId),
+      findUserByEmail: (emailNormalized) =>
+        authStore.findUserByEmail(emailNormalized),
     });
 
     switch (resolution.kind) {
@@ -128,7 +137,7 @@ export async function GET(request: NextRequest) {
           providerId: profile.providerId,
         };
 
-        const token = await startSession(user);
+        const token = await startSession(user, resolution.identityId);
 
         const response = NextResponse.redirect(new URL(draft.returnTo, origin));
         response.cookies.set(
@@ -160,7 +169,7 @@ export async function GET(request: NextRequest) {
           providerId: profile.providerId,
         };
 
-        const token = await startSession(user);
+        const token = await startSession(user, resolution.identityId);
 
         const response = NextResponse.redirect(new URL(draft.returnTo, origin));
         response.cookies.set(

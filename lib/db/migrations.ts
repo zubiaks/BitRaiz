@@ -478,8 +478,46 @@ export const MIGRATIONS: Migration[] = [
       );
       await db.query(
         `create index if not exists audit_events_target_idx
-           on audit_events (target_type, target_id)`,
+             on audit_events (target_type, target_id)`,
       );
+    },
+  },
+  {
+    name: "0009_backfill_auth_identities",
+    async up(db) {
+      // Bases antigas têm utilizadores em `users` com provider/provider_id,
+      // mas nenhuma linha em `auth_identities`. Sem este backfill, o novo
+      // login criaria uma identidade para um utilizador novo e a sessão
+      // ficaria ligada a um utilizador órfão (ou falharia no e-mail único).
+      // É idempotente e só faz sentido no Postgres.
+      if (db.kind !== "postgres") return;
+
+      await db.query(`
+          insert into auth_identities
+            (id, user_id, provider, provider_subject, email_normalized,
+             verified_at, last_used_at, created_at)
+          select
+            'auth-' || replace(u.id::text, '-', ''),
+            u.id::text,
+            u.provider,
+            u.provider_id,
+            nullif(lower(trim(u.email)), ''),
+            null,
+            null,
+            u.created_at
+          from users u
+          where u.provider is not null
+            and btrim(u.provider) <> ''
+            and u.provider_id is not null
+            and btrim(u.provider_id) <> ''
+            and not exists (
+              select 1
+              from auth_identities ai
+              where ai.provider = u.provider
+                and ai.provider_subject = u.provider_id
+            )
+          on conflict (provider, provider_subject) do nothing
+        `);
     },
   },
 ];

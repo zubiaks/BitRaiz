@@ -86,6 +86,66 @@ describe("resolveAuthOrLink", () => {
     expect(signedIn.userId).toBe(ANA_ID);
   });
 
+  it("sem identidade, mas utilizador existente por provedor/subject: cria identidade nessa conta", async () => {
+    const { db, store } = await makeStore();
+    await seedUsers(db); // Ana = github/1, Bruno = github/2
+
+    const result = await resolveAuthOrLink(store, {
+      provider: "github",
+      providerSubject: "1",
+      providerId: "1",
+      email: "ana@example.com",
+      currentUserId: null,
+      findUserByProvider: async (provider, providerId) => {
+        const { rows } = await db.query(
+          "select id from users where provider = $1 and provider_id = $2",
+          [provider, providerId],
+        );
+        return rows.length > 0 ? { id: String(rows[0].id) } : null;
+      },
+      findUserByEmail: async (email) => {
+        const { rows } = await db.query(
+          "select id from users where email = $1",
+          [email],
+        );
+        return rows.length > 0 ? { id: String(rows[0].id) } : null;
+      },
+    });
+
+    expect(result.kind).toBe("signed_in");
+    const signedIn = result as Extract<LinkResolution, { kind: "signed_in" }>;
+    expect(signedIn.userId).toBe(ANA_ID);
+
+    const identity = await store.findIdentityByProvider("github", "1");
+    expect(identity).not.toBeNull();
+    expect(identity!.userId).toBe(ANA_ID);
+  });
+
+  it("sem identidade e e-mail já registado em outra conta: conflict", async () => {
+    const { db, store } = await makeStore();
+    await seedUsers(db);
+
+    const result = await resolveAuthOrLink(store, {
+      provider: "gitlab",
+      providerSubject: "gl-999",
+      email: "ana@example.com",
+      currentUserId: null,
+      findUserByProvider: async () => null,
+      findUserByEmail: async (email) => {
+        const { rows } = await db.query(
+          "select id from users where email = $1",
+          [email],
+        );
+        return rows.length > 0 ? { id: String(rows[0].id) } : null;
+      },
+    });
+
+    expect(result.kind).toBe("conflict");
+    expect(
+      (result as Extract<LinkResolution, { kind: "conflict" }>).reason,
+    ).toBe("identity_owned_by_other_user");
+  });
+
   it("identidade conhecida, sessão ativa de outro utilizador: conflict", async () => {
     const { db, store } = await makeStore();
     await seedUsers(db);

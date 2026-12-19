@@ -133,10 +133,20 @@ export const currentUser = cache(async (): Promise<AuthUser | null> => {
   }
 });
 
-/** Cria a sessão e devolve o token para a rota pôr na cookie. */
-export async function startSession(user: StoredUser): Promise<string> {
+/**
+ * Cria a sessão e devolve o token para a rota pôr na cookie.
+ *
+ * `upsertUser` devolve a conta canónica: se o `user` veio com um id de uma
+ * resolução anterior (ou de uma tentativa que falhou), a sessão tem de seguir
+ * para a conta real do provedor, não para o id pedido. Sem isto, um login
+ * repetido podia criar uma sessão órfã apontada a um utilizador que não existe.
+ */
+export async function startSession(
+  user: StoredUser,
+  identityId?: string | null,
+): Promise<string> {
   const authStore = await getAuthStore();
-  await authStore.upsertUser(user);
+  const canonical = await authStore.upsertUser(user);
 
   const token = randomToken();
   const identityStore = await getIdentityStore();
@@ -146,8 +156,8 @@ export async function startSession(user: StoredUser): Promise<string> {
   );
 
   await identityStore.createSession(
-    user.id,
-    null,
+    canonical.id,
+    identityId ?? null,
     user.provider,
     hashSessionToken(token),
     expiresAt.toISOString(),

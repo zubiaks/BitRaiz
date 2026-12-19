@@ -107,7 +107,45 @@ export async function resolveAuthOrLink(
     };
   }
 
-  // ── 3. Sem sessão ativa, sem identidade: cria utilizador + identidade (primeiro login).
+  // ── 3. Sem sessão ativa e sem identidade.
+  //
+  // 3a. Bases antigas: o utilizador já existe em `users` (com provider/
+  //     provider_id) mas ainda não tem identidade — por exemplo antes do
+  //     backfill 0009. Sem este passo, o login criaria uma identidade para um
+  //     utilizador novo e a sessão ficaria num conta órfã. Ligar a identidade
+  //     à conta existente é idempotente e não faz merge de contas.
+  if (inputs.providerId?.trim() && inputs.findUserByProvider) {
+    const existing = await inputs.findUserByProvider(
+      provider,
+      inputs.providerId,
+    );
+    if (existing) {
+      const identity = await store.createIdentity(
+        existing.id,
+        provider,
+        providerSubject,
+        email ? normalizeEmail(email) : undefined,
+      );
+      return {
+        kind: "signed_in",
+        userId: existing.id,
+        identityId: identity.id,
+      };
+    }
+  }
+
+  // 3b. O e-mail já pertence a uma conta sem esta identidade. Não criar
+  //     duplicado (os e-mails são únicos em `users`) nem merge silencioso:
+  //     quem tem a conta entra com o seu provedor ou confirma a ligação com
+  //     sessão ativa (passo 2).
+  if (email && inputs.findUserByEmail) {
+    const existing = await inputs.findUserByEmail(normalizeEmail(email));
+    if (existing) {
+      return { kind: "conflict", reason: "identity_owned_by_other_user" };
+    }
+  }
+
+  // 3c. Primeiro login: cria utilizador + identidade.
   const crypto = await import("node:crypto");
   const userId = crypto.randomUUID();
   const identity = await store.createIdentity(

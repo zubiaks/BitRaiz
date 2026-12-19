@@ -94,6 +94,23 @@ export interface ResolveInputs {
   providerSubject: string;
   email: string | null;
   currentUserId: string | null;
+  /**
+   * Id do subjetivo no provedor. Para GitHub é o mesmo que `providerSubject`,
+   * mas manter os dois separados permite a futuras fontes onde o `users` guarda
+   * outro identificador (ex.: e-mail como subjetivo interno).
+   */
+  providerId?: string;
+  /**
+   * Procura um utilizador já existente por (provedor, subjetivo). Necessário
+   * para bases antigas: a pessoa existe em `users` mas ainda não tem identidade
+   * (0009 backfill). Sem isto, o login criaria um utilizador órfão.
+   */
+  findUserByProvider?: (
+    provider: AuthProvider,
+    providerId: string,
+  ) => Promise<{ id: string } | null>;
+  /** Procura um utilizador existente por e-mail normalizado. */
+  findUserByEmail?: (emailNormalized: string) => Promise<{ id: string } | null>;
 }
 
 /** Entrada de conclusão de desafio de associação. */

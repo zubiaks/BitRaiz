@@ -36,6 +36,9 @@ playwright-report/
 .cache/
 .turbo/
 
+# Dados locais de runtime (fallback do fórum quando não há base de dados)
+.data/
+
 # Backups locais (scripts)
 *.bak-*
 *.pre-repair-*
