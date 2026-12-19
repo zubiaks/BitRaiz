@@ -75,6 +75,9 @@
 ./app/api/auth/magic-link/route.test.ts
 ./app/api/auth/magic-link/route.ts
 ./app/api/auth/magic-link/verify/route.ts
+./app/api/auth/otp/route.test.ts
+./app/api/auth/otp/route.ts
+./app/api/auth/otp/verify/route.ts
 ./app/api/auth/route.test.ts
 ./app/api/auth/sair/route.ts
 ./app/api/auth/sessions/route.ts
@@ -147,6 +150,8 @@
 ./components/analytics/GoogleAnalytics.tsx
 ./components/auth/ConfirmMagicLink.tsx
 ./components/auth/EmailLoginForm.tsx
+./components/auth/EmailLoginMethods.tsx
+./components/auth/OtpLoginForm.tsx
 ./components/community/ContributionForm.module.css
 ./components/community/ContributionForm.tsx
 ./components/cookies/CookieConsentBanner.module.css

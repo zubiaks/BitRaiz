@@ -77,7 +77,7 @@ export function ConfirmMagicLink({ token, returnTo }: Props) {
       </button>
 
       <a className="actionGhost" href="/entrar">
-        Pedir outro link
+        Pedir outro link ou código
       </a>
     </div>
   );

@@ -9,6 +9,26 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.21.1] — 2026-12-19
+
+### Acrescentado
+
+- **Login por código OTP por e-mail** como segunda forma de entrada em
+  `/entrar`, ao lado do magic link e do GitHub. O código tem 6 dígitos, vale 10
+  minutos, pode ser usado uma vez e recusa-se depois de 5 tentativas erradas.
+- **`/api/auth/otp` e `/api/auth/otp/verify`**: o primeiro cria o desafio,
+  aplica os mesmos limites por IP/e-mail e envia o código por Resend com resposta
+  neutra `202`; o segundo consome o código, cria a sessão e devolve o
+  `returnTo`, com `409 email_em_uso` para um e-mail já associado.
+- **`/entrar` com seletor “Por link” / “Por código”** e formulário OTP em
+  dois passos (pedir código, depois entrar), com estado de envio, erros e
+  “pedir outro código”; cabeçalhos `no-store` nas rotas OTP.
+- **Migrações existentes reutilizadas** (`0010_email_challenges` e
+  `0011_email_rate_limits`), incluindo o canal `otp` e o contador de tentativas.
+- **Testes de rota** para envio, validação, limite por e-mail, uso único,
+  bloqueio após muitas tentativas e conflito de e-mail; documentação técnica e
+  de estado atualizadas.
+
 ## [0.21.0] — 2026-12-19
 
 ### Acrescentado

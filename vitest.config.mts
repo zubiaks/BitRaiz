@@ -4,7 +4,6 @@ import { resolve } from "node:path";
 export default defineConfig({
   test: {
     environment: "node",
-    isolate: false,
     include: ["**/*.test.ts", "**/*.test.tsx"],
     exclude: ["node_modules", ".next", "dist"],
     passWithNoTests: true,

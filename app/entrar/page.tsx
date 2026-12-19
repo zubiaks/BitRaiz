@@ -5,13 +5,13 @@ import { authEnabled, currentUser } from "@/lib/auth";
 import { githubConfig } from "@/lib/auth/github";
 import { safeReturnTo } from "@/lib/auth/tokens";
 import { emailAuthEnabled } from "@/lib/email";
-import { EmailLoginForm } from "@/components/auth/EmailLoginForm";
+import { EmailLoginMethods } from "@/components/auth/EmailLoginMethods";
 import { ConfirmMagicLink } from "@/components/auth/ConfirmMagicLink";
 
 export const metadata: Metadata = {
   title: "Entrar",
   description:
-    "Entrar na BitRaiz com GitHub ou com um link por e-mail, para guardar favoritos e ver o teu perfil.",
+    "Entrar na BitRaiz com GitHub, um link por e-mail ou um código de 6 dígitos, para guardar favoritos e ver o teu perfil.",
   robots: { index: false, follow: false },
 };
 
@@ -96,7 +96,7 @@ export default async function Page({ searchParams }: Props) {
                   </div>
                 ) : null}
 
-                {emailReady ? <EmailLoginForm /> : null}
+                {emailReady ? <EmailLoginMethods returnTo={returnTo} /> : null}
               </>
             ) : (
               <p className="note" role="status">
@@ -107,9 +107,9 @@ export default async function Page({ searchParams }: Props) {
 
             <p>
               Guardamos apenas o nome, o handle, o avatar e um e-mail verificado
-              (do GitHub ou do link por e-mail). Sem passwords, sem data de
-              nascimento, sem perguntas de segurança. Podes apagar a conta
-              quando quiseres.
+              (do GitHub, do link por e-mail ou de um código). Sem passwords,
+              sem data de nascimento, sem perguntas de segurança. Podes apagar a
+              conta quando quiseres.
             </p>
           </>
         )}

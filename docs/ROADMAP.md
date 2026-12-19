@@ -1,7 +1,23 @@
 # Roadmap
 
-Versão atual: **0.21.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.21.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-19.
+
+## 0.21.1 — concluído · Login por código (OTP)
+
+- **Entrada por código de 6 dígitos** em `/entrar`, com Resend e validação por
+  `POST`. O código vale 10 minutos, é de uso único e recusa-se após 5 tentativas
+  erradas.
+- **Rotas `/api/auth/otp` e `/api/auth/otp/verify`**: pedido com resposta neutra
+  `202` e limites por IP/e-mail; verificação que consome o desafio, cria a
+  sessão e devolve o `returnTo`, com `409 email_em_uso` sem fusão silenciosa.
+- **UI em `/entrar`** com seletor “Por link” / “Por código” e formulário OTP em
+  dois passos, incluindo “pedir outro código” e erros de limite/conflito.
+- **Migrações reutilizadas** (`0010_email_challenges` e `0011_email_rate_limits`)
+  com o canal `otp` e o contador de tentativas.
+- **Testes de rota** para envio, validação, limite, uso único, bloqueio após
+  muitas tentativas e conflito de e-mail. A 0.21.2 fica a ligação explícita de
+  contas.
 
 ## 0.21.0 — concluído · Login por link (magic link)
 
@@ -18,7 +34,7 @@ Versão atual: **0.21.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 - **`/entrar` atualizado** com formulário de e-mail, confirmação do token e
   cabeçalhos `no-store`/`no-referrer`; auditoria `email.challenge_*`.
 - **Testes de rota** para envio, validação, limite por e-mail, uso único,
-  sessão/cookie e e-mail já em uso. A versão 0.21.1 acrescenta o OTP; a 0.21.2
+  sessão/cookie e e-mail já em uso. A 0.21.1 acrescentou o OTP; a 0.21.2
   a ligação explícita de contas.
 
 ## 0.20.1 — concluído · Step-up auth e concorrência no Postgres

@@ -3,12 +3,15 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 
 import { recordAuditSafely } from "@/lib/admin/audit";
-import { sendMagicLinkEmail } from "@/lib/email";
+import { sendMagicLinkEmail, sendOtpEmail } from "@/lib/email";
 import { getSiteUrl } from "@/lib/site";
 import { getAuthStore, getIdentityStore } from "@/lib/auth";
 import {
   MAGIC_LINK_TTL_SECONDS,
+  MAX_OTP_ATTEMPTS,
+  OTP_TTL_SECONDS,
   displayNameFromEmail,
+  generateOtpCode,
   hashSecret,
   normalizeEmailInput,
 } from "@/lib/auth/email-challenges";
@@ -30,6 +33,19 @@ export type MagicLinkRequestResult =
 export type EmailSignInResult =
   | { kind: "signed_in"; user: StoredUser; identityId: string }
   | { kind: "conflict" };
+
+export type OtpSignInResult =
+  | {
+      kind: "signed_in";
+      user: StoredUser;
+      identityId: string;
+      challengeId: string;
+    }
+  | { kind: "conflict"; challengeId: string }
+  | {
+      kind: "invalid";
+      reason: "invalid" | "expired" | "already_consumed" | "too_many_attempts";
+    };
 
 export function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -117,6 +133,78 @@ export async function requestMagicLinkEmail(input: {
   } catch {
     return { ok: false, reason: "error" };
   }
+}
+
+export async function requestOtpEmail(input: {
+  email: string;
+  ip: string;
+  userAgent: string;
+}): Promise<MagicLinkRequestResult> {
+  const emailNormalized = normalizeEmailInput(input.email);
+  if (!emailNormalized) return { ok: false, reason: "invalid_email" };
+
+  const ipHash = hashSecret(input.ip.trim() || "unknown");
+  const limit = await checkEmailRateLimits(ipHash, emailNormalized);
+  if (!limit.allowed) {
+    return {
+      ok: false,
+      reason: "rate_limited",
+      retryAfterSeconds: limit.retryAfterSeconds,
+    };
+  }
+
+  try {
+    const store = await getEmailChallengeStore();
+    const id = randomUUID();
+    const code = generateOtpCode();
+    const expiresAt = new Date(
+      Date.now() + OTP_TTL_SECONDS * 1000,
+    ).toISOString();
+
+    await store.create({
+      id,
+      channel: "otp",
+      emailNormalized,
+      secretHash: hashSecret(code),
+      expiresAt,
+      ipHash,
+      userAgentHash: hashSecret(input.userAgent),
+    });
+
+    const sent = await sendOtpEmail({ to: emailNormalized, code, expiresAt });
+
+    await recordAuditSafely({
+      action: "email.challenge_requested",
+      actorId: "anonymous",
+      targetType: "email_challenge",
+      targetId: id,
+      metadata: { channel: "otp", delivered: sent.ok },
+      ipHash,
+    });
+
+    return { ok: true, delivered: sent.ok };
+  } catch {
+    return { ok: false, reason: "error" };
+  }
+}
+
+export async function signInWithOtp(
+  email: string,
+  code: string,
+): Promise<OtpSignInResult> {
+  const normalized = normalizeEmailInput(email);
+  if (!normalized || !/^\d{6}$/.test(code)) {
+    return { kind: "invalid", reason: "invalid" };
+  }
+
+  const store = await getEmailChallengeStore();
+  const verified = await store.verifyOtp(normalized, code, MAX_OTP_ATTEMPTS);
+  if (!verified.ok) return { kind: "invalid", reason: verified.reason };
+
+  const result = await signInWithMagicLink(normalized);
+  return result.kind === "signed_in"
+    ? { ...result, challengeId: verified.challenge.id }
+    : { kind: "conflict", challengeId: verified.challenge.id };
 }
 
 export async function signInWithMagicLink(

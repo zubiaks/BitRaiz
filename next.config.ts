@@ -106,6 +106,14 @@ const nextConfig: NextConfig = {
         source: "/api/auth/magic-link/verify",
         headers: [{ key: "Cache-Control", value: "no-store" }],
       },
+      {
+        source: "/api/auth/otp",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+      {
+        source: "/api/auth/otp/verify",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
     ];
   },
 };
