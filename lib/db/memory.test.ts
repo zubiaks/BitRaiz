@@ -24,6 +24,7 @@ describe("MemoryDialect", () => {
       "0009_backfill_auth_identities",
       "0010_email_challenges",
       "0011_email_rate_limits",
+      "0012_webauthn_recovery_codes",
     ]);
 
     const again = await migrate(db);
@@ -40,6 +41,7 @@ describe("MemoryDialect", () => {
       "0009_backfill_auth_identities",
       "0010_email_challenges",
       "0011_email_rate_limits",
+      "0012_webauthn_recovery_codes",
     ]);
   });
 

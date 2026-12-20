@@ -27,12 +27,13 @@ type Load = {
   error: string | null;
 };
 
-type LinkStep = "idle" | "method" | "email" | "otp" | "success";
+type LinkStep = "idle" | "method" | "email" | "otp" | "passkey" | "success";
 
 const METHOD_LABEL: Record<string, string> = {
   github: "GitHub",
   magic_link: "Link mágico",
   email_password: "E-mail e senha",
+  passkey: "Passkey",
 };
 
 async function errorMessage(
@@ -71,6 +72,16 @@ export default function AccountSecurity() {
     email: "",
     challengeId: null,
     requiresOtp: false,
+    error: null,
+  });
+
+  const [recovery, setRecovery] = useState<{
+    step: "idle" | "generating" | "showing";
+    codes: string[];
+    error: string | null;
+  }>({
+    step: "idle",
+    codes: [],
     error: null,
   });
 
@@ -233,6 +244,7 @@ export default function AccountSecurity() {
         step: "success",
         error: null,
       }));
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.href = `/api/auth/github?voltar=${encodeURIComponent("/definicoes")}`;
       return;
     }
@@ -349,6 +361,183 @@ export default function AccountSecurity() {
     }
   }
 
+  async function startPasskeyRegistration() {
+    setLink((current) => ({
+      ...current,
+      step: "passkey",
+      provider: "passkey",
+      error: null,
+    }));
+    setBusy("passkey-send");
+
+    try {
+      const response = await fetch("/api/auth/passkeys/register/options", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({}),
+      });
+
+      if (response.status === 403) {
+        setLink((current) => ({
+          ...current,
+          step: "idle",
+          error: REAUTH_MESSAGE,
+        }));
+        return;
+      }
+
+      if (!response.ok) {
+        setLink((current) => ({
+          ...current,
+          step: "idle",
+          error: "Não foi possível iniciar o registo da passkey.",
+        }));
+        return;
+      }
+
+      const json = (await response.json()) as {
+        challengeId?: string;
+        rpId?: string;
+        origin?: string;
+        userId?: string;
+        userName?: string;
+        userDisplayName?: string;
+      };
+
+      const publicKey = {
+        rp: { id: json.rpId, name: "BitRaiz" },
+        user: {
+          id: json.userId ?? "",
+          name: json.userName ?? "",
+          displayName: json.userDisplayName ?? "",
+        },
+        challenge: json.challengeId ?? "",
+        pubKeyCredParams: [
+          { type: "public-key", alg: -7 },
+          { type: "public-key", alg: -257 },
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: "platform",
+          residentKey: "preferred",
+          requireResidentKey: false,
+          userVerification: "preferred",
+        },
+        timeout: 60000,
+      };
+
+      const credential = await (
+        navigator.credentials as unknown as {
+          create: (options: { publicKey: unknown }) => Promise<{
+            id: string;
+            rawId: ArrayBuffer | null;
+            response: {
+              attestationObject: ArrayBuffer | null;
+              clientDataJSON: ArrayBuffer | null;
+            };
+            type: string;
+          }>;
+        }
+      ).create({ publicKey });
+
+      const response2 = await fetch("/api/auth/passkeys/register/verify", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          id: credential.id,
+          rawId: credential.rawId
+            ? Array.from(new Uint8Array(credential.rawId))
+                .map((b) => b.toString(16).padStart(2, "0"))
+                .join("")
+            : "",
+          response: {
+            attestationObject: credential.response.attestationObject
+              ? Array.from(
+                  new Uint8Array(credential.response.attestationObject),
+                )
+                  .map((b) => b.toString(16).padStart(2, "0"))
+                  .join("")
+              : "",
+            clientDataJSON: credential.response.clientDataJSON
+              ? Array.from(new Uint8Array(credential.response.clientDataJSON))
+                  .map((b) => b.toString(16).padStart(2, "0"))
+                  .join("")
+              : "",
+          },
+          type: credential.type,
+        }),
+      });
+
+      if (response2.status === 409) {
+        setLink((current) => ({
+          ...current,
+          step: "idle",
+          error: "Esta passkey já está registada.",
+        }));
+        return;
+      }
+
+      if (!response2.ok) {
+        setLink((current) => ({
+          ...current,
+          step: "idle",
+          error: "Não foi possível concluir o registo da passkey.",
+        }));
+        return;
+      }
+
+      setLink((current) => ({ ...current, step: "success", error: null }));
+      await refresh();
+    } catch {
+      setLink((current) => ({
+        ...current,
+        step: "idle",
+        error: "Não foi possível concluir o registo da passkey.",
+      }));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function generateRecoveryCodes() {
+    setRecovery((current) => ({ ...current, step: "generating", error: null }));
+    setBusy("recovery-gen");
+
+    try {
+      const response = await fetch("/api/auth/recovery-codes/regenerate", {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        setRecovery((current) => ({
+          ...current,
+          step: "idle",
+          error: "Não foi possível gerar os códigos.",
+        }));
+        return;
+      }
+
+      const json = (await response.json()) as {
+        codes?: string[];
+        count?: number;
+      };
+
+      setRecovery((current) => ({
+        ...current,
+        step: "showing",
+        codes: json.codes ?? [],
+        error: null,
+      }));
+    } catch {
+      setRecovery((current) => ({
+        ...current,
+        step: "idle",
+        error: "Não foi possível gerar os códigos.",
+      }));
+    } finally {
+      setBusy(null);
+    }
+  }
+
   function cancelLink() {
     setLink({
       step: "idle",
@@ -451,13 +640,22 @@ export default function AccountSecurity() {
           </legend>
 
           {link.step === "idle" ? (
-            <button
-              type="button"
-              onClick={() => void startLink("github")}
-              disabled={busy !== null}
-            >
-              Associar GitHub
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => void startLink("github")}
+                disabled={busy !== null}
+              >
+                Associar GitHub
+              </button>
+              <button
+                type="button"
+                onClick={() => void startPasskeyRegistration()}
+                disabled={busy !== null}
+              >
+                Associar passkey
+              </button>
+            </>
           ) : null}
 
           {link.step === "email" ? (
@@ -533,6 +731,14 @@ export default function AccountSecurity() {
             </>
           ) : null}
 
+          {link.step === "passkey" ? (
+            <p className="note">
+              A passkey está a ser registada no seu dispositivo. Confirme com o
+              leitor biométrico, PIN ou chave de segurança quando o browser
+              pedir.
+            </p>
+          ) : null}
+
           {link.step === "success" ? (
             <p className="note" role="status">
               Método associado com sucesso. A lista foi atualizada.
@@ -605,6 +811,68 @@ export default function AccountSecurity() {
         >
           {busy === "revoke-all" ? "A terminar…" : "Terminar todas as sessões"}
         </button>
+      </fieldset>
+
+      <fieldset
+        disabled={busy !== null}
+        style={{ display: "grid", gap: "0.75rem", marginTop: "0.5rem" }}
+      >
+        <legend style={{ fontWeight: 600 }}>Códigos de recuperação</legend>
+        <p className="note">
+          Os códigos de recuperação permitem entrar se não tiver acesso à
+          passkey. Gera um lote e guarda-os num sítio seguro. Cada código serve
+          uma só vez.
+        </p>
+
+        {recovery.step === "idle" ? (
+          <button
+            type="button"
+            onClick={() => void generateRecoveryCodes()}
+            disabled={busy === "recovery-gen"}
+          >
+            {busy === "recovery-gen"
+              ? "A gerar…"
+              : "Gerar códigos de recuperação"}
+          </button>
+        ) : null}
+
+        {recovery.step === "showing" && recovery.codes.length > 0 ? (
+          <>
+            <p className="note" role="status">
+              {recovery.codes.length} código(s) gerado(s). Copie-os agora — não
+              serão mostrados novamente.
+            </p>
+            <ul
+              style={{
+                display: "grid",
+                gap: "0.5rem",
+                margin: 0,
+                paddingLeft: 0,
+                listStyle: "none",
+              }}
+            >
+              {recovery.codes.map((code) => (
+                <li key={code} style={{ fontFamily: "monospace" }}>
+                  {code}
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() =>
+                setRecovery({ step: "idle", codes: [], error: null })
+              }
+            >
+              Fechar
+            </button>
+          </>
+        ) : null}
+
+        {recovery.error ? (
+          <p className="error" role="alert">
+            {recovery.error}
+          </p>
+        ) : null}
       </fieldset>
     </div>
   );

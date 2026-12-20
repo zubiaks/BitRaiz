@@ -56,6 +56,9 @@ export async function eraseAccount(
       contributionsAnonymised: 0,
       identitiesDeleted: 0,
       authSessionsRevoked: 0,
+      webauthnCredentialsDeleted: 0,
+      webauthnChallengesDeleted: 0,
+      recoveryCodesDeleted: 0,
       threadsAnonymised: 0,
       repliesAnonymised: 0,
     };
@@ -109,6 +112,24 @@ export async function eraseAccount(
       [userId],
     );
 
+    // (c1) WebAuthn e códigos de recuperação (0012) — antes do users,
+    // para não ficar com órfãos mesmo com ON DELETE CASCADE.
+    const webauthnCredentialsDeleted = await count(
+      tx,
+      `delete from webauthn_credentials where user_id = $1`,
+      [userId],
+    );
+    const webauthnChallengesDeleted = await count(
+      tx,
+      `delete from webauthn_challenges where user_id = $1`,
+      [userId],
+    );
+    const recoveryCodesDeleted = await count(
+      tx,
+      `delete from recovery_codes where user_id = $1`,
+      [userId],
+    );
+
     // (d) Resto — e o `users` por último.
     const favourites = await count(
       tx,
@@ -135,6 +156,9 @@ export async function eraseAccount(
       contributionsAnonymised,
       identitiesDeleted,
       authSessionsRevoked,
+      webauthnCredentialsDeleted,
+      webauthnChallengesDeleted,
+      recoveryCodesDeleted,
       threadsAnonymised,
       repliesAnonymised,
     };

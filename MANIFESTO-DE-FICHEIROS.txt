@@ -78,6 +78,13 @@
 ./app/api/auth/otp/route.test.ts
 ./app/api/auth/otp/route.ts
 ./app/api/auth/otp/verify/route.ts
+./app/api/auth/passkeys/[id]/route.ts
+./app/api/auth/passkeys/auth/options/route.ts
+./app/api/auth/passkeys/auth/verify/route.ts
+./app/api/auth/passkeys/register/options/route.ts
+./app/api/auth/passkeys/register/verify/route.ts
+./app/api/auth/recovery-codes/consume/route.ts
+./app/api/auth/recovery-codes/regenerate/route.ts
 ./app/api/auth/route.test.ts
 ./app/api/auth/sair/route.ts
 ./app/api/auth/sessions/route.ts
@@ -340,6 +347,7 @@
 ./lib/auth/store.ts
 ./lib/auth/stores/memory-email-challenges.ts
 ./lib/auth/stores/memory-rate-limit.ts
+./lib/auth/stores/memory-webauthn.ts
 ./lib/auth/stores/postgres-account.test.ts
 ./lib/auth/stores/postgres-account.ts
 ./lib/auth/stores/postgres-email-challenges.ts
@@ -351,10 +359,13 @@
 ./lib/auth/stores/postgres-rate-limit.ts
 ./lib/auth/stores/postgres-store.test.ts
 ./lib/auth/stores/postgres-store.ts
+./lib/auth/stores/postgres-webauthn.ts
 ./lib/auth/test-identity-store.ts
 ./lib/auth/tokens.test.ts
 ./lib/auth/tokens.ts
 ./lib/auth/types.ts
+./lib/auth/webauthn-store.ts
+./lib/auth/webauthn.ts
 ./lib/changelog.test.ts
 ./lib/community/index.ts
 ./lib/community/store.test.ts

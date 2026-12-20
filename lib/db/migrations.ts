@@ -564,6 +564,63 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0012_webauthn_recovery_codes",
+    async up(db) {
+      // Credenciais WebAuthn (passkeys) ligadas a um utilizador autenticado.
+      await db.query(`
+        create table if not exists webauthn_credentials (
+          id             uuid primary key,
+          user_id        text not null references users(id) on delete cascade,
+          credential_id  text not null unique,
+          public_key_b64 text not null,
+          sign_count     bigint not null default 0 check (sign_count >= 0),
+          transports     jsonb not null default '[]'::jsonb,
+          aaguid         text,
+          nickname       text,
+          backed_up      boolean not null default false,
+          created_at     timestamptz not null default now(),
+          last_used_at   timestamptz
+        )
+      `);
+      await db.query(
+        `create index if not exists webauthn_credentials_user_created_idx
+           on webauthn_credentials (user_id, created_at desc)`,
+      );
+
+      // Desafios WebAuthn: uso único, expiração curta, propósito definido.
+      await db.query(`
+        create table if not exists webauthn_challenges (
+          id            uuid primary key,
+          user_id       text references users(id) on delete cascade,
+          purpose       text not null check (purpose in ('registration', 'authentication', 'step_up')),
+          challenge_hash text not null unique,
+          expires_at    timestamptz not null,
+          used_at       timestamptz,
+          created_at    timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists webauthn_challenges_user_purpose_idx
+           on webauthn_challenges (user_id, purpose, expires_at desc)`,
+      );
+
+      // Códigos de recuperação de uso único, guardados só como hash.
+      await db.query(`
+        create table if not exists recovery_codes (
+          id         uuid primary key,
+          user_id    text not null references users(id) on delete cascade,
+          code_hash  text not null,
+          used_at    timestamptz,
+          created_at timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists recovery_codes_user_unused_idx
+           on recovery_codes (user_id, used_at)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

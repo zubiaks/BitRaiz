@@ -81,6 +81,10 @@ export type ErasedAccount = {
   /** Identidades (auth_identities) e sessões (auth_sessions) do modelo 0006. */
   identitiesDeleted: number;
   authSessionsRevoked: number;
+  /** WebAuthn e códigos de recuperação (0012). */
+  webauthnCredentialsDeleted: number;
+  webauthnChallengesDeleted: number;
+  recoveryCodesDeleted: number;
   /** Fórum: texto do autor anonimizado para «Membro eliminado». */
   threadsAnonymised: number;
   repliesAnonymised: number;
