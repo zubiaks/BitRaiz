@@ -350,4 +350,72 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
     );
     expect(reports.rows[0].reporter_user_id).toBeNull();
   });
+
+  it("apaga preferências de notificação e mutes de tópico do utilizador eliminado", async () => {
+    const { db } = await setup();
+    await seed(db, "u-001", "ana", "Ana");
+    await seed(db, "u-002", "bruno", "Bruno");
+
+    await db.query(
+      `insert into forum_notification_preferences
+        (user_id, notify_replies, notify_mentions, notify_moderation, updated_at)
+       values ($1, true, true, true, $2)`,
+      ["u-001", "2026-12-01T00:00:00.000Z"],
+    );
+    await db.query(
+      `insert into forum_notification_preferences
+        (user_id, notify_replies, notify_mentions, notify_moderation, updated_at)
+       values ($1, false, true, true, $2)`,
+      ["u-002", "2026-12-01T00:00:00.000Z"],
+    );
+    await db.query(
+      `insert into forum_thread_mutes (user_id, thread_slug, created_at)
+       values ($1, 'slug-ana', $2)`,
+      ["u-001", "2026-12-01T00:00:00.000Z"],
+    );
+    await db.query(
+      `insert into forum_thread_mutes (user_id, thread_slug, created_at)
+       values ($1, 'slug-bruno', $2)`,
+      ["u-002", "2026-12-01T00:00:00.000Z"],
+    );
+
+    const erased = await eraseAccount(db, "u-001");
+
+    expect(erased.preferencesDeleted).toBe(1);
+    expect(erased.mutesDeleted).toBe(1);
+
+    const prefs = await db.query(
+      `select id from forum_notification_preferences where user_id = $1`,
+      ["u-001"],
+    );
+    expect(prefs.rowCount).toBe(0);
+
+    const mutes = await db.query(
+      `select id from forum_thread_mutes where user_id = $1`,
+      ["u-001"],
+    );
+    expect(mutes.rowCount).toBe(0);
+
+    // u-002 permanece intacto
+    const prefsBruno = await db.query(
+      `select id from forum_notification_preferences where user_id = $1`,
+      ["u-002"],
+    );
+    expect(prefsBruno.rowCount).toBe(1);
+
+    const mutesBruno = await db.query(
+      `select id from forum_thread_mutes where user_id = $1`,
+      ["u-002"],
+    );
+    expect(mutesBruno.rowCount).toBe(1);
+  });
+
+  it("não regista preferências nem mutes quando não existem registos", async () => {
+    const { db } = await setup();
+
+    const erased = await eraseAccount(db, "u-001");
+
+    expect(erased.preferencesDeleted).toBe(0);
+    expect(erased.mutesDeleted).toBe(0);
+  });
 });

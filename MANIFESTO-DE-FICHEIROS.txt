@@ -62,6 +62,7 @@
 ./app/admin/page.tsx
 ./app/api/admin/audit/route.test.ts
 ./app/api/admin/audit/route.ts
+./app/api/admin/auditoria/route.test.ts
 ./app/api/admin/auditoria/route.ts
 ./app/api/admin/moderacao/route.test.ts
 ./app/api/admin/moderacao/route.ts

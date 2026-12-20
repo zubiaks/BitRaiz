@@ -265,6 +265,76 @@ describe("leitura e paginação de auditoria", () => {
     ).toEqual(["s2", "i1"]);
   });
 
+  it("filtra por threadSlug no sink de memória", async () => {
+    const store = createMemoryAuditStore();
+
+    await store.write(
+      createAuditEvent({
+        action: "thread.locked",
+        actorId: "u1",
+        targetType: "thread",
+        targetId: "t-ana",
+        metadata: { threadSlug: "slug-ana" },
+        createdAt: "2026-01-01T00:00:00.000Z",
+      }),
+    );
+    await store.write(
+      createAuditEvent({
+        action: "forum.reply_hidden",
+        actorId: "u2",
+        targetType: "thread",
+        targetId: "t-bruno",
+        metadata: { threadSlug: "slug-bruno" },
+        createdAt: "2026-01-02T00:00:00.000Z",
+      }),
+    );
+
+    expect(
+      (await store.list({ threadSlug: "slug-ana" })).map((e) => e.targetId),
+    ).toEqual(["t-ana"]);
+    expect(
+      (await store.list({ threadSlug: "slug-bruno" })).map((e) => e.targetId),
+    ).toEqual(["t-bruno"]);
+    expect(await store.list({ threadSlug: "inexistente" })).toHaveLength(0);
+  });
+
+  it("filtra por intervalo from/to no sink de memória", async () => {
+    const store = createMemoryAuditStore();
+
+    await store.write(
+      createAuditEvent({
+        action: "thread.locked",
+        actorId: "u1",
+        targetType: "thread",
+        targetId: "t-1",
+        createdAt: "2026-01-01T00:00:00.000Z",
+      }),
+    );
+    await store.write(
+      createAuditEvent({
+        action: "forum.reply_hidden",
+        actorId: "u2",
+        targetType: "thread",
+        targetId: "r-2",
+        createdAt: "2026-01-02T00:00:00.000Z",
+      }),
+    );
+
+    expect(
+      (await store.list({ from: "2026-01-02T00:00:00.000Z" })).map(
+        (e) => e.targetId,
+      ),
+    ).toEqual(["r-2"]);
+    expect(
+      (await store.list({ to: "2026-01-01T23:59:59.999Z" })).map(
+        (e) => e.targetId,
+      ),
+    ).toEqual(["t-1"]);
+    expect(await store.list({ from: "2026-01-03T00:00:00.000Z" })).toHaveLength(
+      0,
+    );
+  });
+
   it("lê da tabela audit_events com filtros, offset e metadata sanitizada", async () => {
     const db = new MemoryDialect();
     await migrate(db);

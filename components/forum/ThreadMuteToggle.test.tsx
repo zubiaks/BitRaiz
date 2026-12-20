@@ -28,12 +28,6 @@ function lastCall(mock: FetchMock): FetchCall | undefined {
     FetchCall | undefined;
 }
 
-function lastBody(mock: FetchMock): unknown {
-  const call = lastCall(mock);
-  if (!call || !call[1]) return undefined;
-  return JSON.parse(String(call[1].body));
-}
-
 describe("components/forum/ThreadMuteToggle", () => {
   afterEach(() => {
     cleanup();
@@ -66,6 +60,24 @@ describe("components/forum/ThreadMuteToggle", () => {
     const [firstInput] = lastCall(fetchMock)!;
     expect(String(firstInput)).toContain("threadSlug=topico-um");
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("authenticated=false: não faz fetch de sonda nem renderiza botão", async () => {
+    const fetchMock = mockFetch(() => {
+      return {
+        ok: false,
+        status: 404,
+        json: async () => ({ error: "not_found" }),
+      } as unknown as Response;
+    });
+
+    render(<ThreadMuteToggle threadSlug="topico-um" authenticated={false} />);
+
+    // Dá tempo para qualquer efeito disparar.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.queryByRole("button")).toBeNull();
   });
 
@@ -137,8 +149,14 @@ describe("components/forum/ThreadMuteToggle", () => {
       screen.getByRole("button", { name: /Silenciar tópico/ }),
     );
 
-    const button = screen.getByRole("button", { name: /Silenciar tópico/ });
-    fireEvent.click(button);
+    const button = await waitFor(() =>
+      screen.getByRole("button", { name: /Silenciar tópico/ }),
+    );
+
+    await act(async () => {
+      fireEvent.click(button);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith(
@@ -149,11 +167,6 @@ describe("components/forum/ThreadMuteToggle", () => {
           body: JSON.stringify({ threadSlug: "topico-um", muted: true }),
         }),
       );
-    });
-
-    expect(lastBody(fetchMock)).toEqual({
-      threadSlug: "topico-um",
-      muted: true,
     });
   });
 

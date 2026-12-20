@@ -20,6 +20,8 @@ const ALLOWED_EXPORT_FIELDS = [
   "createdAt",
 ] as const;
 
+const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
+
 export const dynamic = "force-dynamic";
 
 function sanitizeExportEntry(event: {
@@ -74,14 +76,14 @@ export async function GET(request: Request) {
   if (!user) {
     return NextResponse.json(
       { error: "Autenticação obrigatória." },
-      { status: 401 },
+      { status: 401, headers: NO_STORE_HEADERS },
     );
   }
 
   if (!userCan(user, "admin:view_audit")) {
     return NextResponse.json(
       { error: "Sem permissão para consultar a auditoria." },
-      { status: 403 },
+      { status: 403, headers: NO_STORE_HEADERS },
     );
   }
 
@@ -129,16 +131,19 @@ export async function GET(request: Request) {
       });
     }
 
-    return NextResponse.json({
-      count: entries.length,
-      entries,
-      limit,
-      offset,
-    });
+    return NextResponse.json(
+      {
+        count: entries.length,
+        entries,
+        limit,
+        offset,
+      },
+      { status: 200, headers: NO_STORE_HEADERS },
+    );
   } catch {
     return NextResponse.json(
       { error: "Não foi possível carregar o registo de auditoria." },
-      { status: 500 },
+      { status: 500, headers: NO_STORE_HEADERS },
     );
   }
 }

@@ -9,6 +9,10 @@
  * - Tratar 401 em silêncio: utilizadores sem sessão não veem o botão;
  * - Exibir um controlo discreto (aria-pressed) ao lado do cabeçalho do tópico.
  *
+ * Quando o Server Component já conhece a sessão (p. ex. `/forum/[slug]`), pode
+ * passar `authenticated` para evitar o *fetch* de sonda que devolve `401` para
+ * quem não tem sessão — sem *flicker* nem pedido duplicado.
+ *
  * É um componente cliente isolado: faz fetch direto às rotas da API e nunca
  * depende de dados do Server Component.
  */
@@ -19,6 +23,8 @@ import { useCallback, useEffect, useState } from "react";
 
 interface ThreadMuteToggleProps {
   threadSlug: string;
+  /** Quando o Server Component já resolveu a sessão, evita o *fetch* sonda. */
+  authenticated?: boolean;
 }
 
 interface PreferencesPayload {
@@ -26,13 +32,19 @@ interface PreferencesPayload {
   isThreadMuted?: boolean;
 }
 
-export function ThreadMuteToggle({ threadSlug }: ThreadMuteToggleProps) {
-  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+export function ThreadMuteToggle({
+  threadSlug,
+  authenticated: authenticatedProp,
+}: ThreadMuteToggleProps) {
+  const [authenticated, setAuthenticated] = useState<boolean | null>(
+    authenticatedProp === undefined ? null : authenticatedProp,
+  );
   const [muted, setMuted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadState = useCallback(async () => {
+    if (authenticated === false) return;
     try {
       const params = new URLSearchParams({ threadSlug });
       const res = await fetch(
@@ -59,14 +71,17 @@ export function ThreadMuteToggle({ threadSlug }: ThreadMuteToggleProps) {
     } catch {
       // Falhas transitórias de rede não devem bloquear a leitura do tópico.
     }
-  }, [threadSlug]);
+  }, [threadSlug, authenticated]);
 
   useEffect(() => {
+    // Se o servidor já disse que não há sessão, não há o que sondar.
+    if (authenticated === false) return;
+
     const timer = window.setTimeout(() => {
       void loadState();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [loadState]);
+  }, [loadState, authenticated]);
 
   const handleToggle = async () => {
     if (busy) return;

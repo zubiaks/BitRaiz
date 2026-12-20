@@ -9,6 +9,18 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.26.0] — 2026-12-20
+
+### Acrescentado
+
+- **Regressão de apagamento de conta:** testes de `eraseAccount` validam que `forum_thread_mutes` e `forum_notification_preferences` ficam a zero linhas para o utilizador eliminado (e intactos para terceiros), em `preferencesDeleted` e `mutesDeleted`.
+- **Auditoria coberta:** testes de `GET /api/admin/auditoria` cobrem filtros combinados (`action`, `actorUserId`, `threadSlug`, `from`/`to`), exportação `csv`/`jsonl` restrita ao allowlist (sem PII), `401`/`403` fail-closed e `Cache-Control: no-store` em todas as respostas.
+- **ThreadMuteToggle sem sonda de 401:** aceita `authenticated` do Server Component para evitar o _fetch_ de sonda quando não há sessão — sem _flicker_ nem pedido redundante entre tópicos.
+
+### Alterado
+
+- `GET /api/admin/auditoria` envia `Cache-Control: no-store` também nas respostas JSON (401/403/lista/500), não apenas na exportação.
+
 ## [0.25.0] — 2026-12-20
 
 ### Acrescentado

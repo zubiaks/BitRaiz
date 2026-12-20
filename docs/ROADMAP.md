@@ -1,7 +1,13 @@
 # Roadmap
 
-Versão atual: **0.25.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.26.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.26.0 — concluído · Confiança operacional e de privacidade
+
+- **Apagamento de conta seguro:** testes de regressão de `eraseAccount` validam que `forum_thread_mutes` e `forum_notification_preferences` ficam a zero linhas para o utilizador eliminado (`preferencesDeleted` / `mutesDeleted`) e permanecem intactos para terceiros.
+- **Auditoria coberta:** testes de `GET /api/admin/auditoria` cobrem filtros combinados (`action`, `actorUserId`, `threadSlug`, `from`/`to`), exportação CSV/JSONL restrita ao allowlist (zero PII), `401`/`403` fail-closed e `Cache-Control: no-store` em todas as respostas.
+- **ThreadMuteToggle sem sonda de 401:** aceita `authenticated` do Server Component para evitar o _fetch_ de sonda quando não há sessão — sem _flicker_ nem pedido redundante entre tópicos.
 
 ## 0.25.0 — concluído · Preferências de notificação, pesquisa enriquecida e auditoria exportável
 

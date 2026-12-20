@@ -142,7 +142,10 @@ export default async function ForumThreadPage({
           flexWrap: "wrap",
         }}
       >
-        <ThreadMuteToggle threadSlug={thread.slug} />
+        <ThreadMuteToggle
+          threadSlug={thread.slug}
+          authenticated={Boolean(user)}
+        />
         <ForumModerationActions
           canModerate={canModerate}
           thread={{
