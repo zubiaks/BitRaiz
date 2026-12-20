@@ -3,6 +3,13 @@ import { MemoryDialect } from "@/lib/db/memory";
 import { migrate } from "@/lib/db/migrate";
 import { PostgresIdentityStore } from "@/lib/auth/stores/postgres-identity";
 
+// Mock de crypto.randomUUID para IDs determinísticos e evitar flake em
+// asserções de exclusão de providerSubject (ex.: "111", "222") no JSON.
+let uuidCounter = 0;
+vi.stubGlobal("crypto", {
+  randomUUID: () => `test-uuid-${uuidCounter++}`,
+} as unknown as Crypto);
+
 const db = new MemoryDialect();
 const store = new PostgresIdentityStore(db);
 
