@@ -1,7 +1,14 @@
 # Roadmap
 
-Versão atual: **0.22.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.23.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.23.0 — em desenvolvimento · Consolidação do núcleo de fórum e moderação
+
+- **Higiene de CI:** `crypto.randomUUID` mockado em `identities/route.test.ts` para eliminar flake por colisão aleatória de UUID.
+- **Notificações completas:** `findUserByHandle` no `AuthStore` + `PostgresAuthStore`; `POST /api/forum/[slug]` resolve `@handle` de verdade via `getAuthStore()` + `findUserByHandle` no `resolveUserIdsByHandle`.
+- **Moderação inline:** `ForumModerationActions` em `/forum/[slug]` para `forum:moderate` — bloquear/desbloquear tópico e ocultar/restaurar resposta via `POST /api/admin/moderacao`, com `router.refresh()` após cada ação.
+- **Sanitização de replies ocultas:** Server Component substitui `body` por `""` para não-moderadores; moderador vê conteúdo original + aviso discreto; âncoras `#reply-${id}` mantidas.
 
 ## 0.22.1 — concluído · Notificações de resposta e menção no fórum
 

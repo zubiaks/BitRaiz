@@ -9,6 +9,15 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.23.0] — 2026-12-20
+
+### Acrescentado
+
+- **Higiene de CI:** `crypto.randomUUID` mockado em `identities/route.test.ts` para eliminar flake por colisão aleatória de UUID.
+- **Notificações completas:** `findUserByHandle` no `AuthStore` + `PostgresAuthStore`; `POST /api/forum/[slug]` resolve `@handle` de verdade via `getAuthStore()` + `findUserByHandle` no `resolveUserIdsByHandle`.
+- **Moderação inline:** `ForumModerationActions` em `/forum/[slug]` para `forum:moderate` — bloquear/desbloquear tópico e ocultar/restaurar resposta via `POST /api/admin/moderacao`, com `router.refresh()` após cada ação.
+- **Sanitização de replies ocultas:** Server Component substitui `body` por `""` para não-moderadores; moderador vê conteúdo original + aviso discreto; âncoras `#reply-${id}` mantidas.
+
 ## [0.22.1] — 2026-12-20
 
 ### Acrescentado
