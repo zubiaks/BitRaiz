@@ -42,7 +42,7 @@ describe("components/forum/NotificationBadge", () => {
   });
 
   it("sem sessão (401): não renderiza o botão nem dispara POST", async () => {
-    mockFetch({
+    const fetchMock = mockFetch({
       "/api/forum/notificacoes": {
         ok: false,
         status: 401,
@@ -51,9 +51,13 @@ describe("components/forum/NotificationBadge", () => {
     });
 
     render(<NotificationBadge />);
+
+    // Aguarda o fetch ser chamado (garante que o useEffect executou)
     await waitFor(() => {
-      expect(screen.queryByTestId("unread-notifications-badge")).toBeNull();
+      expect(fetchMock).toHaveBeenCalled();
     });
+
+    expect(screen.queryByTestId("unread-notifications-badge")).toBeNull();
     expect(screen.queryByRole("button", { name: /Notificações/ })).toBeNull();
   });
 

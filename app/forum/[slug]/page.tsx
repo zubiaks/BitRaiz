@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { currentUser } from "@/lib/auth";
 import { getForumThread } from "@/lib/forum";
 import { FORUM_CATEGORY_LABELS } from "@/lib/forum/types";
+import { userCan } from "@/lib/forum/access";
 import { BbCodeRenderer } from "@/components/forum/BbCodeRenderer";
 import ForumThreadActions from "@/components/forum/ForumThreadActions";
 import styles from "@/components/forum/Forum.module.css";
@@ -16,6 +18,21 @@ export default async function ForumThreadPage({
   const { slug } = await params;
   const thread = await getForumThread(slug);
   if (!thread) notFound();
+
+  const user = await currentUser();
+  const canModerate = user ? userCan(user, "forum:moderate") : false;
+
+  const repliesForView = thread.replies.map((reply) => {
+    if (!reply.hidden) {
+      return reply;
+    }
+
+    if (canModerate) {
+      return reply;
+    }
+
+    return { ...reply, body: "" };
+  });
 
   return (
     <main className={`container ${styles.page}`}>
@@ -65,24 +82,54 @@ export default async function ForumThreadPage({
       <section className={styles.repliesSection} aria-label="Respostas">
         <h2>Respostas ({thread.replies.length})</h2>
 
-        {thread.replies.map((reply, index) => (
-          <article key={reply.id} className={styles.postCard}>
-            <div className={styles.postGrid}>
-              <aside className={styles.authorPane}>
-                <strong>{reply.author}</strong>
-                <span>Membro da turma</span>
-              </aside>
+        {repliesForView.map((reply) => {
+          const isHidden = Boolean(reply.hidden);
 
-              <div className={styles.postBody}>
-                <header className={styles.postHeader}>
-                  <span>Resposta #{index + 1}</span>
-                  <span>{reply.createdAt.slice(0, 10)}</span>
-                </header>
-                <BbCodeRenderer source={reply.body} />
+          if (isHidden && !canModerate) {
+            return (
+              <article
+                key={reply.id}
+                id={`reply-${reply.id}`}
+                aria-label="Resposta ocultada pela moderação"
+                className={`${styles.postCard} rounded border px-4 py-3 text-sm`}
+                style={{ borderStyle: "dashed", opacity: 0.75 }}
+              >
+                <p className="italic">
+                  Esta resposta foi ocultada pela moderação.
+                </p>
+              </article>
+            );
+          }
+
+          return (
+            <article
+              key={reply.id}
+              id={`reply-${reply.id}`}
+              className="rounded border px-4 py-3"
+              style={{
+                borderStyle: isHidden ? "dashed" : "solid",
+                opacity: isHidden ? 0.85 : 1,
+              }}
+            >
+              {isHidden && canModerate && (
+                <p
+                  role="note"
+                  className="mb-2 rounded border px-2 py-1 text-xs font-medium"
+                >
+                  Resposta oculta para utilizadores comuns (visível apenas para
+                  moderação).
+                </p>
+              )}
+
+              <div className="mb-2 flex items-center justify-between text-xs opacity-75">
+                <span>{reply.author}</span>
+                <time dateTime={reply.createdAt}>{reply.createdAt}</time>
               </div>
-            </div>
-          </article>
-        ))}
+
+              <BbCodeRenderer source={reply.body} />
+            </article>
+          );
+        })}
       </section>
     </main>
   );
