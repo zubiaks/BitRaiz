@@ -26,6 +26,7 @@ describe("MemoryDialect", () => {
       "0011_email_rate_limits",
       "0012_webauthn_recovery_codes",
       "0013_indices_expiracao",
+      "0014_forum_notifications_moderation",
     ]);
 
     const again = await migrate(db);
@@ -44,6 +45,7 @@ describe("MemoryDialect", () => {
       "0011_email_rate_limits",
       "0012_webauthn_recovery_codes",
       "0013_indices_expiracao",
+      "0014_forum_notifications_moderation",
     ]);
   });
 
@@ -146,6 +148,56 @@ describe("MemoryDialect", () => {
     const db = new MemoryDialect();
     await expect(db.query(`select * from nao_existe`)).rejects.toThrow(
       /does not exist/,
+    );
+  });
+
+  it("a migração 0014 cria forum_notifications e forum_reports", async () => {
+    const db = new MemoryDialect();
+    await migrate(db);
+
+    // forum_notifications existe e aceita insert
+    await db.query(
+      `insert into forum_notifications (id, user_id, actor_user_id, thread_slug, reply_id, kind, read_at, created_at)
+       values ($1, $2, $3, $4, $5, $6, null, $7)`,
+      ["n1", "u1", "u2", "topico-1", "r1", "reply", new Date().toISOString()],
+    );
+
+    const { rows: notifRows } = await db.query(
+      `select id, user_id, kind from forum_notifications where id = $1`,
+      ["n1"],
+    );
+    expect(notifRows).toHaveLength(1);
+    expect(notifRows[0].user_id).toBe("u1");
+    expect(notifRows[0].kind).toBe("reply");
+
+    // forum_reports existe e aceita insert
+    await db.query(
+      `insert into forum_reports (id, thread_slug, reply_id, reporter_user_id, reason, status, resolved_by, resolved_at, created_at)
+       values ($1, $2, $3, $4, $5, $6, null, null, $7)`,
+      [
+        "rep1",
+        "topico-1",
+        null,
+        "u1",
+        "Spam",
+        "open",
+        new Date().toISOString(),
+      ],
+    );
+
+    const { rows: reportRows } = await db.query(
+      `select id, thread_slug, reason, status from forum_reports where id = $1`,
+      ["rep1"],
+    );
+    expect(reportRows).toHaveLength(1);
+    expect(reportRows[0].thread_slug).toBe("topico-1");
+    expect(reportRows[0].reason).toBe("Spam");
+    expect(reportRows[0].status).toBe("open");
+
+    // Índice composto existe (create index é idempotente e não lança)
+    await db.query(
+      `create index if not exists forum_notifications_user_read_created_idx
+         on forum_notifications (user_id, read_at, created_at desc)`,
     );
   });
 });

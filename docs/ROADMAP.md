@@ -1,7 +1,25 @@
 # Roadmap
 
-Versão atual: **0.21.5** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.22.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.22.0 — concluído · Notificações, denúncias e moderação do fórum
+
+- **Notificações in-app:** `forum_notifications` avisa sobre respostas a
+  tópicos que segue e menções `@handle`, com índice `(user_id, read_at,
+created_at desc)` para a badge de não lidas.
+- **Denúncias:** `forum_reports` permite denunciar tópicos e respostas,
+  protegendo a identidade de quem denuncia (`reporter_user_id` anonimizado
+  em `eraseAccount`).
+- **Migração `0014_forum_notifications_moderation`:** tabelas e índice,
+  compatível com `MemoryDialect` e Postgres/Neon.
+- **Stores:** implementações em memória e Postgres, expostas por
+  `getForumNotifications()`.
+- **Auditoria:** eventos `forum.notification_*`, `forum.report_*`,
+  `forum.thread_locked`, `forum.reply_hidden/restored` com target types
+  `forum_notification` e `forum_report`.
+- **`eraseAccount`:** apaga notificações do utilizador e anonimiza o autor
+  das denúncias, preservando o histórico de moderação.
 
 ## 0.21.5 — concluído · Exportação UI e limpeza pós-login
 

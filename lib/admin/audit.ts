@@ -14,6 +14,14 @@ export type AuditAction =
   | "thread.moved"
   | "thread.deleted"
   | "forum.staff_announce"
+  | "forum.notification_created"
+  | "forum.notification_read"
+  | "forum.report_created"
+  | "forum.report_resolved"
+  | "forum.report_dismissed"
+  | "forum.thread_locked"
+  | "forum.reply_hidden"
+  | "forum.reply_restored"
   | "auth.login"
   | "auth.login_failed_burst"
   | "identity.linked"
@@ -40,7 +48,9 @@ export type AuditTargetType =
   | "session"
   | "challenge"
   | "email_challenge"
-  | "account";
+  | "account"
+  | "forum_notification"
+  | "forum_report";
 
 export type AuditMetadataValue =
   | string

@@ -88,4 +88,7 @@ export type ErasedAccount = {
   /** Fórum: texto do autor anonimizado para «Membro eliminado». */
   threadsAnonymised: number;
   repliesAnonymised: number;
+  /** Fórum: notificações apagadas e denúncias anonimizadas (0014). */
+  notificationsDeleted: number;
+  reportsAnonymized: number;
 };

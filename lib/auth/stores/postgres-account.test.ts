@@ -109,6 +109,8 @@ describe("eraseAccount", () => {
       user: true,
       sessions: 1,
       favourites: 1,
+      notificationsDeleted: 0,
+      reportsAnonymized: 0,
     });
 
     expect(await auth.findUserById("u-001")).toBeNull();
@@ -223,6 +225,8 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
       threadsAnonymised: 1,
       repliesAnonymised: 1,
       contributionsAnonymised: 1,
+      notificationsDeleted: 0,
+      reportsAnonymized: 0,
     });
 
     // Fórum da Ana: texto do autor anonimizado (a ligação author_id passa a
@@ -278,5 +282,72 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
       ["u-002"],
     );
     expect(brunoSession.rowCount).toBe(1);
+  });
+
+  it("apaga notificações e anonimiza denúncias do utilizador eliminado", async () => {
+    const { db } = await setup();
+
+    await db.query(
+      `insert into forum_notifications (id, user_id, actor_user_id, thread_slug, reply_id, kind, read_at, created_at)
+       values ($1, $2, $3, $4, $5, $6, null, $7)`,
+      [
+        "n-ana",
+        "u-001",
+        "u-002",
+        "topico-1",
+        "r1",
+        "reply",
+        "2026-12-01T00:00:00.000Z",
+      ],
+    );
+    await db.query(
+      `insert into forum_notifications (id, user_id, actor_user_id, thread_slug, reply_id, kind, read_at, created_at)
+       values ($1, $2, $3, $4, $5, $6, null, $7)`,
+      [
+        "n-bruno",
+        "u-002",
+        null,
+        "topico-2",
+        null,
+        "mention",
+        "2026-12-01T00:00:00.000Z",
+      ],
+    );
+    await db.query(
+      `insert into forum_reports (id, thread_slug, reply_id, reporter_user_id, reason, status, resolved_by, resolved_at, created_at)
+       values ($1, $2, $3, $4, $5, $6, null, null, $7)`,
+      [
+        "rep-ana",
+        "topico-1",
+        null,
+        "u-001",
+        "Spam",
+        "open",
+        "2026-12-01T00:00:00.000Z",
+      ],
+    );
+
+    const erased = await eraseAccount(db, "u-001");
+
+    expect(erased.notificationsDeleted).toBe(1);
+    expect(erased.reportsAnonymized).toBe(1);
+
+    const notifs = await db.query(
+      `select id from forum_notifications where user_id = $1`,
+      ["u-001"],
+    );
+    expect(notifs.rowCount).toBe(0);
+
+    const notifsBruno = await db.query(
+      `select id from forum_notifications where user_id = $1`,
+      ["u-002"],
+    );
+    expect(notifsBruno.rowCount).toBe(1);
+
+    const reports = await db.query(
+      `select reporter_user_id from forum_reports where id = $1`,
+      ["rep-ana"],
+    );
+    expect(reports.rows[0].reporter_user_id).toBeNull();
   });
 });

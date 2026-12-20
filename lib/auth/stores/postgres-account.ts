@@ -61,6 +61,8 @@ export async function eraseAccount(
       recoveryCodesDeleted: 0,
       threadsAnonymised: 0,
       repliesAnonymised: 0,
+      notificationsDeleted: 0,
+      reportsAnonymized: 0,
     };
   }
 
@@ -130,6 +132,20 @@ export async function eraseAccount(
       [userId],
     );
 
+    // (c2) Notificações e denúncias do fórum (0014): apaga notificações do
+    // utilizador e anonimiza o autor das denúncias que fez (preserva o
+    // histórico de moderação sem expor quem denunciou).
+    const notificationsDeleted = await count(
+      tx,
+      `delete from forum_notifications where user_id = $1`,
+      [userId],
+    );
+    const reportsAnonymized = await count(
+      tx,
+      `update forum_reports set reporter_user_id = null where reporter_user_id = $1`,
+      [userId],
+    );
+
     // (d) Resto — e o `users` por último.
     const favourites = await count(
       tx,
@@ -161,6 +177,8 @@ export async function eraseAccount(
       recoveryCodesDeleted,
       threadsAnonymised,
       repliesAnonymised,
+      notificationsDeleted,
+      reportsAnonymized,
     };
   });
 }

@@ -392,6 +392,10 @@
 ./lib/forum/composer-profile.ts
 ./lib/forum/directory.ts
 ./lib/forum/index.ts
+./lib/forum/notifications-memory.test.ts
+./lib/forum/notifications-memory.ts
+./lib/forum/notifications-postgres.ts
+./lib/forum/notifications.ts
 ./lib/forum/post-payload.ts
 ./lib/forum/role-ui.ts
 ./lib/forum/store.test.ts

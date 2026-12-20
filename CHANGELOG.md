@@ -9,6 +9,36 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.22.0] — 2026-12-20
+
+### Acrescentado
+
+- **Notificações in-app do fórum:** `forum_notifications` (respostas e menções)
+  com índice composto para badge de não lidas e listagem paginada.
+- **Denúncias de moderação:** `forum_reports` para denunciar tópicos e
+  respostas, com estados `open`, `resolved` e `dismissed`, sem expor quem
+  denunciou.
+- **Migração `0014_forum_notifications_moderation`:** cria as duas tabelas
+  e o índice de notificações, compatível com `MemoryDialect` e Postgres/Neon.
+- **Stores de notificações e denúncias:** implementação em memória (CI) e
+  Postgres (produção), expostas por `getForumNotifications()`.
+- **`eraseAccount` alargado:** apaga notificações do utilizador e anonimiza
+  o autor das denúncias que fez, preservando o histórico de moderação.
+- **Novos eventos de auditoria:** `forum.notification_created`,
+  `forum.notification_read`, `forum.report_created`,
+  `forum.report_resolved`, `forum.report_dismissed`, `forum.thread_locked`,
+  `forum.reply_hidden`, `forum.reply_restored`, com target types
+  `forum_notification` e `forum_report`.
+
+### Alterado
+
+- `lib/auth/store.ts`: `ErasedAccount` passa a incluir
+  `notificationsDeleted` e `reportsAnonymized`.
+- `lib/auth/stores/postgres-account.ts`: `eraseAccount` apaga
+  `forum_notifications` do utilizador e anonimiza `reporter_user_id` em
+  `forum_reports`.
+- `lib/admin/audit.ts`: novas ações de moderação e tipos de alvo do fórum.
+
 ## [0.21.5] — 2026-12-20
 
 ### Acrescentado

@@ -644,6 +644,45 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0014_forum_notifications_moderation",
+    async up(db) {
+      // ── Notificações in-app do fórum: respostas e menções.
+      await db.query(`
+        create table if not exists forum_notifications (
+          id             uuid primary key,
+          user_id        text not null references users(id) on delete cascade,
+          actor_user_id  text,
+          thread_slug    text not null,
+          reply_id       text,
+          kind           text not null
+                         check (kind in ('reply', 'mention', 'moderation')),
+          read_at        timestamptz,
+          created_at     timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists forum_notifications_user_read_created_idx
+           on forum_notifications (user_id, read_at, created_at desc)`,
+      );
+
+      // ── Denúncias de tópicos e respostas (moderação assistida).
+      await db.query(`
+        create table if not exists forum_reports (
+          id               uuid primary key,
+          thread_slug      text,
+          reply_id         text,
+          reporter_user_id text references users(id) on delete set null,
+          reason           text not null,
+          status           text not null
+                           check (status in ('open', 'resolved', 'dismissed')),
+          resolved_by      text,
+          resolved_at      timestamptz,
+          created_at       timestamptz not null default now()
+        )
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

@@ -19,6 +19,12 @@ import {
   type CreateForumThreadInput,
   type ListForumQuery,
 } from "./store";
+import {
+  createMemoryNotificationsStore,
+  resetForumNotificationsStoreForTests,
+} from "./notifications-memory";
+import { PostgresNotificationsStore } from "./notifications-postgres";
+import type { ForumNotificationsStore } from "./notifications";
 import type { ForumThread } from "./types";
 import { mapForumThreadToSearchItem } from "@/lib/search-index";
 import type { SearchableItem } from "@/lib/search";
@@ -97,4 +103,28 @@ export async function toggleForumThreadResolved(slug: string) {
   return store.toggleResolved(slug);
 }
 
-export { resetForumStoreForTests };
+let cachedNotificationsStorePromise: Promise<ForumNotificationsStore> | null =
+  null;
+
+function getForumNotificationsStore(): Promise<ForumNotificationsStore> {
+  if (cachedNotificationsStorePromise) return cachedNotificationsStorePromise;
+
+  const databaseUrl = process.env.COMMUNITY_DATABASE_URL?.trim();
+  if (!databaseUrl) {
+    cachedNotificationsStorePromise = Promise.resolve(
+      createMemoryNotificationsStore(),
+    );
+    return cachedNotificationsStorePromise;
+  }
+
+  cachedNotificationsStorePromise = getPostgresDialect().then(
+    (dialect) => new PostgresNotificationsStore(dialect),
+  );
+  return cachedNotificationsStorePromise;
+}
+
+export async function getForumNotifications() {
+  return getForumNotificationsStore();
+}
+
+export { resetForumStoreForTests, resetForumNotificationsStoreForTests };
