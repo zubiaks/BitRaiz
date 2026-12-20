@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { recordAuditSafely } from "@/lib/admin/audit";
 import { authEnabled, startSession } from "@/lib/auth";
+import { pruneExpiredData } from "@/lib/auth/prune";
 import { clientIp, signInWithOtp } from "@/lib/auth/email-auth";
 import {
   SESSION_COOKIE,
@@ -93,6 +94,8 @@ export async function POST(request: NextRequest) {
       metadata: { channel: "otp" },
       ipHash,
     });
+
+    void pruneExpiredData();
 
     return response;
   } catch {

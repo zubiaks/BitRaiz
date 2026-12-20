@@ -1,7 +1,16 @@
 # Roadmap
 
-Versão atual: **0.21.4** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.21.5** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.21.5 — concluído · Exportação UI e limpeza pós-login
+
+- **Botão de exportação de dados em `/definicoes`:** `AccountSecurity.tsx`
+  oferece descarregar o snapshot JSON da conta (`GET /api/auth/exportar`) com
+  feedback claro quando é preciso reautenticar (step-up de 15 minutos).
+- **Limpeza oportunista após login:** `pruneExpiredData()` é acionada (fire and
+  forget) ao concluir login via GitHub, magic-link e OTP, para que sessões e
+  desafios expirados não cresçam indefinidamente.
 
 ## 0.21.4 — concluído · Ciclo de vida da conta
 

@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { recordAuditSafely } from "@/lib/admin/audit";
 import { authEnabled, startSession } from "@/lib/auth";
+import { pruneExpiredData } from "@/lib/auth/prune";
 import { clientIp, signInWithMagicLink } from "@/lib/auth/email-auth";
 import { getEmailChallengeStore } from "@/lib/auth/email-store";
 import {
@@ -99,6 +100,8 @@ export async function POST(request: NextRequest) {
       metadata: { channel: "magic_link" },
       ipHash,
     });
+
+    void pruneExpiredData();
 
     return response;
   } catch {

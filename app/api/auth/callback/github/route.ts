@@ -28,6 +28,7 @@ import {
   startSession,
 } from "@/lib/auth";
 import { resolveAuthOrLink } from "@/lib/auth/resolve";
+import { pruneExpiredData } from "@/lib/auth/prune";
 import { recordAuditSafely } from "@/lib/admin/audit";
 import type { LinkResolution } from "@/lib/auth/identities";
 import type { AuthProvider } from "@/lib/auth/types";
@@ -146,6 +147,7 @@ export async function GET(request: NextRequest) {
           cookieOptions(SESSION_DAYS * 24 * 60 * 60),
         );
         response.cookies.delete(OAUTH_COOKIE);
+        void pruneExpiredData();
         return response;
       }
 
@@ -178,6 +180,7 @@ export async function GET(request: NextRequest) {
           cookieOptions(SESSION_DAYS * 24 * 60 * 60),
         );
         response.cookies.delete(OAUTH_COOKIE);
+        void pruneExpiredData();
         return response;
       }
     }

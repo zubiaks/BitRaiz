@@ -9,6 +9,17 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.21.5] — 2026-12-20
+
+### Acrescentado
+
+- **Botão de exportação de dados em `/definicoes`:** `AccountSecurity.tsx`
+  oferece descarregar o snapshot JSON da conta (`GET /api/auth/exportar`) com
+  feedback claro quando é preciso reautenticar (step-up de 15 minutos).
+- **Limpeza oportunista após login:** `pruneExpiredData()` é acionada (fire and
+  forget) ao concluir login via GitHub, magic-link e OTP, para que sessões e
+  desafios expirados não cresçam indefinidamente.
+
 ## [0.21.4] — 2026-12-20
 
 ### Acrescentado

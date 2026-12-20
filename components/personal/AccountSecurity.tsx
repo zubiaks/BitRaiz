@@ -85,6 +85,9 @@ export default function AccountSecurity() {
     error: null,
   });
 
+  const [exportBusy, setExportBusy] = useState<boolean>(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+
   const refresh = useCallback(async () => {
     setLoad((current) => ({ ...current, loading: true, error: null }));
     try {
@@ -538,6 +541,45 @@ export default function AccountSecurity() {
     }
   }
 
+  async function exportarDados() {
+    setExportBusy(true);
+    setExportError(null);
+    try {
+      const response = await fetch("/api/auth/exportar", { cache: "no-store" });
+      if (response.status === 403) {
+        setExportError(
+          await errorMessage(
+            response,
+            "Não foi possível exportar os teus dados. Tenta novamente.",
+          ),
+        );
+        return;
+      }
+      if (!response.ok) {
+        setExportError(
+          "Não foi possível exportar os teus dados. Tenta novamente.",
+        );
+        return;
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download =
+        response.headers
+          .get("content-disposition")
+          ?.match(/filename="([^"]+)"/)?.[1] ?? "bitraiz-export.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch {
+      setExportError("Sem ligação. Tenta novamente em instantes.");
+    } finally {
+      setExportBusy(false);
+    }
+  }
+
   function cancelLink() {
     setLink({
       step: "idle",
@@ -873,6 +915,32 @@ export default function AccountSecurity() {
             {recovery.error}
           </p>
         ) : null}
+      </fieldset>
+
+      <fieldset
+        disabled={exportBusy || busy !== null}
+        style={{ display: "grid", gap: "0.75rem", marginTop: "0.5rem" }}
+      >
+        <legend style={{ fontWeight: 600 }}>Exportar os teus dados</legend>
+        <p className="note">
+          Descarrega um ficheiro JSON com uma cópia do teu perfil, identidades
+          ligadas, sessões ativas, eventos de auditoria e contribuições. Não
+          inclui senhas, chaves nem códigos de recuperação.
+        </p>
+
+        {exportError ? (
+          <p className="error" role="alert">
+            {exportError}
+          </p>
+        ) : null}
+
+        <button
+          type="button"
+          onClick={() => void exportarDados()}
+          disabled={exportBusy || busy !== null}
+        >
+          {exportBusy ? "A exportar…" : "Exportar dados (JSON)"}
+        </button>
       </fieldset>
     </div>
   );
