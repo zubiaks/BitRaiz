@@ -17,6 +17,7 @@ import { SITE } from "@/lib/site";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
+import { NotificationBadge } from "@/components/forum/NotificationBadge";
 import styles from "./SiteHeader.module.css";
 
 type NavigationItem = {
@@ -210,6 +211,8 @@ export default function SiteHeader() {
               <SearchIcon />
             </button>
           </form>
+
+          <NotificationBadge />
 
           <div className={styles.rightMenuWrap}>
             <button

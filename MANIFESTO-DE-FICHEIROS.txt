@@ -180,6 +180,8 @@
 ./components/forum/ForumComposer.tsx
 ./components/forum/ForumNavBar.tsx
 ./components/forum/ForumThreadActions.tsx
+./components/forum/NotificationBadge.test.tsx
+./components/forum/NotificationBadge.tsx
 ./components/labs/LabCommandSandbox.tsx
 ./components/labs/LabSearch.module.css
 ./components/labs/LabSearch.tsx
