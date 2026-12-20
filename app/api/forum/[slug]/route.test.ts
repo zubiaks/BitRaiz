@@ -1,13 +1,26 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { POST } from "./route";
-import { currentUser } from "@/lib/auth";
+import { currentUser, getAuthStore } from "@/lib/auth";
 import { dispatchReplyNotifications } from "@/lib/forum/notify-reply";
 import { resetForumStoreForTests } from "@/lib/forum";
 import { userCan } from "@/lib/forum/access";
 
 vi.mock("@/lib/auth", () => ({
   currentUser: vi.fn(),
+  getAuthStore: vi.fn(),
+}));
+
+vi.mock("next/cache", () => ({
+  revalidatePath: vi.fn(),
+}));
+
+vi.mock("@/lib/forum/access", () => ({
+  userCan: vi.fn(() => true),
+}));
+
+vi.mock("@/lib/forum/notify-reply", () => ({
+  dispatchReplyNotifications: vi.fn(),
 }));
 
 vi.mock("next/cache", () => ({
@@ -35,6 +48,19 @@ describe("/api/forum/[slug]", () => {
       replyNotified: false,
       mentionsNotified: 0,
     });
+
+    // Mock de getAuthStore com findUserByHandle que resolve "alice" -> "user-alice"
+    vi.mocked(getAuthStore).mockResolvedValue({
+      findUserByHandle: vi.fn(async (handle: string) => {
+        if (handle === "alice") {
+          return { id: "user-alice", handle: "alice" } as never;
+        }
+        if (handle === "bob") {
+          return { id: "user-bob", handle: "bob" } as never;
+        }
+        return null;
+      }),
+    } as never);
   });
 
   it("rejeita pedido sem sessão com 401", async () => {
@@ -85,6 +111,12 @@ describe("/api/forum/[slug]", () => {
     expect(call.threadAuthorUserId).toBe("");
     expect(call.body).toBe("Concordo @alice e @bob");
     expect(typeof call.resolveUserIdsByHandle).toBe("function");
+
+    // Verifica que resolveUserIdsByHandle usa getAuthStore + findUserByHandle
+    const resolved = await call.resolveUserIdsByHandle(["alice", "bob"]);
+    expect(getAuthStore).toHaveBeenCalled();
+    expect(resolved.get("alice")).toBe("user-alice");
+    expect(resolved.get("bob")).toBe("user-bob");
   });
 
   it("não chama dispatchReplyNotifications quando o tópico não existe", async () => {

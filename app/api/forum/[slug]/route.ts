@@ -1,6 +1,6 @@
 ﻿import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { currentUser } from "@/lib/auth";
+import { currentUser, getAuthStore } from "@/lib/auth";
 import {
   addForumReply,
   getForumThread,
@@ -69,13 +69,23 @@ export async function POST(request: Request, context: RouteContext) {
 
   const reply = result.thread.replies[result.thread.replies.length - 1];
 
+  const authStore = await getAuthStore();
+  const resolveUserIdsByHandle = async (handles: string[]) => {
+    const resolved = new Map<string, string>();
+    for (const handle of handles) {
+      const user = await authStore.findUserByHandle(handle).catch(() => null);
+      if (user) resolved.set(handle, user.id);
+    }
+    return resolved;
+  };
+
   void dispatchReplyNotifications({
     threadSlug: slug,
     replyId: reply.id,
     actorUserId: user.id,
     threadAuthorUserId: "",
     body: typeof payload.body === "string" ? payload.body : "",
-    resolveUserIdsByHandle: async () => new Map<string, string>(),
+    resolveUserIdsByHandle,
   }).catch(() => {
     // Notificações são oportunistas e não devem falhar a resposta já persistida.
   });
