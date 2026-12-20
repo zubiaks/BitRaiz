@@ -27,6 +27,8 @@ type Load = {
   error: string | null;
 };
 
+type LinkStep = "idle" | "method" | "email" | "otp" | "success";
+
 const METHOD_LABEL: Record<string, string> = {
   github: "GitHub",
   magic_link: "Link mágico",
@@ -56,6 +58,21 @@ export default function AccountSecurity() {
     error: null,
   });
   const [busy, setBusy] = useState<string | null>(null);
+  const [link, setLink] = useState<{
+    step: LinkStep;
+    provider: string | null;
+    email: string;
+    challengeId: string | null;
+    requiresOtp: boolean;
+    error: string | null;
+  }>({
+    step: "idle",
+    provider: null,
+    email: "",
+    challengeId: null,
+    requiresOtp: false,
+    error: null,
+  });
 
   const refresh = useCallback(async () => {
     setLoad((current) => ({ ...current, loading: true, error: null }));
@@ -203,6 +220,146 @@ export default function AccountSecurity() {
     }
   }
 
+  async function startLink(provider: string) {
+    setLink((current) => ({
+      ...current,
+      step: "method",
+      provider,
+      error: null,
+    }));
+    if (provider === "github") {
+      setLink((current) => ({
+        ...current,
+        step: "success",
+        error: null,
+      }));
+      window.location.href = `/api/auth/github?voltar=${encodeURIComponent("/definicoes")}`;
+      return;
+    }
+
+    setLink((current) => ({ ...current, step: "email", error: null }));
+  }
+
+  async function requestOtpLink() {
+    if (!link.email || !link.provider) return;
+    setBusy("link-send");
+
+    try {
+      const response = await fetch("/api/auth/link/challenge", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          provider: link.provider,
+          providerSubject: link.email,
+          email: link.email,
+        }),
+      });
+
+      if (response.status === 403) {
+        setLink((current) => ({
+          ...current,
+          step: "idle",
+          error: REAUTH_MESSAGE,
+        }));
+        return;
+      }
+
+      if (response.status === 409) {
+        setLink((current) => ({
+          ...current,
+          step: "idle",
+          error:
+            "Este e-mail já está associado a outra conta. Usa o método atual para entrar.",
+        }));
+        return;
+      }
+
+      if (!response.ok) {
+        setLink((current) => ({
+          ...current,
+          step: "idle",
+          error: "Não foi possível iniciar a ligação. Tenta outra vez.",
+        }));
+        return;
+      }
+
+      const json = (await response.json()) as {
+        challengeId?: string;
+        requiresOtp?: boolean;
+        targetEmail?: string | null;
+      };
+      setLink((current) => ({
+        ...current,
+        step: json.requiresOtp ? "otp" : "success",
+        challengeId: json.challengeId ?? null,
+        requiresOtp: json.requiresOtp ?? false,
+        error: null,
+      }));
+    } catch {
+      setLink((current) => ({
+        ...current,
+        step: "idle",
+        error: "Não foi possível iniciar a ligação. Tenta outra vez.",
+      }));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function completeOtpLink(code: string) {
+    if (!link.challengeId) return;
+    setBusy("link-verify");
+
+    try {
+      const response = await fetch("/api/auth/link/complete", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ challengeId: link.challengeId, otpCode: code }),
+      });
+
+      if (response.status === 409) {
+        setLink((current) => ({
+          ...current,
+          step: "otp",
+          error:
+            "O código está inválido ou a ligação já pertence a outra conta.",
+        }));
+        return;
+      }
+
+      if (!response.ok) {
+        setLink((current) => ({
+          ...current,
+          step: "otp",
+          error: "Não foi possível concluir a ligação. Tenta outra vez.",
+        }));
+        return;
+      }
+
+      setLink((current) => ({ ...current, step: "success", error: null }));
+      await refresh();
+    } catch {
+      setLink((current) => ({
+        ...current,
+        step: "otp",
+        error: "Não foi possível concluir a ligação. Tenta outra vez.",
+      }));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  function cancelLink() {
+    setLink({
+      step: "idle",
+      provider: null,
+      email: "",
+      challengeId: null,
+      requiresOtp: false,
+      error: null,
+    });
+  }
+
   if (load.loading) {
     return <p role="status">A carregar a conta e as sessões…</p>;
   }
@@ -276,6 +433,122 @@ export default function AccountSecurity() {
             desassociar este.
           </p>
         ) : null}
+
+        {link.step !== "idle" && link.error ? (
+          <p className="error" role="alert">
+            {link.error}
+          </p>
+        ) : null}
+
+        <fieldset
+          disabled={
+            busy !== null && busy !== "link-send" && busy !== "link-verify"
+          }
+          style={{ display: "grid", gap: "0.75rem", marginTop: "0.5rem" }}
+        >
+          <legend style={{ fontWeight: 600 }}>
+            Associar novo método de entrada
+          </legend>
+
+          {link.step === "idle" ? (
+            <button
+              type="button"
+              onClick={() => void startLink("github")}
+              disabled={busy !== null}
+            >
+              Associar GitHub
+            </button>
+          ) : null}
+
+          {link.step === "email" ? (
+            <>
+              <label htmlFor="link-email">E-mail para associar</label>
+              <input
+                id="link-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="nome@exemplo.pt"
+                value={link.email}
+                onChange={(event) =>
+                  setLink((current) => ({
+                    ...current,
+                    email: event.target.value,
+                  }))
+                }
+                disabled={busy === "link-send"}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => void requestOtpLink()}
+                disabled={busy === "link-send" || !link.email}
+              >
+                {busy === "link-send" ? "A enviar…" : "Enviar código"}
+              </button>
+            </>
+          ) : null}
+
+          {link.step === "otp" ? (
+            <>
+              <label htmlFor="link-otp">
+                Código de 6 dígitos enviado para {link.email}
+              </label>
+              <input
+                id="link-otp"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="123456"
+                maxLength={6}
+                value=""
+                onChange={(event) => {
+                  const digits = event.target.value
+                    .replace(/\D/g, "")
+                    .slice(0, 6);
+                  // O código é passado diretamente no submit; o estado local só serve para limitar o input.
+                  void digits;
+                }}
+                disabled={busy === "link-verify"}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const input = document.getElementById(
+                    "link-otp",
+                  ) as HTMLInputElement | null;
+                  void completeOtpLink(input?.value ?? "");
+                }}
+                disabled={busy === "link-verify"}
+              >
+                {busy === "link-verify"
+                  ? "A verificar…"
+                  : "Associar com código"}
+              </button>
+            </>
+          ) : null}
+
+          {link.step === "success" ? (
+            <p className="note" role="status">
+              Método associado com sucesso. A lista foi atualizada.
+            </p>
+          ) : null}
+
+          {link.step === "idle" ? null : (
+            <button
+              type="button"
+              onClick={() => void cancelLink()}
+              disabled={busy !== null}
+            >
+              Cancelar
+            </button>
+          )}
+        </fieldset>
 
         <legend style={{ fontWeight: 600, marginTop: "0.5rem" }}>
           Sessões ativas

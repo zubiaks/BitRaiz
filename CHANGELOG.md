@@ -9,6 +9,29 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.21.2] — 2026-12-20
+
+### Acrescentado
+
+- **Ligação explícita de contas** a partir de `/definicoes`: associa um novo
+  método de entrada (GitHub ou e-mail por código OTP) à conta da sessão ativa,
+  sem fusão silenciosa nem auto-margem entre utilizadores diferentes.
+- **Step-up auth na ligação:** `POST /api/auth/link/challenge` exige sessão
+  autenticada nos últimos 15 minutos (`authenticated_at`); caso contrário,
+  devolve `403 reauth_required`.
+- **Verificação de posse do e-mail:** para provedores de e-mail, a ligação exige
+  um código OTP de 6 dígitos enviado para o endereço alvo, consumido antes de
+  criar a linha em `auth_identities`. Código errado ou ausente → `409`.
+- **Rotas de desafio de ligação:** `/api/auth/link/challenge`, `/api/auth/link/challenge/[id]`,
+  `/api/auth/link/complete` já existiam; agora emitem auditoria
+  (`link.challenge_created`, `link.challenge_completed`, `link.challenge_expired`,
+  `identity.linked`) e usam o guard de step-up.
+- **UI em `/definicoes`:** botão "Associar novo método" no `AccountSecurity` com
+  fluxo de e-mail + OTP, tratamento de `403` (reautenticar) e `409` (conflito),
+  e cancelamento a qualquer momento.
+- **Testes de rota** para step-up guard, desafio de e-mail com OTP, conclusão
+  com e sem código, e registo de auditoria.
+
 ## [0.21.1] — 2026-12-19
 
 ### Acrescentado

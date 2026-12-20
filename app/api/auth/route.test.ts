@@ -10,12 +10,29 @@ import { POST as sairPOST } from "@/app/api/auth/sair/route";
 import { POST as apagarPOST } from "@/app/api/auth/apagar/route";
 import { getAuditStore, resetAuditStoreForTests } from "@/lib/admin/audit";
 import { hashSessionToken } from "@/lib/auth/tokens";
+import { resetEmailStoresForTests } from "@/lib/auth/email-store";
 import { POST as linkChallengePOST } from "@/app/api/auth/link/challenge/route";
 import { POST as linkCompletePOST } from "@/app/api/auth/link/complete/route";
 import { GET as linkChallengeGET } from "@/app/api/auth/link/challenge/[id]/route";
 import * as postgresModule from "@/lib/db/postgres";
 import { SESSION_COOKIE } from "@/lib/auth/tokens";
 import { resetAuthStore } from "@/lib/auth";
+import { sendOtpEmail, emailConfig } from "@/lib/email";
+
+vi.mock("@/lib/email", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/email")>();
+  return {
+    ...actual,
+    emailConfig: vi.fn(() => ({
+      apiKey: "test-key",
+      from: "BitRaiz <no-reply@exemplo.pt>",
+    })),
+    sendOtpEmail: vi.fn(),
+  };
+});
+
+const sendOtp = vi.mocked(sendOtpEmail);
+const emailCfg = vi.mocked(emailConfig);
 
 const USER_ID = "11111111-1111-4111-8111-111111111111";
 const SESSION_TOKEN = "sessao-teste-valida-123";
@@ -376,8 +393,14 @@ describe("app/api/auth/link", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     resetAuthStore();
+    resetEmailStoresForTests();
     process.env.COMMUNITY_DATABASE_URL = "postgres://local-test/bitraiz";
     jar.clear();
+    emailCfg.mockReturnValue({
+      apiKey: "test-key",
+      from: "BitRaiz <no-reply@exemplo.pt>",
+    });
+    sendOtp.mockResolvedValue({ ok: true, id: "send-otp-test" });
   });
 
   afterEach(() => {
@@ -490,5 +513,167 @@ describe("app/api/auth/link", () => {
       { params: Promise.resolve({ id: "abc" }) },
     );
     expect(res.status).toBe(400);
+  });
+
+  it("POST /link/challenge recusa sessão antiga com 403 reauth_required", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    await authedStale(db);
+
+    const res = await linkChallengePOST(
+      req("http://localhost/api/auth/link/challenge", {
+        method: "POST",
+        body: { provider: "github", providerSubject: "999" },
+      }),
+    );
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toBe("reauth_required");
+  });
+
+  it("POST /link/challenge cria desafio com OTP para provedor de e-mail", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    authed();
+
+    const res = await linkChallengePOST(
+      req("http://localhost/api/auth/link/challenge", {
+        method: "POST",
+        body: {
+          provider: "email_password",
+          providerSubject: "nova@exemplo.pt",
+          email: "nova@exemplo.pt",
+        },
+      }),
+    );
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    expect(json.challengeId).toBeTruthy();
+    expect(json.requiresOtp).toBe(true);
+    expect(sendOtp).toHaveBeenCalledTimes(1);
+    expect(sendOtp.mock.calls[0][0].to).toBe("nova@exemplo.pt");
+    expect(sendOtp.mock.calls[0][0].code).toMatch(/^\d{6}$/);
+  });
+
+  it("POST /link/challenge recusa provedor de e-mail sem e-mail", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    authed();
+
+    const res = await linkChallengePOST(
+      req("http://localhost/api/auth/link/challenge", {
+        method: "POST",
+        body: { provider: "email_password", providerSubject: "x" },
+      }),
+    );
+    expect(res.status).toBe(400);
+  });
+
+  it("POST /link/complete exige otpCode para desafio de e-mail", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    authed();
+
+    const challengeRes = await linkChallengePOST(
+      req("http://localhost/api/auth/link/challenge", {
+        method: "POST",
+        body: {
+          provider: "email_password",
+          providerSubject: "nova@exemplo.pt",
+          email: "nova@exemplo.pt",
+        },
+      }),
+    );
+    expect(challengeRes.status).toBe(200);
+    const { challengeId } = await challengeRes.json();
+    const challengeToken = challengeRes.cookies.get(
+      "bitraiz_desafio_token",
+    )?.value;
+    if (challengeToken) jar.set("bitraiz_desafio_token", challengeToken);
+
+    const res = await linkCompletePOST(
+      req("http://localhost/api/auth/link/complete", {
+        method: "POST",
+        body: { challengeId },
+      }),
+    );
+    expect(res.status).toBe(409);
+  });
+
+  it("POST /link/complete conclui ligação de e-mail com OTP válido", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    authed();
+    resetEmailStoresForTests();
+
+    const challengeRes = await linkChallengePOST(
+      req("http://localhost/api/auth/link/challenge", {
+        method: "POST",
+        body: {
+          provider: "email_password",
+          providerSubject: "nova@exemplo.pt",
+          email: "nova@exemplo.pt",
+        },
+      }),
+    );
+    expect(challengeRes.status).toBe(200);
+    const { challengeId } = await challengeRes.json();
+    const challengeToken = challengeRes.cookies.get(
+      "bitraiz_desafio_token",
+    )?.value;
+    if (challengeToken) jar.set("bitraiz_desafio_token", challengeToken);
+
+    const otpCode = sendOtp.mock.calls[0][0].code;
+
+    const res = await linkCompletePOST(
+      req("http://localhost/api/auth/link/complete", {
+        method: "POST",
+        body: { challengeId, otpCode },
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect((await res.json()).linked).toBe(true);
+  });
+
+  it("POST /link/complete regista identity.linked e link.challenge_completed em auditoria", async () => {
+    const db = await setupMemoryDb();
+    mockDb(db);
+    authed();
+    resetEmailStoresForTests();
+    resetAuditStoreForTests();
+
+    const challengeRes = await linkChallengePOST(
+      req("http://localhost/api/auth/link/challenge", {
+        method: "POST",
+        body: {
+          provider: "email_password",
+          providerSubject: "nova@exemplo.pt",
+          email: "nova@exemplo.pt",
+        },
+      }),
+    );
+    expect(challengeRes.status).toBe(200);
+    const { challengeId } = await challengeRes.json();
+    const challengeToken = challengeRes.cookies.get(
+      "bitraiz_desafio_token",
+    )?.value;
+    if (challengeToken) jar.set("bitraiz_desafio_token", challengeToken);
+
+    const otpCode = sendOtp.mock.calls[0][0].code;
+    await linkCompletePOST(
+      req("http://localhost/api/auth/link/complete", {
+        method: "POST",
+        body: { challengeId, otpCode },
+      }),
+    );
+
+    const events = await (
+      await getAuditStore()
+    ).list({
+      actorId: USER_ID,
+    });
+    const actions = events.map((e) => e.action);
+    expect(actions).toContain("link.challenge_created");
+    expect(actions).toContain("link.challenge_completed");
+    expect(actions).toContain("identity.linked");
   });
 });

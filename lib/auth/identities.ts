@@ -113,10 +113,15 @@ export interface ResolveInputs {
   findUserByEmail?: (emailNormalized: string) => Promise<{ id: string } | null>;
 }
 
+/** Provedores baseados em e-mail: exigem verificação de posse do e-mail antes de ligar. */
+export const EMAIL_PROVIDERS: AuthProvider[] = ["magic_link", "email_password"];
+
 /** Entrada de conclusão de desafio de associação. */
 export interface CompleteLinkInputs {
   challengeId: string;
   tokenHash: string;
+  /** Código OTP de 6 dígitos enviado para o e-mail alvo. Obrigatório para provedores de e-mail. */
+  otpCode?: string;
 }
 
 /**

@@ -35,7 +35,9 @@ import type {
   LinkResolution,
   ResolveInputs,
 } from "@/lib/auth/identities";
-import { normalizeEmail } from "@/lib/auth/identities";
+import { EMAIL_PROVIDERS, normalizeEmail } from "@/lib/auth/identities";
+import { getEmailChallengeStore } from "@/lib/auth/email-store";
+import { MAX_OTP_ATTEMPTS } from "@/lib/auth/email-challenges";
 
 /**
  * Resolve um login ou uma ligação de identidade.
@@ -190,6 +192,28 @@ export async function completeLink(
   const now = new Date();
   if (challenge.expiresAt && new Date(challenge.expiresAt) <= now) {
     return { kind: "conflict", reason: "challenge_expired" };
+  }
+
+  // ── 1b. Para provedores de e-mail, exige verificação de posse via OTP
+  //      antes de criar a identidade. Nunca cria identidade com e-mail não verificado.
+  if (
+    challenge.targetEmail &&
+    EMAIL_PROVIDERS.includes(challenge.targetProvider)
+  ) {
+    const otpCode = inputs.otpCode;
+    if (!otpCode || !/^\d{6}$/.test(otpCode)) {
+      return { kind: "conflict", reason: "challenge_invalid" };
+    }
+
+    const emailStore = await getEmailChallengeStore();
+    const verified = await emailStore.verifyOtp(
+      challenge.targetEmail,
+      otpCode,
+      MAX_OTP_ATTEMPTS,
+    );
+    if (!verified.ok) {
+      return { kind: "conflict", reason: "challenge_invalid" };
+    }
   }
 
   // ── 2. A identidade alvo já pertence a outro utilizador?
