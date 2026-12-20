@@ -9,6 +9,16 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.27.1] — 2026-12-20
+
+### Acrescentado
+
+- **Links diretos nas preferências:** tópicos silenciados em `NotificationPreferences` renderizam como `<Link href="/forum/${slug}">` para navegação direta ao tópico, mantendo o botão de reativar ao lado. Mensagem explícita de estado vazio quando não há tópicos silenciados e feedback `role="status"` em falha de `PATCH`.
+
+### Alterado
+
+- **Âncora de resposta na auditoria:** `AuditoriaSection` renderiza link direto para `/forum/${threadSlug}#reply-${replyId}` quando o evento tem `threadSlug` e `replyId` nos metadados; sem `replyId`, mantém o link simples para `/forum/${threadSlug}`.
+
 ## [0.27.0] — 2026-12-20
 
 ### Acrescentado

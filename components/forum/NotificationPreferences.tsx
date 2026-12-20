@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 interface NotificationPreferences {
@@ -161,7 +162,7 @@ export default function NotificationPreferences() {
       </p>
 
       {error && (
-        <p className="error" role="alert" style={{ margin: 0 }}>
+        <p className="error" role="status" style={{ margin: 0 }}>
           {error}
         </p>
       )}
@@ -227,7 +228,16 @@ export default function NotificationPreferences() {
                     flexWrap: "wrap",
                   }}
                 >
-                  <span style={{ flex: 1 }}>{threadSlug}</span>
+                  <Link
+                    href={`/forum/${threadSlug}`}
+                    style={{
+                      flex: 1,
+                      textDecoration: "none",
+                      color: "inherit",
+                    }}
+                  >
+                    {threadSlug}
+                  </Link>
                   <button
                     type="button"
                     onClick={() => void toggleMute(threadSlug, true)}

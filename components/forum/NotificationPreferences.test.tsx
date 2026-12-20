@@ -13,6 +13,8 @@ import NotificationPreferences from "./NotificationPreferences";
 
 type FetchMock = ReturnType<typeof vi.fn>;
 
+const originalFetch = globalThis.fetch;
+
 function mockFetch(handler: (input: RequestInfo | URL) => Response): FetchMock {
   const mock = vi.fn(async (input: RequestInfo | URL) => {
     return handler(input);
@@ -25,6 +27,7 @@ describe("components/forum/NotificationPreferences", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    globalThis.fetch = originalFetch;
   });
 
   it("401 no GET: não renderiza UI de preferências", async () => {
@@ -64,10 +67,12 @@ describe("components/forum/NotificationPreferences", () => {
 
     render(<NotificationPreferences />);
 
-    const repliesToggle = await waitFor(() =>
-      screen.getByLabelText(/Notificar sobre respostas aos meus tópicos/),
-    );
-    expect((repliesToggle as HTMLInputElement).checked).toBe(false);
+    await waitFor(() => {
+      const el = screen.getByLabelText(
+        /Notificar sobre respostas aos meus tópicos/,
+      );
+      expect((el as HTMLInputElement).checked).toBe(false);
+    });
 
     const mentionsToggle = screen.getByLabelText(
       /Notificar quando me mencionam/,
@@ -77,10 +82,37 @@ describe("components/forum/NotificationPreferences", () => {
     const mutedItem = screen.getByText("topico-um");
     expect(mutedItem).not.toBeNull();
 
+    const mutedLink = screen.getByRole("link", { name: "topico-um" });
+    expect(mutedLink).not.toBeNull();
+    expect((mutedLink as HTMLAnchorElement).href).toContain("/forum/topico-um");
+
     const reativarButton = screen.getByRole("button", {
       name: /Reativar notificações/,
     });
     expect(reativarButton).not.toBeNull();
+  });
+
+  it("sem tópicos silenciados: mostra mensagem de estado vazio", async () => {
+    mockFetch(() => {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          notifyReplies: true,
+          notifyMentions: true,
+          notifyModeration: true,
+          mutedThreads: [],
+        }),
+      } as unknown as Response;
+    });
+
+    render(<NotificationPreferences />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Não tens nenhum tópico silenciado/),
+      ).not.toBeNull();
+    });
   });
 
   it("clique em toggle envia PATCH com a preferência", async () => {

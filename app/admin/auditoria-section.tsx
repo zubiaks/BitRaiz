@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useState } from "react";
 import styles from "@/components/forum/Forum.module.css";
 
@@ -260,7 +261,25 @@ export function AuditoriaSection({ initialThreadSlug }: AuditoriaSectionProps) {
 
             <div className={styles.countCell}>
               <strong>{entry.targetType}</strong>
-              <span>{entry.targetId}</span>
+              {(() => {
+                const threadSlug = String(entry.metadata?.threadSlug ?? "");
+                const replyId = String(entry.metadata?.replyId ?? "");
+                if (!threadSlug) {
+                  return <span>{entry.targetId}</span>;
+                }
+                return (
+                  <Link
+                    href={
+                      replyId
+                        ? `/forum/${threadSlug}#reply-${replyId}`
+                        : `/forum/${threadSlug}`
+                    }
+                    style={{ textDecoration: "underline", cursor: "pointer" }}
+                  >
+                    {entry.targetId}
+                  </Link>
+                );
+              })()}
             </div>
 
             <div className={styles.activityCell}>
