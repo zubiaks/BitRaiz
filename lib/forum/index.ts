@@ -13,11 +13,15 @@ import {
   addForumReply as addLocalForumReply,
   createForumThread as createLocalForumThread,
   getForumThreadBySlug as getLocalForumThreadBySlug,
+  hideForumReply as hideLocalForumReply,
   listForumThreads as listLocalForumThreads,
   resetForumStoreForTests,
+  restoreForumReply as restoreLocalForumReply,
+  toggleForumThreadLocked as toggleLocalForumThreadLocked,
   toggleForumThreadResolved as toggleLocalForumThreadResolved,
   type CreateForumThreadInput,
   type ListForumQuery,
+  type StoredForumThread,
 } from "./store";
 import {
   createMemoryNotificationsStore,
@@ -39,7 +43,13 @@ export interface ForumStore {
     slug: string,
     input: { author?: unknown; body: unknown },
   ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }>;
-  toggleResolved(slug: string): Promise<ForumThread | null>;
+  toggleResolved(slug: string): Promise<StoredForumThread | null>;
+  toggleLocked(slug: string): Promise<StoredForumThread | null>;
+  hideReply(slug: string, replyId: string): Promise<StoredForumThread | null>;
+  restoreReply(
+    slug: string,
+    replyId: string,
+  ): Promise<StoredForumThread | null>;
 }
 
 const localForumStore: ForumStore = {
@@ -48,6 +58,9 @@ const localForumStore: ForumStore = {
   createThread: createLocalForumThread,
   addReply: addLocalForumReply,
   toggleResolved: toggleLocalForumThreadResolved,
+  toggleLocked: toggleLocalForumThreadLocked,
+  hideReply: hideLocalForumReply,
+  restoreReply: restoreLocalForumReply,
 };
 
 let cachedStorePromise: Promise<ForumStore> | null = null;
@@ -101,6 +114,21 @@ export async function addForumReply(
 export async function toggleForumThreadResolved(slug: string) {
   const store = await getForumStore();
   return store.toggleResolved(slug);
+}
+
+export async function toggleForumThreadLocked(slug: string) {
+  const store = await getForumStore();
+  return store.toggleLocked(slug);
+}
+
+export async function hideForumReply(slug: string, replyId: string) {
+  const store = await getForumStore();
+  return store.hideReply(slug, replyId);
+}
+
+export async function restoreForumReply(slug: string, replyId: string) {
+  const store = await getForumStore();
+  return store.restoreReply(slug, replyId);
 }
 
 let cachedNotificationsStorePromise: Promise<ForumNotificationsStore> | null =

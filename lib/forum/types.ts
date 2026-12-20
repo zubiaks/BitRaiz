@@ -38,6 +38,7 @@ export type ForumReply = {
   author: string;
   body: string;
   createdAt: string;
+  hidden?: boolean;
 };
 
 export type ForumThread = {

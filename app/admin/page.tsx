@@ -6,7 +6,9 @@ import { getAvailableAdminModules } from "@/lib/admin/modules";
 import { getAuditStore } from "@/lib/admin/audit";
 import { subjectFromAuthUser } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
+import { getForumNotifications } from "@/lib/forum";
 import DirectoryTreePreview from "@/components/admin/DirectoryTreePreview";
+import { ModerationSection } from "./moderacao-section";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +25,9 @@ export default async function AdminPage() {
   const tree = getForumDirectoryTree(user);
   const auditStore = await getAuditStore();
   const recentAudit = await auditStore.list({ limit: 10 });
+
+  const notificationsStore = await getForumNotifications();
+  const openReports = await notificationsStore.listReports("open", 10, 0);
 
   return (
     <main className={`container ${styles.page}`}>
@@ -48,6 +53,10 @@ export default async function AdminPage() {
           <div className={styles.statBox}>
             <strong>{recentAudit.length}</strong>
             <span>Auditorias</span>
+          </div>
+          <div className={styles.statBox}>
+            <strong>{openReports.length}</strong>
+            <span>Denúncias abertas</span>
           </div>
         </div>
       </header>
@@ -134,6 +143,8 @@ export default async function AdminPage() {
       <p>
         <Link href="/forum">Voltar ao fórum</Link>
       </p>
+
+      <ModerationSection initialReports={openReports} />
     </main>
   );
 }

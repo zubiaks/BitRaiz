@@ -683,6 +683,20 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0015_forum_moderation_actions",
+    async up(db) {
+      // Esconder/restaurar respostas sem apagar o registo forense.
+      await db.query(`
+        alter table forum_replies
+          add column if not exists hidden boolean not null default false
+      `);
+      await db.query(
+        `create index if not exists forum_replies_hidden_idx
+           on forum_replies (hidden)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

@@ -27,6 +27,7 @@ describe("MemoryDialect", () => {
       "0012_webauthn_recovery_codes",
       "0013_indices_expiracao",
       "0014_forum_notifications_moderation",
+      "0015_forum_moderation_actions",
     ]);
 
     const again = await migrate(db);
@@ -46,6 +47,7 @@ describe("MemoryDialect", () => {
       "0012_webauthn_recovery_codes",
       "0013_indices_expiracao",
       "0014_forum_notifications_moderation",
+      "0015_forum_moderation_actions",
     ]);
   });
 

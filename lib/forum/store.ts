@@ -296,6 +296,67 @@ export async function toggleForumThreadResolved(
   return updated;
 }
 
+export async function toggleForumThreadLocked(
+  slug: string,
+): Promise<StoredForumThread | null> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) return null;
+
+  const updated: StoredForumThread = {
+    ...threads[index],
+    locked: !threads[index].locked,
+  };
+
+  const next = [...threads];
+  next[index] = updated;
+  await writeAllThreads(next);
+  return updated;
+}
+
+export async function hideForumReply(
+  slug: string,
+  replyId: string,
+): Promise<StoredForumThread | null> {
+  return toggleForumReplyHidden(slug, replyId, true);
+}
+
+export async function restoreForumReply(
+  slug: string,
+  replyId: string,
+): Promise<StoredForumThread | null> {
+  return toggleForumReplyHidden(slug, replyId, false);
+}
+
+async function toggleForumReplyHidden(
+  slug: string,
+  replyId: string,
+  hidden: boolean,
+): Promise<StoredForumThread | null> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) return null;
+
+  const replyIndex = threads[index].replies.findIndex((r) => r.id === replyId);
+  if (replyIndex === -1) return null;
+
+  const updatedReplies = [...threads[index].replies];
+  updatedReplies[replyIndex] = {
+    ...updatedReplies[replyIndex],
+    hidden,
+  };
+
+  const updated: StoredForumThread = {
+    ...threads[index],
+    replies: updatedReplies,
+  };
+
+  const next = [...threads];
+  next[index] = updated;
+  await writeAllThreads(next);
+  return updated;
+}
+
 export function resetForumStoreForTests(): void {
   memoryFallback = null;
 }

@@ -108,6 +108,7 @@ function mapReplyRow(row: DbRow): ForumReply {
     author: asString(row.author, "Membro"),
     body: asString(row.body),
     createdAt: toIso(row.created_at),
+    hidden: asBoolean(row.hidden),
   };
 }
 
@@ -478,5 +479,60 @@ export class PostgresForumStore implements ForumStore {
       if (res.rows.length === 0) return null;
       return this.fetchThreadBySlug(tx, slug);
     });
+  }
+
+  async toggleLocked(slug: string): Promise<StoredForumThread | null> {
+    return this.db.transaction(async (tx) => {
+      const now = new Date().toISOString();
+      const res = await tx.query(
+        `update forum_threads
+            set locked = not locked, updated_at = $1
+          where slug = $2
+          returning id`,
+        [now, slug],
+      );
+      if (res.rows.length === 0) return null;
+      return this.fetchThreadBySlug(tx, slug);
+    });
+  }
+
+  async hideReply(
+    slug: string,
+    replyId: string,
+  ): Promise<StoredForumThread | null> {
+    return this.setReplyHidden(slug, replyId, true);
+  }
+
+  async restoreReply(
+    slug: string,
+    replyId: string,
+  ): Promise<StoredForumThread | null> {
+    return this.setReplyHidden(slug, replyId, false);
+  }
+
+  private async setReplyHidden(
+    slug: string,
+    replyId: string,
+    hidden: boolean,
+  ): Promise<StoredForumThread | null> {
+    const threadIdRes = await this.db.query(
+      `select thread_id from forum_replies where id = $1 limit 1`,
+      [replyId],
+    );
+    if (threadIdRes.rows.length === 0) return null;
+
+    const threadSlugRes = await this.db.query(
+      `select slug from forum_threads where id = $1 limit 1`,
+      [String(threadIdRes.rows[0].thread_id)],
+    );
+    if (threadSlugRes.rows.length === 0) return null;
+    if (threadSlugRes.rows[0].slug !== slug) return null;
+
+    await this.db.query(`update forum_replies set hidden = $1 where id = $2`, [
+      hidden,
+      replyId,
+    ]);
+
+    return this.fetchThreadBySlug(this.db, slug);
   }
 }

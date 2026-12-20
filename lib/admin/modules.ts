@@ -12,7 +12,7 @@ import {
 } from "@/lib/auth/permissions";
 
 export type AdminModuleId =
-  "overview" | "nodes" | "cohorts" | "roles" | "audit";
+  "overview" | "nodes" | "cohorts" | "roles" | "audit" | "moderacao";
 
 export type AdminModuleDefinition = {
   id: AdminModuleId;
@@ -65,6 +65,15 @@ export const ADMIN_MODULES: readonly AdminModuleDefinition[] = [
       "Histórico cronológico de alterações administrativas e moderação.",
     requiredPermission: "admin:view_audit",
     order: 50,
+  },
+  {
+    id: "moderacao",
+    slug: "moderacao",
+    label: "Moderação",
+    description:
+      "Denúncias de tópicos e respostas, bloqueio e ocultação de conteúdos.",
+    requiredPermission: "forum:moderate",
+    order: 60,
   },
 ];
 

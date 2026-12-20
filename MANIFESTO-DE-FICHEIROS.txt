@@ -57,9 +57,12 @@
 ./MANIFESTO-DE-FICHEIROS.txt
 ./README.md
 ./SECURITY.md
+./app/admin/moderacao-section.tsx
 ./app/admin/page.tsx
 ./app/api/admin/audit/route.test.ts
 ./app/api/admin/audit/route.ts
+./app/api/admin/moderacao/route.test.ts
+./app/api/admin/moderacao/route.ts
 ./app/api/admin/modules/route.ts
 ./app/api/admin/nodes/route.ts
 ./app/api/auth/apagar/route.ts
@@ -399,6 +402,7 @@
 ./lib/forum/filters.test.ts
 ./lib/forum/filters.ts
 ./lib/forum/index.ts
+./lib/forum/moderation.test.ts
 ./lib/forum/notifications-memory.test.ts
 ./lib/forum/notifications-memory.ts
 ./lib/forum/notifications-postgres.ts

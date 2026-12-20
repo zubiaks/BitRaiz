@@ -20,13 +20,19 @@ describe("lib/admin/modules", () => {
     expect(getAvailableAdminModules(MOD)).toEqual([]);
   });
 
-  it("limita super_mod a overview, cohorts e audit por ordem", () => {
+  it("limita super_mod a overview, cohorts, audit e moderacao por ordem", () => {
     const modules = getAvailableAdminModules(SUPER_MOD);
-    expect(modules.map((m) => m.id)).toEqual(["overview", "cohorts", "audit"]);
+    expect(modules.map((m) => m.id)).toEqual([
+      "overview",
+      "cohorts",
+      "audit",
+      "moderacao",
+    ]);
 
     expect(canAccessAdminModule(SUPER_MOD, "overview")).toBe(true);
     expect(canAccessAdminModule(SUPER_MOD, "cohorts")).toBe(true);
     expect(canAccessAdminModule(SUPER_MOD, "audit")).toBe(true);
+    expect(canAccessAdminModule(SUPER_MOD, "moderacao")).toBe(true);
     expect(canAccessAdminModule(SUPER_MOD, "nodes")).toBe(false);
     expect(canAccessAdminModule(SUPER_MOD, "roles")).toBe(false);
   });
