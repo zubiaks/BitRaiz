@@ -9,6 +9,30 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.21.3] — 2026-12-20
+
+### Acrescentado
+
+- **Passkeys / WebAuthn** como segundo método de entrada: registo de credencial
+  ligada ao utilizador autenticado (`POST /api/auth/passkeys/register/*`),
+  autenticação com desafio de uso único (`POST /api/auth/passkeys/auth/*`),
+  remoção de credencial (`DELETE /api/auth/passkeys/[id]`) e deteção de
+  credenciais clonadas via `sign_count`.
+- **Códigos de recuperação de uso único:** geração de 10 códigos
+  (`POST /api/auth/recovery-codes/regenerate`), consumo atómico
+  (`POST /api/auth/recovery-codes/consume`), guardados apenas como hash
+  (`SHA-256`).
+- **Step-up para passkeys:** `purpose = "step_up"` no desafio WebAuthn, aceito
+  pelo guard de `< 15 min` em ações sensíveis (`DELETE /api/auth/identities/[id]`,
+  revogação global de sessões, `POST /api/auth/apagar`).
+- **Migração `0012_webauthn_recovery_codes`:** tabelas
+  `webauthn_credentials`, `webauthn_challenges` e `recovery_codes`, com
+  limpeza explícita em `eraseAccount` e contadores no `account.erased`.
+- **UI em `/definicoes`:** botão "Associar passkey" no `AccountSecurity`,
+  secção de códigos de recuperação, aviso de uso único.
+- **Limpeza:** aviso do ESLint (`window.location.href` → comentário
+  `eslint-disable-next-line`) em `AccountSecurity.tsx`.
+
 ## [0.21.2] — 2026-12-20
 
 ### Acrescentado

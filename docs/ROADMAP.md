@@ -1,7 +1,25 @@
 # Roadmap
 
-Versão atual: **0.21.2** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.21.3** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.21.3 — concluído · Passkeys / WebAuthn + códigos de recuperação
+
+- **Passkeys / WebAuthn** como segundo método de entrada: registo de credencial
+  ligada ao utilizador autenticado, autenticação com desafio de uso único,
+  remoção de credencial e deteção de credenciais clonadas via `sign_count`.
+- **Códigos de recuperação de uso único:** geração de 10 códigos, consumo
+  atómico, guardados apenas como hash (`SHA-256`).
+- **Step-up para passkeys:** `purpose = "step_up"` no desafio WebAuthn, aceito
+  pelo guard de `< 15 min` em ações sensíveis.
+- **Migração `0012_webauthn_recovery_codes`:** tabelas
+  `webauthn_credentials`, `webauthn_challenges` e `recovery_codes`, com
+  limpeza explícita em `eraseAccount`.
+- **UI em `/definicoes`:** botão "Associar passkey" e secção de códigos de
+  recuperação.
+- **Limpeza:** aviso do ESLint em `AccountSecurity.tsx`. A 0.21.4 fica o ciclo
+  de vida da conta (limpeza de sessões/desafios expirados, exportação JSON,
+  avisos por e-mail em eventos críticos).
 
 ## 0.21.2 — concluído · Ligação explícita de contas
 

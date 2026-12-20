@@ -1,7 +1,7 @@
 # Estado Atual — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.21.2`)
-- **Data de referência:** 2026-12-19
+- **Versão do pacote:** ver `package.json` (`0.21.3`)
+- **Data de referência:** 2026-12-20
 - **Responsável:** Equipa BitRaiz
 
 ## Resumo Operacional
@@ -19,15 +19,21 @@
   com step-up auth (sessão autenticada < 15 min), verificação de posse do e-mail
   via OTP, sem fusão silenciosa, e auditoria `link.challenge_*` e
   `identity.linked`.
-- **Base de dados:** migrações `0001_esquema_inicial` a `0011_email_rate_limits` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
+- **Passkeys / WebAuthn + códigos de recuperação:** `/api/auth/passkeys/register/*`,
+  `/api/auth/passkeys/auth/*` e `/api/auth/passkeys/[id]` permitem registar,
+  autenticar e remover credenciais WebAuthn ligadas ao utilizador autenticado,
+  com step-up (`purpose = "step_up"`), deteção de clonagem via `sign_count` e
+  auditoria. `/api/auth/recovery-codes/regenerate` e `/api/auth/recovery-codes/consume`
+  geram e consomem códigos de uso único (hash apenas). Migração `0012_webauthn_recovery_codes`.
+- **Base de dados:** migrações `0001_esquema_inicial` a `0012_webauthn_recovery_codes` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
 - **Verificação:** suíte de testes, `lint`, `typecheck`, `build` e `check:a11y` a passar sem erros.
 
 ## Métricas do Repositório
 
 <!-- REPO-SUMMARY:START -->
 
-- **Versão:** `0.21.2`
-- **Branch / Commit:** `main` (`583371f`)
+- **Versão:** `0.21.3`
+- **Branch / Commit:** `main` (`84db53f`)
 - **Wiki (`content/wiki`):** 19
 - **Laboratórios (`content/laboratorios`):** 15
 - **Recursos (`content/recursos`):** 23

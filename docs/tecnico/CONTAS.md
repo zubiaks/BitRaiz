@@ -1,11 +1,11 @@
 # Contas — como funcionam e o que tens de fazer
 
-**Estado:** código pronto · 2026-12-20 · versão 0.21.2
+**Estado:** código pronto · 2026-12-20 · versão 0.21.3
 **Decisões:** [ADR-012](DECISOES-ARQUITETURA.md) (OAuth, nunca passwords) e
 [ADR-015](DECISOES-ARQUITETURA.md) (sessões em tabela, PKCE). O login por
-link, o login por código e a ligação explícita de contas são vias de
-autenticação, não passwords: os tokens são de uso único, guardados só como hash
-e com expiração curta.
+link, o login por código, a ligação explícita de contas e os passkeys/WebAuthn
+são vias de autenticação, não passwords: os tokens são de uso único, guardados
+só como hash e com expiração curta.
 
 ---
 
@@ -104,31 +104,55 @@ código de 6 dígitos
   ↓  introduzir código de 6 dígitos + POST
 /api/auth/link/complete    verifica OTP, cria identidade ligada, consome desafio
                            (409 se e-mail já pertence a outro utilizador)
+
+/definicoes                associar passkey (quando autenticado)
+  ↓  escolher "Associar passkey" + POST
+/api/auth/passkeys/register/options  step-up guard, cria desafio WebAuthn,
+                                      devolve opções + cookie httpOnly
+  ↓  navigator.credentials.create() no browser
+/api/auth/passkeys/register/verify   verifica desafio, origem, rpId, cria
+                                      credencial + identidade canónica
+/api/auth/passkeys/auth/options      desafio WebAuthn para login (público)
+  ↓  navigator.credentials.get() no browser
+/api/auth/passkeys/auth/verify       verifica assinatura, sign_count, cria
+                                      sessão (authenticated_at = now())
+/api/auth/passkeys/[id]              remove passkey do utilizador (step-up,
+                                      guarda último método)
+/api/auth/recovery-codes/regenerate  gera 10 códigos, invalida anteriores,
+                                      devolve em claro uma única vez (step-up)
+/api/auth/recovery-codes/consume     consome código atómicamente, cria sessão
 ```
 
-| Ficheiro                              | O que faz                                         |
-| ------------------------------------- | ------------------------------------------------- |
-| `lib/auth/types.ts`                   | `AuthUser`, `StoredUser`, `Session`               |
-| `lib/auth/tokens.ts`                  | tokens, PKCE, `state`, cookies, `returnTo`        |
-| `lib/auth/store.ts`                   | contrato do armazenamento de contas               |
-| `lib/auth/stores/postgres-store.ts`   | implementação sobre `users` e `sessions`          |
-| `lib/auth/github.ts`                  | dois pedidos ao GitHub, nada mais                 |
-| `lib/auth/index.ts`                   | `currentUser()`, `startSession()`, `endSession()` |
-| `lib/auth/email-auth.ts`              | limites, desafios e login por link/código         |
-| `lib/auth/email-store.ts`             | escolhe Postgres ou memória para desafios/limites |
-| `lib/auth/stores/*-email-challenges`  | desafios por e-mail (Postgres ou memória)         |
-| `lib/auth/stores/*-rate-limit`        | limites por IP/e-mail (Postgres ou memória)       |
-| `lib/email.ts`                        | envio Resend e modelos do e-mail                  |
-| `app/api/auth/magic-link/`            | pedido e verificação do link                      |
-| `app/api/auth/otp/`                   | pedido e verificação do código OTP                |
-| `app/api/auth/link/`                  | desafio e conclusão de ligação de contas          |
-| `components/auth/EmailLoginMethods`   | seletor “Por link” / “Por código”                 |
-| `components/auth/EmailLoginForm`      | formulário de link                                |
-| `components/auth/OtpLoginForm`        | formulário OTP em dois passos                     |
-| `components/auth/ConfirmMagicLink`    | confirma o link e navega para `returnTo`          |
-| `components/personal/AccountSecurity` | gestão de métodos e sessões em `/definicoes`      |
-| `app/api/auth/*`                      | as rotas GitHub, sair, apagar e link              |
-| `app/entrar/`, `app/perfil/`          | as duas páginas                                   |
+| Ficheiro                               | O que faz                                         |
+| -------------------------------------- | ------------------------------------------------- |
+| `lib/auth/types.ts`                    | `AuthUser`, `StoredUser`, `Session`               |
+| `lib/auth/tokens.ts`                   | tokens, PKCE, `state`, cookies, `returnTo`        |
+| `lib/auth/store.ts`                    | contrato do armazenamento de contas               |
+| `lib/auth/stores/postgres-store.ts`    | implementação sobre `users` e `sessions`          |
+| `lib/auth/github.ts`                   | dois pedidos ao GitHub, nada mais                 |
+| `lib/auth/index.ts`                    | `currentUser()`, `startSession()`, `endSession()` |
+| `lib/auth/email-auth.ts`               | limites, desafios e login por link/código         |
+| `lib/auth/email-store.ts`              | escolhe Postgres ou memória para desafios/limites |
+| `lib/auth/stores/*-email-challenges`   | desafios por e-mail (Postgres ou memória)         |
+| `lib/auth/stores/*-rate-limit`         | limites por IP/e-mail (Postgres ou memória)       |
+| `lib/email.ts`                         | envio Resend e modelos do e-mail                  |
+| `app/api/auth/magic-link/`             | pedido e verificação do link                      |
+| `app/api/auth/otp/`                    | pedido e verificação do código OTP                |
+| `app/api/auth/link/`                   | desafio e conclusão de ligação de contas          |
+| `app/api/auth/passkeys/`               | registo, autenticação e remoção de credenciais    |
+| `app/api/auth/recovery-codes/`         | geração e consumo de códigos de recuperação       |
+| `lib/auth/webauthn.ts`                 | tipos, interface `WebauthnStore` e helpers        |
+| `lib/auth/webauthn-store.ts`           | fábrica de `WebauthnStore` (Postgres ou memória)  |
+| `lib/auth/stores/postgres-webauthn.ts` | implementação Postgres de WebAuthn                |
+| `lib/auth/stores/memory-webauthn.ts`   | implementação em memória de WebAuthn (testes)     |
+| `components/personal/AccountSecurity`  | UI de métodos, sessões, passkeys e recovery codes |
+| `components/auth/EmailLoginMethods`    | seletor “Por link” / “Por código”                 |
+| `components/auth/EmailLoginForm`       | formulário de link                                |
+| `components/auth/OtpLoginForm`         | formulário OTP em dois passos                     |
+| `components/auth/ConfirmMagicLink`     | confirma o link e navega para `returnTo`          |
+| `components/personal/AccountSecurity`  | gestão de métodos e sessões em `/definicoes`      |
+| `app/api/auth/*`                       | as rotas GitHub, sair, apagar e link              |
+| `app/entrar/`, `app/perfil/`           | as duas páginas                                   |
 
 ---
 
@@ -174,6 +198,18 @@ minutos (`authenticated_at`); caso contrário, devolve `403 reauth_required`.
 Para provedores de e-mail, o desafio só se conclui com um código OTP de 6
 dígitos verificado contra o endereço alvo, impedindo a ligação de um e-mail que
 não pertence a quem está a ligar.
+
+**Passkeys / WebAuthn exigem desafio de uso único e verificação de origem.**
+Cada desafio WebAuthn é consumido após a verificação; o `origin` e o `rpId`
+devem confiar com o site. O `sign_count` da credencial é guardado e verificado:
+se o counter do autenticador regredir, a credencial é considerada clonada e a
+autenticação é rejeitada. Passkeys só se associam a uma sessão autenticada —
+nunca criam conta nova.
+
+**Códigos de recuperação são de uso único.** Só o hash (`SHA-256`) é guardado;
+o código em claro é devolvido apenas uma única vez, na resposta de geração. O
+consumo é atómico (`used_at IS NULL`), e cada código consumido cria uma sessão
+com `authenticated_at = now()`.
 
 **Os pedidos são limitados por IP e por e-mail.** Até 5 pedidos por IP e 15
 minutos, 3 por e-mail e 15 minutos, e 10 por e-mail por hora. Os limites são
