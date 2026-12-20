@@ -9,14 +9,20 @@ import { getForumDirectoryTree } from "@/lib/forum/directory";
 import { getForumNotifications } from "@/lib/forum";
 import DirectoryTreePreview from "@/components/admin/DirectoryTreePreview";
 import { ModerationSection } from "./moderacao-section";
+import { AuditoriaSection } from "./auditoria-section";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ auditoriaThread?: string }>;
+}) {
   const user = await currentUser();
   const subject = subjectFromAuthUser(user);
   const modules = getAvailableAdminModules(subject);
+  const { auditoriaThread } = await searchParams;
 
   if (!user || modules.length === 0) {
     notFound();
@@ -145,6 +151,12 @@ export default async function AdminPage() {
       </p>
 
       <ModerationSection initialReports={openReports} />
+
+      <AuditoriaSection initialThreadSlug={auditoriaThread} />
+
+      <p>
+        <Link href="/forum">Voltar ao fórum</Link>
+      </p>
     </main>
   );
 }

@@ -92,9 +92,12 @@ describe("lib/forum/filters", () => {
       expect(filters).toEqual({
         nodeId: undefined,
         q: undefined,
+        author: undefined,
         tag: undefined,
         estado: undefined,
         sort: "recentes",
+        limit: 20,
+        offset: 0,
       });
     });
   });
@@ -105,6 +108,7 @@ describe("lib/forum/filters", () => {
         id: "t-1",
         title: "Topico ARP VLAN",
         body: "Conflitos de ARP entre VLANs",
+        author: "Autor Um",
         tags: ["arp", "vlan"],
         nodeId: "area-redes",
         resolved: false,
@@ -115,6 +119,7 @@ describe("lib/forum/filters", () => {
         id: "t-2",
         title: "SSH Linux",
         body: "Permissoes de SSH no Linux",
+        author: "Autor Dois",
         tags: ["ssh", "linux"],
         nodeId: "area-sistemas",
         resolved: true,
@@ -125,6 +130,7 @@ describe("lib/forum/filters", () => {
         id: "t-3",
         title: "Git sem respostas",
         body: "Duvida sobre git rebase",
+        author: "Autor Tres",
         tags: ["git"],
         nodeId: "area-codigo",
         resolved: false,
@@ -142,8 +148,8 @@ describe("lib/forum/filters", () => {
         sort: "recentes",
       });
 
-      expect(result).toHaveLength(1);
-      expect(result[0]?.id).toBe("t-1");
+      expect(result.threads).toHaveLength(1);
+      expect(result.threads[0]?.id).toBe("t-1");
     });
 
     it("filtra por estado resolvido (mapeia resolved boolean)", () => {
@@ -155,8 +161,8 @@ describe("lib/forum/filters", () => {
         sort: "recentes",
       });
 
-      expect(result).toHaveLength(1);
-      expect(result[0]?.id).toBe("t-2");
+      expect(result.threads).toHaveLength(1);
+      expect(result.threads[0]?.id).toBe("t-2");
     });
 
     it("ordena por mais_respostas decrescente", () => {
@@ -168,7 +174,7 @@ describe("lib/forum/filters", () => {
         sort: "mais_respostas",
       });
 
-      expect(result.map((t) => t.id)).toEqual(["t-1", "t-2", "t-3"]);
+      expect(result.threads.map((t) => t.id)).toEqual(["t-1", "t-2", "t-3"]);
     });
 
     it("ordena por sem_resposta crescente", () => {
@@ -180,7 +186,7 @@ describe("lib/forum/filters", () => {
         sort: "sem_resposta",
       });
 
-      expect(result.map((t) => t.id)).toEqual(["t-3", "t-2", "t-1"]);
+      expect(result.threads.map((t) => t.id)).toEqual(["t-3", "t-2", "t-1"]);
     });
 
     it("ordena por recentes (createdAt desc) por padrao", () => {
@@ -192,7 +198,7 @@ describe("lib/forum/filters", () => {
         sort: "recentes",
       });
 
-      expect(result.map((t) => t.id)).toEqual(["t-3", "t-2", "t-1"]);
+      expect(result.threads.map((t) => t.id)).toEqual(["t-3", "t-2", "t-1"]);
     });
 
     it("nao lancam excecao com searchParams invalidos ou vazios", () => {
@@ -203,7 +209,7 @@ describe("lib/forum/filters", () => {
         estado: undefined,
         sort: "recentes",
       });
-      expect(empty).toHaveLength(threads.length);
+      expect(empty.threads).toHaveLength(threads.length);
 
       const weird = applyForumFilters(threads, {
         nodeId: undefined,
@@ -212,7 +218,67 @@ describe("lib/forum/filters", () => {
         estado: undefined,
         sort: "recentes",
       });
-      expect(weird).toHaveLength(threads.length);
+      expect(weird.threads).toHaveLength(threads.length);
+    });
+
+    it("pagina com limit e offset", () => {
+      const result = applyForumFilters(threads, {
+        nodeId: undefined,
+        q: undefined,
+        tag: undefined,
+        estado: undefined,
+        sort: "recentes",
+        limit: 2,
+        offset: 0,
+      });
+
+      expect(result.threads).toHaveLength(2);
+      expect(result.total).toBe(3);
+      expect(result.hasMore).toBe(true);
+
+      const second = applyForumFilters(threads, {
+        nodeId: undefined,
+        q: undefined,
+        tag: undefined,
+        estado: undefined,
+        sort: "recentes",
+        limit: 2,
+        offset: 2,
+      });
+
+      expect(second.threads).toHaveLength(1);
+      expect(second.total).toBe(3);
+      expect(second.hasMore).toBe(false);
+    });
+
+    it("filtra por autor", () => {
+      const result = applyForumFilters(threads, {
+        nodeId: undefined,
+        q: undefined,
+        author: "Autor Um",
+        tag: undefined,
+        estado: undefined,
+        sort: "recentes",
+      });
+
+      expect(result.threads).toHaveLength(1);
+      expect(result.threads[0]?.id).toBe("t-1");
+    });
+
+    it("clampa limit entre 1 e 50", () => {
+      const result = applyForumFilters(threads, {
+        nodeId: undefined,
+        q: undefined,
+        tag: undefined,
+        estado: undefined,
+        sort: "recentes",
+        limit: 100,
+        offset: 0,
+      });
+
+      expect(result.threads).toHaveLength(3);
+      expect(result.total).toBe(3);
+      expect(result.hasMore).toBe(false);
     });
   });
 

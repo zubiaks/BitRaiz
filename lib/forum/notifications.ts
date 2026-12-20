@@ -33,6 +33,20 @@ export type ForumReport = {
   createdAt: string;
 };
 
+export type NotificationPreferences = {
+  userId: string;
+  notifyReplies: boolean;
+  notifyMentions: boolean;
+  notifyModeration: boolean;
+  updatedAt: string;
+};
+
+export type ThreadMute = {
+  userId: string;
+  threadSlug: string;
+  createdAt: string;
+};
+
 export type ListNotificationsQuery = {
   userId: string;
   unreadOnly?: boolean;
@@ -90,4 +104,21 @@ export interface ForumNotificationsStore {
   ): Promise<{ ok: true; report: ForumReport } | { ok: false; error: string }>;
   deleteNotificationsForUser(userId: string): Promise<number>;
   anonymizeReportsForUser(userId: string): Promise<number>;
+
+  // ── Preferências de notificação (0016) ──
+  getNotificationPreferences(userId: string): Promise<NotificationPreferences>;
+  upsertNotificationPreferences(
+    userId: string,
+    prefs: Partial<{
+      notifyReplies: boolean;
+      notifyMentions: boolean;
+      notifyModeration: boolean;
+    }>,
+  ): Promise<NotificationPreferences>;
+
+  // ── Mute de tópico (0016) ──
+  isThreadMuted(userId: string, threadSlug: string): Promise<boolean>;
+  muteThread(userId: string, threadSlug: string): Promise<void>;
+  unmuteThread(userId: string, threadSlug: string): Promise<void>;
+  listMutedThreads(userId: string): Promise<ThreadMute[]>;
 }

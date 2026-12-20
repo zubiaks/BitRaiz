@@ -28,6 +28,7 @@ describe("MemoryDialect", () => {
       "0013_indices_expiracao",
       "0014_forum_notifications_moderation",
       "0015_forum_moderation_actions",
+      "0016_forum_notification_prefs",
     ]);
 
     const again = await migrate(db);
@@ -48,6 +49,7 @@ describe("MemoryDialect", () => {
       "0013_indices_expiracao",
       "0014_forum_notifications_moderation",
       "0015_forum_moderation_actions",
+      "0016_forum_notification_prefs",
     ]);
   });
 
@@ -201,5 +203,41 @@ describe("MemoryDialect", () => {
       `create index if not exists forum_notifications_user_read_created_idx
          on forum_notifications (user_id, read_at, created_at desc)`,
     );
+  });
+
+  it("a migração 0016 cria forum_notification_preferences e forum_thread_mutes", async () => {
+    const db = new MemoryDialect();
+    await migrate(db);
+
+    // forum_notification_preferences existe e aceita insert
+    await db.query(
+      `insert into forum_notification_preferences (user_id, notify_replies, notify_mentions, notify_moderation, updated_at)
+       values ($1, $2, $3, $4, $5)`,
+      ["u1", true, true, false, new Date().toISOString()],
+    );
+
+    const { rows: prefRows } = await db.query(
+      `select user_id, notify_replies, notify_mentions, notify_moderation
+         from forum_notification_preferences where user_id = $1`,
+      ["u1"],
+    );
+    expect(prefRows).toHaveLength(1);
+    expect(prefRows[0].notify_replies).toBe(true);
+    expect(prefRows[0].notify_mentions).toBe(true);
+    expect(prefRows[0].notify_moderation).toBe(false);
+
+    // forum_thread_mutes existe e aceita insert
+    await db.query(
+      `insert into forum_thread_mutes (user_id, thread_slug, created_at)
+       values ($1, $2, $3)`,
+      ["u1", "topico-1", new Date().toISOString()],
+    );
+
+    const { rows: muteRows } = await db.query(
+      `select user_id, thread_slug from forum_thread_mutes where user_id = $1`,
+      ["u1"],
+    );
+    expect(muteRows).toHaveLength(1);
+    expect(muteRows[0].thread_slug).toBe("topico-1");
   });
 });

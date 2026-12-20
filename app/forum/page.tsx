@@ -27,6 +27,9 @@ type PageProps = {
     tag?: string;
     estado?: string;
     sort?: string;
+    author?: string;
+    limit?: string;
+    offset?: string;
   }>;
 };
 
@@ -49,10 +52,13 @@ export default async function ForumPage({ searchParams }: PageProps) {
 
   const sp = new URLSearchParams();
   if (params.q) sp.set("q", params.q);
+  if (params.author) sp.set("author", params.author);
   if (params.nodeId) sp.set("nodeId", params.nodeId);
   if (params.tag) sp.set("tag", params.tag);
   if (params.estado) sp.set("estado", params.estado);
   if (params.sort) sp.set("sort", params.sort);
+  if (params.limit) sp.set("limit", params.limit);
+  if (params.offset) sp.set("offset", params.offset);
   if (params.abertos === "1") sp.set("abertos", "1");
   if (params.categoria) sp.set("categoria", params.categoria);
 
@@ -69,7 +75,7 @@ export default async function ForumPage({ searchParams }: PageProps) {
     q: filters.q,
   });
 
-  const threads = applyForumFilters(allThreads, filters);
+  const { threads, total, hasMore } = applyForumFilters(allThreads, filters);
 
   const resolvedCount = threads.filter((t) => t.resolved).length;
   const repliesCount = threads.reduce((acc, t) => acc + t.replies.length, 0);
@@ -195,12 +201,17 @@ export default async function ForumPage({ searchParams }: PageProps) {
       <ForumFiltersBar
         filters={{
           q: filters.q ?? "",
+          author: filters.author ?? "",
           nodeId: filters.nodeId ?? "",
           tag: filters.tag ?? "",
           estado: filters.estado ?? "",
           sort: filters.sort,
+          limit: String(filters.limit),
+          offset: String(filters.offset),
         }}
         activeCategory={activeCategory}
+        total={total}
+        hasMore={hasMore}
       />
 
       <CategoryActionBar

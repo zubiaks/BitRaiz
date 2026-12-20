@@ -10,17 +10,17 @@
  */
 
 import type {
-  CreateNotificationInput,
-  CreateReportInput,
   ForumNotification,
   ForumReport,
-  ListNotificationsQuery,
-  ReportStatus,
-  UpdateReportInput,
+  ForumNotificationsStore,
+  NotificationPreferences,
+  ThreadMute,
 } from "@/lib/forum/notifications";
 
 let notifications: ForumNotification[] = [];
 let reports: ForumReport[] = [];
+let preferences: Record<string, NotificationPreferences> = {};
+let mutes: ThreadMute[] = [];
 
 function newId(): string {
   return `fnf-${crypto.randomUUID()}`;
@@ -30,40 +30,7 @@ function nowIso(): string {
   return new Date().toISOString();
 }
 
-export function createMemoryNotificationsStore(): {
-  createNotification: (
-    input: CreateNotificationInput,
-  ) => Promise<
-    { ok: true; notification: ForumNotification } | { ok: false; error: string }
-  >;
-  listNotifications: (
-    query: ListNotificationsQuery,
-  ) => Promise<{ notifications: ForumNotification[]; total: number }>;
-  markNotificationRead: (
-    notificationId: string,
-    userId: string,
-  ) => Promise<{ ok: true } | { ok: false; error: string }>;
-  markAllNotificationsRead: (userId: string) => Promise<number>;
-  unreadCount: (userId: string) => Promise<number>;
-  createReport: (
-    input: CreateReportInput,
-  ) => Promise<
-    { ok: true; report: ForumReport } | { ok: false; error: string }
-  >;
-  listReports: (
-    status?: ReportStatus,
-    limit?: number,
-    offset?: number,
-  ) => Promise<ForumReport[]>;
-  updateReport: (
-    reportId: string,
-    input: UpdateReportInput,
-  ) => Promise<
-    { ok: true; report: ForumReport } | { ok: false; error: string }
-  >;
-  deleteNotificationsForUser: (userId: string) => Promise<number>;
-  anonymizeReportsForUser: (userId: string) => Promise<number>;
-} {
+export function createMemoryNotificationsStore(): ForumNotificationsStore {
   return {
     async createNotification(input) {
       const notification: ForumNotification = {
@@ -190,10 +157,81 @@ export function createMemoryNotificationsStore(): {
       }
       return count;
     },
+
+    // ── Preferências de notificação ──
+    async getNotificationPreferences(userId) {
+      const existing = preferences[userId];
+      if (existing) return existing;
+      return {
+        userId,
+        notifyReplies: true,
+        notifyMentions: true,
+        notifyModeration: true,
+        updatedAt: nowIso(),
+      };
+    },
+
+    async upsertNotificationPreferences(userId, prefs) {
+      const existing = preferences[userId] ?? {
+        userId,
+        notifyReplies: true,
+        notifyMentions: true,
+        notifyModeration: true,
+        updatedAt: nowIso(),
+      };
+      const updated: NotificationPreferences = {
+        ...existing,
+        ...(prefs.notifyReplies !== undefined
+          ? { notifyReplies: prefs.notifyReplies }
+          : {}),
+        ...(prefs.notifyMentions !== undefined
+          ? { notifyMentions: prefs.notifyMentions }
+          : {}),
+        ...(prefs.notifyModeration !== undefined
+          ? { notifyModeration: prefs.notifyModeration }
+          : {}),
+        updatedAt: nowIso(),
+      };
+      preferences[userId] = updated;
+      return updated;
+    },
+
+    // ── Mute de tópico ──
+    async isThreadMuted(userId, threadSlug) {
+      return mutes.some(
+        (m) => m.userId === userId && m.threadSlug === threadSlug,
+      );
+    },
+
+    async muteThread(userId, threadSlug) {
+      if (await this.isThreadMuted(userId, threadSlug)) return;
+      mutes.push({
+        userId,
+        threadSlug,
+        createdAt: nowIso(),
+      });
+    },
+
+    async unmuteThread(userId, threadSlug) {
+      mutes = mutes.filter(
+        (m) => !(m.userId === userId && m.threadSlug === threadSlug),
+      );
+    },
+
+    async listMutedThreads(userId) {
+      return mutes
+        .filter((m) => m.userId === userId)
+        .sort(
+          (a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+        );
+    },
   };
 }
 
 export function resetForumNotificationsStoreForTests(): void {
   notifications = [];
   reports = [];
+  preferences = {};
+  mutes = [];
 }

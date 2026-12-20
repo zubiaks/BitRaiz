@@ -40,11 +40,22 @@ export async function dispatchReplyNotifications(
   const store = await getForumNotifications();
   const notifiedUsers = new Set<string>([input.actorUserId]);
   let replyNotified = false;
+  let mentionsNotified = 0;
 
-  if (
+  const [prefs, isMuted] = await Promise.all([
+    store.getNotificationPreferences(input.actorUserId),
+    store.isThreadMuted(input.actorUserId, input.threadSlug),
+  ]);
+
+  // O ator nunca recebe notificação do próprio tópico se o tiver silenciado.
+  const shouldNotifyThreadAuthor =
     input.threadAuthorUserId &&
-    !notifiedUsers.has(input.threadAuthorUserId)
-  ) {
+    input.threadAuthorUserId !== input.actorUserId &&
+    !notifiedUsers.has(input.threadAuthorUserId) &&
+    prefs.notifyReplies &&
+    !isMuted;
+
+  if (shouldNotifyThreadAuthor) {
     const result = await store.createNotification({
       userId: input.threadAuthorUserId,
       actorUserId: input.actorUserId,
@@ -59,13 +70,18 @@ export async function dispatchReplyNotifications(
   }
 
   const handles = extractMentionHandles(input.body);
-  let mentionsNotified = 0;
 
-  if (handles.length > 0) {
+  if (handles.length > 0 && prefs.notifyMentions) {
     const resolved = await input.resolveUserIdsByHandle(handles);
     for (const handle of handles) {
       const targetUserId = resolved.get(handle);
       if (!targetUserId || notifiedUsers.has(targetUserId)) continue;
+
+      const targetMuted = await store.isThreadMuted(
+        targetUserId,
+        input.threadSlug,
+      );
+      if (targetMuted) continue;
 
       const result = await store.createNotification({
         userId: targetUserId,

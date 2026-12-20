@@ -1,7 +1,13 @@
 # Roadmap
 
-Versão atual: **0.24.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.25.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.25.0 — concluído · Preferências de notificação, pesquisa enriquecida e auditoria exportável
+
+- **Preferências de notificação e mute:** `forum_notification_preferences` (reply/mention/moderation) e `forum_thread_mutes` (silenciar tópico) via migração `0016_forum_notification_prefs`. `GET`/`PATCH /api/forum/notificacoes/preferencias`. `dispatchReplyNotifications` respeita preferências e mutes.
+- **Pesquisa enriquecida:** `author`, `limit` (1–50), `offset` em `GET /api/forum` com `{ threads, total, hasMore, filters }`. Filtro por autor, busca em título/corpo/autor, paginação.
+- **Auditoria em /admin:** `GET /api/admin/auditoria` com filtros `action`, `actorUserId`, `threadSlug`, `from`, `to`. Exportação CSV/JSONL com allowlist sem PII. Secção de UI com tabela, filtros, exportação e link direto da fila de moderação.
 
 ## 0.24.0 — concluído · authorId nos tópicos do fórum e notificações de resposta corretas
 

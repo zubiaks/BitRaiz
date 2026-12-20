@@ -697,6 +697,37 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0016_forum_notification_prefs",
+    async up(db) {
+      // Preferências de notificação por utilizador: desativar reply/mention/
+      // moderation globalmente. Default: tudo ativo (sem linha = padrão).
+      await db.query(`
+        create table if not exists forum_notification_preferences (
+          user_id            text primary key references users(id) on delete cascade,
+          notify_replies     boolean not null default true,
+          notify_mentions    boolean not null default true,
+          notify_moderation  boolean not null default true,
+          updated_at         timestamptz not null default now()
+        )
+      `);
+
+      // Silenciar tópico específico: o utilizador não recebe notificações
+      // desse tópico mesmo que as preferências globais estejam ativas.
+      await db.query(`
+        create table if not exists forum_thread_mutes (
+          user_id      text not null references users(id) on delete cascade,
+          thread_slug  text not null,
+          created_at   timestamptz not null default now(),
+          primary key (user_id, thread_slug)
+        )
+      `);
+      await db.query(
+        `create index if not exists forum_thread_mutes_user_idx
+           on forum_thread_mutes (user_id)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

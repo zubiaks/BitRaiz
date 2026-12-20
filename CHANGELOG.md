@@ -9,6 +9,16 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.25.0] — 2026-12-20
+
+### Acrescentado
+
+- **Preferências de notificação:** `forum_notification_preferences` permite desativar `reply`, `mention` e `moderation` por utilizador. `GET`/`PATCH /api/forum/notificacoes/preferencias` (autenticado, validação manual, `Cache-Control: no-store`). Utilizadores sem registo mantêm o padrão (tudo ativo).
+- **Silenciar tópico:** `forum_thread_mutes` permite silenciar notificações de um tópico específico. `dispatchReplyNotifications` respeita preferências globais e mutes antes de gravar qualquer notificação.
+- **Pesquisa enriquecida:** `GET /api/forum` suporta `author`, `limit` (1–50, default 20) e `offset`, devolvendo `{ threads, total, hasMore, filters }`. Filtro por autor, termo de busca em `title`/`body`/`author`, paginação com cursor e estado vazio claro na UI.
+- **Auditoria navegável e exportável:** `GET /api/admin/auditoria` com filtros `action`, `actorUserId`, `threadSlug`, `from`, `to` (RBAC fail-closed). Exportação `format=csv` ou `format=jsonl` com `Content-Disposition: attachment` e apenas campos da allowlist (zero PII). Secção `/admin` com tabela, filtros, exportação e link direto _"Ver auditoria deste tópico"_ na fila de moderação.
+- **Migração `0016_forum_notification_prefs`:** cria `forum_notification_preferences` e `forum_thread_mutes`, com `on delete cascade` em `users`.
+
 ## [0.24.0] — 2026-12-20
 
 ### Acrescentado

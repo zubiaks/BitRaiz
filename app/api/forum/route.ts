@@ -38,15 +38,19 @@ export async function GET(request: NextRequest) {
       q: filters.q,
     });
 
-    const filtered = applyForumFilters(threads, filters);
+    const {
+      threads: paginated,
+      total,
+      hasMore,
+    } = applyForumFilters(threads, filters);
 
     return NextResponse.json(
-      { threads, total: filtered.length, filters },
+      { threads: paginated, total, hasMore, filters },
       { status: 200, headers: NO_STORE_HEADERS },
     );
   } catch {
     return NextResponse.json(
-      { threads: [], total: 0, filters: { sort: "recentes" } },
+      { threads: [], total: 0, hasMore: false, filters: { sort: "recentes" } },
       { status: 200, headers: NO_STORE_HEADERS },
     );
   }

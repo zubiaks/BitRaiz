@@ -6,7 +6,9 @@ import type {
   ForumReport,
   ListNotificationsQuery,
   NotificationKind,
+  NotificationPreferences,
   ReportStatus,
+  ThreadMute,
   UpdateReportInput,
 } from "@/lib/forum/notifications";
 
@@ -35,6 +37,10 @@ function asNullableString(value: unknown): string | null {
   return typeof value === "string" && value.length > 0 ? value : null;
 }
 
+function asBoolean(value: unknown): boolean {
+  return Boolean(value);
+}
+
 function mapNotificationRow(row: Record<string, unknown>): ForumNotification {
   return {
     id: asString(row.id),
@@ -44,6 +50,26 @@ function mapNotificationRow(row: Record<string, unknown>): ForumNotification {
     replyId: asNullableString(row.reply_id),
     kind: (asString(row.kind) as NotificationKind) ?? "reply",
     readAt: asNullableString(row.read_at),
+    createdAt: toIso(row.created_at),
+  };
+}
+
+function mapPreferencesRow(
+  row: Record<string, unknown>,
+): NotificationPreferences {
+  return {
+    userId: asString(row.user_id),
+    notifyReplies: asBoolean(row.notify_replies),
+    notifyMentions: asBoolean(row.notify_mentions),
+    notifyModeration: asBoolean(row.notify_moderation),
+    updatedAt: toIso(row.updated_at),
+  };
+}
+
+function mapThreadMuteRow(row: Record<string, unknown>): ThreadMute {
+  return {
+    userId: asString(row.user_id),
+    threadSlug: asString(row.thread_slug),
     createdAt: toIso(row.created_at),
   };
 }
@@ -255,5 +281,104 @@ export class PostgresNotificationsStore {
       [userId],
     );
     return rowCount;
+  }
+
+  async getNotificationPreferences(
+    userId: string,
+  ): Promise<NotificationPreferences> {
+    const { rows } = await this.db.query(
+      `select user_id, notify_replies, notify_mentions, notify_moderation, updated_at
+         from forum_notification_preferences
+        where user_id = $1
+        limit 1`,
+      [userId],
+    );
+    const row = rows[0];
+    if (!row) {
+      return {
+        userId,
+        notifyReplies: true,
+        notifyMentions: true,
+        notifyModeration: true,
+        updatedAt: new Date().toISOString(),
+      };
+    }
+    return mapPreferencesRow(row);
+  }
+
+  async upsertNotificationPreferences(
+    userId: string,
+    prefs: Partial<{
+      notifyReplies: boolean;
+      notifyMentions: boolean;
+      notifyModeration: boolean;
+    }>,
+  ): Promise<NotificationPreferences> {
+    const existing = await this.getNotificationPreferences(userId);
+    const now = new Date().toISOString();
+    const notifyReplies = prefs.notifyReplies ?? existing.notifyReplies;
+    const notifyMentions = prefs.notifyMentions ?? existing.notifyMentions;
+    const notifyModeration =
+      prefs.notifyModeration ?? existing.notifyModeration;
+
+    await this.db.query(
+      `insert into forum_notification_preferences (
+         user_id, notify_replies, notify_mentions, notify_moderation, updated_at
+       ) values ($1, $2, $3, $4, $5)
+       on conflict (user_id) do update set
+         notify_replies = $2,
+         notify_mentions = $3,
+         notify_moderation = $4,
+         updated_at = $5`,
+      [userId, notifyReplies, notifyMentions, notifyModeration, now],
+    );
+
+    return {
+      userId,
+      notifyReplies,
+      notifyMentions,
+      notifyModeration,
+      updatedAt: now,
+    };
+  }
+
+  async isThreadMuted(userId: string, threadSlug: string): Promise<boolean> {
+    const { rows } = await this.db.query(
+      `select 1 from forum_thread_mutes
+        where user_id = $1 and thread_slug = $2
+        limit 1`,
+      [userId, threadSlug],
+    );
+    return rows.length > 0;
+  }
+
+  async muteThread(userId: string, threadSlug: string): Promise<void> {
+    const already = await this.isThreadMuted(userId, threadSlug);
+    if (already) return;
+    await this.db.query(
+      `insert into forum_thread_mutes (user_id, thread_slug, created_at)
+        values ($1, $2, $3)
+        on conflict (user_id, thread_slug) do nothing`,
+      [userId, threadSlug, new Date().toISOString()],
+    );
+  }
+
+  async unmuteThread(userId: string, threadSlug: string): Promise<void> {
+    await this.db.query(
+      `delete from forum_thread_mutes
+        where user_id = $1 and thread_slug = $2`,
+      [userId, threadSlug],
+    );
+  }
+
+  async listMutedThreads(userId: string): Promise<ThreadMute[]> {
+    const { rows } = await this.db.query(
+      `select user_id, thread_slug, created_at
+         from forum_thread_mutes
+        where user_id = $1
+        order by created_at desc`,
+      [userId],
+    );
+    return rows.map(mapThreadMuteRow);
   }
 }

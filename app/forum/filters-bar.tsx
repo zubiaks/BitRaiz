@@ -7,17 +7,24 @@ import styles from "@/components/forum/Forum.module.css";
 type ForumFiltersBarProps = {
   filters: {
     q: string;
+    author: string;
     nodeId: string;
     tag: string;
     estado: string;
     sort: string;
+    limit: string;
+    offset: string;
   };
   activeCategory: string | undefined;
+  total: number;
+  hasMore: boolean;
 };
 
 export function ForumFiltersBar({
   filters,
   activeCategory,
+  total,
+  hasMore,
 }: ForumFiltersBarProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -68,7 +75,11 @@ export function ForumFiltersBar({
   };
 
   const hasActiveFilters =
-    filters.q || filters.tag || filters.estado || filters.sort !== "recentes";
+    filters.q ||
+    filters.author ||
+    filters.tag ||
+    filters.estado ||
+    filters.sort !== "recentes";
 
   return (
     <div className={styles.toolbar}>
@@ -83,6 +94,18 @@ export function ForumFiltersBar({
           value={filters.q}
           onChange={(e) => setParam("q", e.target.value)}
           placeholder="Pesquisar tópicos…"
+          className={styles.input}
+        />
+        <button
+          onClick={() => setParam("author", filters.author || null)}
+          className={`${styles.filterLink} ${!filters.author ? styles.filterActive : ""}`}
+        >
+          Autor
+        </button>
+        <input
+          value={filters.author}
+          onChange={(e) => setParam("author", e.target.value)}
+          placeholder="Filtrar por autor…"
           className={styles.input}
         />
         {["redes", "linux", "git", "laboratorios", "duvidas"].map((cat) => (
@@ -136,6 +159,11 @@ export function ForumFiltersBar({
             </option>
           ))}
         </select>
+
+        <div className={styles.resultsInfo}>
+          {total} tópico{total !== 1 ? "s" : ""}{" "}
+          {hasMore ? "(mais resultados disponíveis)" : ""}
+        </div>
 
         {hasActiveFilters ? (
           <button onClick={clearFilters} className={styles.btn}>

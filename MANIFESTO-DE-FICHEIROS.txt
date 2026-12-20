@@ -57,10 +57,12 @@
 ./MANIFESTO-DE-FICHEIROS.txt
 ./README.md
 ./SECURITY.md
+./app/admin/auditoria-section.tsx
 ./app/admin/moderacao-section.tsx
 ./app/admin/page.tsx
 ./app/api/admin/audit/route.test.ts
 ./app/api/admin/audit/route.ts
+./app/api/admin/auditoria/route.ts
 ./app/api/admin/moderacao/route.test.ts
 ./app/api/admin/moderacao/route.ts
 ./app/api/admin/modules/route.ts
@@ -101,6 +103,8 @@
 ./app/api/forum/[slug]/route.test.ts
 ./app/api/forum/[slug]/route.ts
 ./app/api/forum/notificacoes/ler/route.ts
+./app/api/forum/notificacoes/preferencias/route.test.ts
+./app/api/forum/notificacoes/preferencias/route.ts
 ./app/api/forum/notificacoes/route.test.ts
 ./app/api/forum/notificacoes/route.ts
 ./app/api/forum/route.ts

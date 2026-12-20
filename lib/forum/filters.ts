@@ -21,15 +21,19 @@ export type ForumSort = (typeof FORUM_SORTS)[number];
 export interface ForumFilterQuery {
   nodeId?: string;
   q?: string;
+  author?: string;
   tag?: string;
   estado?: ForumEstado;
   sort: ForumSort;
+  limit?: number;
+  offset?: number;
 }
 
 export interface ForumThreadFilterable {
   nodeId?: string | null;
   title: string;
   body?: string;
+  author?: string;
   tags?: readonly string[];
   estado?: string;
   status?: string;
@@ -39,13 +43,32 @@ export interface ForumThreadFilterable {
   createdAt?: string;
 }
 
+export interface ForumFiltersResult<T> {
+  threads: T[];
+  total: number;
+  hasMore: boolean;
+}
+
 const NODE_ID_REGEX = /^[a-zA-Z0-9._:-]{1,64}$/;
 const TAG_REGEX = /^[a-zA-Z0-9_-]{1,32}$/;
+const AUTHOR_REGEX = /^[a-zA-Z0-9._@-]{1,80}$/;
+
+const DEFAULT_LIMIT = 20;
+const MAX_LIMIT = 50;
 
 function cleanParam(value: string | null | undefined): string | undefined {
   if (!value) return undefined;
   const trimmed = value.trim();
   return trimmed.length > 0 ? trimmed : undefined;
+}
+
+function cleanNumber(
+  value: string | null | undefined,
+  fallback: number,
+): number {
+  if (!value) return fallback;
+  const parsed = Number(value.trim());
+  return Number.isFinite(parsed) ? Math.trunc(parsed) : fallback;
 }
 
 export function parseForumFilters(
@@ -57,6 +80,10 @@ export function parseForumFilters(
 
   const rawQ = cleanParam(searchParams.get("q"));
   const q = rawQ ? rawQ.slice(0, 120).toLowerCase() : undefined;
+
+  const rawAuthor = cleanParam(searchParams.get("author"));
+  const author =
+    rawAuthor && AUTHOR_REGEX.test(rawAuthor) ? rawAuthor : undefined;
 
   const rawTag = cleanParam(searchParams.get("tag"))?.toLowerCase();
   const tag = rawTag && TAG_REGEX.test(rawTag) ? rawTag : undefined;
@@ -73,7 +100,13 @@ export function parseForumFilters(
     ? (rawSort as ForumSort)
     : "recentes";
 
-  return { nodeId, q, tag, estado, sort };
+  const rawLimit = cleanNumber(searchParams.get("limit"), DEFAULT_LIMIT);
+  const limit = Math.min(Math.max(rawLimit, 1), MAX_LIMIT);
+
+  const rawOffset = cleanNumber(searchParams.get("offset"), 0);
+  const offset = Math.max(0, rawOffset);
+
+  return { nodeId, q, author, tag, estado, sort, limit, offset };
 }
 
 function resolveThreadEstado(thread: ForumThreadFilterable): string {
@@ -92,7 +125,7 @@ function resolveRepliesCount(thread: ForumThreadFilterable): number {
 export function applyForumFilters<T extends ForumThreadFilterable>(
   threads: readonly T[],
   filters: ForumFilterQuery,
-): T[] {
+): ForumFiltersResult<T> {
   const filtered = threads.filter((thread) => {
     if (filters.nodeId && thread.nodeId !== filters.nodeId) {
       return false;
@@ -107,14 +140,21 @@ export function applyForumFilters<T extends ForumThreadFilterable>(
       if (!tags.includes(filters.tag)) return false;
     }
 
+    if (filters.author) {
+      const threadAuthor = (thread.author ?? "").toLowerCase();
+      if (!threadAuthor.includes(filters.author.toLowerCase())) return false;
+    }
+
     if (filters.q) {
       const haystack =
-        `${thread.title} ${thread.body ?? ""} ${(thread.tags ?? []).join(" ")}`.toLowerCase();
+        `${thread.title} ${thread.body ?? ""} ${thread.author ?? ""} ${(thread.tags ?? []).join(" ")}`.toLowerCase();
       if (!haystack.includes(filters.q)) return false;
     }
 
     return true;
   });
+
+  const total = filtered.length;
 
   const sorted = [...filtered];
   if (filters.sort === "mais_respostas") {
@@ -125,5 +165,13 @@ export function applyForumFilters<T extends ForumThreadFilterable>(
     sorted.sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
   }
 
-  return sorted;
+  const offset = Math.max(0, filters.offset ?? 0);
+  const limit = Math.min(
+    Math.max(filters.limit ?? DEFAULT_LIMIT, 1),
+    MAX_LIMIT,
+  );
+  const paginated = sorted.slice(offset, offset + limit);
+  const hasMore = offset + paginated.length < total;
+
+  return { threads: paginated, total, hasMore };
 }

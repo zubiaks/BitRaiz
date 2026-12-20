@@ -63,6 +63,8 @@ export async function eraseAccount(
       repliesAnonymised: 0,
       notificationsDeleted: 0,
       reportsAnonymized: 0,
+      preferencesDeleted: 0,
+      mutesDeleted: 0,
     };
   }
 
@@ -146,6 +148,19 @@ export async function eraseAccount(
       [userId],
     );
 
+    // (c3) Preferências de notificação e mutes de tópico (0016): remove os
+    // registos do utilizador ao apagar a conta.
+    const preferencesDeleted = await count(
+      tx,
+      `delete from forum_notification_preferences where user_id = $1`,
+      [userId],
+    );
+    const mutesDeleted = await count(
+      tx,
+      `delete from forum_thread_mutes where user_id = $1`,
+      [userId],
+    );
+
     // (d) Resto — e o `users` por último.
     const favourites = await count(
       tx,
@@ -179,6 +194,8 @@ export async function eraseAccount(
       repliesAnonymised,
       notificationsDeleted,
       reportsAnonymized,
+      preferencesDeleted,
+      mutesDeleted,
     };
   });
 }

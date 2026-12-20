@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { USER_ROLE_LABELS } from "@/lib/auth/permissions";
 import styles from "@/components/forum/Forum.module.css";
 
@@ -152,6 +153,23 @@ export function ModerationSection({ initialReports }: ModerationSectionProps) {
                   ? ` · Por: ${report.reporterUserId}`
                   : ""}
               </p>
+              {report.threadSlug && (
+                <p
+                  className={styles.threadExcerpt}
+                  style={{
+                    fontSize: "0.8rem",
+                    opacity: 0.6,
+                    marginTop: "0.25rem",
+                  }}
+                >
+                  <Link
+                    href={`/admin?auditoriaThread=${encodeURIComponent(report.threadSlug)}`}
+                    style={{ textDecoration: "underline", color: "inherit" }}
+                  >
+                    Ver auditoria deste tópico
+                  </Link>
+                </p>
+              )}
             </div>
 
             <div className={styles.countCell}>

@@ -94,4 +94,7 @@ export type ErasedAccount = {
   /** Fórum: notificações apagadas e denúncias anonimizadas (0014). */
   notificationsDeleted: number;
   reportsAnonymized: number;
+  /** Fórum (0016): preferências de notificação e mutes de tópico removidos. */
+  preferencesDeleted: number;
+  mutesDeleted: number;
 };

@@ -90,4 +90,84 @@ describe("lib/forum/notify-reply", () => {
     });
     expect(fantasmaNotifs.notifications).toHaveLength(0);
   });
+
+  it("não notifica reply quando o actor desativou notificações de resposta", async () => {
+    const store = await getForumNotifications();
+    await store.upsertNotificationPreferences("user-actor", {
+      notifyReplies: false,
+    });
+
+    const result = await dispatchReplyNotifications({
+      threadSlug: "topico-teste",
+      replyId: "reply-1",
+      actorUserId: "user-actor",
+      threadAuthorUserId: "user-author",
+      body: "Resposta sem notificação",
+      resolveUserIdsByHandle: async () => new Map(),
+    });
+
+    expect(result).toEqual({ replyNotified: false, mentionsNotified: 0 });
+
+    const notifs = await store.listNotifications({ userId: "user-author" });
+    expect(notifs.notifications).toHaveLength(0);
+  });
+
+  it("não notifica mention quando o actor desativou menções", async () => {
+    const store = await getForumNotifications();
+    await store.upsertNotificationPreferences("user-actor", {
+      notifyMentions: false,
+    });
+
+    const result = await dispatchReplyNotifications({
+      threadSlug: "topico-teste",
+      replyId: "reply-1",
+      actorUserId: "user-actor",
+      threadAuthorUserId: "user-author",
+      body: "Oi @alice",
+      resolveUserIdsByHandle: async () => new Map([["alice", "user-alice"]]),
+    });
+
+    expect(result).toEqual({ replyNotified: true, mentionsNotified: 0 });
+
+    const notifs = await store.listNotifications({ userId: "user-alice" });
+    expect(notifs.notifications).toHaveLength(0);
+  });
+
+  it("não notifica autor do tópico quando o actor silenciou o tópico", async () => {
+    const store = await getForumNotifications();
+    await store.muteThread("user-actor", "topico-mutado");
+
+    const result = await dispatchReplyNotifications({
+      threadSlug: "topico-mutado",
+      replyId: "reply-1",
+      actorUserId: "user-actor",
+      threadAuthorUserId: "user-author",
+      body: "Resposta em tópico silenciado",
+      resolveUserIdsByHandle: async () => new Map(),
+    });
+
+    expect(result).toEqual({ replyNotified: false, mentionsNotified: 0 });
+
+    const notifs = await store.listNotifications({ userId: "user-author" });
+    expect(notifs.notifications).toHaveLength(0);
+  });
+
+  it("não notifica mention para destinatário que silenciou o tópico", async () => {
+    const store = await getForumNotifications();
+    await store.muteThread("user-alice", "topico-mutado");
+
+    const result = await dispatchReplyNotifications({
+      threadSlug: "topico-mutado",
+      replyId: "reply-1",
+      actorUserId: "user-actor",
+      threadAuthorUserId: "user-author",
+      body: "Oi @alice",
+      resolveUserIdsByHandle: async () => new Map([["alice", "user-alice"]]),
+    });
+
+    expect(result).toEqual({ replyNotified: true, mentionsNotified: 0 });
+
+    const notifs = await store.listNotifications({ userId: "user-alice" });
+    expect(notifs.notifications).toHaveLength(0);
+  });
 });

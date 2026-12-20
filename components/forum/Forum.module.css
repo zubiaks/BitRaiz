@@ -93,6 +93,13 @@
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
+.resultsInfo {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
 .searchForm {
   display: flex;
   gap: 0.45rem;

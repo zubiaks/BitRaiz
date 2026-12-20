@@ -111,6 +111,9 @@ export interface AuditListFilter {
   targetType?: AuditTargetType | string | null;
   targetId?: string | null;
   action?: AuditAction | string | null;
+  threadSlug?: string | null;
+  from?: string | null;
+  to?: string | null;
   limit?: number;
   offset?: number;
 }
@@ -348,6 +351,18 @@ export function createPostgresAuditReader(dialect: Dialect): AuditReader {
         params.push(filter.action);
         where.push(`action = $${params.length}`);
       }
+      if (filter.threadSlug) {
+        params.push(filter.threadSlug);
+        where.push(`metadata->>'threadSlug' = $${params.length}`);
+      }
+      if (filter.from) {
+        params.push(filter.from);
+        where.push(`created_at >= $${params.length}`);
+      }
+      if (filter.to) {
+        params.push(filter.to);
+        where.push(`created_at <= $${params.length}`);
+      }
 
       const limit = safeLimit(filter.limit);
       const offset = safeOffset(filter.offset);
@@ -376,6 +391,14 @@ export function createMemoryAuditReader(sink: MemoryAuditSink): AuditReader {
         }
         if (filter.targetId && event.targetId !== filter.targetId) return false;
         if (filter.action && event.action !== filter.action) return false;
+        if (
+          filter.threadSlug &&
+          event.metadata?.threadSlug !== filter.threadSlug
+        ) {
+          return false;
+        }
+        if (filter.from && event.createdAt < filter.from) return false;
+        if (filter.to && event.createdAt > filter.to) return false;
         return true;
       });
 
