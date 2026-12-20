@@ -178,6 +178,7 @@
 ./components/forum/CategoryActionBar.tsx
 ./components/forum/Forum.module.css
 ./components/forum/ForumComposer.tsx
+./components/forum/ForumModerationActions.tsx
 ./components/forum/ForumNavBar.tsx
 ./components/forum/ForumThreadActions.tsx
 ./components/forum/NotificationBadge.test.tsx

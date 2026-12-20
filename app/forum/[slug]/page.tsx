@@ -6,6 +6,7 @@ import { FORUM_CATEGORY_LABELS } from "@/lib/forum/types";
 import { userCan } from "@/lib/forum/access";
 import { BbCodeRenderer } from "@/components/forum/BbCodeRenderer";
 import ForumThreadActions from "@/components/forum/ForumThreadActions";
+import { ForumModerationActions } from "@/components/forum/ForumModerationActions";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -131,6 +132,16 @@ export default async function ForumThreadPage({
           );
         })}
       </section>
+
+      <ForumModerationActions
+        canModerate={canModerate}
+        thread={{
+          id: thread.id,
+          slug: thread.slug,
+          locked: (thread as { locked?: boolean }).locked,
+        }}
+        replies={repliesForView}
+      />
     </main>
   );
 }
