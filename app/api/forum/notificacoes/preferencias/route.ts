@@ -3,6 +3,7 @@ import { currentUser } from "@/lib/auth";
 import { getForumNotifications } from "@/lib/forum";
 
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
+const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,70}[a-z0-9])?$/;
 
 function parseBool(value: unknown, fallback: boolean): boolean {
   if (value === true) return true;
@@ -15,7 +16,7 @@ function parseBool(value: unknown, fallback: boolean): boolean {
   return fallback;
 }
 
-export async function GET() {
+export async function GET(request?: NextRequest) {
   const user = await currentUser();
   if (!user) {
     return NextResponse.json(
@@ -24,10 +25,28 @@ export async function GET() {
     );
   }
 
+  const searchParams = request
+    ? new URL(request.url).searchParams
+    : new URLSearchParams();
+  const threadSlug = searchParams.get("threadSlug") ?? undefined;
+
   const store = await getForumNotifications();
   const prefs = await store.getNotificationPreferences(user.id);
 
-  return NextResponse.json(prefs, { status: 200, headers: NO_STORE_HEADERS });
+  const payload: Record<string, unknown> = {
+    ...prefs,
+  };
+
+  if (threadSlug !== undefined && SLUG_RE.test(threadSlug)) {
+    const [isThreadMuted, mutedThreads] = await Promise.all([
+      store.isThreadMuted(user.id, threadSlug),
+      store.listMutedThreads(user.id),
+    ]);
+    payload.isThreadMuted = isThreadMuted;
+    payload.mutedThreads = mutedThreads.map((m) => m.threadSlug);
+  }
+
+  return NextResponse.json(payload, { status: 200, headers: NO_STORE_HEADERS });
 }
 
 export async function PATCH(request: NextRequest) {
@@ -68,15 +87,46 @@ export async function PATCH(request: NextRequest) {
     prefs.notifyModeration = parseBool(record.notifyModeration, true);
   }
 
-  if (Object.keys(prefs).length === 0) {
+  const threadSlug = record.threadSlug;
+  const muted = record.muted;
+  const store = await getForumNotifications();
+
+  const hasThreadMute =
+    typeof threadSlug === "string" &&
+    typeof muted === "boolean" &&
+    SLUG_RE.test(threadSlug);
+
+  let updated: Awaited<ReturnType<typeof store.getNotificationPreferences>>;
+  if (hasThreadMute) {
+    if (muted) {
+      await store.muteThread(user.id, threadSlug);
+    } else {
+      await store.unmuteThread(user.id, threadSlug);
+    }
+    updated = await store.getNotificationPreferences(user.id);
+  } else if (Object.keys(prefs).length > 0) {
+    updated = await store.upsertNotificationPreferences(user.id, prefs);
+  } else {
     return NextResponse.json(
       { error: "no_preferences_provided" },
       { status: 400, headers: NO_STORE_HEADERS },
     );
   }
 
-  const store = await getForumNotifications();
-  const updated = await store.upsertNotificationPreferences(user.id, prefs);
+  const mutedThreads = (await store.listMutedThreads(user.id)).map(
+    (m) => m.threadSlug,
+  );
+  const isThreadMuted =
+    typeof threadSlug === "string" && SLUG_RE.test(threadSlug)
+      ? await store.isThreadMuted(user.id, threadSlug)
+      : undefined;
 
-  return NextResponse.json(updated, { status: 200, headers: NO_STORE_HEADERS });
+  return NextResponse.json(
+    {
+      ...updated,
+      ...(isThreadMuted !== undefined ? { isThreadMuted } : {}),
+      mutedThreads,
+    },
+    { status: 200, headers: NO_STORE_HEADERS },
+  );
 }

@@ -187,6 +187,8 @@
 ./components/forum/ForumThreadActions.tsx
 ./components/forum/NotificationBadge.test.tsx
 ./components/forum/NotificationBadge.tsx
+./components/forum/ThreadMuteToggle.test.tsx
+./components/forum/ThreadMuteToggle.tsx
 ./components/labs/LabCommandSandbox.tsx
 ./components/labs/LabSearch.module.css
 ./components/labs/LabSearch.tsx

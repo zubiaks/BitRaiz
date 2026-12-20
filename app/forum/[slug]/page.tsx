@@ -7,6 +7,7 @@ import { userCan } from "@/lib/forum/access";
 import { BbCodeRenderer } from "@/components/forum/BbCodeRenderer";
 import ForumThreadActions from "@/components/forum/ForumThreadActions";
 import { ForumModerationActions } from "@/components/forum/ForumModerationActions";
+import { ThreadMuteToggle } from "@/components/forum/ThreadMuteToggle";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -133,15 +134,25 @@ export default async function ForumThreadPage({
         })}
       </section>
 
-      <ForumModerationActions
-        canModerate={canModerate}
-        thread={{
-          id: thread.id,
-          slug: thread.slug,
-          locked: (thread as { locked?: boolean }).locked,
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "0.5rem",
+          flexWrap: "wrap",
         }}
-        replies={repliesForView}
-      />
+      >
+        <ThreadMuteToggle threadSlug={thread.slug} />
+        <ForumModerationActions
+          canModerate={canModerate}
+          thread={{
+            id: thread.id,
+            slug: thread.slug,
+            locked: (thread as { locked?: boolean }).locked,
+          }}
+          replies={repliesForView}
+        />
+      </div>
     </main>
   );
 }
