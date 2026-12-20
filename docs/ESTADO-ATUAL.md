@@ -1,6 +1,6 @@
 # Estado Atual — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.21.1`)
+- **Versão do pacote:** ver `package.json` (`0.21.2`)
 - **Data de referência:** 2026-12-19
 - **Responsável:** Equipa BitRaiz
 
@@ -13,6 +13,12 @@
   (código de 6 dígitos, 10 min, 5 tentativas), com limites por IP/e-mail,
   resposta neutra, auditoria e migrações `0010_email_challenges` e
   `0011_email_rate_limits`.
+- **Ligação explícita de contas:** `/api/auth/link/challenge`,
+  `/api/auth/link/challenge/[id]` e `/api/auth/link/complete` permitem associar
+  um novo método de entrada (GitHub ou e-mail por OTP) à conta da sessão ativa,
+  com step-up auth (sessão autenticada < 15 min), verificação de posse do e-mail
+  via OTP, sem fusão silenciosa, e auditoria `link.challenge_*` e
+  `identity.linked`.
 - **Base de dados:** migrações `0001_esquema_inicial` a `0011_email_rate_limits` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
 - **Verificação:** suíte de testes, `lint`, `typecheck`, `build` e `check:a11y` a passar sem erros.
 
@@ -20,8 +26,8 @@
 
 <!-- REPO-SUMMARY:START -->
 
-- **Versão:** `0.21.1`
-- **Branch / Commit:** `main` (`e17e5ca`)
+- **Versão:** `0.21.2`
+- **Branch / Commit:** `main` (`583371f`)
 - **Wiki (`content/wiki`):** 19
 - **Laboratórios (`content/laboratorios`):** 15
 - **Recursos (`content/recursos`):** 23

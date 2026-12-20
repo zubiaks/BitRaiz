@@ -1,10 +1,11 @@
 # Contas — como funcionam e o que tens de fazer
 
-**Estado:** código pronto · 2026-12-19 · versão 0.21.1
+**Estado:** código pronto · 2026-12-20 · versão 0.21.2
 **Decisões:** [ADR-012](DECISOES-ARQUITETURA.md) (OAuth, nunca passwords) e
 [ADR-015](DECISOES-ARQUITETURA.md) (sessões em tabela, PKCE). O login por
-link e o login por código são vias de autenticação, não passwords: os tokens
-são de uso único, guardados só como hash e com expiração curta.
+link, o login por código e a ligação explícita de contas são vias de
+autenticação, não passwords: os tokens são de uso único, guardados só como hash
+e com expiração curta.
 
 ---
 
@@ -95,29 +96,39 @@ link único para /entrar?token=…
 código de 6 dígitos
   ↓  POST com o código
 /api/auth/otp/verify       consome o desafio, cria a sessão e devolve o redirect
+
+/definicoes                associar novo método (quando autenticado)
+  ↓  escolher "Associar e-mail" + POST
+/api/auth/link/challenge   step-up guard (< 15 min), cria desafio, envia OTP,
+                           devolve challengeId + cookie httpOnly
+  ↓  introduzir código de 6 dígitos + POST
+/api/auth/link/complete    verifica OTP, cria identidade ligada, consome desafio
+                           (409 se e-mail já pertence a outro utilizador)
 ```
 
-| Ficheiro                             | O que faz                                         |
-| ------------------------------------ | ------------------------------------------------- |
-| `lib/auth/types.ts`                  | `AuthUser`, `StoredUser`, `Session`               |
-| `lib/auth/tokens.ts`                 | tokens, PKCE, `state`, cookies, `returnTo`        |
-| `lib/auth/store.ts`                  | contrato do armazenamento de contas               |
-| `lib/auth/stores/postgres-store.ts`  | implementação sobre `users` e `sessions`          |
-| `lib/auth/github.ts`                 | dois pedidos ao GitHub, nada mais                 |
-| `lib/auth/index.ts`                  | `currentUser()`, `startSession()`, `endSession()` |
-| `lib/auth/email-auth.ts`             | limites, desafios e login por link/código         |
-| `lib/auth/email-store.ts`            | escolhe Postgres ou memória para desafios/limites |
-| `lib/auth/stores/*-email-challenges` | desafios por e-mail (Postgres ou memória)         |
-| `lib/auth/stores/*-rate-limit`       | limites por IP/e-mail (Postgres ou memória)       |
-| `lib/email.ts`                       | envio Resend e modelos do e-mail                  |
-| `app/api/auth/magic-link/`           | pedido e verificação do link                      |
-| `app/api/auth/otp/`                  | pedido e verificação do código OTP                |
-| `components/auth/EmailLoginMethods`  | seletor “Por link” / “Por código”                 |
-| `components/auth/EmailLoginForm`     | formulário de link                                |
-| `components/auth/OtpLoginForm`       | formulário OTP em dois passos                     |
-| `components/auth/ConfirmMagicLink`   | confirma o link e navega para `returnTo`          |
-| `app/api/auth/*`                     | as rotas GitHub, sair, apagar e link              |
-| `app/entrar/`, `app/perfil/`         | as duas páginas                                   |
+| Ficheiro                              | O que faz                                         |
+| ------------------------------------- | ------------------------------------------------- |
+| `lib/auth/types.ts`                   | `AuthUser`, `StoredUser`, `Session`               |
+| `lib/auth/tokens.ts`                  | tokens, PKCE, `state`, cookies, `returnTo`        |
+| `lib/auth/store.ts`                   | contrato do armazenamento de contas               |
+| `lib/auth/stores/postgres-store.ts`   | implementação sobre `users` e `sessions`          |
+| `lib/auth/github.ts`                  | dois pedidos ao GitHub, nada mais                 |
+| `lib/auth/index.ts`                   | `currentUser()`, `startSession()`, `endSession()` |
+| `lib/auth/email-auth.ts`              | limites, desafios e login por link/código         |
+| `lib/auth/email-store.ts`             | escolhe Postgres ou memória para desafios/limites |
+| `lib/auth/stores/*-email-challenges`  | desafios por e-mail (Postgres ou memória)         |
+| `lib/auth/stores/*-rate-limit`        | limites por IP/e-mail (Postgres ou memória)       |
+| `lib/email.ts`                        | envio Resend e modelos do e-mail                  |
+| `app/api/auth/magic-link/`            | pedido e verificação do link                      |
+| `app/api/auth/otp/`                   | pedido e verificação do código OTP                |
+| `app/api/auth/link/`                  | desafio e conclusão de ligação de contas          |
+| `components/auth/EmailLoginMethods`   | seletor “Por link” / “Por código”                 |
+| `components/auth/EmailLoginForm`      | formulário de link                                |
+| `components/auth/OtpLoginForm`        | formulário OTP em dois passos                     |
+| `components/auth/ConfirmMagicLink`    | confirma o link e navega para `returnTo`          |
+| `components/personal/AccountSecurity` | gestão de métodos e sessões em `/definicoes`      |
+| `app/api/auth/*`                      | as rotas GitHub, sair, apagar e link              |
+| `app/entrar/`, `app/perfil/`          | as duas páginas                                   |
 
 ---
 
@@ -156,6 +167,13 @@ como hash.** O link/código é enviado com um segredo aleatório; a base de dado
 guarda apenas `SHA-256(segredo)`. A verificação consome o desafio antes de abrir
 sessão, de modo que reenviar ou repetir a chamada falha. O link vale 15 minutos;
 o código OTP vale 10 minutos e aceita 5 tentativas, depois consumido.
+
+**A ligação explícita de contas exige autenticação recente.** O endpoint
+`/api/auth/link/challenge` só aceita sessões autenticadas nos últimos 15
+minutos (`authenticated_at`); caso contrário, devolve `403 reauth_required`.
+Para provedores de e-mail, o desafio só se conclui com um código OTP de 6
+dígitos verificado contra o endereço alvo, impedindo a ligação de um e-mail que
+não pertence a quem está a ligar.
 
 **Os pedidos são limitados por IP e por e-mail.** Até 5 pedidos por IP e 15
 minutos, 3 por e-mail e 15 minutos, e 10 por e-mail por hora. Os limites são
@@ -198,5 +216,5 @@ descreve, e é o que `eraseAccount` faz numa instrução só, contada.
   0.21.1: `/api/auth/otp` e `/api/auth/otp/verify`, com 10 minutos, 5 tentativas
   e o mesmo tratamento de e-mail já associado.
 - **Ligação explícita de contas** entre GitHub e e-mail, com desafios e sem
-  auto-margem: 0.21.2. Enquanto não existir, um e-mail já associado recebe
-  `409 email_em_uso` e o utilizador usa o método atual.
+  auto-margem: concluído na 0.21.2. Enquanto não existir, um e-mail já associado
+  recebe `409 email_em_uso` e o utilizador usa o método atual.
