@@ -9,6 +9,14 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.22.1] — 2026-12-20
+
+### Acrescentado
+
+- **Notificações de resposta e menção no fórum:** `dispatchReplyNotifications` em `lib/forum/notify-reply.ts` gera `kind = 'reply'` para o autor do tópico e `kind = 'mention'` para utilizadores mencionados com `@handle` (máximo 5 por resposta, deduplicado, sem notificar o próprio actor).
+- **`GET /api/forum/notificacoes`:** lista notificações do utilizador autenticado (com `unreadOnly` e `limit`) e devolve `unreadCount`. `Cache-Control: no-store`.
+- **`POST /api/forum/notificacoes/ler`:** marca uma notificação específica ou todas como lidas (`read_at = NOW()`). `Cache-Control: no-store`.
+
 ## [0.22.0] — 2026-12-20
 
 ### Acrescentado

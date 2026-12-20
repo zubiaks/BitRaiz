@@ -1,7 +1,14 @@
 # Roadmap
 
-Versão atual: **0.22.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.22.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.22.1 — concluído · Notificações de resposta e menção no fórum
+
+- **`dispatchReplyNotifications`:** após persistir uma resposta em `POST /api/forum/[slug]`, gera notificação `reply` para o autor do tópico e `mention` para utilizadores `@handle` mencionados (máximo 5, deduplicado, nunca notifica o próprio autor).
+- **`GET /api/forum/notificacoes`:** lista notificações do utilizador autenticado com `unreadOnly` e `limit`, devolve `unreadCount`. `Cache-Control: no-store`.
+- **`POST /api/forum/notificacoes/ler`:** marca uma notificação específica ou todas como lidas. `Cache-Control: no-store`.
+- **Testes:** `lib/forum/notify-reply.test.ts` e `app/api/forum/notificacoes/route.test.ts`.
 
 ## 0.22.0 — concluído · Notificações, denúncias e moderação do fórum
 

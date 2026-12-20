@@ -96,6 +96,9 @@
 ./app/api/espacos/materiais/route.ts
 ./app/api/favoritos/route.ts
 ./app/api/forum/[slug]/route.ts
+./app/api/forum/notificacoes/ler/route.ts
+./app/api/forum/notificacoes/route.test.ts
+./app/api/forum/notificacoes/route.ts
 ./app/api/forum/route.ts
 ./app/api/progresso/sync/route.test.ts
 ./app/api/progresso/sync/route.ts
@@ -396,6 +399,8 @@
 ./lib/forum/notifications-memory.ts
 ./lib/forum/notifications-postgres.ts
 ./lib/forum/notifications.ts
+./lib/forum/notify-reply.test.ts
+./lib/forum/notify-reply.ts
 ./lib/forum/post-payload.ts
 ./lib/forum/role-ui.ts
 ./lib/forum/store.test.ts
