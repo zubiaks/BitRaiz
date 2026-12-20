@@ -95,6 +95,7 @@
 ./app/api/espacos/materiais/[id]/route.ts
 ./app/api/espacos/materiais/route.ts
 ./app/api/favoritos/route.ts
+./app/api/forum/[slug]/route.test.ts
 ./app/api/forum/[slug]/route.ts
 ./app/api/forum/notificacoes/ler/route.ts
 ./app/api/forum/notificacoes/route.test.ts

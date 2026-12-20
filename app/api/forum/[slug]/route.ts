@@ -7,6 +7,7 @@ import {
   toggleForumThreadResolved,
 } from "@/lib/forum";
 import { userCan } from "@/lib/forum/access";
+import { dispatchReplyNotifications } from "@/lib/forum/notify-reply";
 
 type RouteContext = {
   params: Promise<{ slug: string }>;
@@ -65,6 +66,19 @@ export async function POST(request: Request, context: RouteContext) {
     const status = result.error === "Tópico não encontrado." ? 404 : 400;
     return NextResponse.json({ error: result.error }, { status });
   }
+
+  const reply = result.thread.replies[result.thread.replies.length - 1];
+
+  void dispatchReplyNotifications({
+    threadSlug: slug,
+    replyId: reply.id,
+    actorUserId: user.id,
+    threadAuthorUserId: "",
+    body: typeof payload.body === "string" ? payload.body : "",
+    resolveUserIdsByHandle: async () => new Map<string, string>(),
+  }).catch(() => {
+    // Notificações são oportunistas e não devem falhar a resposta já persistida.
+  });
 
   revalidatePath("/forum");
   revalidatePath(`/forum/${slug}`);
