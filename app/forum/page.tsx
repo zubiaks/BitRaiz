@@ -3,15 +3,17 @@ import { currentUser } from "@/lib/auth";
 import { subjectFromAuthUser, userCan } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
 import type { ForumNodeBranch } from "@/lib/forum/tree";
+import { applyForumFilters, parseForumFilters } from "@/lib/forum/filters";
 import { getForumThreads } from "@/lib/forum";
 import { bbcodeToPlainText } from "@/lib/forum/bbcode";
 import {
-  FORUM_CATEGORIES,
   FORUM_CATEGORY_LABELS,
   isForumCategory,
+  type ForumCategory,
 } from "@/lib/forum/types";
 import CategoryActionBar from "@/components/forum/CategoryActionBar";
 import ForumNavBar from "@/components/forum/ForumNavBar";
+import { ForumFiltersBar } from "./filters-bar";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -21,21 +23,12 @@ type PageProps = {
     categoria?: string;
     q?: string;
     abertos?: string;
+    nodeId?: string;
+    tag?: string;
+    estado?: string;
+    sort?: string;
   }>;
 };
-
-function buildForumHref(params: {
-  categoria?: string;
-  q?: string;
-  abertos?: boolean;
-}) {
-  const sp = new URLSearchParams();
-  if (params.categoria) sp.set("categoria", params.categoria);
-  if (params.q) sp.set("q", params.q);
-  if (params.abertos) sp.set("abertos", "1");
-  const query = sp.toString();
-  return query ? `/forum?${query}` : "/forum";
-}
 
 function collectDescendantIds(branch: ForumNodeBranch): Set<string> {
   const ids = new Set<string>([branch.id]);
@@ -53,25 +46,35 @@ export default async function ForumPage({ searchParams }: PageProps) {
     ? params.categoria
     : undefined;
   const onlyOpen = params.abertos === "1";
-  const q = params.q?.trim() ?? "";
+
+  const sp = new URLSearchParams();
+  if (params.q) sp.set("q", params.q);
+  if (params.nodeId) sp.set("nodeId", params.nodeId);
+  if (params.tag) sp.set("tag", params.tag);
+  if (params.estado) sp.set("estado", params.estado);
+  if (params.sort) sp.set("sort", params.sort);
+  if (params.abertos === "1") sp.set("abertos", "1");
+  if (params.categoria) sp.set("categoria", params.categoria);
+
+  const filters = parseForumFilters(sp);
+  if (params.abertos === "1") filters.estado = "aberto";
 
   const user = await currentUser();
   const subject = subjectFromAuthUser(user);
   const directoryTree = getForumDirectoryTree(user);
   const canAccessAdmin = userCan(user, "admin:access");
 
-  const [threads, allThreads] = await Promise.all([
-    getForumThreads({
-      category: activeCategory,
-      q,
-      onlyOpen,
-    }),
-    getForumThreads({}),
-  ]);
+  const allThreads = await getForumThreads({
+    category: activeCategory,
+    q: filters.q,
+  });
+
+  const threads = applyForumFilters(allThreads, filters);
 
   const resolvedCount = threads.filter((t) => t.resolved).length;
   const repliesCount = threads.reduce((acc, t) => acc + t.replies.length, 0);
-  const currentCategory = activeCategory ?? "redes";
+  const currentCategory: ForumCategory = (activeCategory ??
+    "redes") as ForumCategory;
 
   return (
     <main className={`container ${styles.page}`}>
@@ -189,58 +192,16 @@ export default async function ForumPage({ searchParams }: PageProps) {
         })}
       </section>
 
-      <div className={styles.toolbar}>
-        <nav className={styles.filters} aria-label="Filtrar tópicos">
-          <Link
-            href={buildForumHref({ q, abertos: onlyOpen })}
-            className={`${styles.filterLink} ${!activeCategory && !onlyOpen ? styles.filterActive : ""}`}
-          >
-            Todos
-          </Link>
-          {FORUM_CATEGORIES.map((cat) => (
-            <Link
-              key={cat}
-              href={buildForumHref({
-                categoria: cat,
-                q,
-                abertos: onlyOpen,
-              })}
-              className={`${styles.filterLink} ${activeCategory === cat ? styles.filterActive : ""}`}
-            >
-              {FORUM_CATEGORY_LABELS[cat]}
-            </Link>
-          ))}
-          <Link
-            href={buildForumHref({
-              categoria: activeCategory,
-              q,
-              abertos: true,
-            })}
-            className={`${styles.filterLink} ${onlyOpen ? styles.filterActive : ""}`}
-          >
-            Apenas abertos
-          </Link>
-        </nav>
-
-        <form action="/forum" method="get" className={styles.searchForm}>
-          {activeCategory ? (
-            <input type="hidden" name="categoria" value={activeCategory} />
-          ) : null}
-          {onlyOpen ? <input type="hidden" name="abertos" value="1" /> : null}
-          <label htmlFor="forum-search">Pesquisar</label>
-          <input
-            id="forum-search"
-            name="q"
-            type="search"
-            defaultValue={q}
-            placeholder="Filtrar tópicos..."
-            className={styles.input}
-          />
-          <button type="submit" className={styles.btn}>
-            Ir
-          </button>
-        </form>
-      </div>
+      <ForumFiltersBar
+        filters={{
+          q: filters.q ?? "",
+          nodeId: filters.nodeId ?? "",
+          tag: filters.tag ?? "",
+          estado: filters.estado ?? "",
+          sort: filters.sort,
+        }}
+        activeCategory={activeCategory}
+      />
 
       <CategoryActionBar
         role={subject.role}

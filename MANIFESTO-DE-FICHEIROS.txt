@@ -120,6 +120,7 @@
 ./app/espacos/entrar/page.tsx
 ./app/espacos/page.tsx
 ./app/forum/[slug]/page.tsx
+./app/forum/filters-bar.tsx
 ./app/forum/node/[nodeId]/page.tsx
 ./app/forum/novo/page.tsx
 ./app/forum/page.tsx
@@ -395,6 +396,8 @@
 ./lib/forum/bbcode.ts
 ./lib/forum/composer-profile.ts
 ./lib/forum/directory.ts
+./lib/forum/filters.test.ts
+./lib/forum/filters.ts
 ./lib/forum/index.ts
 ./lib/forum/notifications-memory.test.ts
 ./lib/forum/notifications-memory.ts

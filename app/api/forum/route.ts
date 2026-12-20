@@ -1,5 +1,5 @@
 import { revalidatePath } from "next/cache";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { appendAuditEntry } from "@/lib/admin/audit";
 import { createForumThread, getForumThreads } from "@/lib/forum";
@@ -7,6 +7,9 @@ import { subjectFromAuthUser, userCan } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
 import { validateForumPostPayload } from "@/lib/forum/post-payload";
 import type { ForumNodeBranch } from "@/lib/forum/tree";
+import { applyForumFilters, parseForumFilters } from "@/lib/forum/filters";
+
+const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 
 function findNodeInTree(
   branches: readonly ForumNodeBranch[],
@@ -20,14 +23,33 @@ function findNodeInTree(
   return null;
 }
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const threads = await getForumThreads({
-    category: searchParams.get("category") ?? undefined,
-    q: searchParams.get("q") ?? undefined,
-    onlyOpen: searchParams.get("abertos") === "1",
-  });
-  return NextResponse.json({ threads });
+export async function GET(request: NextRequest) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const filters = parseForumFilters(searchParams);
+
+    // Retrocompatibilidade: `abertos=1` força estado=aberto.
+    if (searchParams.get("abertos") === "1") {
+      filters.estado = "aberto";
+    }
+
+    const threads = await getForumThreads({
+      category: searchParams.get("categoria") ?? undefined,
+      q: filters.q,
+    });
+
+    const filtered = applyForumFilters(threads, filters);
+
+    return NextResponse.json(
+      { threads, total: filtered.length, filters },
+      { status: 200, headers: NO_STORE_HEADERS },
+    );
+  } catch {
+    return NextResponse.json(
+      { threads: [], total: 0, filters: { sort: "recentes" } },
+      { status: 200, headers: NO_STORE_HEADERS },
+    );
+  }
 }
 
 export async function POST(request: Request) {
