@@ -1,7 +1,26 @@
 # Roadmap
 
-Versão atual: **0.21.3** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.21.4** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.21.4 — concluído · Ciclo de vida da conta
+
+- **Exportação de dados (JSON):** `GET /api/auth/exportar` autenticado e com
+  step-up (sessão < 15 min). Devolve perfil, identidades ligadas, sessões ativas,
+  eventos de auditoria e contribuições — sem segredos, hashes nem chaves públicas.
+- **Limpeza oportunista:** expurgo de `sessions`, `auth_sessions`,
+  `account_link_challenges`, `auth_email_challenges`, `webauthn_challenges`
+  expirados e códigos de recuperação já consumidos, com contadores auditados em
+  `audit_events` (`session.expired_pruned`). Índices de expiração na migração
+  `0013_indices_expiracao`.
+- **Alertas de segurança por e-mail:** notificações em eventos críticos — novo
+  método de entrada associado (`nova_identidade`), revogação global de sessões
+  (`sessoes_revogadas`) e regeneração de códigos de recuperação
+  (`codigos_recuperacao_regenerados`). Envio via Resend, falha silenciosa se não
+  configurado.
+- **Migração `0013_indices_expiracao`:** índices `auth_sessions_expires_idx`,
+  `account_link_challenges_expires_idx` e `webauthn_challenges_expires_idx`
+  para varreduras eficientes por expiração.
 
 ## 0.21.3 — concluído · Passkeys / WebAuthn + códigos de recuperação
 

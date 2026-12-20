@@ -150,3 +150,98 @@ export async function sendOtpEmail(input: {
 
   return sendResendEmail({ to: input.to, subject, html, text });
 }
+
+/** Conteúdo do e-mail de alerta de segurança. */
+export function securityAlertEmail(input: {
+  to: string;
+  event:
+    "nova_identidade" | "sessoes_revogadas" | "codigos_recuperacao_regenerados";
+  handle: string;
+  detail?: string;
+}): { subject: string; html: string; text: string } {
+  const handle = escapeHtml(input.handle);
+  const detail = input.detail ? `<p>${escapeHtml(input.detail)}</p>` : "";
+  const detailText = input.detail ? `\n${input.detail}` : "";
+
+  const configs: Record<
+    string,
+    { subject: string; body: string; bodyText: string }
+  > = {
+    nova_identidade: {
+      subject: "BitRaiz — novo método de entrada associado",
+      body: `
+        <p>Olá, <strong>${handle}</strong>.</p>
+        <p>Foi associado um novo método de entrada à tua conta do BitRaiz.</p>
+        ${detail}
+        <p>Se não foste tu, acede às tuas definições de conta e revoga sessões ou identidades suspeitas o quanto antes.</p>
+      `,
+      bodyText: `
+        Olá, ${handle}.
+        Foi associado um novo método de entrada à tua conta do BitRaiz.
+        ${detailText}
+        Se não foste tu, acede às tuas definições de conta e revoga sessões ou identidades suspeitas o quanto antes.
+      `,
+    },
+    sessoes_revogadas: {
+      subject: "BitRaiz — todas as sessões foram revogadas",
+      body: `
+        <p>Olá, <strong>${handle}</strong>.</p>
+        <p>Todas as sessões da tua conta do BitRaiz foram revogadas (logout em todo o lado).</p>
+        ${detail}
+        <p>Se não foste tu, alguém pode ter acedido à tua conta. Altera a palavra-passe do teu provedor de entrada e revisa as identidades associadas.</p>
+      `,
+      bodyText: `
+        Olá, ${handle}.
+        Todas as sessões da tua conta do BitRaiz foram revogadas (logout em todo o lado).
+        ${detailText}
+        Se não foste tu, alguém pode ter acedido à tua conta. Altera a palavra-passe do teu provedor de entrada e revisa as identidades associadas.
+      `,
+    },
+    codigos_recuperacao_regenerados: {
+      subject: "BitRaiz — códigos de recuperação regenerados",
+      body: `
+        <p>Olá, <strong>${handle}</strong>.</p>
+        <p>Os teus códigos de recuperação do BitRaiz foram regenerados. Os códigos anteriores deixaram de ser válidos.</p>
+        ${detail}
+        <p>Se não foste tu, alguém pode ter acedido à tua conta. Revoga todas as sessões nas tuas definições de conta.</p>
+      `,
+      bodyText: `
+        Olá, ${handle}.
+        Os teus códigos de recuperação do BitRaiz foram regenerados. Os códigos anteriores deixaram de ser válidos.
+        ${detailText}
+        Se não foste tu, alguém pode ter acedido à tua conta. Revoga todas as sessões nas tuas definições de conta.
+      `,
+    },
+  };
+
+  const config = configs[input.event];
+  if (!config) throw new Error(`Evento de alerta desconhecido: ${input.event}`);
+
+  return {
+    subject: config.subject,
+    html: `<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f6f8;padding:24px;color:#111">
+  <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:28px">
+    <p style="margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#555">BitRaiz</p>
+    <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;color:#111">${escapeHtml(config.subject)}</h1>
+    ${config.body}
+    <p style="margin:0;font-size:12px;line-height:1.5;color:#777">Se não reconheceste esta ação, contacta o suporte do BitRaiz.</p>
+  </div>
+</div>`,
+    text: `BitRaiz — ${config.subject}\n\n${config.bodyText}\n\nSe não reconheceste esta ação, contacta o suporte do BitRaiz.`,
+  };
+}
+
+/** Envia um e-mail de alerta de segurança (falha silenciosamente se não configurado). */
+export async function sendSecurityAlertEmail(input: {
+  to: string;
+  event:
+    "nova_identidade" | "sessoes_revogadas" | "codigos_recuperacao_regenerados";
+  handle: string;
+  detail?: string;
+}): Promise<SendEmailResult> {
+  const config = emailConfig();
+  if (!config) return { ok: false, error: "nao-configurada" };
+
+  const { subject, html, text } = securityAlertEmail(input);
+  return sendResendEmail({ to: input.to, subject, html, text });
+}

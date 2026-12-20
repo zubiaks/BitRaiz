@@ -14,6 +14,7 @@ import { authEnabled, currentUser, getIdentityStore } from "@/lib/auth";
 import { requireRecentSession } from "@/lib/auth/current-session";
 import { reauthRequiredResponse } from "@/lib/auth/step-up-response";
 import { recordAuditSafely } from "@/lib/admin/audit";
+import { sendSecurityAlertEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -107,6 +108,15 @@ export async function DELETE(request: NextRequest) {
         targetId: user.id,
         metadata: { count },
       });
+
+      // Alerta de segurança: todas as sessões revogadas.
+      void sendSecurityAlertEmail({
+        to: user.email ?? "",
+        event: "sessoes_revogadas",
+        handle: user.handle,
+        detail: `Foram revogadas ${count} sessão(ões).`,
+      }).catch(() => {});
+
       const response = NextResponse.json({
         revoked: true,
         revokedAll: true,

@@ -9,6 +9,38 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.21.4] — 2026-12-20
+
+### Acrescentado
+
+- **Exportação de dados (JSON):** `GET /api/auth/exportar` autenticado e com
+  step-up (sessão autenticada nos últimos 15 minutos). Devolve perfil,
+  identidades ligadas, sessões ativas, eventos de auditoria e contribuições —
+  sem segredos, hashes nem chaves públicas.
+- **Limpeza oportunista:** expurgo de `sessions`, `auth_sessions`,
+  `account_link_challenges`, `auth_email_challenges`, `webauthn_challenges`
+  expirados e códigos de recuperação já consumidos, com contadores auditados
+  em `audit_events` (`session.expired_pruned`).
+- **Alertas de segurança por e-mail:** notificações via Resend em eventos
+  críticos — novo método de entrada associado (`nova_identidade`), revogação
+  global de sessões (`sessoes_revogadas`) e regeneração de códigos de
+  recuperação (`codigos_recuperacao_regenerados`). Falha silenciosa se o
+  Resend não estiver configurado.
+- **Migração `0013_indices_expiracao`:** índices `auth_sessions_expires_idx`,
+  `account_link_challenges_expires_idx` e `webauthn_challenges_expires_idx`
+  para varreduras eficientes por expiração.
+
+### Alterado
+
+- `lib/auth/identity-store.ts`: `pruneExpiredAuthSessions` e
+  `pruneExpiredLinkChallenges` na interface `IdentityStore`.
+- `lib/auth/webauthn.ts`: `pruneExpiredChallenges` e `pruneUsedRecoveryCodes`
+  na interface `WebauthnStore` (opcionais).
+- `lib/auth/stores/postgres-identity.ts`, `lib/auth/stores/memory-webauthn.ts`,
+  `lib/auth/stores/postgres-webauthn.ts`: implementações de limpeza.
+- `lib/auth/prune.ts`: novo módulo que orquestra todas as limpezas e regista
+  os contadores em auditoria.
+
 ## [0.21.3] — 2026-12-20
 
 ### Acrescentado

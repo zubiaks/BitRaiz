@@ -19,6 +19,7 @@ import { authEnabled, currentUser, getIdentityStore } from "@/lib/auth";
 import { completeLink } from "@/lib/auth/resolve";
 import { hashSessionToken } from "@/lib/auth/tokens";
 import { recordAuditSafely } from "@/lib/admin/audit";
+import { sendSecurityAlertEmail } from "@/lib/email";
 import { clientIp } from "@/lib/auth/email-auth";
 import { hashSecret } from "@/lib/auth/email-challenges";
 
@@ -99,6 +100,15 @@ export async function POST(request: NextRequest) {
           metadata: { userId: resolution.userId },
           ipHash,
         });
+
+        // Alerta de segurança: novo método associado.
+        void sendSecurityAlertEmail({
+          to: user.email ?? "",
+          event: "nova_identidade",
+          handle: user.handle,
+          detail: `Nova identidade ligada: ${resolution.identityId}`,
+        }).catch(() => {});
+
         return NextResponse.json({ linked: true, userId: resolution.userId });
       }
 

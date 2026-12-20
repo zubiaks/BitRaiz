@@ -25,6 +25,7 @@ describe("MemoryDialect", () => {
       "0010_email_challenges",
       "0011_email_rate_limits",
       "0012_webauthn_recovery_codes",
+      "0013_indices_expiracao",
     ]);
 
     const again = await migrate(db);
@@ -42,6 +43,7 @@ describe("MemoryDialect", () => {
       "0010_email_challenges",
       "0011_email_rate_limits",
       "0012_webauthn_recovery_codes",
+      "0013_indices_expiracao",
     ]);
   });
 

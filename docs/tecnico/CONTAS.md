@@ -1,6 +1,6 @@
 # Contas — como funcionam e o que tens de fazer
 
-**Estado:** código pronto · 2026-12-20 · versão 0.21.3
+**Estado:** código pronto · 2026-12-20 · versão 0.21.4
 **Decisões:** [ADR-012](DECISOES-ARQUITETURA.md) (OAuth, nunca passwords) e
 [ADR-015](DECISOES-ARQUITETURA.md) (sessões em tabela, PKCE). O login por
 link, o login por código, a ligação explícita de contas e os passkeys/WebAuthn

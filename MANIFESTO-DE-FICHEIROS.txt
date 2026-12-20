@@ -64,6 +64,8 @@
 ./app/api/admin/nodes/route.ts
 ./app/api/auth/apagar/route.ts
 ./app/api/auth/callback/github/route.ts
+./app/api/auth/exportar/route.test.ts
+./app/api/auth/exportar/route.ts
 ./app/api/auth/github/route.ts
 ./app/api/auth/identities/[id]/route.test.ts
 ./app/api/auth/identities/[id]/route.ts
@@ -338,6 +340,8 @@
 ./lib/auth/index.ts
 ./lib/auth/permissions.test.ts
 ./lib/auth/permissions.ts
+./lib/auth/prune.test.ts
+./lib/auth/prune.ts
 ./lib/auth/resolve.test.ts
 ./lib/auth/resolve.ts
 ./lib/auth/session-subject.ts

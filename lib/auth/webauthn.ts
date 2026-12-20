@@ -203,6 +203,10 @@ export interface WebauthnStore {
   findUnusedRecoveryCodes(userId: string): Promise<RecoveryCode[]>;
   consumeRecoveryCode(codeHash: string): Promise<RecoveryCodeConsumption>;
   deleteRecoveryCodes(userId: string): Promise<number>;
+
+  /** Limpeza de dados expirados ou consumidos. */
+  pruneExpiredChallenges?(): Promise<number>;
+  pruneUsedRecoveryCodes?(): Promise<number>;
 }
 
 /** Hash do credential_id para armazenamento e comparação. */

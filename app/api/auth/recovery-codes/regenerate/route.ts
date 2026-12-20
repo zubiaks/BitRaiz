@@ -19,6 +19,7 @@ import {
   generateRecoveryCodes,
   RECOVERY_CODE_COUNT,
 } from "@/lib/auth/webauthn";
+import { sendSecurityAlertEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -61,6 +62,15 @@ export async function POST(request: NextRequest) {
   );
 
   // Os códigos em claro só existem nesta resposta.
+  // Alerta de segurança: códigos de recuperação regenerados.
+  void sendSecurityAlertEmail({
+    to: user.email ?? "",
+    event: "codigos_recuperacao_regenerados",
+    handle: user.handle,
+    detail:
+      "Gerados 10 novos códigos de uso único. Os anteriores foram invalidados.",
+  }).catch(() => {});
+
   return NextResponse.json({
     codes: generated.map(({ code }) => code),
     count: RECOVERY_CODE_COUNT,

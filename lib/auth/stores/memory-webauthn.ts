@@ -198,4 +198,29 @@ export class MemoryWebauthnStore implements WebauthnStore {
     }
     return removed;
   }
+
+  /** Remove desafios WebAuthn expirados. Devolve quantos apagou. */
+  async pruneExpiredChallenges(): Promise<number> {
+    const now = Date.now();
+    let removed = 0;
+    for (const [id, row] of this.challenges) {
+      if (Date.parse(row.expiresAt) <= now) {
+        this.challenges.delete(id);
+        removed += 1;
+      }
+    }
+    return removed;
+  }
+
+  /** Remove códigos de recuperação já consumidos. Devolve quantos apagou. */
+  async pruneUsedRecoveryCodes(): Promise<number> {
+    let removed = 0;
+    for (const [id, row] of this.recoveryCodes) {
+      if (row.usedAt) {
+        this.recoveryCodes.delete(id);
+        removed += 1;
+      }
+    }
+    return removed;
+  }
 }

@@ -621,6 +621,29 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0013_indices_expiracao",
+    async up(db) {
+      // Índice para limpeza eficiente de sessões opacas expiradas ou revogadas.
+      await db.query(
+        `create index if not exists auth_sessions_expires_idx
+           on auth_sessions (expires_at)`,
+      );
+
+      // Índice para limpeza eficiente de desafios de ligação expirados.
+      await db.query(
+        `create index if not exists account_link_challenges_expires_idx
+           on account_link_challenges (expires_at)`,
+      );
+
+      // Índice global de expiração de desafios WebAuthn (complementa o
+      // webauthn_challenges_user_purpose_idx para varreduras por expiração).
+      await db.query(
+        `create index if not exists webauthn_challenges_expires_idx
+           on webauthn_challenges (expires_at)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

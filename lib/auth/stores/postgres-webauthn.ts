@@ -262,4 +262,22 @@ export class PostgresWebauthnStore implements WebauthnStore {
     );
     return rowCount ?? 0;
   }
+
+  /** Remove desafios WebAuthn expirados. Devolve quantos apagou. */
+  async pruneExpiredChallenges(): Promise<number> {
+    const now = new Date().toISOString();
+    const { rowCount } = await this.db.query(
+      `delete from webauthn_challenges where expires_at <= $1`,
+      [now],
+    );
+    return rowCount ?? 0;
+  }
+
+  /** Remove códigos de recuperação já consumidos. Devolve quantos apagou. */
+  async pruneUsedRecoveryCodes(): Promise<number> {
+    const { rowCount } = await this.db.query(
+      `delete from recovery_codes where used_at is not null`,
+    );
+    return rowCount ?? 0;
+  }
 }

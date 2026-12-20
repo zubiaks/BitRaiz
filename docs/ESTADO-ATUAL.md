@@ -1,6 +1,6 @@
 # Estado Atual — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.21.3`)
+- **Versão do pacote:** ver `package.json` (`0.21.4`)
 - **Data de referência:** 2026-12-20
 - **Responsável:** Equipa BitRaiz
 
@@ -25,14 +25,21 @@
   com step-up (`purpose = "step_up"`), deteção de clonagem via `sign_count` e
   auditoria. `/api/auth/recovery-codes/regenerate` e `/api/auth/recovery-codes/consume`
   geram e consomem códigos de uso único (hash apenas). Migração `0012_webauthn_recovery_codes`.
-- **Base de dados:** migrações `0001_esquema_inicial` a `0012_webauthn_recovery_codes` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
+- **Ciclo de vida da conta (0.21.4):** `GET /api/auth/exportar` para exportação
+  JSON autenticada com step-up; limpeza oportunista de sessões, desafios e
+  códigos expirados (`pruneExpiredData`); alertas de segurança por e-mail em
+  eventos críticos (novo método, revogação global, regeneração de códigos).
+  Migração `0013_indices_expiracao`.
+- **Base de dados:** migrações `0001_esquema_inicial` a `0013_indices_expiracao`
+  aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e
+  Data API declarados em `neon.ts`.
 - **Verificação:** suíte de testes, `lint`, `typecheck`, `build` e `check:a11y` a passar sem erros.
 
 ## Métricas do Repositório
 
 <!-- REPO-SUMMARY:START -->
 
-- **Versão:** `0.21.3`
+- **Versão:** `0.21.4`
 - **Branch / Commit:** `main` (`84db53f`)
 - **Wiki (`content/wiki`):** 19
 - **Laboratórios (`content/laboratorios`):** 15

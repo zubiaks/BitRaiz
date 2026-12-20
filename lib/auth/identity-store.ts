@@ -112,4 +112,8 @@ export interface IdentityStore {
 
   /** Marca o desafio como consumido. */
   consumeLinkChallenge(id: string): Promise<void>;
+
+  /** Limpeza de dados expirados. */
+  pruneExpiredAuthSessions?(): Promise<number>;
+  pruneExpiredLinkChallenges?(): Promise<number>;
 }

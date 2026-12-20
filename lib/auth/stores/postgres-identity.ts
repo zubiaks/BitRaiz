@@ -394,4 +394,33 @@ export class PostgresIdentityStore implements IdentityStore {
       [new Date().toISOString(), id],
     );
   }
+
+  /** Remove sessões opacas expiradas ou já revogadas. Devolve quantas apagou. */
+  async pruneExpiredAuthSessions(): Promise<number> {
+    const now = new Date().toISOString();
+    let removed = 0;
+
+    const expired = await this.db.query(
+      `delete from auth_sessions where expires_at <= $1`,
+      [now],
+    );
+    removed += Number(expired.rowCount ?? 0);
+
+    const revoked = await this.db.query(
+      `delete from auth_sessions where revoked_at is not null`,
+    );
+    removed += Number(revoked.rowCount ?? 0);
+
+    return removed;
+  }
+
+  /** Remove desafios de ligação de conta expirados. Devolve quantos apagou. */
+  async pruneExpiredLinkChallenges(): Promise<number> {
+    const now = new Date().toISOString();
+    const { rowCount } = await this.db.query(
+      `delete from account_link_challenges where expires_at <= $1`,
+      [now],
+    );
+    return rowCount ?? 0;
+  }
 }
