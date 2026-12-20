@@ -32,18 +32,17 @@ export async function GET(request?: NextRequest) {
 
   const store = await getForumNotifications();
   const prefs = await store.getNotificationPreferences(user.id);
+  const mutedThreads = (await store.listMutedThreads(user.id)).map(
+    (m) => m.threadSlug,
+  );
 
   const payload: Record<string, unknown> = {
     ...prefs,
+    mutedThreads,
   };
 
   if (threadSlug !== undefined && SLUG_RE.test(threadSlug)) {
-    const [isThreadMuted, mutedThreads] = await Promise.all([
-      store.isThreadMuted(user.id, threadSlug),
-      store.listMutedThreads(user.id),
-    ]);
-    payload.isThreadMuted = isThreadMuted;
-    payload.mutedThreads = mutedThreads.map((m) => m.threadSlug);
+    payload.isThreadMuted = mutedThreads.includes(threadSlug);
   }
 
   return NextResponse.json(payload, { status: 200, headers: NO_STORE_HEADERS });

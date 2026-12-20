@@ -3,6 +3,7 @@ import Link from "next/link";
 import AccountSecurity from "@/components/personal/AccountSecurity";
 import StudySettingsCard from "@/components/personal/StudySettingsCard";
 import ThemeToggle from "@/components/personal/ThemeToggle";
+import NotificationPreferences from "@/components/forum/NotificationPreferences";
 import { authEnabled } from "@/lib/auth";
 import { SITE } from "@/lib/site";
 
@@ -45,6 +46,21 @@ export default function DefinicoesPage() {
             <p className="note">
               Contas e sessões só estão disponíveis com autenticação
               configurada.
+            </p>
+          )}
+        </section>
+
+        <section aria-labelledby="definicoes-notificacoes">
+          <h2 id="definicoes-notificacoes">Notificações do fórum</h2>
+          <p>
+            Define quais tipos de notificações queres receber e em que tópicos
+            as queres silenciar.
+          </p>
+          {authEnabled() ? (
+            <NotificationPreferences />
+          ) : (
+            <p className="note">
+              As notificações do fórum só estão disponíveis com sessão iniciada.
             </p>
           )}
         </section>

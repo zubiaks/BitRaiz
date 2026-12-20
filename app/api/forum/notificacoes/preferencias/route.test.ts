@@ -206,10 +206,11 @@ describe("/api/forum/notificacoes/preferencias", () => {
     expect(res.status).toBe(200);
     expect(body.isThreadMuted).toBe(true);
     expect(body.mutedThreads).toEqual(["topico-um"]);
-    expect(mockStore.isThreadMuted).toHaveBeenCalledWith("user-1", "topico-um");
+    expect(mockStore.isThreadMuted).not.toHaveBeenCalled();
+    expect(mockStore.listMutedThreads).toHaveBeenCalledWith("user-1");
   });
 
-  it("GET sem threadSlug não chama isThreadMuted", async () => {
+  it("GET sem threadSlug devolve mutedThreads (lista completa) sem isThreadMuted", async () => {
     const mockStore = fullStore(["topico-um"]);
     vi.mocked(getForumNotifications).mockResolvedValue(mockStore as never);
 
@@ -218,7 +219,8 @@ describe("/api/forum/notificacoes/preferencias", () => {
 
     expect(res.status).toBe(200);
     expect(body.isThreadMuted).toBeUndefined();
-    expect(body.mutedThreads).toBeUndefined();
+    expect(body.mutedThreads).toEqual(["topico-um"]);
     expect(mockStore.isThreadMuted).not.toHaveBeenCalled();
+    expect(mockStore.listMutedThreads).toHaveBeenCalledWith("user-1");
   });
 });

@@ -137,6 +137,22 @@ describe("GET /api/admin/auditoria", () => {
     expect(byActorBody.entries).toHaveLength(1);
     expect(byActorBody.entries[0].action).toBe("forum.reply_hidden");
 
+    const byThread = await GET(
+      request("http://localhost/api/admin/auditoria?threadSlug=slug-bruno"),
+    );
+    const byThreadBody = await byThread.json();
+    expect(byThreadBody.entries).toHaveLength(1);
+    expect(byThreadBody.entries[0].targetId).toBe("t-bruno");
+
+    const byRange = await GET(
+      request(
+        "http://localhost/api/admin/auditoria?from=2026-01-02T00:00:00.000Z&to=2026-01-02T23:59:59.999Z",
+      ),
+    );
+    const byRangeBody = await byRange.json();
+    expect(byRangeBody.entries).toHaveLength(1);
+    expect(byRangeBody.entries[0].action).toBe("forum.reply_hidden");
+
     const paged = await GET(
       request("http://localhost/api/admin/auditoria?limit=1&offset=1"),
     );

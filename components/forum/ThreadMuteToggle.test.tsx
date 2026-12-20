@@ -28,10 +28,13 @@ function lastCall(mock: FetchMock): FetchCall | undefined {
     FetchCall | undefined;
 }
 
+const originalFetch = globalThis.fetch;
+
 describe("components/forum/ThreadMuteToggle", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    globalThis.fetch = originalFetch;
   });
 
   it("401 no GET: não renderiza botão nem dispara PATCH", async () => {

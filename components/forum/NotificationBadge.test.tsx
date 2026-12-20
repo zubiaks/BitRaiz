@@ -35,10 +35,13 @@ function lastBody(mock: FetchMock): unknown {
   return JSON.parse(String(lastCall[1].body));
 }
 
+const originalFetch = globalThis.fetch;
+
 describe("components/forum/NotificationBadge", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    globalThis.fetch = originalFetch;
   });
 
   it("sem sessão (401): não renderiza o botão nem dispara POST", async () => {

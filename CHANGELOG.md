@@ -9,6 +9,12 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.27.0] — 2026-12-20
+
+### Acrescentado
+
+- **Painel de preferências de notificação:** `NotificationPreferences` em `/definicoes` expõe toggles globais (respostas, menções, moderação) e lista de tópicos silenciados com botão de reativar. `GET /api/forum/notificacoes/preferencias` devolve sempre `mutedThreads` e deriva `isThreadMuted`; `PATCH` atualiza preferência global ou silenciamento de tópico (`threadSlug` + `muted`), fail-closed em `401` e erros de rede. `NotificationPreferences.test.tsx` cobre 401, carregamento de estados, PATCH de preferência e reativação de tópico silenciado.
+
 ## [0.26.0] — 2026-12-20
 
 ### Acrescentado

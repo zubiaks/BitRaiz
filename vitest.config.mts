@@ -7,6 +7,10 @@ export default defineConfig({
     include: ["**/*.test.ts", "**/*.test.tsx"],
     exclude: ["node_modules", ".next", "dist"],
     passWithNoTests: true,
+    // Limita a concorrência de workers para evitar esgotamento de memória/CPU
+    // (e crashes intermitentes no hook pre-push) sem partilhar estado global
+    // entre ficheiros de teste.
+    maxWorkers: 4,
   },
   resolve: {
     alias: {

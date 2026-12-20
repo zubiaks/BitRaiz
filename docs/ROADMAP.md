@@ -1,7 +1,11 @@
 # Roadmap
 
-Versão atual: **0.26.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.27.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.27.0 — concluído · Painel de preferências de notificação
+
+- **Painel de preferências de notificação:** `NotificationPreferences` em `/definicoes` expõe toggles globais (respostas, menções, moderação) e lista de tópicos silenciados com botão de reativar. `GET /api/forum/notificacoes/preferencias` devolve sempre `mutedThreads` e deriva `isThreadMuted`; `PATCH` atualiza preferência global ou silenciamento de tópico (`threadSlug` + `muted`), fail-closed em `401` e erros de rede. `NotificationPreferences.test.tsx` cobre 401, carregamento de estados, PATCH de preferência e reativação de tópico silenciado.
 
 ## 0.26.0 — concluído · Confiança operacional e de privacidade
 

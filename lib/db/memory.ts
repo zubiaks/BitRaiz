@@ -46,6 +46,19 @@ export class UnsupportedSqlError extends Error {
 
 const now = () => new Date();
 
+/** Converte um valor de comparação para algo comparável de forma fiável:
+ *  Datas viram epoch (number); strings ISO viram epoch (number); o resto fica como está.
+ *  Assim Date >= '2026-01-02...' compara numericamente em vez de string-vs-string.
+ */
+function toComparable(value: unknown): unknown {
+  if (value instanceof Date) return value.getTime();
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}[T ]/.test(value)) {
+    const parsed = new Date(value);
+    if (!Number.isNaN(parsed.getTime())) return parsed.getTime();
+  }
+  return value;
+}
+
 function splitTopLevel(source: string): string[] {
   const parts: string[] = [];
   let depth = 0;
@@ -171,6 +184,28 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
         String(value ?? "").toLowerCase();
     }
 
+    const jsonExtract = text.match(
+      /^(\w+)->>'(\w+)'\s*=\s*(?:\$(\d+)|'([^']*)')$/i,
+    );
+    if (jsonExtract) {
+      const [, column, key, placeholder, literal] = jsonExtract;
+      const value =
+        placeholder !== undefined ? params[Number(placeholder) - 1] : literal;
+      return (row) => {
+        const raw = row[column];
+        let extracted: unknown = null;
+        if (raw !== null && raw !== undefined) {
+          try {
+            const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+            extracted = parsed?.[key] ?? null;
+          } catch {
+            extracted = null;
+          }
+        }
+        return String(extracted ?? "") === String(value ?? "");
+      };
+    }
+
     const comparison = text.match(
       /^(\w+)\s*(>=|<=|>|<|=)\s*(?:\$(\d+)|'([^']*)')$/i,
     );
@@ -180,34 +215,26 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
         placeholder !== undefined ? params[Number(placeholder) - 1] : literal;
 
       return (row) => {
-        const left = row[column];
-        const right = value;
+        const left = toComparable(row[column]);
+        const right = toComparable(value);
 
-        // ··· Datas comparam-se como números (epoch); números como números;
-        // o resto como string. `String(10) > String(9)` é `false` — comparar
-        // tudo como string dá resultados errados em silêncio para inteiros
-        // (`10 > 9` falharia). O fallback para string cobre datas ISO, que
-        // são comparáveis lexicograficamente.
-        const leftNum = left instanceof Date ? left.getTime() : left;
-        const rightNum = right instanceof Date ? right.getTime() : right;
-
-        if (typeof leftNum === "number" && typeof rightNum === "number") {
+        if (typeof left === "number" && typeof right === "number") {
           switch (operator) {
             case ">":
-              return leftNum > rightNum;
+              return left > right;
             case ">=":
-              return leftNum >= rightNum;
+              return left >= right;
             case "<":
-              return leftNum < rightNum;
+              return left < right;
             case "<=":
-              return leftNum <= rightNum;
+              return left <= right;
             default:
-              return leftNum === rightNum;
+              return left === right;
           }
         }
 
-        const a = String(leftNum ?? "");
-        const b = String(rightNum ?? "");
+        const a = String(left ?? "");
+        const b = String(right ?? "");
         switch (operator) {
           case ">":
             return a > b;
