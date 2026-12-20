@@ -116,6 +116,7 @@ export async function POST(request: Request) {
       typeof rawRecord.author === "string" && rawRecord.author.trim()
         ? rawRecord.author.trim()
         : (user.email ?? user.id),
+    authorId: user.id,
     tags: data.tags,
     labHref:
       typeof rawRecord.labHref === "string" ? rawRecord.labHref : undefined,

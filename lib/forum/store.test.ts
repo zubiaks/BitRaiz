@@ -196,4 +196,35 @@ describe("lib/forum/store", () => {
     const thread = await getForumThreadBySlug("persistencia-em-disco-do-forum");
     expect(thread?.author).toBe("Tiago");
   });
+
+  it("cria tópico com authorId e devolve no objeto do tópico", async () => {
+    const criado = await createForumThread({
+      title: "Tópico com autor identificado",
+      body: "Corpo válido com mais de dez caracteres aqui.",
+      category: "redes",
+      author: "Ana",
+      authorId: "user-123",
+    });
+    expect(criado.ok).toBe(true);
+    if (!criado.ok) return;
+    expect(criado.thread.authorId).toBe("user-123");
+  });
+
+  it("cria tópico sem authorId e devolve null", async () => {
+    const criado = await createForumThread({
+      title: "Tópico sem autor identificado",
+      body: "Corpo válido com mais de dez caracteres aqui.",
+      category: "redes",
+      author: "Ana",
+    });
+    expect(criado.ok).toBe(true);
+    if (!criado.ok) return;
+    expect(criado.thread.authorId).toBeNull();
+  });
+
+  it("sementes não têm authorId (legacy)", async () => {
+    const threads = await listForumThreads();
+    const seed = threads.find((t) => t.id === "seed-arp");
+    expect(seed?.authorId).toBeUndefined();
+  });
 });

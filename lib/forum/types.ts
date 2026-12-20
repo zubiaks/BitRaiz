@@ -48,6 +48,7 @@ export type ForumThread = {
   title: string;
   body: string;
   author: string;
+  authorId?: string | null;
   tags?: readonly string[];
   labHref?: string;
   resolved: boolean;

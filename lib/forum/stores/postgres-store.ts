@@ -148,6 +148,7 @@ function mapThreadRow(
     title: asString(row.title),
     body: asString(row.body),
     author: asString(row.author, "Membro"),
+    authorId: asNullableString(row.author_id) ?? null,
     tags: parseTagsColumn(row.tags),
     labHref: asNullableString(row.lab_href),
     resolved: asBoolean(row.resolved),
@@ -188,8 +189,8 @@ export class PostgresForumStore implements ForumStore {
   ): Promise<StoredForumThread | null> {
     const ext = await this.hasExtendedColumns();
     const selectCols = ext
-      ? "id, slug, category, title, body, author, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
-      : "id, slug, category, title, body, author, tags, lab_href, resolved, created_at";
+      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
+      : "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at";
 
     const { rows }: QueryResult = await db.query(
       `select ${selectCols}
@@ -233,8 +234,8 @@ export class PostgresForumStore implements ForumStore {
     const where =
       conditions.length > 0 ? `where ${conditions.join(" and ")}` : "";
     const selectCols = ext
-      ? "id, slug, category, title, body, author, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
-      : "id, slug, category, title, body, author, tags, lab_href, resolved, created_at";
+      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
+      : "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at";
 
     const { rows }: QueryResult = await this.db.query(
       `select ${selectCols}
@@ -318,6 +319,10 @@ export class PostgresForumStore implements ForumStore {
       : "duvidas";
     const author =
       normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
+    const authorId =
+      typeof input.authorId === "string" && input.authorId.length > 0
+        ? input.authorId
+        : null;
 
     if (title.length < FORUM_LIMITS.titleMin) {
       return { ok: false, error: "O título deve ter pelo menos 5 caracteres." };
@@ -352,8 +357,8 @@ export class PostgresForumStore implements ForumStore {
       ? await this.db.query(
           `insert into forum_threads (
              id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at, vibe, node_id, pinned, locked
-           ) values ($1, $2, $3, $4, $5, $6, null, $7::jsonb, $8, false, $9, $9, $10, $11, $12, $13)
-           returning id, slug, category, title, body, author, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked`,
+           ) values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, false, $10, $11, $12, $13, $14, $15)
+           returning id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked`,
           [
             id,
             slug,
@@ -361,8 +366,10 @@ export class PostgresForumStore implements ForumStore {
             title,
             body,
             author,
+            authorId,
             JSON.stringify(tags),
             labHref,
+            now,
             now,
             vibe,
             nodeId ?? null,
@@ -373,8 +380,8 @@ export class PostgresForumStore implements ForumStore {
       : await this.db.query(
           `insert into forum_threads (
              id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at
-           ) values ($1, $2, $3, $4, $5, $6, null, $7::jsonb, $8, false, $9, $9)
-           returning id, slug, category, title, body, author, tags, lab_href, resolved, created_at`,
+           ) values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, false, $10, $11)
+           returning id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at`,
           [
             id,
             slug,
@@ -382,8 +389,10 @@ export class PostgresForumStore implements ForumStore {
             title,
             body,
             author,
+            authorId,
             JSON.stringify(tags),
             labHref,
+            now,
             now,
           ],
         );

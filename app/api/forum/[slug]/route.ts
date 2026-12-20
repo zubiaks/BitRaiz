@@ -83,7 +83,7 @@ export async function POST(request: Request, context: RouteContext) {
     threadSlug: slug,
     replyId: reply.id,
     actorUserId: user.id,
-    threadAuthorUserId: "",
+    threadAuthorUserId: result.thread.authorId ?? "",
     body: typeof payload.body === "string" ? payload.body : "",
     resolveUserIdsByHandle,
   }).catch(() => {

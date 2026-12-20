@@ -51,9 +51,11 @@ function createMemoryDialect(): Dialect {
         title,
         body,
         author,
+        authorId,
         tagsJson,
         labHref,
-        createdAt,
+        createdAt, // updatedAt — não usado no registro
+        ,
         vibe,
         nodeId,
         pinned,
@@ -67,7 +69,7 @@ function createMemoryDialect(): Dialect {
         title: String(title ?? ""),
         body: String(body ?? ""),
         author: String(author ?? ""),
-        author_id: null,
+        author_id: authorId == null ? null : String(authorId),
         tags: String(tagsJson ?? "[]"),
         lab_href: labHref == null ? null : String(labHref),
         resolved: false,
@@ -284,6 +286,31 @@ describe("PostgresForumStore", () => {
 
     expect(second.thread.slug).not.toBe(first.thread.slug);
     expect(second.thread.labHref).toBeUndefined();
+  });
+
+  it("cria tópico com authorId e devolve no objeto do tópico", async () => {
+    const created = await store.createThread({
+      title: "Tópico com autor identificado",
+      body: "Corpo válido com mais de dez caracteres aqui.",
+      category: "redes",
+      author: "Ana",
+      authorId: "user-123",
+    });
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+    expect(created.thread.authorId).toBe("user-123");
+  });
+
+  it("cria tópico sem authorId e devolve null", async () => {
+    const created = await store.createThread({
+      title: "Tópico sem autor identificado",
+      body: "Corpo válido com mais de dez caracteres aqui.",
+      category: "redes",
+      author: "Ana",
+    });
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+    expect(created.thread.authorId).toBeNull();
   });
 
   it("filtra por categoria, estado aberto e pesquisa textual incluindo respostas", async () => {

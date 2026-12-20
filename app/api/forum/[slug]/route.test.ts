@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { POST } from "./route";
 import { currentUser, getAuthStore } from "@/lib/auth";
 import { dispatchReplyNotifications } from "@/lib/forum/notify-reply";
-import { resetForumStoreForTests } from "@/lib/forum";
+import { createForumThread, resetForumStoreForTests } from "@/lib/forum";
 import { userCan } from "@/lib/forum/access";
 
 vi.mock("@/lib/auth", () => ({
@@ -117,6 +117,42 @@ describe("/api/forum/[slug]", () => {
     expect(getAuthStore).toHaveBeenCalled();
     expect(resolved.get("alice")).toBe("user-alice");
     expect(resolved.get("bob")).toBe("user-bob");
+  });
+
+  it("passa threadAuthorUserId real quando o tópico tem authorId", async () => {
+    vi.mocked(currentUser).mockResolvedValue({
+      id: "user-actor",
+      handle: "actor",
+    } as never);
+
+    // Cria um tópico com authorId definido
+    const criado = await createForumThread({
+      title: "Tópico com autor identificado",
+      body: "Corpo válido com mais de dez caracteres aqui.",
+      category: "redes",
+      author: "Autor do Tópico",
+      authorId: "user-thread-author",
+    });
+    expect(criado.ok).toBe(true);
+    if (!criado.ok) return;
+    const slug = criado.thread.slug;
+
+    const res = await POST(
+      new NextRequest(`http://localhost/api/forum/${slug}`, {
+        method: "POST",
+        body: JSON.stringify({
+          author: "Actor",
+          body: "Ótima pergunta!",
+        }),
+      }),
+      context(slug),
+    );
+
+    expect(res.status).toBe(201);
+
+    expect(dispatchReplyNotifications).toHaveBeenCalledTimes(1);
+    const call = vi.mocked(dispatchReplyNotifications).mock.calls[0][0];
+    expect(call.threadAuthorUserId).toBe("user-thread-author");
   });
 
   it("não chama dispatchReplyNotifications quando o tópico não existe", async () => {

@@ -1,9 +1,14 @@
 # Roadmap
 
-Versão atual: **0.23.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.24.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
 
-## 0.23.0 — em desenvolvimento · Consolidação do núcleo de fórum e moderação
+## 0.24.0 — concluído · authorId nos tópicos do fórum e notificações de resposta corretas
+
+- **`authorId` nos tópicos:** a coluna `author_id` (existente desde `0005_forum`) é agora preenchida com `user.id` do utilizador autenticado ao criar um tópico em `POST /api/forum`. Opcional na leitura (`authorId?: string | null`) e nullable na BD, sem impacto em tópicos legados nem sementes.
+- **`dispatchReplyNotifications` com `threadAuthorUserId` real:** usa `thread.authorId ?? ""`, pelo que autores de tópicos novos recebem notificação `kind: "reply"` ao receber uma resposta. Tópicos sem `authorId` continuam sem notificação falsa.
+
+## 0.23.0 — concluído · Consolidação do núcleo de fórum e moderação
 
 - **Higiene de CI:** `crypto.randomUUID` mockado em `identities/route.test.ts` para eliminar flake por colisão aleatória de UUID.
 - **Notificações completas:** `findUserByHandle` no `AuthStore` + `PostgresAuthStore`; `POST /api/forum/[slug]` resolve `@handle` de verdade via `getAuthStore()` + `findUserByHandle` no `resolveUserIdsByHandle`.

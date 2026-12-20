@@ -178,6 +178,7 @@ export type CreateForumThreadInput = {
   body: unknown;
   category: unknown;
   author?: unknown;
+  authorId?: unknown;
   tags?: unknown;
   labHref?: unknown;
   vibe?: unknown;
@@ -198,6 +199,10 @@ export async function createForumThread(
     : "duvidas";
   const author =
     normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
+  const authorId =
+    typeof input.authorId === "string" && input.authorId.length > 0
+      ? input.authorId
+      : null;
 
   if (title.length < FORUM_LIMITS.titleMin) {
     return { ok: false, error: "O título deve ter pelo menos 5 caracteres." };
@@ -221,6 +226,7 @@ export async function createForumThread(
     title,
     body,
     author,
+    authorId,
     tags: normaliseTags(input.tags),
     labHref: safeLabHref(input.labHref),
     vibe: normaliseVibe(input.vibe),

@@ -9,6 +9,13 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.24.0] — 2026-12-20
+
+### Acrescentado
+
+- **`authorId` nos tópicos do fórum:** coluna `author_id` (já existente desde `0005_forum`) agora é preenchida com o ID do utilizador autenticado ao criar um tópico em `POST /api/forum`. O campo é opcional na camada de leitura (`authorId?: string | null`) e nullable na base de dados, mantendo retrocompatibilidade com tópicos legados e sementes que só têm `author` (nome de exibição).
+- **Notificações de resposta corretas:** `dispatchReplyNotifications` recebe `threadAuthorUserId` preenchido com `thread.authorId ?? ""`, pelo que autores de tópicos novos recebem `kind: "reply"` quando alguém responde. Tópicos sem `authorId` mantêm o comportamento anterior (sem notificação falsa).
+
 ## [0.23.0] — 2026-12-20
 
 ### Acrescentado
