@@ -34,18 +34,10 @@
 }
 
 .brandMark {
-  display: grid;
   width: 2.2rem;
   height: 2.2rem;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  flex-shrink: 0;
   border-radius: 0.6rem;
-  color: var(--brand);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 900;
-  letter-spacing: -0.08em;
 }
 
 .brandText {

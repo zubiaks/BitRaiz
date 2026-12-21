@@ -72,9 +72,12 @@ describe("components/layout/SiteHeader", () => {
     expect(isInDocument(screen.getByRole("link", { name: /Fórum/i }))).toBe(
       true,
     );
-    expect(
-      isInDocument(screen.getByRole("link", { name: /Contribuir/i })),
-    ).toBe(true);
+    expect(isInDocument(screen.getByRole("link", { name: /Blogs/i }))).toBe(
+      true,
+    );
+    expect(isInDocument(screen.getByRole("link", { name: /Reviews/i }))).toBe(
+      true,
+    );
   });
 
   it("renderiza o botão de menu mobile", () => {

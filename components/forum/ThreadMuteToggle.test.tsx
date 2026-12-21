@@ -104,11 +104,13 @@ describe("components/forum/ThreadMuteToggle", () => {
 
     render(<ThreadMuteToggle threadSlug="topico-um-patch" />);
 
-    await waitFor(() =>
-      screen.getByRole("button", { name: /Silenciar tópico/ }),
-    );
-
-    const button = screen.getByRole("button", { name: /Silenciar tópico/ });
+    // loadState() corre via setTimeout(0) no useEffect; só clicar quando o
+    // botão deixar de estar desabilitado (authenticated resolvido).
+    const button = await waitFor(() => {
+      const btn = screen.getByRole("button", { name: /Silenciar tópico/ });
+      expect((btn as HTMLButtonElement).disabled).toBe(false);
+      return btn;
+    });
 
     fireEvent.click(button);
 

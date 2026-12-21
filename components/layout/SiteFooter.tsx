@@ -26,6 +26,8 @@ const exploreLinks = [
   { href: "/recursos", label: "Recursos" },
   { href: "/laboratorios", label: "Laboratórios" },
   { href: "/projetos", label: "Projetos" },
+  { href: "/blogs", label: "Blogs" },
+  { href: "/reviews", label: "Reviews" },
 ];
 
 const communityLinks = [
@@ -72,10 +74,14 @@ export default function SiteFooter() {
       <div className={`container ${styles.inner}`}>
         <section className={styles.brandSection} aria-labelledby="footer-brand">
           <Link className={styles.brand} href="/" id="footer-brand">
-            <span className={styles.brandMark} aria-hidden="true">
-              <span>{SITE.initials.charAt(0)}</span>
-              <span>{SITE.initials.charAt(1)}</span>
-            </span>
+            <img
+              src="/logo.svg"
+              alt=""
+              width="32"
+              height="32"
+              className={styles.brandMark}
+              aria-hidden="true"
+            />
 
             <span className={styles.brandText}>
               <strong>{SITE.name}</strong>
@@ -84,8 +90,8 @@ export default function SiteFooter() {
           </Link>
 
           <p>
-            Artigos, ferramentas e laboratórios para desenvolver competências
-            reais em informática.
+            Artigos, ferramentas, laboratórios, análises e opinião para
+            desenvolver competências reais em informática.
           </p>
 
           <p className={styles.status}>

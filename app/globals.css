@@ -1,67 +1,72 @@
 :root {
   color-scheme: dark;
 
-  --bg: #07111f;
-  --bg-deep: #040a12;
-  --surface-low: #0a1624;
-  --surface: #0f1d2e;
-  --surface-raised: #14263a;
-  --surface-overlay: #193047;
+  /* ··· Base: fundo profundo e camadas de superfície. */
+  --bg: #050a14;
+  --bg-deep: #02050a;
+  --surface-low: #0a1320;
+  --surface: #0f1a2a;
+  --surface-raised: #162538;
+  --surface-overlay: #1d2e44;
 
-  --text: #f5f8fc;
-  --muted: #a9bacb;
-  --subtle: #7890a7;
+  /* · Texto: neutro frio, nunca cinzento puro. */
+  --text: #eef3f8;
+  --muted: #8fa7b8;
+  --subtle: #5c7286;
 
-  --brand: #27d3ff;
-  --brand-secondary: #4c8cff;
+  /* ··· Marca principal: ciano elétrico (terminal) com secundário azul real. */
+  --brand: #22d3ee;
+  --brand-secondary: #3b82f6;
   --blue: #2596ff;
   --cyan: #20d9d2;
 
-  --wiki: #27d3ff;
+  /* ··· Cores por área (mantidas, ligeiramente ajustadas para contraste). */
+  --wiki: #22d3ee;
   --resources: #22c55e;
   --labs: #f59e0b;
   --projects: #a855f7;
   --community: #f43f8c;
   --spaces: #14b8a6;
 
-  --border: #35536d;
-  --border-soft: #263f56;
-  --focus: #ffd166;
-  --danger: #ff8585;
-  --success: #72e59b;
+  /* ··· Acentos editoriais (reviews, notícias, destaques). */
+  --editorial-accent: #f59e0b;
+  --editorial-ink: #fbbf24;
+  --review-positive: #10b981;
+  --review-negative: #ef4444;
 
-  /* ··· Previously hardcoded as #8edfff / #c1efff on anchor rules —
-     lifted so future theming has one place to change. */
-  --link: #8edfff;
-  --link-hover: #c1efff;
+  --border: #2d4a63;
+  --border-soft: #1e3246;
+  --focus: #f59e0b;
+  --danger: #ef4444;
+  --success: #34d399;
 
-  /* ··· Tinta para texto por cima de uma cor de marca cheia. A marca é
-     clara no tema escuro e escura no claro, por isso a tinta tem de ser
-     variável: `#03101d` fixo dava texto invisível no tema claro. */
+  /* ··· Links. */
+  --link: #22d3ee;
+  --link-hover: #67e8f9;
+
+  /* ··· Tinta sobre marca cheia (texto em botões de marca). */
   --on-brand: #03101d;
 
-  /* ··· Medida de leitura: sem isto os parágrafos esticam até à largura
-     toda do `container` (74rem) e ninguém lê 160 caracteres por linha. */
-  --measure: 68ch;
-
-  /* ··· Uma escala de espaçamento entre secções, e não sete valores
-     diferentes, um por ficheiro. */
+  /* ··· Medida de leitura e espaçamento entre secções. */
+  --measure: 66ch;
   --section-gap: clamp(3.5rem, 7vw, 6rem);
 
-  /* ··· Raio e altura de controlo: um botão e um campo de texto têm de ter
-     a mesma altura, senão um formulário parece montado por duas pessoas. */
+  /* ··· Raio e altura de controlo. */
   --radius-sm: 0.5rem;
   --radius: 0.75rem;
   --radius-lg: 1rem;
   --control-height: 2.75rem;
 
-  --shadow-sm: 0 0.75rem 2rem rgb(0 0 0 / 16%);
-  --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 26%);
+  --shadow-sm: 0 0.75rem 2rem rgb(0 0 0 / 20%);
+  --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 28%);
 
+  /* ··· Tipografia: sans para UI, serif para editoriais, mono para terminal. */
   --font-body:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   --font-heading: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-serif:
+    "Cascadia Code", ui-serif, Georgia, Cambria, "Times New Roman", serif;
   --font-mono:
     "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -408,12 +413,14 @@ samp {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 4%, transparent);
 }
 .panelRaised {
   padding: clamp(1rem, 2.5vw, 1.6rem);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+  box-shadow: var(--shadow-sm);
 }
 .divider {
   height: 1px;
@@ -448,17 +455,38 @@ samp {
     border-color 0.18s ease,
     background 0.18s ease,
     box-shadow 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--text) 8%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+.action:hover::before {
+  opacity: 1;
 }
 .actionPrimary {
   border-color: transparent;
   background: var(--brand);
   color: var(--on-brand);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent);
 }
 .actionPrimary:hover {
   background: var(--brand);
   color: var(--on-brand);
   filter: brightness(1.08);
   transform: translateY(-1px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 50%, transparent);
 }
 .actionSecondary {
   background: var(--surface-raised);
@@ -499,6 +527,8 @@ samp {
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 650;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
 }
 .field input,
 .field select,
@@ -511,12 +541,23 @@ samp {
   background: var(--surface-low);
   color: var(--text);
   font-size: 0.95rem;
+  font-family: var(--font-body);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 .field textarea {
   min-height: 8rem;
   padding-block: 0.6rem;
   resize: vertical;
   line-height: 1.55;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent);
+  outline: none;
 }
 .field input:hover,
 .field select:hover,
@@ -526,6 +567,7 @@ samp {
 .field small {
   color: var(--subtle);
   font-size: 0.78rem;
+  font-family: var(--font-mono);
 }
 
 /* ··· Avisos: uma forma só. */
@@ -540,10 +582,27 @@ samp {
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.55;
+  font-family: var(--font-body);
 }
 .error {
   border-color: var(--danger);
   color: var(--text);
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface-overlay));
+}
+.warning {
+  border-color: var(--editorial-accent);
+  color: var(--text);
+  background: color-mix(
+    in srgb,
+    var(--editorial-accent) 8%,
+    var(--surface-overlay)
+  );
+}
+.note {
+  border-left: 4px solid var(--brand);
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 0;
 }
 
 /* ··· Tabelas de conteúdo: uma largura e scroll quando não cabem. */
@@ -694,10 +753,216 @@ samp {
   }
 }
 
-/* ··· Identidade por área. Cada secção da plataforma tem a sua cor de
-   marca própria, aplicada no cabeçalho local e em elementos de destaque. */
+/* ============================================================
+   COMPONENTES DE TERMINAL E EDITORIAL
+
+   Blocos de código com prompt de linha de comando, citações serif,
+   divisores de secção, badges e selos de veredito. Estes componentes
+   são globais (não módulo) para que qualquer página os use sem
+   duplicar CSS.
+   ============================================================ */
+
+/* ··· Bloco de código tipo terminal: fundo escuro, número de linha,
+   prompt "$", seleção de texto. */
+.terminal {
+  position: relative;
+  overflow: auto;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1rem 1rem 3.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-deep);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.terminal pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.terminal code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  font-family: inherit;
+  color: inherit;
+}
+
+.terminal::before {
+  content: "$";
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.terminal code::before {
+  content: "";
+  display: inline-block;
+  width: 2.6rem;
+  margin-right: 0.25rem;
+}
+
+/* ··· Citação editorial (serif, destaque esquerdo da marca). */
+.pullQuote {
+  position: relative;
+  margin: var(--section-gap) 0;
+  padding: 1.25rem 1.5rem 1.25rem 3rem;
+  border-left: 4px solid var(--brand);
+  background: var(--surface-raised);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.6;
+  color: var(--text);
+  font-style: italic;
+}
+
+.pullQuote::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.25rem;
+  left: 0.6rem;
+  font-size: 3rem;
+  color: color-mix(in srgb, var(--brand) 35%, transparent);
+  line-height: 1;
+  font-family: var(--font-serif);
+}
+
+.pullQuote cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-style: normal;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ··· Divisor de secção com texto no meio (tipo revista). */
+.sectionDivider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: var(--section-gap) 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.sectionDivider::before,
+.sectionDivider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.sectionDivider strong {
+  color: var(--text);
+  font-family: var(--font-serif);
+}
+
+/* ··· Badge / etiqueta de estado. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-low);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badgeBrand {
+  border-color: color-mix(in srgb, var(--brand) 50%, var(--border));
+  background: color-mix(in srgb, var(--brand) 12%, var(--surface-low));
+  color: var(--brand);
+}
+
+.badgeBrand:hover {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 18%, var(--surface-low));
+}
+
+/* ··· Selo de veredito (para reviews). */
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.verdict strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ··· Elemento de destaque tipo terminal (bloco de aviso/comando). */
+.callout {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.calloutIcon {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--brand) 15%, transparent);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.calloutBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.calloutBody p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.calloutBody strong {
+  color: var(--brand);
+}
+
+/* ··· Identidade por área (atualizada com a nova paleta). */
 :root {
-  --area-wiki-brand: #27d3ff;
+  --area-wiki-brand: #22d3ee;
   --area-wiki-ink: #03101d;
   --area-resources-brand: #22c55e;
   --area-resources-ink: #ffffff;
@@ -709,8 +974,80 @@ samp {
   --area-forum-ink: #ffffff;
   --area-spaces-brand: #14b8a6;
   --area-spaces-ink: #ffffff;
-  --area-personal-brand: #4c8cff;
+  --area-personal-brand: #3b82f6;
   --area-personal-ink: #ffffff;
+}
+
+/* ============================================================
+   ANIMAÇÕES (respeitam prefers-reduced-motion)
+   ============================================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ··· Entrada suave de conteúdos ao carregar a página. */
+.animateIn {
+  animation: fadeInUp 0.6s ease-out both;
+}
+.animateIn.delay-1 {
+  animation-delay: 0.1s;
+}
+.animateIn.delay-2 {
+  animation-delay: 0.2s;
+}
+.animateIn.delay-3 {
+  animation-delay: 0.3s;
+}
+
+/* ··· Cursor de terminal a piscar. */
+.cursor {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--brand);
+  animation: cursorBlink 1.2s step-end infinite;
+}
+
+/* ··· Pulsação sutil para elementos de atenção. */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -724,5 +1061,26 @@ samp {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .animateIn {
+    animation: none;
+    opacity: 1;
+  }
+  .cursor {
+    animation: none;
+    opacity: 1;
+  }
+  .pulse {
+    animation: none;
+    opacity: 1;
+  }
+  .action,
+  .actionPrimary,
+  .actionSecondary {
+    transition: none;
+  }
+  .actionPrimary:hover,
+  .actionSecondary:hover {
+    transform: none;
   }
 }

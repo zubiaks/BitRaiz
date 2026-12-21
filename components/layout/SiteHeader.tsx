@@ -29,7 +29,8 @@ const NAV_ITEMS = [
   { href: "/laboratorios", label: "Laboratórios" },
   { href: "/projetos", label: "Projetos" },
   { href: "/forum", label: "Fórum" },
-  { href: "/contribuir", label: "Contribuir" },
+  { href: "/blogs", label: "Blogs" },
+  { href: "/reviews", label: "Reviews" },
 ] as const;
 
 export default function SiteHeader({
@@ -100,17 +101,14 @@ export default function SiteHeader({
     >
       <div className={styles.bar}>
         <Link className={styles.brand} href="/" aria-label={SITE.name}>
-          <span
+          <img
+            src="/logo.svg"
+            alt=""
+            width="32"
+            height="32"
             className={styles.mark}
             aria-hidden="true"
-            style={{
-              borderColor: `color-mix(in srgb, ${theme.brand} 55%, transparent)`,
-              color: theme.brand,
-            }}
-          >
-            {SITE.initials.charAt(0)}
-            {SITE.initials.charAt(1)}
-          </span>
+          />
           <span className={styles.name}>
             <strong>{SITE.name}</strong>
             <small>{SITE.tagline}</small>
