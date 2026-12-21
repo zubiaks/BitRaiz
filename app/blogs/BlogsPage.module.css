@@ -1,0 +1,151 @@
+.page {
+  padding-bottom: 5rem;
+}
+
+.heroWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-bottom: clamp(3rem, 6vw, 4rem);
+}
+
+.heroCopy h1 {
+  margin: 0.5rem 0 1rem;
+}
+
+.heroCopy .lead {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.7;
+  margin-bottom: 0;
+  max-width: 62ch;
+}
+
+.heroIllustration {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  opacity: 0.45;
+}
+
+.heroIllustration svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.hero {
+  padding: 4rem 0 2rem;
+}
+
+.posts {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.post:hover {
+  border-color: var(--border-soft);
+  transform: translateY(-2px);
+}
+
+.postMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.category {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.post h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.post h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post h2 a:hover {
+  text-decoration: underline;
+}
+
+.post h2 a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.excerpt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.postFooter {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.postFooter a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.postFooter a:hover {
+  text-decoration: underline;
+}
+
+.emptyState {
+  margin: 2rem 0 0;
+  padding: 3rem 2rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.emptyState strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    padding: 2.5rem 0 1.5rem;
+  }
+}

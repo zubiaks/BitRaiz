@@ -28,7 +28,7 @@
   --subtle: #556a80;
 
   /* Cores de marca escurecidas o suficiente para contraste AA sobre
-     branco. O ciano #27d3ff original dá 1.7:1 — ilegível como texto. */
+     branco. O ciano original dá 1.7:1 — ilegível como texto. */
   --brand: #086b90;
   --brand-secondary: #2f6fd0;
   --blue: #1565c0;
@@ -40,6 +40,12 @@
   --projects: #7c3aed;
   --community: #b81d63;
   --spaces: #0f766e;
+
+  /* ··· Acentos editoriais (tema claro). */
+  --editorial-accent: #b45309;
+  --editorial-ink: #f59e0b;
+  --review-positive: #15803d;
+  --review-negative: #b91c1c;
 
   --border: #cbd6e2;
   --border-soft: #dde5ee;
@@ -121,6 +127,8 @@
     --subtle: #dbe6f1;
     --border: #ffffff;
     --border-soft: #b8c9da;
+    --brand: #22d3ee;
+    --wiki: #22d3ee;
   }
 
   :root[data-theme="light"] {
@@ -128,6 +136,8 @@
     --subtle: #1d3348;
     --border: #06121e;
     --border-soft: #6b8199;
+    --brand: #086b90;
+    --wiki: #086b90;
   }
 
   body {

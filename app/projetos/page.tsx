@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProjects } from "@/lib/projects";
+import { ProjectsIllustration } from "@/components/Illustrations";
 import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./ProjetosPage.module.css";
 
@@ -21,11 +22,20 @@ export const metadata: Metadata = {
     url: "/projetos",
     title: "Oficina — Projetos · BitRaiz",
     description: DESCRIPTION,
+    images: [
+      {
+        url: "/og/projects.svg",
+        width: 1200,
+        height: 630,
+        alt: "Oficina — Projetos · BitRaiz",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Oficina — Projetos · BitRaiz",
     description: DESCRIPTION,
+    images: ["/og/projects.svg"],
   },
 };
 
@@ -116,6 +126,22 @@ export default async function Page() {
           { label: "Projetos", href: "/projetos" },
         ]}
       />
+
+      <div className={`${styles.heroWrapper} animateIn delay-1`}>
+        <div className={styles.heroCopy}>
+          <p className="eyebrow">Oficina — Projetos</p>
+          <h1 className={styles.heroTitle}>
+            O que foi construído, e o que se aprendeu.
+          </h1>
+          <p className="lead">
+            Cada projeto entra aqui com o problema que resolve, as decisões
+            técnicas tomadas, o estado real e o que ainda falta fazer.
+          </p>
+        </div>
+        <div className={styles.heroIllustration}>
+          <ProjectsIllustration size={320} />
+        </div>
+      </div>
 
       {allProjects.length === 0 ? (
         <p className={styles.emptyState}>

@@ -6,10 +6,12 @@
  * a plataforma é e para onde ir a seguir.
  */
 import Link from "next/link";
+import { currentUser } from "@/lib/auth";
 import { getWikiArticles } from "@/lib/wiki";
 import { getResources } from "@/lib/resources";
 import { getLabs } from "@/lib/labs";
 import { getProjects } from "@/lib/projects";
+import { HeroIllustration } from "@/components/Illustrations";
 import styles from "./page.module.css";
 
 export const revalidate = 3600;
@@ -51,6 +53,7 @@ const MODULES = [
 ] as const;
 
 export default async function HomePage() {
+  const user = await currentUser();
   const [articles, resources, labs, projects] = await Promise.all([
     getWikiArticles(),
     getResources(),
@@ -67,21 +70,61 @@ export default async function HomePage() {
       <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
-            <p className="eyebrow">Conhecimento técnico sem ruído</p>
+            <p className="eyebrow animateIn delay-1">
+              Conhecimento técnico sem ruído
+            </p>
             <h1 className={`display ${styles.heroTitle}`}>
               Aprende a base.<span>Constrói o resto.</span>
             </h1>
-            <p className="lead">
+            <p className="lead animateIn delay-2">
               Artigos abertos, laboratórios práticos e uma comunidade que
               partilha o que sabe. Tudo em português europeu.
             </p>
             <div className={styles.actions}>
-              <Link className="actionPrimary" href="/wiki">
-                Começar a aprender <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="actionSecondary" href="/contribuir">
-                Quero ensinar
-              </Link>
+              {user ? (
+                <>
+                  <Link
+                    className="actionPrimary animateIn delay-3"
+                    href="/meu-espaco"
+                  >
+                    O meu espaço <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    className="actionSecondary animateIn delay-3"
+                    href="/contribuir"
+                  >
+                    Quero ensinar
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    className="actionPrimary animateIn delay-3"
+                    href="/wiki"
+                  >
+                    Começar a aprender <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    className="actionSecondary animateIn delay-3"
+                    href="/contribuir"
+                  >
+                    Quero ensinar
+                  </Link>
+                </>
+              )}
+            </div>
+
+            <div className={styles.terminalExample}>
+              <div className="terminal">
+                <pre>
+                  <code>
+                    $ bitraiz wiki linux-redes
+                    <br />
+                    $ bitraiz labs introducao-git
+                    <br />$ bitraiz contribuir artigo
+                  </code>
+                </pre>
+              </div>
             </div>
           </div>
 
@@ -119,11 +162,15 @@ export default async function HomePage() {
               </p>
             </div>
           </aside>
+
+          <div className={styles.heroIllustration}>
+            <HeroIllustration size={420} />
+          </div>
         </div>
       </section>
 
       <section
-        className={`container ${styles.moduleSection}`}
+        className={`container ${styles.moduleSection} animateIn delay-1`}
         aria-labelledby="modules-title"
       >
         <header className={styles.sectionHeading}>
@@ -144,7 +191,7 @@ export default async function HomePage() {
 
       {featuredLab && (
         <section
-          className={`container ${styles.labSection}`}
+          className={`container ${styles.labSection} animateIn delay-2`}
           aria-labelledby="lab-title"
         >
           <div className={styles.labInner}>

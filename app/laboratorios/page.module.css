@@ -10,6 +10,17 @@
   padding-block: clamp(4rem, 9vw, 7rem) 2.5rem;
 }
 
+.heroIllustration {
+  display: flex;
+  justify-content: center;
+  opacity: 0.4;
+}
+
+.heroIllustration svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .hero h1 {
   /* ··· "Experimenta. Valida. Evolui." é composto por três frases curtas —
      dar 20ch evita quebras estranhas no desktop. */

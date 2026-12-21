@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import LabCommandSandbox from "@/components/labs/LabCommandSandbox";
 import LabSearch, { type SearchableLab } from "@/components/labs/LabSearch";
 import { getLabs } from "@/lib/labs";
+import { LabsIllustration } from "@/components/Illustrations";
 import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./page.module.css";
 
@@ -126,6 +127,12 @@ export default async function LabsPage() {
           { label: "Laboratórios", href: "/laboratorios" },
         ]}
       />
+
+      <div className={`${styles.hero} animateIn delay-1`}>
+        <div className={styles.heroIllustration}>
+          <LabsIllustration size={320} />
+        </div>
+      </div>
 
       <div style={{ marginBottom: "2rem" }}>
         <LabCommandSandbox />

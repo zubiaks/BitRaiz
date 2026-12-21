@@ -2,6 +2,37 @@
   padding-bottom: 5rem;
 }
 
+.heroWrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 1fr);
+  gap: clamp(2rem, 7vw, 5rem);
+  align-items: center;
+  margin-bottom: clamp(3rem, 6vw, 4rem);
+}
+
+.heroCopy h1 {
+  margin: 0.5rem 0 1rem;
+}
+
+.heroCopy .lead {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.heroIllustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.5;
+}
+
+.heroIllustration svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .hero {
   padding: 4rem 0 2rem;
 }

@@ -64,7 +64,7 @@ export const metadata: Metadata = {
       "Conhecimento técnico, ferramentas verificadas e laboratórios práticos.",
     images: [
       {
-        url: "/og/bitraiz.png",
+        url: "/og/bitraiz.svg",
         width: 1200,
         height: 630,
         alt: "BitRaiz — conhecimento técnico sem ruído",
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     images: ["/og/bitraiz.png"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/logo.svg",
     apple: "/apple-touch-icon.png",
   },
   manifest: "/manifest.webmanifest",

@@ -34,7 +34,7 @@
 
 .heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(22rem, 0.6fr);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
   gap: clamp(2rem, 7vw, 6rem);
   align-items: center;
   padding-block: clamp(3rem, 6vw, 5rem) clamp(3rem, 7vw, 5.5rem);
@@ -143,6 +143,29 @@
 .commandReady {
   margin: 1.25rem 0 0;
   color: var(--success);
+}
+
+/* Exemplo de terminal no hero. */
+.terminalExample {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  max-width: 34ch;
+}
+
+.terminalExample .terminal {
+  border-color: var(--border-soft);
+}
+
+/* Ilustração do hero. */
+.heroIllustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.6;
+}
+
+.heroIllustration svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .moduleSection {
@@ -357,6 +380,11 @@
 
   .sectionHeading > p {
     text-align: left;
+  }
+
+  .heroIllustration {
+    order: -1;
+    margin-top: 2rem;
   }
 }
 
