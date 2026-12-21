@@ -1,83 +1,70 @@
 // @vitest-environment jsdom
 
 import {
-  act,
   cleanup,
   fireEvent,
   render,
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ThreadMuteToggle } from "./ThreadMuteToggle";
 
-type FetchMock = ReturnType<typeof vi.fn>;
-
-function mockFetch(handler: (input: RequestInfo | URL) => Response): FetchMock {
-  const mock = vi.fn(async (input: RequestInfo | URL) => {
-    return handler(input);
-  }) as unknown as FetchMock;
-  (globalThis as unknown as { fetch?: FetchMock }).fetch = mock;
-  return mock;
-}
-
-type FetchCall = [input: RequestInfo | URL, init?: RequestInit];
-
-function lastCall(mock: FetchMock): FetchCall | undefined {
-  return (mock.mock.calls[mock.mock.calls.length - 1] ?? undefined) as
-    FetchCall | undefined;
-}
-
+/* ··· Captura o `fetch` original uma vez, antes de qualquer mock. Isto garante
+   que, mesmo em execuções paralelas (maxWorkers > 1), cada teste restaura o
+   `globalThis.fetch` para a implementação verdadeira. */
 const originalFetch = globalThis.fetch;
 
+function jsonResponse(payload: unknown, status = 200): Response {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
 describe("components/forum/ThreadMuteToggle", () => {
+  let fetchMock: ReturnType<typeof vi.fn>;
+
   afterEach(() => {
     cleanup();
-    vi.restoreAllMocks();
-    globalThis.fetch = originalFetch;
+    vi.stubGlobal("fetch", originalFetch);
+    vi.clearAllMocks();
+    vi.useRealTimers();
+  });
+
+  beforeEach(() => {
+    fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
   });
 
   it("401 no GET: não renderiza botão nem dispara PATCH", async () => {
-    const fetchMock = mockFetch((input) => {
-      const url = String(input);
-      if (url.includes("/api/forum/notificacoes/preferencias")) {
-        return {
-          ok: false,
-          status: 401,
-          json: async () => ({ error: "unauthorized" }),
-        } as unknown as Response;
-      }
-      return {
-        ok: false,
-        status: 404,
-        json: async () => ({ error: "not_found" }),
-      } as unknown as Response;
-    });
+    fetchMock.mockResolvedValue(jsonResponse({ error: "unauthorized" }, 401));
 
-    render(<ThreadMuteToggle threadSlug="topico-um" />);
+    render(<ThreadMuteToggle threadSlug="topico-um-401" />);
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalled();
     });
 
-    const [firstInput] = lastCall(fetchMock)!;
-    expect(String(firstInput)).toContain("threadSlug=topico-um");
+    const [firstInput] = fetchMock.mock.calls[0];
+    expect(String(firstInput)).toContain("threadSlug=topico-um-401");
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("authenticated=false: não faz fetch de sonda nem renderiza botão", async () => {
-    const fetchMock = mockFetch(() => {
-      return {
-        ok: false,
-        status: 404,
-        json: async () => ({ error: "not_found" }),
-      } as unknown as Response;
-    });
+    fetchMock.mockResolvedValue(jsonResponse({ error: "not_found" }, 404));
 
-    render(<ThreadMuteToggle threadSlug="topico-um" authenticated={false} />);
+    render(
+      <ThreadMuteToggle
+        threadSlug="topico-um-autfalse"
+        authenticated={false}
+      />,
+    );
 
-    // Dá tempo para qualquer efeito disparar.
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -85,26 +72,14 @@ describe("components/forum/ThreadMuteToggle", () => {
   });
 
   it("estado inicial silenciado mostra 'Reativar notificações' com aria-pressed=true", async () => {
-    const fetchMock = mockFetch((input) => {
-      const url = String(input);
-      if (url.includes("/api/forum/notificacoes/preferencias")) {
-        return {
-          ok: true,
-          status: 200,
-          json: async () => ({
-            isThreadMuted: true,
-            mutedThreads: ["topico-um"],
-          }),
-        } as unknown as Response;
-      }
-      return {
-        ok: false,
-        status: 404,
-        json: async () => ({ error: "not_found" }),
-      } as unknown as Response;
-    });
+    fetchMock.mockResolvedValue(
+      jsonResponse({
+        isThreadMuted: true,
+        mutedThreads: ["topico-um-mute"],
+      }),
+    );
 
-    render(<ThreadMuteToggle threadSlug="topico-um" />);
+    render(<ThreadMuteToggle threadSlug="topico-um-mute" />);
 
     const button = await waitFor(() =>
       screen.getByRole("button", { name: /Reativar notificações/ }),
@@ -114,115 +89,74 @@ describe("components/forum/ThreadMuteToggle", () => {
   });
 
   it("clique envia PATCH com { threadSlug, muted } e credentials same-origin", async () => {
-    const fetchMock = mockFetch((input: RequestInfo | URL) => {
-      const url = String(input);
-      if (!url.includes("/api/forum/notificacoes/preferencias")) {
-        return {
-          ok: false,
-          status: 404,
-          json: async () => ({ error: "not_found" }),
-        } as unknown as Response;
-      }
-
-      const init = lastCall(fetchMock)?.[1];
-      if (init?.method === "PATCH") {
-        return {
-          ok: true,
-          status: 200,
-          json: async () => ({
-            isThreadMuted: true,
-            mutedThreads: ["topico-um"],
-          }),
-        } as unknown as Response;
-      }
-
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({
-          isThreadMuted: false,
-          mutedThreads: [],
+    // GET de sonda devolve 200 com isThreadMuted=false; PATCH devolve 200 com
+    // isThreadMuted=true → o botão muda para "Reativar notificações".
+    fetchMock
+      .mockResolvedValueOnce(
+        jsonResponse({ isThreadMuted: false, mutedThreads: [] }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          isThreadMuted: true,
+          mutedThreads: ["topico-um-patch"],
         }),
-      } as unknown as Response;
-    });
+      );
 
-    render(<ThreadMuteToggle threadSlug="topico-um" />);
+    render(<ThreadMuteToggle threadSlug="topico-um-patch" />);
 
     await waitFor(() =>
       screen.getByRole("button", { name: /Silenciar tópico/ }),
     );
 
-    const button = await waitFor(() =>
-      screen.getByRole("button", { name: /Silenciar tópico/ }),
+    const button = screen.getByRole("button", { name: /Silenciar tópico/ });
+
+    fireEvent.click(button);
+
+    await waitFor(() =>
+      screen.getByRole("button", { name: /Reativar notificações/ }),
     );
+    expect(
+      screen
+        .getByRole("button", { name: /Reativar notificações/ })
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
 
-    await act(async () => {
-      fireEvent.click(button);
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
-
-    await waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledWith(
-        "/api/forum/notificacoes/preferencias",
-        expect.objectContaining({
-          method: "PATCH",
-          credentials: "same-origin",
-          body: JSON.stringify({ threadSlug: "topico-um", muted: true }),
-        }),
-      );
-    });
+    // Contrato HTTP: PATCH com payload e credentials esperados.
+    const patchCall = fetchMock.mock.calls.find(([, init]) =>
+      init?.body?.includes("muted"),
+    );
+    expect(patchCall).toBeDefined();
+    expect(patchCall?.[1]?.method).toBe("PATCH");
+    expect(patchCall?.[1]?.credentials).toBe("same-origin");
+    expect(patchCall?.[1]?.body).toBe(
+      JSON.stringify({ threadSlug: "topico-um-patch", muted: true }),
+    );
   });
 
   it("falha 500 mantém estado anterior e exibe mensagem em role=status", async () => {
-    const fetchMock = mockFetch((input) => {
-      const url = String(input);
-      if (!url.includes("/api/forum/notificacoes/preferencias")) {
-        return {
-          ok: false,
-          status: 404,
-          json: async () => ({ error: "not_found" }),
-        } as unknown as Response;
-      }
+    fetchMock
+      .mockResolvedValueOnce(
+        jsonResponse({ isThreadMuted: false, mutedThreads: [] }),
+      ) // GET sonda
+      .mockResolvedValueOnce(jsonResponse({ error: "server_error" }, 500)); // PATCH toggle
 
-      const init = lastCall(fetchMock)?.[1];
-      if (init?.method === "PATCH") {
-        return {
-          ok: false,
-          status: 500,
-          json: async () => ({ error: "server_error" }),
-        } as unknown as Response;
-      }
-
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({
-          isThreadMuted: false,
-          mutedThreads: [],
-        }),
-      } as unknown as Response;
-    });
-
-    render(<ThreadMuteToggle threadSlug="topico-um" />);
+    render(<ThreadMuteToggle threadSlug="topico-um-500" />);
 
     const button = await waitFor(() =>
       screen.getByRole("button", { name: /Silenciar tópico/ }),
     );
     expect(button.getAttribute("aria-pressed")).toBe("false");
 
-    await act(async () => {
-      fireEvent.click(button);
-      // Permite que a promise interna do handler (fetch + setState) resolva
-      // e o React commite o estado de erro antes de continuar.
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
+    fireEvent.click(button);
 
-    // Estado mantido: ainda mostra "Silenciar tópico"
-    expect(
-      screen
-        .getByRole("button", { name: /Silenciar tópico/ })
-        .getAttribute("aria-pressed"),
-    ).toBe("false");
+    await waitFor(() => {
+      expect(
+        screen
+          .getByRole("button", { name: /Silenciar tópico/ })
+          .getAttribute("aria-pressed"),
+      ).toBe("false");
+      expect(screen.queryByRole("status")).not.toBeNull();
+    });
 
     const status = screen.getByRole("status");
     expect(status.textContent).toContain("Não foi possível atualizar");
