@@ -101,4 +101,6 @@ export type ErasedAccount = {
   bookmarksDeleted: number;
   /** Perfil (0020): avatar_url, bio e signature limpos. */
   profileExtrasCleared: number;
+  /** Leituras de tópico do fórum (0021) removidas. */
+  threadReadsDeleted: number;
 };

@@ -9,6 +9,13 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.31.0] — 2026-12-21
+
+### Acrescentado
+
+- **Leituras de tópico do fórum:** migração `0021_forum_thread_reads` cria `forum_thread_reads (user_id, thread_slug, last_read_at)` com chave composta. `POST /api/forum/reads` regista a leitura com `SLUG_RE` e `401` fail-closed. `eraseAccount` remove as leituras do utilizador (campo `threadReadsDeleted`).
+- **Selo "Novo":** em `/forum`, mostra o selo **Novo** ao lado do tópico quando `lastActivityAt > lastReadAt` para utilizador autenticado. Ao abrir um tópico em `/forum/[slug]`, regista automaticamente a leitura.
+
 ## [0.30.0] — 2026-12-21
 
 ### Acrescentado

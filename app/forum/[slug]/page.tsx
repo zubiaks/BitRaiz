@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth";
-import { getForumThread } from "@/lib/forum";
+import { getForumThread, getForumThreadReads } from "@/lib/forum";
 import { FORUM_CATEGORY_LABELS } from "@/lib/forum/types";
 import { userCan } from "@/lib/forum/access";
 import { BbCodeRenderer } from "@/components/forum/BbCodeRenderer";
@@ -26,6 +26,20 @@ export default async function ForumThreadPage({
 
   const user = await currentUser();
   const canModerate = user ? userCan(user, "forum:moderate") : false;
+
+  // Marca o tópico como lido para o selo "Novo".
+  if (user) {
+    try {
+      const store = await getForumThreadReads();
+      await store.markThreadRead({
+        userId: user.id,
+        threadSlug: slug,
+        lastReadAt: new Date().toISOString(),
+      });
+    } catch {
+      // Falha silenciosa: marcar como lido não é crítico.
+    }
+  }
 
   const repliesForView = thread.replies.map((reply) => {
     if (!reply.hidden) {

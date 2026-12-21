@@ -112,6 +112,7 @@
 ./app/api/forum/notificacoes/route.test.ts
 ./app/api/forum/notificacoes/route.ts
 ./app/api/forum/presenca/route.ts
+./app/api/forum/reads/route.ts
 ./app/api/forum/route.ts
 ./app/api/progresso/sync/route.test.ts
 ./app/api/progresso/sync/route.ts
@@ -431,9 +432,12 @@
 ./lib/forum/notify-reply.ts
 ./lib/forum/post-payload.ts
 ./lib/forum/presence.ts
+./lib/forum/reads-memory.ts
+./lib/forum/reads.ts
 ./lib/forum/role-ui.ts
 ./lib/forum/store.test.ts
 ./lib/forum/store.ts
+./lib/forum/stores/postgres-reads.ts
 ./lib/forum/stores/postgres-store.test.ts
 ./lib/forum/stores/postgres-store.ts
 ./lib/forum/tree.test.ts

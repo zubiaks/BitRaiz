@@ -1,7 +1,12 @@
 # Roadmap
 
-Versão atual: **0.30.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.31.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-21.
+
+## 0.31.0 — concluído · Leituras de tópico do fórum e selo "Novo"
+
+- **Leituras de tópico do fórum:** migração `0021_forum_thread_reads` cria `forum_thread_reads (user_id, thread_slug, last_read_at)` com chave composta. `POST /api/forum/reads` regista a leitura com `SLUG_RE` e `401` fail-closed. `eraseAccount` remove as leituras do utilizador (campo `threadReadsDeleted`).
+- **Selo "Novo":** em `/forum`, mostra o selo **Novo** ao lado do tópico quando `lastActivityAt > lastReadAt` para utilizador autenticado. Ao abrir um tópico em `/forum/[slug]`, regista automaticamente a leitura.
 
 ## 0.30.0 — concluído · Identidade visual, presença online e perfil rico
 

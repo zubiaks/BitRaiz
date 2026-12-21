@@ -810,6 +810,27 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0021_forum_thread_reads",
+    async up(db) {
+      // Lê-se um tópico: regista quando o utilizador o abriu pela última vez.
+      // Chave composta (user_id, thread_slug) para upsert idempotente.
+      // last_read_at vem da camada aplicacional (ISO string) para não depender
+      // de `now()` do servidor — importante para o MemoryDialect em testes.
+      await db.query(`
+        create table if not exists forum_thread_reads (
+          user_id      text not null references users(id) on delete cascade,
+          thread_slug  text not null,
+          last_read_at timestamptz not null,
+          primary key (user_id, thread_slug)
+        )
+      `);
+      await db.query(
+        `create index if not exists idx_forum_thread_reads_user_read_at
+           on forum_thread_reads (user_id, last_read_at desc)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

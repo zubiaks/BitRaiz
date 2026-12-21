@@ -67,6 +67,7 @@ export async function eraseAccount(
       mutesDeleted: 0,
       bookmarksDeleted: 0,
       profileExtrasCleared: 0,
+      threadReadsDeleted: 0,
     };
   }
 
@@ -179,6 +180,13 @@ export async function eraseAccount(
       [userId],
     );
 
+    // (c6) Leituras de tópico do fórum (0021): remove os registos do utilizador.
+    const threadReadsDeleted = await count(
+      tx,
+      `delete from forum_thread_reads where user_id = $1`,
+      [userId],
+    );
+
     // (d) Resto — e o `users` por último.
     const favourites = await count(
       tx,
@@ -216,6 +224,7 @@ export async function eraseAccount(
       mutesDeleted,
       bookmarksDeleted,
       profileExtrasCleared,
+      threadReadsDeleted,
     };
   });
 }

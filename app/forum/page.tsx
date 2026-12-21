@@ -4,7 +4,7 @@ import { subjectFromAuthUser, userCan } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
 import type { ForumNodeBranch } from "@/lib/forum/tree";
 import { applyForumFilters, parseForumFilters } from "@/lib/forum/filters";
-import { getForumThreads } from "@/lib/forum";
+import { getForumThreads, getForumThreadReads } from "@/lib/forum";
 import { bbcodeToPlainText } from "@/lib/forum/bbcode";
 import {
   FORUM_CATEGORY_LABELS,
@@ -72,6 +72,18 @@ export default async function ForumPage({ searchParams }: PageProps) {
   const subject = subjectFromAuthUser(user);
   const directoryTree = getForumDirectoryTree(user);
   const canAccessAdmin = userCan(user, "admin:access");
+
+  // Leituras de tópico para o selo "Novo".
+  let readsBySlug: Record<string, string> = {};
+  if (user) {
+    try {
+      const store = await getForumThreadReads();
+      readsBySlug = await store.listThreadReadsForUser(user.id);
+    } catch {
+      // Falha silenciosa: leituras são um enriquecimento, não crítico.
+      readsBySlug = {};
+    }
+  }
 
   // Presença online: busca contagem de registados e visitantes.
   let presence = { registados: 0, visitantes: 0 };
@@ -292,6 +304,12 @@ export default async function ForumPage({ searchParams }: PageProps) {
             const tags = thread.tags ?? [];
             const isPinned = Boolean((thread as { pinned?: boolean }).pinned);
             const isLocked = Boolean((thread as { locked?: boolean }).locked);
+            const isNew = Boolean(
+              user &&
+              readsBySlug[thread.slug] &&
+              (thread.replies[thread.replies.length - 1]?.createdAt ??
+                thread.createdAt) > readsBySlug[thread.slug],
+            );
 
             return (
               <article key={thread.id} className={styles.row}>
@@ -311,6 +329,7 @@ export default async function ForumPage({ searchParams }: PageProps) {
                     >
                       {thread.resolved ? "Resolvido" : "Aberto"}
                     </span>
+                    {isNew && <span className={styles.badge}>Novo</span>}
                     <span>
                       Por <strong>{thread.author}</strong> ·{" "}
                       {thread.createdAt.slice(0, 10)}
