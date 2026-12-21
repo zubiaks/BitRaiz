@@ -204,9 +204,13 @@
 ./components/labs/LabCommandSandbox.tsx
 ./components/labs/LabSearch.module.css
 ./components/labs/LabSearch.tsx
+./components/layout/AreaHeader.module.css
+./components/layout/AreaHeader.tsx
 ./components/layout/SiteFooter.module.css
+./components/layout/SiteFooter.test.tsx
 ./components/layout/SiteFooter.tsx
 ./components/layout/SiteHeader.module.css
+./components/layout/SiteHeader.test.tsx
 ./components/layout/SiteHeader.tsx
 ./components/legal/EditorialStatus.module.css
 ./components/legal/EditorialStatus.tsx
@@ -358,6 +362,8 @@
 ./lib/admin/modules.ts
 ./lib/admin/node-mutations.test.ts
 ./lib/admin/node-mutations.ts
+./lib/area.ts
+./lib/auth/client.ts
 ./lib/auth/current-session.ts
 ./lib/auth/email-auth.ts
 ./lib/auth/email-challenges.ts

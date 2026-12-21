@@ -33,6 +33,13 @@
 - **Base de dados:** migrações `0001_esquema_inicial` a `0021_forum_thread_reads`
   aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e
   Data API declarados em `neon.ts`.
+- **Identidade visual por área:** `lib/area.ts` define temas de marca por área
+  (wiki ciano, recursos verde, laboratórios âmbar, projetos roxo, fórum rosa,
+  espaços teal, pessoal azul). `AreaHeader` aplica a cor de marca no
+  cabeçalho de cada área (`/wiki`, `/recursos`, `/laboratorios`, `/projetos`,
+  `/forum`, `/espacos`, `/perfil`, `/definicoes`). `SiteHeader` foi simplificado
+  (sem barra de pesquisa, sem menus flutuantes) e permanece consistente entre
+  áreas.
 - **Verificação:** suíte de testes, `lint`, `typecheck`, `build` e `check:a11y` a passar sem erros.
 
 ## Métricas do Repositório
