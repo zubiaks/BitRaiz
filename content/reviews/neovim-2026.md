@@ -15,14 +15,7 @@ author: Zubiaks
 tags: neovim, editor, vim, produtividade, linux
 verdict: recommended
 score: 8.5
-score_breakdown:
-  [
-    { "label": "Desempenho", "score": 9.5 },
-    { "label": "Extensibilidade", "score": 9.0 },
-    { "label": "Curva de aprendizagem", "score": 5.0 },
-    { "label": "Ecossistema", "score": 8.0 },
-    { "label": "UX out-of-the-box", "score": 7.5 },
-  ]
+score_breakdown: [{"label": "Desempenho", "score": 9.5}, {"label": "Extensibilidade", "score": 9.0}, {"label": "Curva de aprendizagem", "score": 5.0}, {"label": "Ecossistema", "score": 8.0}, {"label": "UX out-of-the-box", "score": 7.5}]
 pros: Inicição extremamente rápida, grande ecossistema de plugins, altamente configurável, funciona em qualquer terminal.
 cons: Curva de aprendizagem íngreme, configuração inicial demorada, alguns plugins exigem Lua.
 tested_version: 0.10.0
