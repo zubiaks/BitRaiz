@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProjects } from "@/lib/projects";
+import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./ProjetosPage.module.css";
 
 // ISR — o catálogo muda quando um projeto muda, não minuto a minuto.
@@ -102,40 +103,19 @@ export default async function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
-      <header className={styles.hero}>
-        <nav aria-label="Caminho" className="breadcrumb">
-          <ol>
-            <li>
-              <Link href="/">Início</Link>
-            </li>
-            <li aria-current="page">Projetos</li>
-          </ol>
-        </nav>
-
-        <p className="eyebrow">Oficina — Projetos</p>
-        <h1>O que foi construído, e o que se aprendeu</h1>
-        <p className="lead">
-          Projetos com contexto: o problema que resolvem, as decisões técnicas,
-          o estado real e o que ainda falta. Sem contagens de estrelas.
-        </p>
-
-        {allProjects.length > 0 && (
-          <ul className={styles.stats} aria-label="Estado da oficina">
-            <li>
-              <strong>{allProjects.length}</strong>
-              <span>{allProjects.length === 1 ? "projeto" : "projetos"}</span>
-            </li>
-            <li>
-              <strong>{activeCount}</strong>
-              <span>{activeCount === 1 ? "ativo" : "ativos"}</span>
-            </li>
-            <li>
-              <strong>{categoryCount}</strong>
-              <span>{categoryCount === 1 ? "categoria" : "categorias"}</span>
-            </li>
-          </ul>
-        )}
-      </header>
+      <AreaHeader
+        area="projects"
+        title="O que foi construído, e o que se aprendeu"
+        description={
+          allProjects.length > 0
+            ? `${allProjects.length} projeto${allProjects.length === 1 ? "" : "s"} em ${categoryCount} categoria${categoryCount === 1 ? "" : "s"}, ${activeCount} ativo${activeCount !== 1 ? "s" : ""}. Projetos com contexto: o problema que resolvem, as decisões técnicas, o estado real e o que ainda falta.`
+            : DESCRIPTION
+        }
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Projetos", href: "/projetos" },
+        ]}
+      />
 
       {allProjects.length === 0 ? (
         <p className={styles.emptyState}>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ResourceSearch, {
   type SearchableResource,
 } from "@/components/resources/ResourceSearch";
 import { getResources } from "@/lib/resources";
+import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./ResourcesPage.module.css";
 
 // ISR — o catálogo não muda minuto a minuto, uma atualização horária chega.
@@ -73,40 +73,19 @@ export default async function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <header className={styles.hero}>
-        <nav aria-label="Caminho" className="breadcrumb">
-          <ol>
-            <li>
-              <Link href="/">Início</Link>
-            </li>
-            <li aria-current="page">Recursos</li>
-          </ol>
-        </nav>
-
-        <p className="eyebrow">Arquivo — Recursos</p>
-        <h1>Ferramentas para aprender e trabalhar</h1>
-        <p className="lead">
-          Software, sistemas e serviços com ligações oficiais, licenças e
-          recomendações de utilização segura.
-        </p>
-
-        {allResources.length > 0 && (
-          <ul className={styles.stats} aria-label="Estado do arquivo">
-            <li>
-              <strong>{allResources.length}</strong>
-              <span>{allResources.length === 1 ? "recurso" : "recursos"}</span>
-            </li>
-            <li>
-              <strong>{categoryCount}</strong>
-              <span>{categoryCount === 1 ? "categoria" : "categorias"}</span>
-            </li>
-            <li>
-              <strong>{licenseCount}</strong>
-              <span>{licenseCount === 1 ? "licença" : "licenças"}</span>
-            </li>
-          </ul>
-        )}
-      </header>
+      <AreaHeader
+        area="resources"
+        title="Ferramentas para aprender e trabalhar"
+        description={
+          allResources.length > 0
+            ? `${allResources.length} recursos em ${categoryCount} categoria${categoryCount === 1 ? "" : "s"} com ${licenseCount} tipo${licenseCount === 1 ? "" : "s"} de licença. Software, sistemas e serviços com ligações oficiais, licenças e recomendações de utilização segura.`
+            : DESCRIPTION
+        }
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Recursos", href: "/recursos" },
+        ]}
+      />
 
       {allResources.length === 0 ? (
         <p className={styles.emptyState}>

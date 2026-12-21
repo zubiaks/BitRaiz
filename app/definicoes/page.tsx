@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AreaHeader from "@/components/layout/AreaHeader";
 import AccountSecurity from "@/components/personal/AccountSecurity";
 import StudySettingsCard from "@/components/personal/StudySettingsCard";
 import ThemeToggle from "@/components/personal/ThemeToggle";
@@ -17,14 +18,16 @@ export const metadata: Metadata = {
 export default function DefinicoesPage() {
   return (
     <div className="pageNarrow">
+      <AreaHeader
+        area="personal"
+        title="Preferências da plataforma"
+        description="Ajusta a aparência da interface, gere os teus dados de estudo locais e acede às informações de privacidade e cookies."
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Definições", href: "/definicoes" },
+        ]}
+      />
       <div className="stack">
-        <p className="eyebrow">Definições</p>
-        <h1>Preferências da plataforma</h1>
-        <p className="lead">
-          Ajusta a aparência da interface, gere os teus dados de estudo locais e
-          acede às informações de privacidade e cookies.
-        </p>
-
         <section aria-labelledby="definicoes-tema">
           <h2 id="definicoes-tema">Tema</h2>
           <p>Escolhe entre seguir o sistema, modo escuro ou modo claro.</p>

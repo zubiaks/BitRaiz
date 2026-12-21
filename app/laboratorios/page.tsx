@@ -11,6 +11,7 @@ import type { Metadata } from "next";
 import LabCommandSandbox from "@/components/labs/LabCommandSandbox";
 import LabSearch, { type SearchableLab } from "@/components/labs/LabSearch";
 import { getLabs } from "@/lib/labs";
+import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./page.module.css";
 
 export const revalidate = 3600;
@@ -112,36 +113,19 @@ export default async function LabsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
-      <header className={styles.hero}>
-        <div>
-          <p className="eyebrow">Lab Zero — Aprender fazendo</p>
-          <h1>Experimenta. Valida. Evolui.</h1>
-          <p className="lead">
-            Atividades práticas com contexto, passos verificáveis, precauções de
-            segurança e uma forma clara de confirmar o resultado.
-          </p>
-        </div>
-
-        <section aria-labelledby="labs-stats-title">
-          <h2 id="labs-stats-title" className="sr-only">
-            Estatísticas dos laboratórios
-          </h2>
-          <dl className={styles.stats}>
-            <div>
-              <dt>Laboratórios</dt>
-              <dd>{publishedLabs.length}</dd>
-            </div>
-            <div>
-              <dt>Categorias</dt>
-              <dd>{categories.size}</dd>
-            </div>
-            <div>
-              <dt>Prática guiada</dt>
-              <dd>{formatDuration(totalMinutes)}</dd>
-            </div>
-          </dl>
-        </section>
-      </header>
+      <AreaHeader
+        area="labs"
+        title="Experimenta. Valida. Evolui."
+        description={
+          publishedLabs.length > 0
+            ? `${publishedLabs.length} laboratório${publishedLabs.length === 1 ? "" : "s"} guiados em ${categories.size} categoria${categories.size === 1 ? "" : "s"}, com ${formatDuration(totalMinutes)} de prática guiada.`
+            : DESCRIPTION
+        }
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Laboratórios", href: "/laboratorios" },
+        ]}
+      />
 
       <div style={{ marginBottom: "2rem" }}>
         <LabCommandSandbox />

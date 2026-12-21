@@ -1,10 +1,10 @@
 /** Página de entrada da Wiki pública. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import WikiSearch, {
   type WikiSearchArticle,
 } from "@/components/wiki/WikiSearch";
 import { getWikiArticles } from "@/lib/wiki";
+import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./WikiPage.module.css";
 
 // ISR — a lista pública é atualizada a cada hora.
@@ -62,36 +62,19 @@ export default async function WikiPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <header className={styles.hero}>
-        <nav aria-label="Caminho" className="breadcrumb">
-          <ol>
-            <li>
-              <Link href="/">Início</Link>
-            </li>
-            <li aria-current="page">Wiki</li>
-          </ol>
-        </nav>
-
-        <p className="eyebrow">Núcleo — Wiki pública</p>
-        <h1>Aprender informática por camadas</h1>
-        <p className="lead">
-          Pesquisa guias claros e organizados por áreas, escritos para técnicos
-          e não técnicos.
-        </p>
-
-        {articles.length > 0 && (
-          <ul className={styles.stats} aria-label="Estado da wiki">
-            <li>
-              <strong>{articles.length}</strong>
-              <span>{articles.length === 1 ? "artigo" : "artigos"}</span>
-            </li>
-            <li>
-              <strong>{categoryCount}</strong>
-              <span>{categoryCount === 1 ? "área" : "áreas"}</span>
-            </li>
-          </ul>
-        )}
-      </header>
+      <AreaHeader
+        area="wiki"
+        title="Aprender informática por camadas"
+        description={
+          articles.length > 0
+            ? `Pesquisa ${articles.length} guias organizados por ${categoryCount} área${categoryCount === 1 ? "" : "s"}, escritos para técnicos e não técnicos.`
+            : DESCRIPTION
+        }
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Wiki", href: "/wiki" },
+        ]}
+      />
 
       {articles.length === 0 ? (
         <p className={styles.emptyState}>

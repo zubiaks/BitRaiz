@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { authEnabled, currentUser } from "@/lib/auth";
 import { spacesEnabled } from "@/lib/spaces";
 import { REAUTH_MESSAGE } from "@/lib/auth/step-up";
+import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./Perfil.module.css";
 
 export const metadata: Metadata = {
@@ -35,14 +36,12 @@ export default async function Page({ searchParams }: Props) {
   if (!user) {
     return (
       <div className="pageNarrow">
+        <AreaHeader
+          area="personal"
+          title="Perfil"
+          description="Um perfil precisa de conta, e uma conta precisa de sessão. Podes continuar a usar a plataforma sem nenhuma das duas — o espaço pessoal funciona no teu browser."
+        />
         <div className="stack">
-          <p className="eyebrow">Perfil</p>
-          <h1 className={styles.title}>Ainda não tens sessão aberta</h1>
-          <p className="lead">
-            Um perfil precisa de conta, e uma conta precisa de sessão. Podes
-            continuar a usar a plataforma sem nenhuma das duas — o espaço
-            pessoal funciona no teu browser.
-          </p>
           <div className="cluster">
             {authEnabled() ? (
               <Link className="actionPrimary" href="/entrar?voltar=/perfil">
@@ -65,9 +64,16 @@ export default async function Page({ searchParams }: Props) {
 
   return (
     <div className="pageNarrow">
+      <AreaHeader
+        area="personal"
+        title={user.displayName}
+        description="O teu perfil na BitRaiz."
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Perfil", href: "/perfil" },
+        ]}
+      />
       <div className="stack">
-        <p className="eyebrow">Perfil</p>
-
         <div className={styles.userCard}>
           {user.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- avatar de outro domínio, sem otimização do Next
@@ -86,7 +92,6 @@ export default async function Page({ searchParams }: Props) {
           )}
 
           <div>
-            <h1 className={styles.title}>{user.displayName}</h1>
             <p className={styles.handle}>
               <a
                 href={githubProfileUrl}

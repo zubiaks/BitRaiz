@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { spacesEnabled } from "@/lib/spaces";
+import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "../Espacos.module.css";
 
 export const metadata: Metadata = {
@@ -33,23 +34,16 @@ export default async function Page({ searchParams }: Props) {
 
   return (
     <div className="pageNarrow">
-      <nav aria-label="Navegação estrutural" className="breadcrumb">
-        <ol>
-          <li>
-            <Link href="/espacos">Espaços</Link>
-          </li>
-          <li aria-current="page">Convite</li>
-        </ol>
-      </nav>
-
-      <header className={styles.hero}>
-        <p className="eyebrow">Convite</p>
-        <h1>Entrar num espaço</h1>
-        <p className="lead">
-          Um espaço é um grupo fechado. Para entrares, precisas de um código de
-          convite de quem já lá está.
-        </p>
-      </header>
+      <AreaHeader
+        area="spaces"
+        title="Entrar num espaço"
+        description="Um espaço é um grupo fechado. Para entrares, precisas de um código de convite de quem já lá está."
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Espaços", href: "/espacos" },
+          { label: "Convite", href: "/espacos/entrar" },
+        ]}
+      />
 
       {erroTexto ? (
         <p className="error" role="alert">

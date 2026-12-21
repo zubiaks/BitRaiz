@@ -4,46 +4,35 @@
   z-index: 50;
   border-bottom: 1px solid var(--border-soft);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
-  box-shadow: 0 0.4rem 1.5rem rgb(0 0 0 / 12%);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .bar {
   display: flex;
-  min-height: 4.25rem;
-  min-width: 0;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-block: 0.55rem;
+  min-height: 3.75rem;
 }
 
 .brand {
   display: inline-flex;
-  flex: 0 0 auto;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.6rem;
   color: var(--text);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.brand:hover {
-  color: var(--text);
-}
-
-.brandMark {
-  position: relative;
+.mark {
   display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex: 0 0 auto;
-  grid-template-columns: 1fr 1fr;
+  width: 2.2rem;
+  height: 2.2rem;
   place-items: center;
-  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
-  border-radius: 0.7rem;
+  border-radius: 0.6rem;
   background: linear-gradient(
     145deg,
     var(--surface-overlay),
@@ -51,79 +40,57 @@
   );
   color: var(--brand);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 900;
   letter-spacing: -0.08em;
 }
 
-.brandMark::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    transparent 48%,
-    color-mix(in srgb, var(--brand) 22%, transparent) 49%,
-    color-mix(in srgb, var(--brand) 22%, transparent) 51%,
-    transparent 52%
-  );
-}
-
-.brandMark span {
-  position: relative;
-  z-index: 1;
-}
-
-.brandText {
+.name {
   display: grid;
   line-height: 1;
 }
 
-.brandText strong {
+.name strong {
   font-family: var(--font-heading);
-  font-size: 0.98rem;
-  letter-spacing: -0.025em;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
 }
 
-.brandText small {
-  margin-top: 0.25rem;
+.name small {
   color: var(--subtle);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .primary {
-  flex: 1 1 auto;
-  min-width: 0;
+  display: none;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .list {
   display: flex;
-  align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
 }
 
-.list > li,
 .navItem {
   display: flex;
   flex: 0 0 auto;
 }
 
 .link {
-  --tone: var(--muted);
-
-  position: relative;
   display: inline-flex;
-  flex: 0 0 auto;
-  min-height: 2.4rem;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.35rem 0.6rem;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.3rem 0.65rem;
   border-radius: var(--radius-sm);
   color: var(--muted);
   font-size: 0.85rem;
@@ -136,169 +103,63 @@
 }
 
 .link:hover {
-  background: color-mix(in srgb, var(--tone) 10%, transparent);
   color: var(--text);
+  background: color-mix(in srgb, var(--muted) 10%, transparent);
 }
 
-.link:focus-visible,
-.brand:focus-visible,
-.rightMenuButton:focus-visible,
-.menuButton:focus-visible,
-.searchSubmit:focus-visible {
+.link:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.dot {
-  width: 0.38rem;
-  height: 0.38rem;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--tone);
-}
-
-.linkText {
-  line-height: 1;
-}
-
-.active {
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
+.link.active {
   color: var(--text);
+  background: color-mix(in srgb, var(--header-brand) 12%, transparent);
 }
 
-.active::after {
-  content: "";
-  position: absolute;
-  right: 0.5rem;
-  bottom: 0.1rem;
-  left: 0.5rem;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--tone);
-}
-
-.wiki {
-  --tone: var(--wiki);
-}
-.resources {
-  --tone: var(--resources);
-}
-.labs {
-  --tone: var(--labs);
-}
-.projects {
-  --tone: var(--projects);
-}
-.community {
-  --tone: var(--community);
-}
-.personal {
-  --tone: var(--brand);
-}
-.account {
-  --tone: var(--spaces);
+.areaMatch {
+  color: var(--brand);
+  font-weight: 700;
 }
 
 .trailing {
   display: flex;
-  flex: 0 0 auto;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
-.searchForm {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.4rem;
-  width: 13.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
-  overflow: hidden;
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
-}
-
-.searchForm:focus-within {
-  border-color: var(--focus);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 25%, transparent);
-}
-
-.searchInput {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 100%;
-  padding: 0.35rem 0.65rem;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.85rem;
-  outline: none;
-}
-
-.searchInput::placeholder {
-  color: var(--muted);
-}
-
-.searchSubmit {
-  display: inline-flex;
-  flex: 0 0 auto;
-  width: 2.25rem;
-  height: 2.35rem;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-left: 1px solid var(--border-soft);
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  transition: background 0.18s ease;
-}
-
-.searchSubmit:hover {
-  background: color-mix(in srgb, var(--brand) 10%, transparent);
-}
-
-.searchIcon {
-  display: block;
-  flex-shrink: 0;
-}
-
-.rightMenuWrap {
-  position: relative;
-}
-
-.rightMenuButton {
+.accountButton {
   --tone: var(--brand);
 
   display: inline-flex;
-  min-height: 2.4rem;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.35rem 0.75rem;
+  min-height: 2.4rem;
+  padding: 0.3rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
   color: var(--text);
-  cursor: pointer;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease;
 }
 
-.rightMenuButton:hover {
+.accountButton:hover {
   border-color: var(--muted);
 }
 
-.dropdown {
+.menu {
   position: absolute;
-  top: calc(100% + 0.45rem);
+  top: calc(100% + 0.5rem);
   right: 0;
   z-index: 60;
-  min-width: 13.5rem;
+  min-width: 12rem;
   padding: 0.45rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -306,35 +167,56 @@
   box-shadow: var(--shadow);
 }
 
-.dropdownList {
-  display: grid;
-  gap: 0.15rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.dropdownList .link {
+.menuItem {
+  display: block;
   width: 100%;
-  min-height: 2.35rem;
-  padding-inline: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
   font-size: 0.9rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
-.menuButton {
+.menuItem:hover {
+  background: color-mix(in srgb, var(--header-brand) 10%, transparent);
+  color: var(--text);
+}
+
+.menuItem:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  background: color-mix(in srgb, var(--header-brand) 10%, transparent);
+  color: var(--text);
+}
+
+.menuDivider {
+  margin: 0.45rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.mobileButton {
   display: none;
   width: 2.4rem;
   height: 2.4rem;
-  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
+  color: var(--text);
   cursor: pointer;
 }
 
-.menuButton:hover {
+.mobileButton:hover {
   border-color: var(--muted);
 }
 
@@ -347,58 +229,16 @@
     linear-gradient(var(--text), var(--text)) bottom / 100% 2px no-repeat;
 }
 
-.menuIcon[data-open="true"] {
-  background: linear-gradient(var(--text), var(--text)) center / 100% 2px
-    no-repeat;
-  transform: rotate(45deg);
-  box-shadow: none;
-}
-
-.panel {
+.mobilePanel {
   border-top: 1px solid var(--border-soft);
   background: var(--bg-deep);
 }
 
-.panelInner {
+.mobilePanel nav {
   padding-block: 0.75rem 1rem;
 }
 
-.mobileSearchForm {
-  display: flex;
-  align-items: center;
-  min-height: 2.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
-  overflow: hidden;
-}
-
-.mobileSearchForm:focus-within {
-  border-color: var(--focus);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 25%, transparent);
-}
-
-.mobileSearchInput {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 0.5rem 0.75rem;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.95rem;
-  outline: none;
-}
-
-.mobileSearchInput::placeholder {
-  color: var(--muted);
-}
-
-.mobileSearchForm .searchSubmit {
-  height: 2.65rem;
-}
-
-.panelList {
+.mobileList {
   display: grid;
   gap: 0.15rem;
   margin: 0;
@@ -406,23 +246,38 @@
   list-style: none;
 }
 
-.panelList > li {
+.mobileNavItem {
   display: flex;
 }
 
-.panelList .link {
+.mobileLink {
   width: 100%;
   min-height: 2.75rem;
-  padding-inline: 0.6rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
   font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
-.panelDivider {
+.mobileLink:hover {
+  background: color-mix(in srgb, var(--muted) 10%, transparent);
+  color: var(--text);
+}
+
+.mobileLink.mobileActive {
+  color: var(--text);
+  background: color-mix(in srgb, var(--header-brand) 12%, transparent);
+  font-weight: 700;
+}
+
+.mobileDivider {
   margin-block: 0.6rem;
-}
-
-.panelTheme {
-  padding: 0.25rem 0.6rem 0.5rem;
+  border: 0;
+  border-top: 1px solid var(--border-soft);
 }
 
 .srOnly {
@@ -438,37 +293,44 @@
 }
 
 @media (max-width: 72rem) {
-  .primary,
-  .rightMenuWrap,
-  .searchForm {
+  .primary {
     display: none;
+  }
+
+  .mobileButton {
+    display: inline-flex;
   }
 
   .trailing {
     margin-left: auto;
   }
-
-  .menuButton {
-    display: inline-flex;
-  }
 }
 
 @media (min-width: 72.0625rem) {
-  .panel {
+  .mobilePanel {
+    display: none;
+  }
+
+  .primary {
+    display: block;
+  }
+
+  .mobileButton {
     display: none;
   }
 }
 
 @media (max-width: 30rem) {
-  .brandText small {
+  .name small {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .link,
-  .searchForm,
-  .searchSubmit {
+  .accountButton,
+  .menuItem,
+  .mobileLink {
     transition: none;
   }
 }

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { getSpaceStore, spacesEnabled } from "@/lib/spaces";
+import AreaHeader from "@/components/layout/AreaHeader";
 import SpaceMaterialsClient from "./SpaceMaterialsClient";
-import styles from "../Espacos.module.css";
 
 export const metadata: Metadata = {
   title: "Espaço",
@@ -31,19 +30,18 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="page">
-      <nav aria-label="Navegação estrutural">
-        <Link href="/espacos">Espaços</Link>
-      </nav>
-
-      <header className={styles.hero}>
-        <p className="eyebrow">
-          {view.role === "gestor" ? "Gestor" : "Membro"}
-        </p>
-        <h1>{view.space.name}</h1>
-        {view.space.description ? (
-          <p className="lead">{view.space.description}</p>
-        ) : null}
-      </header>
+      <AreaHeader
+        area="spaces"
+        title={view.space.name}
+        description={
+          view.role === "gestor" ? "Gestor deste espaço" : "Membro deste espaço"
+        }
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Espaços", href: "/espacos" },
+          { label: view.space.name, href: `/espacos/${slug}` },
+        ]}
+      />
 
       <SpaceMaterialsClient
         spaceId={view.space.id}

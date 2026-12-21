@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getSpaceStore, spacesEnabled } from "@/lib/spaces";
+import AreaHeader from "@/components/layout/AreaHeader";
 import styles from "./Espacos.module.css";
 
 export const metadata: Metadata = {
@@ -19,13 +20,12 @@ export default async function Page() {
   if (!user) {
     return (
       <div className="page">
+        <AreaHeader
+          area="spaces"
+          title="Espaços"
+          description="Grupos fechados — uma turma, um curso, um clube. Não aparecem em nenhum motor de busca e não se veem de fora."
+        />
         <div className="stack">
-          <p className="eyebrow">Grupos fechados</p>
-          <h1>Espaços</h1>
-          <p className="lead">
-            Os espaços são grupos fechados — uma turma, um curso, um clube. Não
-            aparecem em nenhum motor de busca e não se veem de fora.
-          </p>
           <div className="cluster">
             <Link className="actionPrimary" href="/entrar?voltar=/espacos">
               Entrar com o GitHub
@@ -39,10 +39,11 @@ export default async function Page() {
   if (!spacesEnabled()) {
     return (
       <div className="page">
-        <h1>Espaços</h1>
-        <p className="note" role="status">
-          Os espaços ainda não estão disponíveis neste servidor.
-        </p>
+        <AreaHeader
+          area="spaces"
+          title="Espaços"
+          description="Os espaços ainda não estão disponíveis neste servidor."
+        />
       </div>
     );
   }
@@ -53,14 +54,15 @@ export default async function Page() {
 
   return (
     <div className="page">
-      <header className={styles.hero}>
-        <p className="eyebrow">Grupos fechados</p>
-        <h1>Espaços</h1>
-        <p className="lead">
-          Só vês os espaços de que fazes parte. Não aparecem em motores de busca
-          nem são visíveis de fora.
-        </p>
-      </header>
+      <AreaHeader
+        area="spaces"
+        title="Espaços"
+        description="Só vês os espaços de que fazes parte. Não aparecem em motores de busca nem são visíveis de fora."
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Espaços", href: "/espacos" },
+        ]}
+      />
 
       {spaces.length === 0 ? (
         <div className="stack">
