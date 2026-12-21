@@ -197,4 +197,108 @@ Ainda em escrita.
       }
     }
   });
+
+  it("suporta slugs em subpastas aninhadas e consulta por array de segmentos", async () => {
+    const dir = makeTempDir("bitraiz-nested-slugs-");
+    writeMarkdown(
+      dir,
+      "2026/hardware/retro-mini-pc.md",
+      `---
+id: blog-nested-1
+kind: blog
+title: Notas sobre mini PC em subpasta
+description: Teste de caminho aninhado.
+category: hardware
+status: published
+publishedAt: 2026-12-21
+updatedAt: 2026-12-21
+reading_level: tecnico
+---
+
+Conteúdo de teste em subpasta.
+`,
+    );
+
+    const loader = createEditorialLoader<BlogEntry>(dir, "blog");
+    const all = await loader.getAll();
+
+    expect(
+      all.some((item) => item.slug.join("/").endsWith("retro-mini-pc")),
+    ).toBe(true);
+
+    const entry = await loader.getBySlug(["2026", "hardware", "retro-mini-pc"]);
+    expect(entry).not.toBeNull();
+    expect(entry?.title).toBe("Notas sobre mini PC em subpasta");
+  });
+
+  it("ignora ou lida sem rebentar com nomes de ficheiro inválidos e slugs inexistentes", async () => {
+    const dir = makeTempDir("bitraiz-invalid-filenames-");
+    writeMarkdown(
+      dir,
+      "rascunho sem extensao",
+      `---
+id: blog-noext
+kind: blog
+title: Sem extensão
+description: Não deve ser tratado como artigo válido.
+category: sistema
+status: draft
+publishedAt: 2026-12-21
+updatedAt: 2026-12-21
+---
+
+Texto.
+`,
+    );
+    writeMarkdown(
+      dir,
+      "espacos e acentos !@#.md",
+      `---
+id: blog-atypical
+kind: blog
+title: Nome atípico
+description: Verifica comportamento sem exceções.
+category: sistema
+status: draft
+publishedAt: 2026-12-21
+updatedAt: 2026-12-21
+---
+
+Texto.
+`,
+    );
+    writeMarkdown(
+      dir,
+      "valido.md",
+      `---
+id: blog-valid
+kind: blog
+title: Artigo válido
+description: Mantém o carregamento estável.
+category: sistema
+status: draft
+publishedAt: 2026-12-21
+updatedAt: 2026-12-21
+---
+
+Texto válido.
+`,
+    );
+
+    const loader = createEditorialLoader<BlogEntry>(dir, "blog");
+
+    const all = await loader.getAll();
+    expect(all.map((item) => item.title)).toContain("Artigo válido");
+
+    const missing = await loader.getBySlug(["nao-existe"]);
+    expect(missing).toBeNull();
+
+    const traversalAttempt = await loader.getBySlug([
+      "..",
+      "..",
+      "etc",
+      "passwd",
+    ]);
+    expect(traversalAttempt).toBeNull();
+  });
 });
