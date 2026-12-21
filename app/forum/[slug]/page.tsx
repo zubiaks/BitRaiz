@@ -9,6 +9,7 @@ import ForumThreadActions from "@/components/forum/ForumThreadActions";
 import { ForumModerationActions } from "@/components/forum/ForumModerationActions";
 import { ThreadMuteToggle } from "@/components/forum/ThreadMuteToggle";
 import ThreadAuthorActions from "@/components/forum/ThreadAuthorActions";
+import { BookmarkToggle } from "@/components/forum/BookmarkToggle";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -144,6 +145,10 @@ export default async function ForumThreadPage({
         }}
       >
         <ThreadMuteToggle
+          threadSlug={thread.slug}
+          authenticated={Boolean(user)}
+        />
+        <BookmarkToggle
           threadSlug={thread.slug}
           authenticated={Boolean(user)}
         />

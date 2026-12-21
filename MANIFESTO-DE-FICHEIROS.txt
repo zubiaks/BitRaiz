@@ -104,6 +104,8 @@
 ./app/api/forum/[slug]/[replyId]/route.ts
 ./app/api/forum/[slug]/route.test.ts
 ./app/api/forum/[slug]/route.ts
+./app/api/forum/bookmarks/route.test.ts
+./app/api/forum/bookmarks/route.ts
 ./app/api/forum/notificacoes/ler/route.ts
 ./app/api/forum/notificacoes/preferencias/route.test.ts
 ./app/api/forum/notificacoes/preferencias/route.ts
@@ -181,6 +183,7 @@
 ./components/cookies/CookieConsentBanner.tsx
 ./components/forum/BbCodeRenderer.test.tsx
 ./components/forum/BbCodeRenderer.tsx
+./components/forum/BookmarkToggle.tsx
 ./components/forum/CategoryActionBar.tsx
 ./components/forum/Forum.module.css
 ./components/forum/ForumComposer.tsx

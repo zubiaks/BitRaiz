@@ -751,6 +751,25 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0018_forum_bookmarks",
+    async up(db) {
+      // Guardados de tópicos: lista pessoal de tópicos para reler mais tarde.
+      // Independente de notificações, mutes e regras de moderação.
+      await db.query(`
+        create table if not exists forum_thread_bookmarks (
+          user_id      text not null references users(id) on delete cascade,
+          thread_slug  text not null,
+          created_at   timestamptz not null default now(),
+          primary key (user_id, thread_slug)
+        )
+      `);
+      await db.query(
+        `create index if not exists forum_thread_bookmarks_user_idx
+           on forum_thread_bookmarks (user_id)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
-import { DELETE, GET, PATCH, POST } from "./route";
+import { DELETE, PATCH, POST } from "./route";
 import {
   PATCH as patchReplyRoute,
   DELETE as deleteReplyRoute,

@@ -3,9 +3,7 @@ import { NextResponse } from "next/server";
 import { currentUser, getAuthStore } from "@/lib/auth";
 import {
   addForumReply,
-  deleteForumReplyByAuthor,
   deleteForumThreadByAuthor,
-  editForumReply,
   editForumThread,
   getForumThread,
   toggleForumThreadResolved,

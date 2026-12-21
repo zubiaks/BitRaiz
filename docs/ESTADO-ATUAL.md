@@ -1,6 +1,6 @@
 # Estado Atual — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.28.0`)
+- **Versão do pacote:** ver `package.json` (`0.29.0`)
 - **Data de referência:** 2026-12-20
 - **Responsável:** Equipa BitRaiz
 

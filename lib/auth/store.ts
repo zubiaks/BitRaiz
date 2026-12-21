@@ -97,4 +97,6 @@ export type ErasedAccount = {
   /** Fórum (0016): preferências de notificação e mutes de tópico removidos. */
   preferencesDeleted: number;
   mutesDeleted: number;
+  /** Fórum (0018): guardados de tópico removidos. */
+  bookmarksDeleted: number;
 };

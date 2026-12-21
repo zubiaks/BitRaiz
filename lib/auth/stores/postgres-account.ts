@@ -65,6 +65,7 @@ export async function eraseAccount(
       reportsAnonymized: 0,
       preferencesDeleted: 0,
       mutesDeleted: 0,
+      bookmarksDeleted: 0,
     };
   }
 
@@ -161,6 +162,13 @@ export async function eraseAccount(
       [userId],
     );
 
+    // (c4) Guardados de tópico (0018): remove os registos do utilizador.
+    const bookmarksDeleted = await count(
+      tx,
+      `delete from forum_thread_bookmarks where user_id = $1`,
+      [userId],
+    );
+
     // (d) Resto — e o `users` por último.
     const favourites = await count(
       tx,
@@ -196,6 +204,7 @@ export async function eraseAccount(
       reportsAnonymized,
       preferencesDeleted,
       mutesDeleted,
+      bookmarksDeleted,
     };
   });
 }

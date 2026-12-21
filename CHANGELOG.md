@@ -9,6 +9,12 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.29.0] — 2026-12-20
+
+### Acrescentado
+
+- **Guardados (_Bookmarks_) de tópicos:** migração `0018_forum_bookmarks` cria `forum_thread_bookmarks (user_id, thread_slug, created_at)` com chave composta. API `GET/POST/DELETE /api/forum/bookmarks` com validação manual de `SLUG_RE`, `401` fail-closed, `Cache-Control: no-store` e respostas idempotentes. Componente `BookmarkToggle` ao lado de `ThreadMuteToggle` em `/forum/[slug]` (mesmo padrão de prop `authenticated` do servidor para evitar _fetch_ `401`). Apagamento em cascata no `eraseAccount` (campo `bookmarksDeleted`).
+
 ## [0.28.0] — 2026-12-20
 
 ### Acrescentado

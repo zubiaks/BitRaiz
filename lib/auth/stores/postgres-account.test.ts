@@ -378,11 +378,22 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
        values ($1, 'slug-bruno', $2)`,
       ["u-002", "2026-12-01T00:00:00.000Z"],
     );
+    await db.query(
+      `insert into forum_thread_bookmarks (user_id, thread_slug, created_at)
+       values ($1, 'slug-ana', $2)`,
+      ["u-001", "2026-12-01T00:00:00.000Z"],
+    );
+    await db.query(
+      `insert into forum_thread_bookmarks (user_id, thread_slug, created_at)
+       values ($1, 'slug-bruno', $2)`,
+      ["u-002", "2026-12-01T00:00:00.000Z"],
+    );
 
     const erased = await eraseAccount(db, "u-001");
 
     expect(erased.preferencesDeleted).toBe(1);
     expect(erased.mutesDeleted).toBe(1);
+    expect(erased.bookmarksDeleted).toBe(1);
 
     const prefs = await db.query(
       `select id from forum_notification_preferences where user_id = $1`,
@@ -396,6 +407,12 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
     );
     expect(mutes.rowCount).toBe(0);
 
+    const bookmarks = await db.query(
+      `select id from forum_thread_bookmarks where user_id = $1`,
+      ["u-001"],
+    );
+    expect(bookmarks.rowCount).toBe(0);
+
     // u-002 permanece intacto
     const prefsBruno = await db.query(
       `select id from forum_notification_preferences where user_id = $1`,
@@ -408,6 +425,12 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
       ["u-002"],
     );
     expect(mutesBruno.rowCount).toBe(1);
+
+    const bookmarksBruno = await db.query(
+      `select id from forum_thread_bookmarks where user_id = $1`,
+      ["u-002"],
+    );
+    expect(bookmarksBruno.rowCount).toBe(1);
   });
 
   it("não regista preferências nem mutes quando não existem registos", async () => {
@@ -417,5 +440,6 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
 
     expect(erased.preferencesDeleted).toBe(0);
     expect(erased.mutesDeleted).toBe(0);
+    expect(erased.bookmarksDeleted).toBe(0);
   });
 });
