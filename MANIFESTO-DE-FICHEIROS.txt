@@ -48,6 +48,7 @@
 ./.husky/_/prepare-commit-msg
 ./.husky/pre-commit
 ./.husky/pre-push
+./.kilo/plans/1797884694640-visual-identity-redesign.md
 ./.nvmrc
 ./CHANGELOG.md
 ./CONTRIBUTING.md
@@ -60,6 +61,12 @@
 ./app/admin/auditoria-section.tsx
 ./app/admin/moderacao-section.tsx
 ./app/admin/page.tsx
+./app/api/activity/mentions/[id]/dismiss/route.test.ts
+./app/api/activity/mentions/[id]/dismiss/route.ts
+./app/api/activity/mentions/read/route.test.ts
+./app/api/activity/mentions/read/route.ts
+./app/api/activity/mentions/route.test.ts
+./app/api/activity/mentions/route.ts
 ./app/api/admin/audit/route.test.ts
 ./app/api/admin/audit/route.ts
 ./app/api/admin/auditoria/route.test.ts
@@ -116,6 +123,10 @@
 ./app/api/forum/route.ts
 ./app/api/progresso/sync/route.test.ts
 ./app/api/progresso/sync/route.ts
+./app/blogs/BlogsPage.module.css
+./app/blogs/[...slug]/BlogArticle.module.css
+./app/blogs/[...slug]/page.tsx
+./app/blogs/page.tsx
 ./app/codigo-de-conduta/page.tsx
 ./app/contribuir/ContribuirPage.module.css
 ./app/contribuir/mural/MuralFilterList.tsx
@@ -165,6 +176,10 @@
 ./app/recursos/[...slug]/page.tsx
 ./app/recursos/page.tsx
 ./app/regulamento/page.tsx
+./app/reviews/ReviewsPage.module.css
+./app/reviews/[...slug]/ReviewArticle.module.css
+./app/reviews/[...slug]/page.tsx
+./app/reviews/page.tsx
 ./app/robots.ts
 ./app/sitemap.ts
 ./app/temas.css
@@ -172,6 +187,9 @@
 ./app/wiki/[...slug]/WikiArticle.module.css
 ./app/wiki/[...slug]/page.tsx
 ./app/wiki/page.tsx
+./components/Illustrations.tsx
+./components/activity/ActivityMentionsBox.test.tsx
+./components/activity/ActivityMentionsBox.tsx
 ./components/admin/DirectoryTreePreview.tsx
 ./components/analytics/AnalyticsConsentProvider.tsx
 ./components/analytics/GoogleAnalytics.tsx
@@ -212,6 +230,7 @@
 ./components/layout/SiteHeader.module.css
 ./components/layout/SiteHeader.test.tsx
 ./components/layout/SiteHeader.tsx
+./components/layout/areaIcons.tsx
 ./components/legal/EditorialStatus.module.css
 ./components/legal/EditorialStatus.tsx
 ./components/legal/LegalPage.module.css
@@ -242,6 +261,8 @@
 ./components/wiki/WikiSearch.module.css
 ./components/wiki/WikiSearch.tsx
 ./content/README.md
+./content/blogs/escrever-bom-readme.md
+./content/blogs/primeiras-impressoes-redesign.md
 ./content/contribuicoes.json
 ./content/laboratorios/README.md
 ./content/laboratorios/_templates/LABORATORIO.md
@@ -285,6 +306,8 @@
 ./content/recursos/virtualizacao/docker-desktop.md
 ./content/recursos/virtualizacao/hyper-v.md
 ./content/recursos/virtualizacao/virtualbox.md
+./content/reviews/bun-producao.md
+./content/reviews/neovim-2026.md
 ./content/wiki/README.md
 ./content/wiki/TEMPLATE-ARTIGO.md.txt
 ./content/wiki/git/boas-mensagens-de-commit.md
@@ -356,6 +379,11 @@
 ./docs/tecnico/VISAO-COMUNIDADE.md
 ./eslint.config.mjs
 ./lib/README.md
+./lib/activity/activity-memory.test.ts
+./lib/activity/activity-memory.ts
+./lib/activity/activity-postgres.ts
+./lib/activity/activity.ts
+./lib/activity/index.ts
 ./lib/admin/audit.test.ts
 ./lib/admin/audit.ts
 ./lib/admin/modules.test.ts
@@ -405,6 +433,7 @@
 ./lib/auth/types.ts
 ./lib/auth/webauthn-store.ts
 ./lib/auth/webauthn.ts
+./lib/blogs.ts
 ./lib/changelog.test.ts
 ./lib/community/index.ts
 ./lib/community/store.test.ts
@@ -421,6 +450,7 @@
 ./lib/db/migrate.ts
 ./lib/db/migrations.ts
 ./lib/db/postgres.ts
+./lib/editorial.ts
 ./lib/email.ts
 ./lib/forum/access.ts
 ./lib/forum/bbcode.ts
@@ -470,6 +500,7 @@
 ./lib/personal/types.ts
 ./lib/projects.ts
 ./lib/resources.ts
+./lib/reviews.ts
 ./lib/search-index.ts
 ./lib/search.test.ts
 ./lib/search.ts
@@ -512,9 +543,16 @@
 ./public/favicon.ico
 ./public/icon-192.png
 ./public/icon-512.png
+./public/logo-mark.svg
+./public/logo.svg
 ./public/manifest.webmanifest
 ./public/og/bitraiz.png
 ./public/og/bitraiz.svg
+./public/og/blogs.svg
+./public/og/projects.svg
+./public/og/resources.svg
+./public/og/reviews.svg
+./public/og/wiki.svg
 ./scripts/check-a11y.mjs
 ./scripts/check-docs.mjs
 ./scripts/check-futuro.mjs
