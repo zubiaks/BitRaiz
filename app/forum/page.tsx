@@ -11,7 +11,6 @@ import { getForumThreads } from "@/lib/forum";
 import { bbcodeToPlainText } from "@/lib/forum/bbcode";
 import { FORUM_CATEGORY_LABELS } from "@/lib/forum/types";
 import AreaHeader from "@/components/layout/AreaHeader";
-import { PresenceHeartbeat } from "@/components/forum/PresenceHeartbeat";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -181,7 +180,6 @@ export default async function ForumPage() {
       </section>
 
       <footer className={styles.presencePanel} aria-label="Quem está online">
-        <PresenceHeartbeat />
         <span
           className={styles.presenceDot}
           style={{
