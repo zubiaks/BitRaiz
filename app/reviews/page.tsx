@@ -111,6 +111,15 @@ export default async function ReviewsPage() {
                       data-verdict={review.verdict}
                       aria-label={`Veredito: ${verdictLabel}`}
                     >
+                      <span aria-hidden="true" className={styles.verdictIcon}>
+                        {review.verdict === "recommended"
+                          ? "●"
+                          : review.verdict === "worth_with_caveats"
+                            ? "◆"
+                            : review.verdict === "wait_for_updates"
+                              ? "◐"
+                              : "✖"}
+                      </span>
                       {verdictLabel}
                     </span>
                   </div>
