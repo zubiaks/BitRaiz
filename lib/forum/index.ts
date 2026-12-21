@@ -12,6 +12,10 @@ import { PostgresForumStore } from "@/lib/forum/stores/postgres-store";
 import {
   addForumReply as addLocalForumReply,
   createForumThread as createLocalForumThread,
+  deleteForumReplyByAuthor as deleteLocalForumReplyByAuthor,
+  deleteForumThreadByAuthor as deleteLocalForumThreadByAuthor,
+  editForumReply as editLocalForumReply,
+  editForumThread as editLocalForumThread,
   getForumThreadBySlug as getLocalForumThreadBySlug,
   hideForumReply as hideLocalForumReply,
   listForumThreads as listLocalForumThreads,
@@ -41,7 +45,7 @@ export interface ForumStore {
   ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }>;
   addReply(
     slug: string,
-    input: { author?: unknown; body: unknown },
+    input: { author?: unknown; authorId?: unknown; body: unknown },
   ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }>;
   toggleResolved(slug: string): Promise<StoredForumThread | null>;
   toggleLocked(slug: string): Promise<StoredForumThread | null>;
@@ -50,6 +54,26 @@ export interface ForumStore {
     slug: string,
     replyId: string,
   ): Promise<StoredForumThread | null>;
+  editThread(
+    slug: string,
+    input: { title?: unknown; body?: unknown },
+  ): Promise<
+    { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+  >;
+  deleteThreadByAuthor(
+    slug: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }>;
+  editReply(
+    slug: string,
+    replyId: string,
+    input: { body?: unknown },
+  ): Promise<
+    { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+  >;
+  deleteReplyByAuthor(
+    slug: string,
+    replyId: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }>;
 }
 
 const localForumStore: ForumStore = {
@@ -61,6 +85,10 @@ const localForumStore: ForumStore = {
   toggleLocked: toggleLocalForumThreadLocked,
   hideReply: hideLocalForumReply,
   restoreReply: restoreLocalForumReply,
+  editThread: editLocalForumThread,
+  deleteThreadByAuthor: deleteLocalForumThreadByAuthor,
+  editReply: editLocalForumReply,
+  deleteReplyByAuthor: deleteLocalForumReplyByAuthor,
 };
 
 let cachedStorePromise: Promise<ForumStore> | null = null;
@@ -105,7 +133,7 @@ export async function createForumThread(input: CreateForumThreadInput) {
 
 export async function addForumReply(
   slug: string,
-  input: { author?: unknown; body: unknown },
+  input: { author?: unknown; authorId?: unknown; body: unknown },
 ) {
   const store = await getForumStore();
   return store.addReply(slug, input);
@@ -129,6 +157,33 @@ export async function hideForumReply(slug: string, replyId: string) {
 export async function restoreForumReply(slug: string, replyId: string) {
   const store = await getForumStore();
   return store.restoreReply(slug, replyId);
+}
+
+export async function editForumThread(
+  slug: string,
+  input: { title?: unknown; body?: unknown },
+) {
+  const store = await getForumStore();
+  return store.editThread(slug, input);
+}
+
+export async function deleteForumThreadByAuthor(slug: string) {
+  const store = await getForumStore();
+  return store.deleteThreadByAuthor(slug);
+}
+
+export async function editForumReply(
+  slug: string,
+  replyId: string,
+  input: { body?: unknown },
+) {
+  const store = await getForumStore();
+  return store.editReply(slug, replyId, input);
+}
+
+export async function deleteForumReplyByAuthor(slug: string, replyId: string) {
+  const store = await getForumStore();
+  return store.deleteReplyByAuthor(slug, replyId);
 }
 
 let cachedNotificationsStorePromise: Promise<ForumNotificationsStore> | null =

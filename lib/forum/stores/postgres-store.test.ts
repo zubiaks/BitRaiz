@@ -16,6 +16,8 @@ type ThreadRecord = {
   resolved: boolean;
   created_at: string;
   updated_at: string;
+  edited_at: string | null;
+  deleted_by_author_at: string | null;
   vibe: string;
   node_id: string | null;
   pinned: boolean;
@@ -75,6 +77,8 @@ function createMemoryDialect(): Dialect {
         resolved: false,
         created_at: String(createdAt ?? ""),
         updated_at: String(createdAt ?? ""),
+        edited_at: null,
+        deleted_by_author_at: null,
         vibe: isExtended ? String(vibe ?? "chat") : "chat",
         node_id: isExtended && nodeId != null ? String(nodeId) : null,
         pinned: isExtended ? Boolean(pinned) : false,
@@ -85,10 +89,11 @@ function createMemoryDialect(): Dialect {
     }
 
     if (normalized.startsWith("insert into forum_replies")) {
-      const [id, threadId, author, body, createdAt] = params as [
+      const [id, threadId, author, authorId, body, createdAt] = params as [
         string,
         string,
         string,
+        string | null,
         string,
         string,
       ];
@@ -96,7 +101,7 @@ function createMemoryDialect(): Dialect {
         id,
         thread_id: threadId,
         author,
-        author_id: null,
+        author_id: authorId == null ? null : String(authorId),
         body,
         created_at: createdAt,
       };

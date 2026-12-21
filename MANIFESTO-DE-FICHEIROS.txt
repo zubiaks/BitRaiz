@@ -101,6 +101,7 @@
 ./app/api/espacos/materiais/[id]/route.ts
 ./app/api/espacos/materiais/route.ts
 ./app/api/favoritos/route.ts
+./app/api/forum/[slug]/[replyId]/route.ts
 ./app/api/forum/[slug]/route.test.ts
 ./app/api/forum/[slug]/route.ts
 ./app/api/forum/notificacoes/ler/route.ts
@@ -190,6 +191,7 @@
 ./components/forum/NotificationBadge.tsx
 ./components/forum/NotificationPreferences.test.tsx
 ./components/forum/NotificationPreferences.tsx
+./components/forum/ThreadAuthorActions.tsx
 ./components/forum/ThreadMuteToggle.test.tsx
 ./components/forum/ThreadMuteToggle.tsx
 ./components/labs/LabCommandSandbox.tsx

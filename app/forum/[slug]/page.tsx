@@ -8,6 +8,7 @@ import { BbCodeRenderer } from "@/components/forum/BbCodeRenderer";
 import ForumThreadActions from "@/components/forum/ForumThreadActions";
 import { ForumModerationActions } from "@/components/forum/ForumModerationActions";
 import { ThreadMuteToggle } from "@/components/forum/ThreadMuteToggle";
+import ThreadAuthorActions from "@/components/forum/ThreadAuthorActions";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -145,6 +146,13 @@ export default async function ForumThreadPage({
         <ThreadMuteToggle
           threadSlug={thread.slug}
           authenticated={Boolean(user)}
+        />
+        <ThreadAuthorActions
+          threadSlug={thread.slug}
+          threadAuthorId={thread.authorId ?? null}
+          authenticated={Boolean(user)}
+          editedAt={thread.editedAt ?? null}
+          deletedByAuthorAt={thread.deletedByAuthorAt ?? null}
         />
         <ForumModerationActions
           canModerate={canModerate}

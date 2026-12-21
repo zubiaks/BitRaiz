@@ -244,13 +244,17 @@ export async function createForumThread(
 
 export async function addForumReply(
   slug: string,
-  input: { author?: unknown; body: unknown },
+  input: { author?: unknown; authorId?: unknown; body: unknown },
 ): Promise<
   { ok: true; thread: StoredForumThread } | { ok: false; error: string }
 > {
   const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
   const author =
     normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
+  const authorId =
+    typeof input.authorId === "string" && input.authorId.length > 0
+      ? input.authorId
+      : null;
 
   if (body.length < 2) {
     return { ok: false, error: "A resposta está vazia." };
@@ -269,6 +273,7 @@ export async function addForumReply(
   const reply: ForumReply = {
     id: `reply-${Date.now().toString(36)}`,
     author,
+    authorId,
     body,
     createdAt: new Date().toISOString(),
   };
@@ -318,6 +323,131 @@ export async function toggleForumThreadLocked(
   next[index] = updated;
   await writeAllThreads(next);
   return updated;
+}
+
+export async function editForumThread(
+  slug: string,
+  input: { title?: unknown; body?: unknown },
+): Promise<
+  { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) {
+    return { ok: false, error: "Tópico não encontrado." };
+  }
+
+  const thread = threads[index];
+  const next: StoredForumThread = {
+    ...thread,
+    title:
+      typeof input.title === "string" && input.title.trim().length > 0
+        ? input.title.trim().slice(0, FORUM_LIMITS.titleMax)
+        : thread.title,
+    body:
+      typeof input.body === "string" && input.body.trim().length > 0
+        ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
+        : thread.body,
+    editedAt: new Date().toISOString(),
+  };
+
+  const nextThreads = [...threads];
+  nextThreads[index] = next;
+  await writeAllThreads(nextThreads);
+  return { ok: true, thread: next };
+}
+
+export async function deleteForumThreadByAuthor(
+  slug: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) {
+    return { ok: false, error: "Tópico não encontrado." };
+  }
+
+  const next: StoredForumThread = {
+    ...threads[index],
+    deletedByAuthorAt: new Date().toISOString(),
+    body: "",
+  };
+
+  const nextThreads = [...threads];
+  nextThreads[index] = next;
+  await writeAllThreads(nextThreads);
+  return { ok: true };
+}
+
+export async function editForumReply(
+  slug: string,
+  replyId: string,
+  input: { body?: unknown },
+): Promise<
+  { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) {
+    return { ok: false, error: "Tópico não encontrado." };
+  }
+
+  const replyIndex = threads[index].replies.findIndex((r) => r.id === replyId);
+  if (replyIndex === -1) {
+    return { ok: false, error: "Resposta não encontrada." };
+  }
+
+  const nextReplies = [...threads[index].replies];
+  nextReplies[replyIndex] = {
+    ...nextReplies[replyIndex],
+    body:
+      typeof input.body === "string" && input.body.trim().length > 0
+        ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
+        : nextReplies[replyIndex].body,
+    editedAt: new Date().toISOString(),
+  };
+
+  const next: StoredForumThread = {
+    ...threads[index],
+    replies: nextReplies,
+  };
+
+  const nextThreads = [...threads];
+  nextThreads[index] = next;
+  await writeAllThreads(nextThreads);
+  return { ok: true, thread: next };
+}
+
+export async function deleteForumReplyByAuthor(
+  slug: string,
+  replyId: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) {
+    return { ok: false, error: "Tópico não encontrado." };
+  }
+
+  const replyIndex = threads[index].replies.findIndex((r) => r.id === replyId);
+  if (replyIndex === -1) {
+    return { ok: false, error: "Resposta não encontrada." };
+  }
+
+  const nextReplies = [...threads[index].replies];
+  nextReplies[replyIndex] = {
+    ...nextReplies[replyIndex],
+    body: "",
+    deletedByAuthorAt: new Date().toISOString(),
+  };
+
+  const next: StoredForumThread = {
+    ...threads[index],
+    replies: nextReplies,
+  };
+
+  const nextThreads = [...threads];
+  nextThreads[index] = next;
+  await writeAllThreads(nextThreads);
+  return { ok: true };
 }
 
 export async function hideForumReply(

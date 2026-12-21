@@ -1,7 +1,12 @@
 # Roadmap
 
-Versão atual: **0.27.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Versão atual: **0.28.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-20.
+
+## 0.28.0 — concluído · Edição e apagamento lógico pelo autor
+
+- **Edição e apagamento lógico pelo autor:** migração `0017_forum_author_edit` acrescenta `edited_at` e `deleted_by_author_at` a `forum_threads` e `forum_replies`. `PATCH /api/forum/[slug]` edita título/corpo; `DELETE /api/forum/[slug]` faz remoção lógica (soft-delete). Ambos protegidos por autoria (`authorId === session.user.id`) ou moderação (`forum:moderate`), bloqueados em tópicos `locked`, com `401`/`403` fail-closed e `Cache-Control: no-store`. Equivalentes para respostas em `PATCH`/`DELETE /api/forum/[slug]/[replyId]`.
+- **UI de autor no tópico:** `ThreadAuthorActions` em `/forum/[slug]` com botões "Editar" (formulário inline) e "Remover", selo "Editado" e placeholder neutro para conteúdo removido pelo autor. Estilos inline, validação manual, `aria-live` para erros e `router.refresh()` após guardar.
 
 ## 0.27.1 — concluído · Polimentos mínimos (links diretos e âncora de resposta)
 

@@ -728,6 +728,29 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0017_forum_author_edit",
+    async up(db) {
+      // Edição e apagamento lógico pelo autor: registar quando um tópico ou
+      // resposta foi alterado, e quando o autor removeu o próprio conteúdo.
+      await db.query(`
+        alter table forum_threads
+          add column if not exists edited_at timestamptz
+      `);
+      await db.query(`
+        alter table forum_threads
+          add column if not exists deleted_by_author_at timestamptz
+      `);
+      await db.query(`
+        alter table forum_replies
+          add column if not exists edited_at timestamptz
+      `);
+      await db.query(`
+        alter table forum_replies
+          add column if not exists deleted_by_author_at timestamptz
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

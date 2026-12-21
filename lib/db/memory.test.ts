@@ -29,6 +29,7 @@ describe("MemoryDialect", () => {
       "0014_forum_notifications_moderation",
       "0015_forum_moderation_actions",
       "0016_forum_notification_prefs",
+      "0017_forum_author_edit",
     ]);
 
     const again = await migrate(db);
@@ -50,6 +51,7 @@ describe("MemoryDialect", () => {
       "0014_forum_notifications_moderation",
       "0015_forum_moderation_actions",
       "0016_forum_notification_prefs",
+      "0017_forum_author_edit",
     ]);
   });
 

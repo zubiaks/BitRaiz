@@ -43,6 +43,18 @@ function toIso(value: unknown): string {
   return new Date(0).toISOString();
 }
 
+function toIsoOrNull(value: unknown): string | null {
+  if (value == null) return null;
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value.toISOString();
+  }
+  if (typeof value === "string" && value.length > 0) {
+    const parsed = new Date(value);
+    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+  }
+  return null;
+}
+
 function normaliseText(value: unknown, max: number): string {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, max);
@@ -106,9 +118,12 @@ function mapReplyRow(row: DbRow): ForumReply {
   return {
     id: asString(row.id),
     author: asString(row.author, "Membro"),
+    authorId: asNullableString(row.author_id) ?? null,
     body: asString(row.body),
     createdAt: toIso(row.created_at),
     hidden: asBoolean(row.hidden),
+    editedAt: toIsoOrNull(row.edited_at),
+    deletedByAuthorAt: toIsoOrNull(row.deleted_by_author_at),
   };
 }
 
@@ -153,6 +168,8 @@ function mapThreadRow(
     labHref: asNullableString(row.lab_href),
     resolved: asBoolean(row.resolved),
     createdAt: toIso(row.created_at),
+    editedAt: toIsoOrNull(row.edited_at),
+    deletedByAuthorAt: toIsoOrNull(row.deleted_by_author_at),
     replies,
     vibe,
     ...(nodeId ? { nodeId } : {}),
@@ -189,7 +206,7 @@ export class PostgresForumStore implements ForumStore {
   ): Promise<StoredForumThread | null> {
     const ext = await this.hasExtendedColumns();
     const selectCols = ext
-      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
+      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, edited_at, deleted_by_author_at, vibe, node_id, pinned, locked"
       : "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at";
 
     const { rows }: QueryResult = await db.query(
@@ -234,7 +251,7 @@ export class PostgresForumStore implements ForumStore {
     const where =
       conditions.length > 0 ? `where ${conditions.join(" and ")}` : "";
     const selectCols = ext
-      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked"
+      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, edited_at, deleted_by_author_at, vibe, node_id, pinned, locked"
       : "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at";
 
     const { rows }: QueryResult = await this.db.query(
@@ -414,13 +431,17 @@ export class PostgresForumStore implements ForumStore {
 
   async addReply(
     slug: string,
-    input: { author?: unknown; body: unknown },
+    input: { author?: unknown; authorId?: unknown; body: unknown },
   ): Promise<
     { ok: true; thread: StoredForumThread } | { ok: false; error: string }
   > {
     const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
     const author =
       normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
+    const authorId =
+      typeof input.authorId === "string" && input.authorId.length > 0
+        ? input.authorId
+        : null;
 
     if (body.length < 2) {
       return { ok: false, error: "A resposta está vazia." };
@@ -459,8 +480,8 @@ export class PostgresForumStore implements ForumStore {
 
       await tx.query(
         `insert into forum_replies (id, thread_id, author, author_id, body, created_at)
-         values ($1, $2, $3, null, $4, $5)`,
-        [replyId, threadId, author, body, now],
+         values ($1, $2, $3, $4, $5, $6)`,
+        [replyId, threadId, author, authorId, body, now],
       );
       await tx.query(`update forum_threads set updated_at = $1 where id = $2`, [
         now,
@@ -502,6 +523,156 @@ export class PostgresForumStore implements ForumStore {
       );
       if (res.rows.length === 0) return null;
       return this.fetchThreadBySlug(tx, slug);
+    });
+  }
+
+  async editThread(
+    slug: string,
+    input: { title?: unknown; body?: unknown },
+  ): Promise<
+    { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+  > {
+    const title =
+      typeof input.title === "string" && input.title.trim().length > 0
+        ? input.title.trim().slice(0, FORUM_LIMITS.titleMax)
+        : null;
+    const body =
+      typeof input.body === "string" && input.body.trim().length > 0
+        ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
+        : null;
+
+    if (title == null && body == null) {
+      return { ok: false, error: "Não há nada para alterar." };
+    }
+
+    return this.db.transaction(async (tx) => {
+      const now = new Date().toISOString();
+      const sets: string[] = [];
+      const params: SqlValue[] = [];
+      let paramIdx = 1;
+
+      if (title != null) {
+        sets.push(`title = $${paramIdx}`);
+        params.push(title);
+        paramIdx += 1;
+      }
+      if (body != null) {
+        sets.push(`body = $${paramIdx}`);
+        params.push(body);
+        paramIdx += 1;
+      }
+      sets.push(`edited_at = $${paramIdx}`);
+      params.push(now);
+      paramIdx += 1;
+
+      const res = await tx.query(
+        `update forum_threads
+            set ${sets.join(", ")}
+          where slug = $${paramIdx}
+          returning id`,
+        [...params, slug],
+      );
+      if (res.rows.length === 0) {
+        return { ok: false, error: "Tópico não encontrado." };
+      }
+      const thread = await this.fetchThreadBySlug(tx, slug);
+      if (!thread) {
+        return { ok: false, error: "Tópico não encontrado." };
+      }
+      return { ok: true, thread };
+    });
+  }
+
+  async deleteThreadByAuthor(
+    slug: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }> {
+    return this.db.transaction(async (tx) => {
+      const now = new Date().toISOString();
+      const res = await tx.query(
+        `update forum_threads
+            set body = $1, deleted_by_author_at = $2, edited_at = $2
+          where slug = $3
+          returning id`,
+        ["", now, slug],
+      );
+      if (res.rows.length === 0) {
+        return { ok: false, error: "Tópico não encontrado." };
+      }
+      return { ok: true };
+    });
+  }
+
+  async editReply(
+    slug: string,
+    replyId: string,
+    input: { body?: unknown },
+  ): Promise<
+    { ok: true; thread: StoredForumThread } | { ok: false; error: string }
+  > {
+    const body =
+      typeof input.body === "string" && input.body.trim().length > 0
+        ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
+        : null;
+
+    if (body == null) {
+      return { ok: false, error: "Não há nada para alterar." };
+    }
+
+    return this.db.transaction(async (tx) => {
+      const threadRes = await tx.query(
+        `select slug from forum_threads where id in (
+          select thread_id from forum_replies where id = $1
+        ) limit 1`,
+        [replyId],
+      );
+      if (
+        threadRes.rows.length === 0 ||
+        String(threadRes.rows[0].slug) !== slug
+      ) {
+        return { ok: false, error: "Resposta não encontrada." };
+      }
+
+      const now = new Date().toISOString();
+      await tx.query(
+        `update forum_replies
+            set body = $1, edited_at = $2
+          where id = $3`,
+        [body, now, replyId],
+      );
+      const thread = await this.fetchThreadBySlug(tx, slug);
+      if (!thread) {
+        return { ok: false, error: "Tópico não encontrado." };
+      }
+      return { ok: true, thread };
+    });
+  }
+
+  async deleteReplyByAuthor(
+    slug: string,
+    replyId: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }> {
+    return this.db.transaction(async (tx) => {
+      const threadRes = await tx.query(
+        `select slug from forum_threads where id in (
+          select thread_id from forum_replies where id = $1
+        ) limit 1`,
+        [replyId],
+      );
+      if (
+        threadRes.rows.length === 0 ||
+        String(threadRes.rows[0].slug) !== slug
+      ) {
+        return { ok: false, error: "Resposta não encontrada." };
+      }
+
+      const now = new Date().toISOString();
+      await tx.query(
+        `update forum_replies
+            set body = $1, deleted_by_author_at = $2, edited_at = $2
+          where id = $3`,
+        ["", now, replyId],
+      );
+      return { ok: true };
     });
   }
 

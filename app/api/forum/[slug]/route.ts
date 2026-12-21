@@ -3,6 +3,10 @@ import { NextResponse } from "next/server";
 import { currentUser, getAuthStore } from "@/lib/auth";
 import {
   addForumReply,
+  deleteForumReplyByAuthor,
+  deleteForumThreadByAuthor,
+  editForumReply,
+  editForumThread,
   getForumThread,
   toggleForumThreadResolved,
 } from "@/lib/forum";
@@ -59,6 +63,7 @@ export async function POST(request: Request, context: RouteContext) {
   const payload = raw as Record<string, unknown>;
   const result = await addForumReply(slug, {
     author: payload.author,
+    authorId: user.id,
     body: payload.body,
   });
 
@@ -97,7 +102,7 @@ export async function POST(request: Request, context: RouteContext) {
   return NextResponse.json({ thread: result.thread }, { status: 201 });
 }
 
-export async function PATCH(_request: Request, context: RouteContext) {
+export async function PATCH(request: Request, context: RouteContext) {
   const user = await currentUser();
   if (!user) {
     return NextResponse.json(
@@ -106,6 +111,64 @@ export async function PATCH(_request: Request, context: RouteContext) {
     );
   }
 
+  const { slug } = await context.params;
+  const thread = await getForumThread(slug);
+
+  if (!thread) {
+    return NextResponse.json(
+      { error: "Tópico não encontrado." },
+      { status: 404 },
+    );
+  }
+
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
+  }
+
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return NextResponse.json({ error: "Corpo inválido." }, { status: 400 });
+  }
+
+  const payload = raw as Record<string, unknown>;
+
+  // ── Edição de título/corpo pelo autor (ou moderação) ─────────────────────
+  if ("title" in payload || "body" in payload) {
+    const isAuthor = thread.authorId === user.id;
+    const isMod = userCan(user, "forum:moderate");
+    if (!isAuthor && !isMod) {
+      return NextResponse.json(
+        { error: "Apenas o autor ou moderação pode editar este tópico." },
+        { status: 403 },
+      );
+    }
+    if (thread.locked && !isMod) {
+      return NextResponse.json(
+        { error: "Este tópico está bloqueado para edição." },
+        { status: 403 },
+      );
+    }
+
+    const result = await editForumThread(slug, {
+      title: payload.title,
+      body: payload.body,
+    });
+
+    if (!result.ok) {
+      const status = result.error === "Tópico não encontrado." ? 404 : 400;
+      return NextResponse.json({ error: result.error }, { status });
+    }
+
+    revalidatePath("/forum");
+    revalidatePath(`/forum/${slug}`);
+    revalidatePath("/pesquisar");
+
+    return NextResponse.json({ thread: result.thread });
+  }
+
+  // ── Alternar resolução (estado existente) ────────────────────────────────
   const canToggle =
     userCan(user, "forum:moderate") || userCan(user, "forum:resolve_own");
   if (!canToggle) {
@@ -115,10 +178,9 @@ export async function PATCH(_request: Request, context: RouteContext) {
     );
   }
 
-  const { slug } = await context.params;
-  const thread = await toggleForumThreadResolved(slug);
+  const updated = await toggleForumThreadResolved(slug);
 
-  if (!thread) {
+  if (!updated) {
     return NextResponse.json(
       { error: "Tópico não encontrado." },
       { status: 404 },
@@ -129,5 +191,53 @@ export async function PATCH(_request: Request, context: RouteContext) {
   revalidatePath(`/forum/${slug}`);
   revalidatePath("/pesquisar");
 
-  return NextResponse.json({ thread });
+  return NextResponse.json({ thread: updated });
+}
+
+export async function DELETE(request: Request, context: RouteContext) {
+  const user = await currentUser();
+  if (!user) {
+    return NextResponse.json(
+      { error: "Autenticação obrigatória para remover o tópico." },
+      { status: 401 },
+    );
+  }
+
+  const { slug } = await context.params;
+  const thread = await getForumThread(slug);
+
+  if (!thread) {
+    return NextResponse.json(
+      { error: "Tópico não encontrado." },
+      { status: 404 },
+    );
+  }
+
+  const isAuthor = thread.authorId === user.id;
+  const isMod = userCan(user, "forum:moderate");
+  if (!isAuthor && !isMod) {
+    return NextResponse.json(
+      { error: "Apenas o autor ou moderação pode remover este tópico." },
+      { status: 403 },
+    );
+  }
+
+  if (thread.locked && !isMod) {
+    return NextResponse.json(
+      { error: "Este tópico está bloqueado para remoção." },
+      { status: 403 },
+    );
+  }
+
+  const result = await deleteForumThreadByAuthor(slug);
+  if (!result.ok) {
+    const status = result.error === "Tópico não encontrado." ? 404 : 400;
+    return NextResponse.json({ error: result.error }, { status });
+  }
+
+  revalidatePath("/forum");
+  revalidatePath(`/forum/${slug}`);
+  revalidatePath("/pesquisar");
+
+  return NextResponse.json({ ok: true });
 }

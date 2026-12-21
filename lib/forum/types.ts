@@ -36,9 +36,12 @@ export const FORUM_LIMITS = {
 export type ForumReply = {
   id: string;
   author: string;
+  authorId?: string | null;
   body: string;
   createdAt: string;
   hidden?: boolean;
+  editedAt?: string | null;
+  deletedByAuthorAt?: string | null;
 };
 
 export type ForumThread = {
@@ -52,7 +55,10 @@ export type ForumThread = {
   tags?: readonly string[];
   labHref?: string;
   resolved: boolean;
+  locked?: boolean;
   createdAt: string;
+  editedAt?: string | null;
+  deletedByAuthorAt?: string | null;
   replies: ForumReply[];
 };
 
