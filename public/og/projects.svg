@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050a14" />
+      <stop offset="100%" stop-color="#02050a" />
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#9333ea" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGrad)" />
+
+  <!-- Circuit board illustration -->
+  <rect x="100" y="160" width="400" height="300" rx="12" fill="#0a1320" stroke="#2d4a63" stroke-width="2" />
+  <path d="M130 220 H490" stroke="#a855f7" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+  <path d="M130 300 H490" stroke="#a855f7" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+  <path d="M130 380 H490" stroke="#a855f7" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+  <path d="M250 190 V450" stroke="#a855f7" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+  <path d="M370 230 V410" stroke="#a855f7" stroke-width="2" stroke-linecap="round" filter="url(#glow)" />
+  <circle cx="200" cy="220" r="4" fill="#a855f7" />
+  <circle cx="300" cy="300" r="4" fill="#a855f7" />
+  <circle cx="420" cy="380" r="4" fill="#a855f7" />
+  <circle cx="180" cy="350" r="4" fill="#a855f7" />
+  <circle cx="340" cy="400" r="4" fill="#a855f7" />
+
+  <!-- Logo mark -->
+  <rect x="720" y="80" width="160" height="160" rx="32" fill="#0a1320" stroke="#2d4a63" stroke-width="3" />
+  <path d="M760 130 L784 156 L760 182" stroke="url(#brandGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+  <path d="M788 156 L788 182" stroke="url(#brandGrad)" stroke-width="6" stroke-linecap="round" filter="url(#glow)" />
+  <path d="M848 130 H852 V242 H848" stroke="url(#brandGrad)" stroke-width="4" stroke-linecap="square" filter="url(#glow)" />
+  <path d="M908 130 H904 V242 H908" stroke="url(#brandGrad)" stroke-width="4" stroke-linecap="square" filter="url(#glow)" />
+  <text x="840" y="204" font-family="Cascadia Code, monospace" font-size="24" font-weight="700" fill="#a855f7" letter-spacing="-1" text-anchor="middle">BR</text>
+
+  <text x="600" y="430" font-family="Space Grotesk, sans-serif" font-size="56" font-weight="800" fill="#eef3f8" letter-spacing="-0.03em" text-anchor="middle">Oficina — Projetos</text>
+  <text x="600" y="480" font-family="Inter, sans-serif" font-size="20" fill="#8fa7b8" letter-spacing="0.15em" text-anchor="middle" style="text-transform: uppercase;">Construído, documentado, partilhado</text>
+  <text x="600" y="520" font-family="Cascadia Code, monospace" font-size="14" fill="#a855f7" text-anchor="middle">bitraiz.dev/projetos</text>
+</svg>

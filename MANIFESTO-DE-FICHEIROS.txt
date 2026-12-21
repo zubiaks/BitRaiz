@@ -50,6 +50,7 @@
 ./.husky/pre-push
 ./.kilo/plans/1797884694640-visual-identity-redesign.md
 ./.nvmrc
+./.prettierignore
 ./CHANGELOG.md
 ./CONTRIBUTING.md
 ./LICENSE
@@ -450,6 +451,7 @@
 ./lib/db/migrate.ts
 ./lib/db/migrations.ts
 ./lib/db/postgres.ts
+./lib/editorial.test.ts
 ./lib/editorial.ts
 ./lib/email.ts
 ./lib/forum/access.ts
