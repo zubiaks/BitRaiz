@@ -118,6 +118,20 @@ export class PostgresIdentityStore implements IdentityStore {
 
   constructor(private readonly db: Dialect) {}
 
+  private supportsAuthenticatedAt: boolean | null = null;
+
+  private async hasAuthenticatedAtColumn(): Promise<boolean> {
+    if (this.supportsAuthenticatedAt !== null)
+      return this.supportsAuthenticatedAt;
+    try {
+      await this.db.query(`select authenticated_at from auth_sessions limit 0`);
+      this.supportsAuthenticatedAt = true;
+    } catch {
+      this.supportsAuthenticatedAt = false;
+    }
+    return this.supportsAuthenticatedAt;
+  }
+
   async findIdentityByProvider(
     provider: string,
     providerSubject: string,
@@ -275,23 +289,43 @@ export class PostgresIdentityStore implements IdentityStore {
   ): Promise<AuthSessionRecord> {
     const id = `sess-${tokenHash.slice(0, 8)}`;
     const now = new Date().toISOString();
-    await this.db.query(
-      `insert into auth_sessions
-         (id, user_id, identity_id, token_hash, auth_method, ip_hash, user_agent_hash, created_at, authenticated_at, expires_at)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-      [
-        id,
-        userId,
-        identityId ?? null,
-        tokenHash,
-        authMethod,
-        ipHash ?? null,
-        userAgentHash ?? null,
-        now,
-        now,
-        expiresAt,
-      ],
-    );
+    const hasAuthenticatedAt = await this.hasAuthenticatedAtColumn();
+    if (hasAuthenticatedAt) {
+      await this.db.query(
+        `insert into auth_sessions
+           (id, user_id, identity_id, token_hash, auth_method, ip_hash, user_agent_hash, created_at, authenticated_at, expires_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        [
+          id,
+          userId,
+          identityId ?? null,
+          tokenHash,
+          authMethod,
+          ipHash ?? null,
+          userAgentHash ?? null,
+          now,
+          now,
+          expiresAt,
+        ],
+      );
+    } else {
+      await this.db.query(
+        `insert into auth_sessions
+           (id, user_id, identity_id, token_hash, auth_method, ip_hash, user_agent_hash, created_at, expires_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        [
+          id,
+          userId,
+          identityId ?? null,
+          tokenHash,
+          authMethod,
+          ipHash ?? null,
+          userAgentHash ?? null,
+          now,
+          expiresAt,
+        ],
+      );
+    }
     return {
       id,
       userId,

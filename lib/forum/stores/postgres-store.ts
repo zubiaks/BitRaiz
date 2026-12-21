@@ -191,7 +191,7 @@ export class PostgresForumStore implements ForumStore {
     if (this.supportsExtendedCols !== null) return this.supportsExtendedCols;
     try {
       await this.db.query(
-        `select vibe, node_id, pinned, locked from forum_threads limit 0`,
+        `select edited_at, deleted_by_author_at, vibe, node_id, pinned, locked from forum_threads limit 0`,
       );
       this.supportsExtendedCols = true;
     } catch {
@@ -547,6 +547,7 @@ export class PostgresForumStore implements ForumStore {
 
     return this.db.transaction(async (tx) => {
       const now = new Date().toISOString();
+      const ext = await this.hasExtendedColumns();
       const sets: string[] = [];
       const params: SqlValue[] = [];
       let paramIdx = 1;
@@ -561,9 +562,11 @@ export class PostgresForumStore implements ForumStore {
         params.push(body);
         paramIdx += 1;
       }
-      sets.push(`edited_at = $${paramIdx}`);
-      params.push(now);
-      paramIdx += 1;
+      if (ext) {
+        sets.push(`edited_at = $${paramIdx}`);
+        params.push(now);
+        paramIdx += 1;
+      }
 
       const res = await tx.query(
         `update forum_threads
@@ -588,15 +591,29 @@ export class PostgresForumStore implements ForumStore {
   ): Promise<{ ok: true } | { ok: false; error: string }> {
     return this.db.transaction(async (tx) => {
       const now = new Date().toISOString();
-      const res = await tx.query(
-        `update forum_threads
+      const ext = await this.hasExtendedColumns();
+      if (ext) {
+        const res = await tx.query(
+          `update forum_threads
             set body = $1, deleted_by_author_at = $2, edited_at = $2
           where slug = $3
           returning id`,
-        ["", now, slug],
-      );
-      if (res.rows.length === 0) {
-        return { ok: false, error: "Tópico não encontrado." };
+          ["", now, slug],
+        );
+        if (res.rows.length === 0) {
+          return { ok: false, error: "Tópico não encontrado." };
+        }
+      } else {
+        const res = await tx.query(
+          `update forum_threads
+            set body = $1
+          where slug = $2
+          returning id`,
+          ["", slug],
+        );
+        if (res.rows.length === 0) {
+          return { ok: false, error: "Tópico não encontrado." };
+        }
       }
       return { ok: true };
     });
@@ -633,12 +650,22 @@ export class PostgresForumStore implements ForumStore {
       }
 
       const now = new Date().toISOString();
-      await tx.query(
-        `update forum_replies
+      const ext = await this.hasExtendedColumns();
+      if (ext) {
+        await tx.query(
+          `update forum_replies
             set body = $1, edited_at = $2
           where id = $3`,
-        [body, now, replyId],
-      );
+          [body, now, replyId],
+        );
+      } else {
+        await tx.query(
+          `update forum_replies
+            set body = $1
+          where id = $2`,
+          [body, replyId],
+        );
+      }
       const thread = await this.fetchThreadBySlug(tx, slug);
       if (!thread) {
         return { ok: false, error: "Tópico não encontrado." };
@@ -666,12 +693,22 @@ export class PostgresForumStore implements ForumStore {
       }
 
       const now = new Date().toISOString();
-      await tx.query(
-        `update forum_replies
+      const ext = await this.hasExtendedColumns();
+      if (ext) {
+        await tx.query(
+          `update forum_replies
             set body = $1, deleted_by_author_at = $2, edited_at = $2
           where id = $3`,
-        ["", now, replyId],
-      );
+          ["", now, replyId],
+        );
+      } else {
+        await tx.query(
+          `update forum_replies
+            set body = $1
+          where id = $2`,
+          ["", replyId],
+        );
+      }
       return { ok: true };
     });
   }

@@ -23,7 +23,9 @@ import type { Dialect } from "@/lib/db/dialect";
 import type { AuthStore } from "@/lib/auth/store";
 import type { AuthProvider, Session, StoredUser } from "@/lib/auth/types";
 
-const USER_COLUMNS =
+const USER_COLUMNS_BASE =
+  "id, handle, display_name, email, avatar_url, created_at, provider, provider_id";
+const USER_COLUMNS_EXT =
   "id, handle, display_name, email, avatar_url, bio, signature, created_at, provider, provider_id";
 
 function toIso(value: unknown): string {
@@ -51,14 +53,35 @@ export class PostgresAuthStore implements AuthStore {
 
   constructor(private readonly db: Dialect) {}
 
+  private supportsExtendedUserCols: boolean | null = null;
+
+  private async hasExtendedUserColumns(): Promise<boolean> {
+    if (this.supportsExtendedUserCols !== null)
+      return this.supportsExtendedUserCols;
+    try {
+      await this.db.query(`select bio, signature from users limit 0`);
+      this.supportsExtendedUserCols = true;
+    } catch {
+      this.supportsExtendedUserCols = false;
+    }
+    return this.supportsExtendedUserCols;
+  }
+
+  private async userColumns(): Promise<string> {
+    return (await this.hasExtendedUserColumns())
+      ? USER_COLUMNS_EXT
+      : USER_COLUMNS_BASE;
+  }
+
   async findUserByProvider(
     provider: AuthProvider,
     providerId: string,
   ): Promise<StoredUser | null> {
     if (!providerId.trim()) return null;
 
+    const cols = await this.userColumns();
     const { rows } = await this.db.query(
-      `select ${USER_COLUMNS} from users where provider = $1 and provider_id = $2`,
+      `select ${cols} from users where provider = $1 and provider_id = $2`,
       [provider, providerId],
     );
     return rows.length > 0 ? toUser(rows[0]) : null;
@@ -67,8 +90,9 @@ export class PostgresAuthStore implements AuthStore {
   async findUserById(id: string): Promise<StoredUser | null> {
     if (!id.trim()) return null;
 
+    const cols = await this.userColumns();
     const { rows } = await this.db.query(
-      `select ${USER_COLUMNS} from users where id = $1`,
+      `select ${cols} from users where id = $1`,
       [id],
     );
     return rows.length > 0 ? toUser(rows[0]) : null;
@@ -77,8 +101,9 @@ export class PostgresAuthStore implements AuthStore {
   async findUserByEmail(email: string): Promise<StoredUser | null> {
     if (!email.trim()) return null;
 
+    const cols = await this.userColumns();
     const { rows } = await this.db.query(
-      `select ${USER_COLUMNS} from users
+      `select ${cols} from users
         where lower(email) = lower($1)
         limit 1`,
       [email],
@@ -89,8 +114,9 @@ export class PostgresAuthStore implements AuthStore {
   async findUserByHandle(handle: string): Promise<StoredUser | null> {
     if (!handle.trim()) return null;
 
+    const cols = await this.userColumns();
     const { rows } = await this.db.query(
-      `select ${USER_COLUMNS} from users
+      `select ${cols} from users
         where lower(handle) = lower($1)
         limit 1`,
       [handle.trim()],

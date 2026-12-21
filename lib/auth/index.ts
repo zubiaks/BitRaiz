@@ -39,11 +39,8 @@ import type { AuthUser, StoredUser } from "@/lib/auth/types";
 import { isSessionExpired, toAuthUser } from "@/lib/auth/types";
 import type { IdentityStore } from "@/lib/auth/identity-store";
 import { resolveAuthOrLink, completeLink } from "@/lib/auth/resolve";
-
-/** Sem base de dados não há contas — e dizê-lo é melhor que rebentar. */
-export function authEnabled(): boolean {
-  return Boolean(process.env.COMMUNITY_DATABASE_URL?.trim());
-}
+import { authEnabled } from "@/lib/auth/client";
+export { authEnabled };
 
 let cachedStore: Promise<AuthStore> | null = null;
 
