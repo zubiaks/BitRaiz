@@ -327,7 +327,79 @@
   font-size: 0.85rem;
 }
 
-.authorPane strong {
+.authorHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.authorHeader strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.authorHeader span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ··· Resposta oculta: sem borda forte, só um aviso discreto. */
+.hiddenReply {
+  border-style: dashed;
+  opacity: 0.7;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.hiddenNote {
+  margin: 0 0 0.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface-overlay);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.replyCard {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.replyMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.replyMeta span {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.replyMeta time {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  opacity: 0.7;
+}
+
+/* ··· Ações secundárias agrupadas: uma linha, não quatro componentes soltos. */
+.actionGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.authorPane > strong {
   display: block;
   font-size: 0.98rem;
 }
@@ -380,4 +452,23 @@
   .activityCell {
     text-align: left;
   }
+}
+
+.presencePanel {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.presenceDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--muted);
 }

@@ -9,11 +9,6 @@
       color-mix(in srgb, var(--wiki) 13%, transparent),
       transparent 25rem
     ),
-    radial-gradient(
-      circle at 15% 65%,
-      color-mix(in srgb, var(--brand-secondary) 9%, transparent),
-      transparent 28rem
-    ),
     linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
 }
 
@@ -22,7 +17,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  opacity: 0.14;
+  opacity: 0.12;
   background-image:
     linear-gradient(
       color-mix(in srgb, var(--text) 8%, transparent) 1px,
@@ -34,13 +29,12 @@
       transparent 1px
     );
   background-size: 4rem 4rem;
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 92%);
   mask-image: linear-gradient(to bottom, black, transparent 92%);
 }
 
 .heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(22rem, 0.6fr);
   gap: clamp(2rem, 7vw, 6rem);
   align-items: center;
   padding-block: clamp(3rem, 6vw, 5rem) clamp(3rem, 7vw, 5.5rem);
@@ -69,60 +63,15 @@
   gap: 0.75rem;
 }
 
-.statusLine {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 2rem;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--wiki) 35%, var(--border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--wiki) 8%, var(--surface));
-  color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.statusPulse {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--resources);
-  box-shadow: 0 0 0 0.28rem
-    color-mix(in srgb, var(--resources) 18%, transparent);
-}
-
-.heroFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem 1.5rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-  list-style: none;
-}
-
-.heroFacts li::before {
-  content: "";
-  display: inline-block;
-  width: 0.35rem;
-  height: 0.35rem;
-  margin-right: 0.55rem;
-  border-radius: 50%;
-  background: var(--cyan);
-  vertical-align: middle;
-}
-
-/* ··· Painel de terminal: estética escura intencional em ambos os temas. */
+/* Painel de resumo lateral — cores só no escuro, sem gradientes fixos. */
 .commandPanel {
   overflow: hidden;
-  border: 1px solid #355671;
+  border: 1px solid var(--border);
   border-radius: 1rem;
-  background: #030914;
-  color: #f5f8fc;
-  box-shadow: var(--shadow);
-  transform: rotate(1deg);
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transform: none;
 }
 
 .commandBar {
@@ -130,30 +79,31 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #20384d;
-  background: #102033;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface);
 }
 
 .commandBar > span {
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
-  background: #ff6b6b;
 }
 
+.commandBar > span:nth-child(1) {
+  background: var(--danger);
+}
 .commandBar > span:nth-child(2) {
-  background: #f59e0b;
+  background: var(--labs);
 }
-
 .commandBar > span:nth-child(3) {
-  background: #22c55e;
+  background: var(--resources);
 }
 
 .commandBar code {
   margin-left: 0.5rem;
   padding: 0;
   background: transparent;
-  color: #8fa6bc;
+  color: var(--muted);
   font-size: 0.75rem;
   font-family: inherit;
 }
@@ -165,11 +115,7 @@
 
 .commandBody > p {
   margin: 0 0 1.1rem;
-  color: #d3e2ef;
-}
-
-.commandBody > p > span {
-  color: #4ade80;
+  color: var(--muted);
 }
 
 .commandBody dl {
@@ -181,28 +127,25 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem 0;
-  border-bottom: 1px dashed #234159;
+  border-bottom: 1px dashed var(--border-soft);
 }
 
 .commandBody dt {
-  color: #8fa6bc;
+  color: var(--subtle);
 }
 
 .commandBody dd {
   margin: 0;
-  color: #38bdf8;
+  color: var(--text);
   font-weight: 800;
 }
 
 .commandReady {
-  margin: 1.25rem 0 0 !important;
-  color: #72e59b !important;
+  margin: 1.25rem 0 0;
+  color: var(--success);
 }
 
-.moduleSection,
-.contentSection,
-.learningPath,
-.splitSection {
+.moduleSection {
   margin-block: clamp(4.5rem, 9vw, 7rem);
 }
 
@@ -214,8 +157,7 @@
   margin-bottom: 1.35rem;
 }
 
-.sectionHeading h2,
-.compactHeading h2 {
+.sectionHeading h2 {
   margin: 0;
   font-size: clamp(1.9rem, 4vw, 2.8rem);
   letter-spacing: -0.035em;
@@ -239,15 +181,13 @@
   --module-glow: color-mix(in srgb, var(--cyan) 15%, transparent);
   position: relative;
   display: flex;
-  min-height: 17rem;
+  min-height: 15rem;
   flex-direction: column;
   overflow: hidden;
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--module-color) 45%, var(--border));
   border-radius: 1rem;
-  background:
-    radial-gradient(circle at 90% 10%, var(--module-glow), transparent 10rem),
-    linear-gradient(160deg, var(--surface-raised), var(--surface));
+  background: linear-gradient(160deg, var(--surface-raised), var(--surface));
   color: var(--text);
   text-decoration: none;
   box-shadow: var(--shadow-sm);
@@ -272,9 +212,8 @@
 
 .moduleCard:hover {
   border-color: var(--module-color);
-  color: var(--text);
-  transform: translateY(-4px);
-  box-shadow: 0 1.4rem 3.5rem var(--module-glow);
+  transform: translateY(-3px);
+  box-shadow: 0 1.2rem 3rem var(--module-glow);
 }
 
 .moduleCard:hover::before {
@@ -285,29 +224,22 @@
   outline: 2px solid var(--module-color);
   outline-offset: 3px;
 }
+
 .wikiCard {
   --module-color: var(--wiki);
   --module-glow: color-mix(in srgb, var(--wiki) 17%, transparent);
 }
-
 .resourceCard {
   --module-color: var(--resources);
   --module-glow: color-mix(in srgb, var(--resources) 15%, transparent);
 }
-
 .labCard {
   --module-color: var(--labs);
   --module-glow: color-mix(in srgb, var(--labs) 17%, transparent);
 }
-
 .projectCard {
   --module-color: var(--projects);
   --module-glow: color-mix(in srgb, var(--projects) 17%, transparent);
-}
-
-.communityCard {
-  --module-color: var(--community);
-  --module-glow: color-mix(in srgb, var(--community) 15%, transparent);
 }
 
 .moduleIndex {
@@ -349,14 +281,7 @@
 
 .moduleDescription {
   color: var(--muted);
-}
-
-.moduleCard > strong {
-  margin-top: auto;
-  padding-top: 1rem;
-  padding-right: 1.4rem;
-  color: var(--text);
-  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .moduleArrow {
@@ -372,244 +297,17 @@
   transform: translateX(0.3rem);
 }
 
-.learningPath {
-  display: grid;
-  grid-template-columns: minmax(16rem, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  padding: clamp(1.5rem, 5vw, 3rem);
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  background: linear-gradient(135deg, var(--surface), var(--surface-raised));
-  box-shadow: var(--shadow);
+.labSection {
+  margin-block: clamp(4.5rem, 9vw, 7rem);
 }
 
-.pathIntro h2 {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.04em;
-}
-
-.pathIntro > p:not(.eyebrow) {
-  color: var(--muted);
-}
-
-.pathCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-weight: 800;
-}
-
-.pathSteps {
-  display: grid;
-  gap: 0.7rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pathStepLink {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
-  gap: 0.85rem;
-  align-items: center;
-  padding: 0.8rem;
-  border: 1px solid var(--border-soft);
-  border-radius: 0.75rem;
-  background: var(--surface-low);
-  color: var(--text);
-  text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.pathStepLink:hover {
-  border-color: var(--cyan);
-  background: var(--surface);
-  color: var(--text);
-  transform: translateX(0.25rem);
-}
-
-.pathStepLink:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.stepBadge {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  border-radius: 0.6rem;
-  background: var(--surface-overlay);
-  color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-
-.pathStepLink div {
-  display: grid;
-}
-
-.pathStepLink small {
-  color: var(--muted);
-}
-
-.stepArrow {
-  color: var(--muted);
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.pathStepLink:hover .stepArrow {
-  color: var(--cyan);
-  transform: translateX(0.2rem);
-}
-
-.articleGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.articleCard {
-  position: relative;
+.labInner {
   display: flex;
-  min-height: 18rem;
-  flex-direction: column;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--surface);
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.articleCard:hover {
-  border-color: var(--muted);
-  background: var(--surface-raised);
-  transform: translateY(-3px);
-}
-
-.articleCard > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.7rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.articleCard > div > span {
-  color: var(--cyan);
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.articleCard > small {
-  position: absolute;
-  top: 3.7rem;
-  right: 1.2rem;
-  color: var(--border);
-  font-size: 2.8rem;
-  font-weight: 900;
-}
-
-.articleCard h3 {
-  position: relative;
-  max-width: 15ch;
-  margin: 2.5rem 0 0.65rem;
-  font-size: 1.5rem;
-}
-
-.articleCard h3 a {
-  color: var(--text);
-}
-
-.articleCard p {
-  color: var(--muted);
-}
-
-.inlineLink {
-  margin-top: auto;
-  font-weight: 750;
-}
-
-.splitSection {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
-  gap: 1rem;
-}
-
-.featuredResources,
-.featuredLab {
-  padding: clamp(1.3rem, 4vw, 2rem);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--surface);
-}
-
-.compactHeading {
-  margin-bottom: 1rem;
-}
-
-.resourceList {
-  display: grid;
-  gap: 0.65rem;
-}
-
-.resourceList > a {
-  display: grid;
-  grid-template-columns: 2.6rem 1fr auto;
-  gap: 0.8rem;
   align-items: center;
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 0.7rem;
-  color: var(--text);
-  text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.resourceList > a:hover {
-  border-color: var(--resources);
-  background: color-mix(in srgb, var(--resources) 6%, transparent);
-  transform: translateX(0.2rem);
-}
-
-.resourceInitial {
-  display: grid;
-  width: 2.6rem;
-  height: 2.6rem;
-  place-items: center;
-  border-radius: 0.6rem;
-  background: color-mix(in srgb, var(--resources) 14%, transparent);
-  color: var(--resources);
-  font-weight: 900;
-}
-
-.resourceList div {
-  display: grid;
-}
-
-.resourceList small {
-  color: var(--muted);
-}
-
-.resourceArrow {
-  color: var(--resources);
-}
-
-.featuredLab {
-  border-color: color-mix(in srgb, var(--labs) 45%, var(--border));
+  gap: 2rem;
+  padding: clamp(2rem, 5vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--labs) 45%, var(--border));
+  border-radius: 1rem;
   background:
     radial-gradient(
       circle at 90% 5%,
@@ -619,113 +317,37 @@
     linear-gradient(150deg, var(--surface-raised), var(--surface));
 }
 
+.labInner > div {
+  flex: 1;
+}
+
 .labMeta {
   display: inline-block;
-  margin: 2rem 0 0.5rem;
+  margin: 1rem 0 0.75rem;
   color: var(--labs);
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
 }
 
-.featuredLab h2 {
-  margin: 0;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-}
-
-.featuredLab > p:not(.eyebrow) {
-  color: var(--muted);
-}
-
-.featuredLab a {
-  font-weight: 800;
-  color: var(--labs);
-}
-
-.closingSection {
-  margin-top: clamp(5rem, 10vw, 8rem);
-  border-top: 1px solid var(--border);
-  background: var(--bg-deep);
-}
-
-.closingInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
-  gap: clamp(2rem, 7vw, 6rem);
-  align-items: center;
-  padding-block: clamp(4rem, 8vw, 6rem);
-}
-
-.closingInner h2 {
-  max-width: 16ch;
+.labInner h2 {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
 }
 
-.closingInner > div > p {
-  max-width: var(--measure);
+.labInner > p:not(.eyebrow) {
   color: var(--muted);
-}
-
-.closingInner .cluster {
-  margin-top: 1.2rem;
-}
-
-.rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rail li {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.railDone {
-  border-color: color-mix(in srgb, var(--resources) 45%, var(--border));
-  color: var(--success);
-}
-
-.railActive {
-  border-color: color-mix(in srgb, var(--community) 55%, var(--border));
-  background: color-mix(in srgb, var(--community) 10%, transparent);
-  color: var(--community);
-}
-
-.emptyState {
-  margin: 0;
-  padding: 1.5rem;
-  border: 1px dashed var(--border);
-  border-radius: 0.75rem;
-  color: var(--muted);
-  text-align: center;
+  max-width: 42ch;
 }
 
 @media (max-width: 64rem) {
   .heroInner,
-  .learningPath,
-  .splitSection,
-  .closingInner {
+  .labInner {
     grid-template-columns: 1fr;
-  }
-
-  .commandPanel {
-    max-width: 34rem;
-    transform: none;
-  }
-}
-
-@media (max-width: 48rem) {
-  .heroInner {
-    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
   }
 
   .sectionHeading {
@@ -736,41 +358,26 @@
   .sectionHeading > p {
     text-align: left;
   }
-
-  .articleGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 48rem) {
   .actions > * {
     width: 100%;
   }
 
   .moduleCard {
-    min-height: 18rem;
-  }
-
-  .heroFacts {
-    display: grid;
+    min-height: 16rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .moduleCard,
   .moduleCard::before,
-  .moduleArrow,
-  .pathStepLink,
-  .stepArrow,
-  .articleCard,
-  .resourceList > a {
+  .moduleArrow {
     transition: none;
   }
 
-  .moduleCard:hover,
-  .pathStepLink:hover,
-  .articleCard:hover,
-  .resourceList > a:hover {
+  .moduleCard:hover {
     transform: none;
   }
 }

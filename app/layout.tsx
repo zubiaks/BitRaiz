@@ -7,6 +7,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import PersonalProvider from "@/components/personal/PersonalProvider";
 import { getSiteUrl } from "@/lib/site-url";
+import { currentUser } from "@/lib/auth";
 
 const siteUrl = new URL(getSiteUrl());
 
@@ -103,6 +104,7 @@ export default async function RootLayout({
   const savedTheme = cookieStore.get("bitraiz_theme")?.value;
   const themeAttr =
     savedTheme === "light" || savedTheme === "dark" ? savedTheme : undefined;
+  const user = await currentUser();
 
   return (
     <html
@@ -118,7 +120,7 @@ export default async function RootLayout({
         {/* O estado pessoal envolve tudo: cabeçalho, conteúdo e rodapé.
             Fica fora do <main> para não alterar a estrutura semântica. */}
         <PersonalProvider>
-          <SiteHeader />
+          <SiteHeader user={user} />
           <main id="conteudo">{children}</main>
           <SiteFooter />
         </PersonalProvider>
