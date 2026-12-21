@@ -17,7 +17,9 @@ export type AreaId =
   | "forum"
   | "spaces"
   | "personal"
-  | "account";
+  | "account"
+  | "blogs"
+  | "reviews";
 
 export type AreaTheme = {
   id: AreaId;
@@ -97,6 +99,22 @@ export const AREA_THEMES: Record<AreaId, AreaTheme> = {
     headerBg: "color-mix(in srgb, #a855f7 20%, var(--surface))",
     accent: "#c084fc",
   },
+  blogs: {
+    id: "blogs",
+    label: "Blogs",
+    brand: "#dc2626",
+    ink: "#ffffff",
+    headerBg: "color-mix(in srgb, #dc2626 20%, var(--surface))",
+    accent: "#fca5a5",
+  },
+  reviews: {
+    id: "reviews",
+    label: "Reviews",
+    brand: "#d97706",
+    ink: "#ffffff",
+    headerBg: "color-mix(in srgb, #d97706 20%, var(--surface))",
+    accent: "#fcd34d",
+  },
 } as const;
 
 /** Deteta a área atual a partir do pathname. */
@@ -111,7 +129,8 @@ export function areaFromPathname(pathname: string): AreaId {
   if (pathname.startsWith("/perfil") || pathname.startsWith("/definicoes"))
     return "personal";
   if (pathname.startsWith("/meu-espaco")) return "spaces";
-  if (pathname.startsWith("/contribuir")) return "personal";
+  if (pathname.startsWith("/blogs")) return "blogs";
+  if (pathname.startsWith("/reviews")) return "reviews";
   return "wiki";
 }
 

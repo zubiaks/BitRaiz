@@ -34,6 +34,7 @@ describe("MemoryDialect", () => {
       "0019_forum_presence",
       "0020_member_profile_extras",
       "0021_forum_thread_reads",
+      "0022_activity_mentions",
     ]);
 
     const again = await migrate(db);
@@ -60,6 +61,7 @@ describe("MemoryDialect", () => {
       "0019_forum_presence",
       "0020_member_profile_extras",
       "0021_forum_thread_reads",
+      "0022_activity_mentions",
     ]);
   });
 

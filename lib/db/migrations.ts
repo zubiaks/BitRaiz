@@ -831,6 +831,46 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0022_activity_mentions",
+    async up(db) {
+      // Menções de atividade: cada menção @handle num post gera uma linha
+      // por utilizador mencionado, filtrável por servidor (mutes, ocultas,
+      // área). Chave única (target_user_id, source_type, source_id) garante
+      // upsert idempotente ao criar ou editar um post.
+      await db.query(`
+        create table if not exists activity_mentions (
+          id                text primary key,
+          target_user_id    text not null references users(id) on delete cascade,
+          source_type       text not null
+                            check (source_type in ('mention', 'reply_mention', 'thread_activity')),
+          source_id         text not null,
+          area              text not null,
+          thread_slug       text not null,
+          thread_title      text not null,
+          reply_id          text,
+          anchor            text,
+          actor_id          text not null,
+          actor_handle      text not null,
+          actor_display_name text not null,
+          actor_avatar_url  text,
+          excerpt           text not null,
+          edited_at         timestamptz,
+          created_at        timestamptz not null default now(),
+          read_at           timestamptz,
+          unique (target_user_id, source_type, source_id)
+        )
+      `);
+      await db.query(
+        `create index if not exists activity_mentions_target_read_created_idx
+           on activity_mentions (target_user_id, read_at, created_at desc)`,
+      );
+      await db.query(
+        `create index if not exists activity_mentions_target_area_idx
+           on activity_mentions (target_user_id, area)`,
+      );
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */
