@@ -41,6 +41,10 @@ export type AuthUser = {
   email: string | null;
   avatarUrl: string | null;
   createdAt: string;
+  /** Bio opcional do perfil (máx. 280 chars). */
+  bio: string | null;
+  /** Assinatura opcional renderizada abaixo das respostas (máx. 180 chars). */
+  signature: string | null;
 };
 
 /** Uma conta tal como é guardada. Hoje igual a `AuthUser`. */
@@ -91,6 +95,8 @@ export function toAuthUser(user: StoredUser): AuthUser {
     email: user.email,
     avatarUrl: safeAvatarUrl(user.avatarUrl),
     createdAt: user.createdAt,
+    bio: user.bio ?? null,
+    signature: user.signature ?? null,
   };
 }
 

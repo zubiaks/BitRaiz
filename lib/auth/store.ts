@@ -99,4 +99,6 @@ export type ErasedAccount = {
   mutesDeleted: number;
   /** Fórum (0018): guardados de tópico removidos. */
   bookmarksDeleted: number;
+  /** Perfil (0020): avatar_url, bio e signature limpos. */
+  profileExtrasCleared: number;
 };

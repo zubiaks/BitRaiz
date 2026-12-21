@@ -98,6 +98,7 @@ describe("lib/forum/filters", () => {
         sort: "recentes",
         limit: 20,
         offset: 0,
+        onlyBookmarks: false,
       });
     });
   });

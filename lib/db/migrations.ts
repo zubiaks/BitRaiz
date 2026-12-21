@@ -770,6 +770,46 @@ export const MIGRATIONS: Migration[] = [
       );
     },
   },
+  {
+    name: "0019_forum_presence",
+    async up(db) {
+      // Presença online: registo de sessões ativas no fórum.
+      // Sem IP nem PII para visitantes (user_id null quando não autenticado).
+      await db.query(`
+        create table if not exists presence_sessions (
+          session_key   text not null primary key,
+          user_id       text references users(id) on delete cascade,
+          last_seen_at  timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists presence_sessions_user_idx
+           on presence_sessions (user_id)`,
+      );
+      await db.query(
+        `create index if not exists presence_sessions_last_seen_idx
+           on presence_sessions (last_seen_at)`,
+      );
+    },
+  },
+  {
+    name: "0020_member_profile_extras",
+    async up(db) {
+      // Perfil rico: bio, assinatura e avatar URL do utilizador.
+      await db.query(`
+        alter table users
+          add column if not exists avatar_url text
+      `);
+      await db.query(`
+        alter table users
+          add column if not exists bio text
+      `);
+      await db.query(`
+        alter table users
+          add column if not exists signature text
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

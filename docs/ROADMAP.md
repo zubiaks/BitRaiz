@@ -1,7 +1,13 @@
 # Roadmap
 
-Versão atual: **0.29.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
-Última atualização: 2026-12-20.
+Versão atual: **0.30.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Última atualização: 2026-12-21.
+
+## 0.30.0 — concluído · Identidade visual, presença online e perfil rico
+
+- **Identidade visual do fórum:** logótipo na barra de navegação de `/forum`, cores de marca consistentes e `AuthorAvatar` com inicial do autor ao lado de cada tópico e resposta.
+- **Presença online:** migração `0019_forum_presence` cria `presence_sessions (session_key, user_id, last_seen_at)`. `GET/POST /api/forum/presenca` devolve a contagem de registados e visitantes e regista/renova a sessão de presença. `PresenceHeartbeat` envia POST a cada 60–90s apenas quando o separador está visível. Barra de rodapé em `/forum` mostra "Quem está online: N registado(s), M visitante(s)".
+- **Perfil rico em /definicoes:** migração `0020_member_profile_extras` acrescenta `avatar_url`, `bio` e `signature` à tabela `users`. `AuthUser` expõe `bio` e `signature`; `toAuthUser` popula-os. `eraseAccount` limpa `avatar_url`, `bio` e `signature` (campo `profileExtrasCleared`).
 
 ## 0.29.0 — concluído · Guardados (_Bookmarks_) de tópicos
 

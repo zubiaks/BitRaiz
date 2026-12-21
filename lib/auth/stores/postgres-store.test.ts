@@ -19,6 +19,8 @@ function user(overrides: Partial<StoredUser> = {}): StoredUser {
     displayName: "Ana Silva",
     email: "ana@example.com",
     avatarUrl: "https://avatars.example/ana.png",
+    bio: null,
+    signature: null,
     createdAt: "2026-12-09T10:00:00.000Z",
     provider: "github",
     providerId: "4242",

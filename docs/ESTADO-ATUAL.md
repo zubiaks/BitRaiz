@@ -1,7 +1,7 @@
 # Estado Atual — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.29.0`)
-- **Data de referência:** 2026-12-20
+- **Versão do pacote:** ver `package.json` (`0.30.0`)
+- **Data de referência:** 2026-12-21
 - **Responsável:** Equipa BitRaiz
 
 ## Resumo Operacional
@@ -30,7 +30,7 @@
   códigos expirados (`pruneExpiredData`); alertas de segurança por e-mail em
   eventos críticos (novo método, revogação global, regeneração de códigos).
   Migração `0013_indices_expiracao`.
-- **Base de dados:** migrações `0001_esquema_inicial` a `0016_forum_notification_prefs`
+- **Base de dados:** migrações `0001_esquema_inicial` a `0020_member_profile_extras`
   aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e
   Data API declarados em `neon.ts`.
 - **Verificação:** suíte de testes, `lint`, `typecheck`, `build` e `check:a11y` a passar sem erros.

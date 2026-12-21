@@ -338,16 +338,24 @@ export async function editForumThread(
   }
 
   const thread = threads[index];
+
+  const nextTitle =
+    typeof input.title === "string" && input.title.trim().length > 0
+      ? input.title.trim().slice(0, FORUM_LIMITS.titleMax)
+      : null;
+  const nextBody =
+    typeof input.body === "string" && input.body.trim().length > 0
+      ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
+      : null;
+
+  if (nextTitle == null && nextBody == null) {
+    return { ok: false, error: "Não há nada para alterar." };
+  }
+
   const next: StoredForumThread = {
     ...thread,
-    title:
-      typeof input.title === "string" && input.title.trim().length > 0
-        ? input.title.trim().slice(0, FORUM_LIMITS.titleMax)
-        : thread.title,
-    body:
-      typeof input.body === "string" && input.body.trim().length > 0
-        ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
-        : thread.body,
+    title: nextTitle ?? thread.title,
+    body: nextBody ?? thread.body,
     editedAt: new Date().toISOString(),
   };
 
@@ -396,13 +404,19 @@ export async function editForumReply(
     return { ok: false, error: "Resposta não encontrada." };
   }
 
+  const nextBody =
+    typeof input.body === "string" && input.body.trim().length > 0
+      ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
+      : null;
+
+  if (nextBody == null) {
+    return { ok: false, error: "Não há nada para alterar." };
+  }
+
   const nextReplies = [...threads[index].replies];
   nextReplies[replyIndex] = {
     ...nextReplies[replyIndex],
-    body:
-      typeof input.body === "string" && input.body.trim().length > 0
-        ? input.body.trim().slice(0, FORUM_LIMITS.bodyMax)
-        : nextReplies[replyIndex].body,
+    body: nextBody,
     editedAt: new Date().toISOString(),
   };
 

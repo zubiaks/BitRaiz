@@ -27,6 +27,7 @@ export interface ForumFilterQuery {
   sort: ForumSort;
   limit?: number;
   offset?: number;
+  onlyBookmarks?: boolean;
 }
 
 export interface ForumThreadFilterable {
@@ -106,7 +107,9 @@ export function parseForumFilters(
   const rawOffset = cleanNumber(searchParams.get("offset"), 0);
   const offset = Math.max(0, rawOffset);
 
-  return { nodeId, q, author, tag, estado, sort, limit, offset };
+  const onlyBookmarks = searchParams.get("bookmarked") === "1";
+
+  return { nodeId, q, author, tag, estado, sort, limit, offset, onlyBookmarks };
 }
 
 function resolveThreadEstado(thread: ForumThreadFilterable): string {

@@ -66,6 +66,7 @@ export async function eraseAccount(
       preferencesDeleted: 0,
       mutesDeleted: 0,
       bookmarksDeleted: 0,
+      profileExtrasCleared: 0,
     };
   }
 
@@ -169,6 +170,15 @@ export async function eraseAccount(
       [userId],
     );
 
+    // (c5) Perfil rico (0020): limpa avatar_url, bio e signature.
+    const profileExtrasCleared = await count(
+      tx,
+      `update users
+         set avatar_url = null, bio = null, signature = null
+       where id = $1`,
+      [userId],
+    );
+
     // (d) Resto — e o `users` por último.
     const favourites = await count(
       tx,
@@ -205,6 +215,7 @@ export async function eraseAccount(
       preferencesDeleted,
       mutesDeleted,
       bookmarksDeleted,
+      profileExtrasCleared,
     };
   });
 }

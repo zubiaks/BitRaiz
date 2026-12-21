@@ -14,6 +14,7 @@ type ForumFiltersBarProps = {
     sort: string;
     limit: string;
     offset: string;
+    bookmarked: string;
   };
   activeCategory: string | undefined;
   total: number;
@@ -79,7 +80,8 @@ export function ForumFiltersBar({
     filters.author ||
     filters.tag ||
     filters.estado ||
-    filters.sort !== "recentes";
+    filters.sort !== "recentes" ||
+    filters.bookmarked === "1";
 
   return (
     <div className={styles.toolbar}>
@@ -126,6 +128,15 @@ export function ForumFiltersBar({
           className={`${styles.filterLink} ${filters.estado === "aberto" ? styles.filterActive : ""}`}
         >
           Apenas abertos
+        </button>
+
+        <button
+          onClick={() =>
+            setParam("bookmarked", filters.bookmarked === "1" ? null : "1")
+          }
+          className={`${styles.filterLink} ${filters.bookmarked === "1" ? styles.filterActive : ""}`}
+        >
+          Apenas guardados
         </button>
 
         <label className={styles.filterLabel}>Estado</label>

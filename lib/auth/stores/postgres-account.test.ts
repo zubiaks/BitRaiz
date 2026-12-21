@@ -22,6 +22,8 @@ const ANA = {
   displayName: "Ana",
   email: "ana@example.com",
   avatarUrl: null,
+  bio: null,
+  signature: null,
   createdAt: "2026-12-09T10:00:00.000Z",
   provider: "github" as const,
   providerId: "1",
@@ -33,6 +35,8 @@ const BRUNO = {
   displayName: "Bruno",
   email: "bruno@example.com",
   avatarUrl: null,
+  bio: null,
+  signature: null,
   createdAt: "2026-12-09T10:00:00.000Z",
   provider: "github" as const,
   providerId: "2",
@@ -394,6 +398,7 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
     expect(erased.preferencesDeleted).toBe(1);
     expect(erased.mutesDeleted).toBe(1);
     expect(erased.bookmarksDeleted).toBe(1);
+    expect(erased.profileExtrasCleared).toBe(1);
 
     const prefs = await db.query(
       `select id from forum_notification_preferences where user_id = $1`,
@@ -441,5 +446,6 @@ describe("eraseAccount — modelo auth (0006) e fórum", () => {
     expect(erased.preferencesDeleted).toBe(0);
     expect(erased.mutesDeleted).toBe(0);
     expect(erased.bookmarksDeleted).toBe(0);
+    expect(erased.profileExtrasCleared).toBe(1);
   });
 });

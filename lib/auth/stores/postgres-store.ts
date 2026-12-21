@@ -24,7 +24,7 @@ import type { AuthStore } from "@/lib/auth/store";
 import type { AuthProvider, Session, StoredUser } from "@/lib/auth/types";
 
 const USER_COLUMNS =
-  "id, handle, display_name, email, avatar_url, created_at, provider, provider_id";
+  "id, handle, display_name, email, avatar_url, bio, signature, created_at, provider, provider_id";
 
 function toIso(value: unknown): string {
   if (value instanceof Date) return value.toISOString();
@@ -38,6 +38,8 @@ function toUser(row: Record<string, unknown>): StoredUser {
     displayName: String(row.display_name),
     email: row.email == null ? null : String(row.email),
     avatarUrl: row.avatar_url == null ? null : String(row.avatar_url),
+    bio: row.bio == null ? null : String(row.bio),
+    signature: row.signature == null ? null : String(row.signature),
     createdAt: toIso(row.created_at),
     provider: row.provider as AuthProvider,
     providerId: String(row.provider_id),

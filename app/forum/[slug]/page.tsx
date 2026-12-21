@@ -10,6 +10,7 @@ import { ForumModerationActions } from "@/components/forum/ForumModerationAction
 import { ThreadMuteToggle } from "@/components/forum/ThreadMuteToggle";
 import ThreadAuthorActions from "@/components/forum/ThreadAuthorActions";
 import { BookmarkToggle } from "@/components/forum/BookmarkToggle";
+import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -47,8 +48,30 @@ export default async function ForumThreadPage({
       <article className={styles.postCard}>
         <div className={styles.postGrid}>
           <aside className={styles.authorPane}>
-            <strong>{thread.author}</strong>
-            <div>Autor do tópico</div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "0.75rem",
+                marginBottom: "0.5rem",
+              }}
+            >
+              <AuthorAvatar
+                displayName={thread.author}
+                role={
+                  thread.authorId === user?.id
+                    ? (user as { role?: string })?.role
+                    : undefined
+                }
+                size={64}
+              />
+              <div>
+                <strong style={{ display: "block", fontSize: "0.98rem" }}>
+                  {thread.author}
+                </strong>
+                <div>Autor do tópico</div>
+              </div>
+            </div>
             <div className={styles.tags}>
               <span className={styles.badge}>
                 {FORUM_CATEGORY_LABELS[thread.category]}
@@ -125,7 +148,16 @@ export default async function ForumThreadPage({
                 </p>
               )}
 
-              <div className="mb-2 flex items-center justify-between text-xs opacity-75">
+              <div className="mb-2 flex items-center gap-0.5 text-xs opacity-75">
+                <AuthorAvatar
+                  displayName={reply.author}
+                  role={
+                    reply.authorId === user?.id
+                      ? (user as { role?: string })?.role
+                      : undefined
+                  }
+                  size={28}
+                />
                 <span>{reply.author}</span>
                 <time dateTime={reply.createdAt}>{reply.createdAt}</time>
               </div>

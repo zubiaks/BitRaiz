@@ -14,6 +14,7 @@ import {
 import CategoryActionBar from "@/components/forum/CategoryActionBar";
 import ForumNavBar from "@/components/forum/ForumNavBar";
 import { ForumFiltersBar } from "./filters-bar";
+import { PresenceHeartbeat } from "@/components/forum/PresenceHeartbeat";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ type PageProps = {
     author?: string;
     limit?: string;
     offset?: string;
+    bookmarked?: string;
   }>;
 };
 
@@ -61,6 +63,7 @@ export default async function ForumPage({ searchParams }: PageProps) {
   if (params.offset) sp.set("offset", params.offset);
   if (params.abertos === "1") sp.set("abertos", "1");
   if (params.categoria) sp.set("categoria", params.categoria);
+  if (params.bookmarked === "1") sp.set("bookmarked", "1");
 
   const filters = parseForumFilters(sp);
   if (params.abertos === "1") filters.estado = "aberto";
@@ -70,15 +73,58 @@ export default async function ForumPage({ searchParams }: PageProps) {
   const directoryTree = getForumDirectoryTree(user);
   const canAccessAdmin = userCan(user, "admin:access");
 
+  // Presença online: busca contagem de registados e visitantes.
+  let presence = { registados: 0, visitantes: 0 };
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/api/forum/presenca`,
+      { cache: "no-store", credentials: "include" },
+    );
+    if (res.ok) {
+      presence = await res.json();
+    }
+  } catch {
+    // Falha silenciosa: presença é um enriquecimento, não crítico.
+  }
+
   const allThreads = await getForumThreads({
     category: activeCategory,
     q: filters.q,
   });
 
-  const { threads, total, hasMore } = applyForumFilters(allThreads, filters);
+  // Filtro "Apenas guardados": requer sessão e busca os slugs guardados.
+  let bookmarkedSlugs: string[] | null = null;
+  if (filters.onlyBookmarks && user) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/api/forum/bookmarks`,
+        { cache: "no-store", credentials: "include" },
+      );
+      if (res.ok) {
+        const data = await res.json();
+        bookmarkedSlugs = Array.isArray(data.bookmarks) ? data.bookmarks : [];
+      }
+    } catch {
+      bookmarkedSlugs = [];
+    }
+  }
 
-  const resolvedCount = threads.filter((t) => t.resolved).length;
-  const repliesCount = threads.reduce((acc, t) => acc + t.replies.length, 0);
+  let threads = allThreads;
+  if (bookmarkedSlugs !== null) {
+    threads = threads.filter((t) => bookmarkedSlugs!.includes(t.slug));
+  }
+
+  const {
+    threads: paginatedThreads,
+    total,
+    hasMore,
+  } = applyForumFilters(threads, filters);
+
+  const resolvedCount = paginatedThreads.filter((t) => t.resolved).length;
+  const repliesCount = paginatedThreads.reduce(
+    (acc, t) => acc + t.replies.length,
+    0,
+  );
   const currentCategory: ForumCategory = (activeCategory ??
     "redes") as ForumCategory;
 
@@ -102,7 +148,7 @@ export default async function ForumPage({ searchParams }: PageProps) {
 
         <div className={styles.stats} aria-label="Resumo do fórum">
           <div className={styles.statBox}>
-            <strong>{threads.length}</strong>
+            <strong>{paginatedThreads.length}</strong>
             <span>Tópicos</span>
           </div>
           <div className={styles.statBox}>
@@ -208,6 +254,7 @@ export default async function ForumPage({ searchParams }: PageProps) {
           sort: filters.sort,
           limit: String(filters.limit),
           offset: String(filters.offset),
+          bookmarked: filters.onlyBookmarks ? "1" : "",
         }}
         activeCategory={activeCategory}
         total={total}
@@ -227,14 +274,14 @@ export default async function ForumPage({ searchParams }: PageProps) {
           <span>Última atividade</span>
         </div>
 
-        {threads.length === 0 ? (
+        {paginatedThreads.length === 0 ? (
           <div className={styles.row}>
             <p className={styles.threadExcerpt}>
               Ainda não há tópicos neste filtro.
             </p>
           </div>
         ) : (
-          threads.map((thread) => {
+          paginatedThreads.map((thread) => {
             const plainExcerpt = bbcodeToPlainText(thread.body);
             const lastReply = thread.replies[thread.replies.length - 1];
             const lastAuthor = lastReply?.author ?? thread.author;
@@ -325,6 +372,40 @@ export default async function ForumPage({ searchParams }: PageProps) {
           </div>
         </section>
       ) : null}
+
+      <footer
+        style={{
+          marginTop: "2rem",
+          padding: "1rem",
+          border: "1px solid var(--border)",
+          borderRadius: "var(--radius)",
+          background: "color-mix(in srgb, currentColor 3%, transparent)",
+          fontSize: "0.85rem",
+        }}
+      >
+        <PresenceHeartbeat />
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.5rem",
+          }}
+        >
+          <span
+            style={{
+              width: "8px",
+              height: "8px",
+              borderRadius: "9999px",
+              background:
+                presence.registados > 0 ? "var(--success)" : "var(--muted)",
+            }}
+          ></span>
+          Quem está online: <strong>{presence.registados}</strong> registado
+          {presence.registados !== 1 ? "s" : ""},{" "}
+          <strong>{presence.visitantes}</strong> visitante
+          {presence.visitantes !== 1 ? "s" : ""}
+        </span>
+      </footer>
     </main>
   );
 }

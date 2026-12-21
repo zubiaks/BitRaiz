@@ -33,6 +33,15 @@ export const USER_ROLE_RANK: Record<UserRole, number> = {
   admin: 50,
 };
 
+export const USER_ROLE_COLORS: Record<UserRole, string> = {
+  guest: "#6b7280",
+  member: "#2563eb",
+  editor: "#4f46e5",
+  mod: "#ea580c",
+  super_mod: "#7c3aed",
+  admin: "#dc2626",
+};
+
 export type Permission =
   | "forum:read_public"
   | "forum:post"

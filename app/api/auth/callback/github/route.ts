@@ -134,6 +134,8 @@ export async function GET(request: NextRequest) {
           email: profile.email,
           avatarUrl: profile.avatarUrl,
           createdAt: new Date().toISOString(),
+          bio: null,
+          signature: null,
           provider: GITHUB_PROVIDER,
           providerId: profile.providerId,
         };
@@ -167,6 +169,8 @@ export async function GET(request: NextRequest) {
           email: profile.email,
           avatarUrl: profile.avatarUrl,
           createdAt: new Date().toISOString(),
+          bio: null,
+          signature: null,
           provider: GITHUB_PROVIDER,
           providerId: profile.providerId,
         };

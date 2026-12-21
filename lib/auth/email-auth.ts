@@ -238,6 +238,8 @@ export async function signInWithMagicLink(
       email: normalized,
       avatarUrl: null,
       createdAt: new Date().toISOString(),
+      bio: null,
+      signature: null,
       provider: "magic_link",
       providerId: normalized,
     });
