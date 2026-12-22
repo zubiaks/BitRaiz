@@ -10,6 +10,7 @@
  */
 
 export type AreaId =
+  | "home"
   | "wiki"
   | "resources"
   | "labs"
@@ -35,6 +36,14 @@ export type AreaTheme = {
 };
 
 export const AREA_THEMES: Record<AreaId, AreaTheme> = {
+  home: {
+    id: "home",
+    label: "Início",
+    brand: "#6366f1",
+    ink: "#ffffff",
+    headerBg: "color-mix(in srgb, #6366f1 20%, var(--surface))",
+    accent: "#818cf8",
+  },
   wiki: {
     id: "wiki",
     label: "Wiki",
@@ -119,7 +128,7 @@ export const AREA_THEMES: Record<AreaId, AreaTheme> = {
 
 /** Deteta a área atual a partir do pathname. */
 export function areaFromPathname(pathname: string): AreaId {
-  if (pathname === "/") return "wiki";
+  if (pathname === "/") return "home";
   if (pathname.startsWith("/wiki")) return "wiki";
   if (pathname.startsWith("/recursos")) return "resources";
   if (pathname.startsWith("/laboratorios")) return "labs";
@@ -131,7 +140,7 @@ export function areaFromPathname(pathname: string): AreaId {
   if (pathname.startsWith("/meu-espaco")) return "spaces";
   if (pathname.startsWith("/blogs")) return "blogs";
   if (pathname.startsWith("/reviews")) return "reviews";
-  return "wiki";
+  return "home";
 }
 
 export function areaTheme(pathname: string): AreaTheme {
