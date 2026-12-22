@@ -13,8 +13,33 @@ import type { Dialect } from "@/lib/db/dialect";
 
 const PRESENCE_WINDOW_MS = 5 * 60 * 1000; // 5 minutos
 
+export type OnlineUser = {
+  nick: string;
+  userId: string;
+  color: string;
+};
+
+const NICK_COLORS = [
+  "#3b82f6", // azul
+  "#10b981", // verde
+  "#a855f7", // roxo
+  "#f59e0b", // laranja
+  "#ef4444", // vermelho
+  "#ec4899", // rosa
+  "#6366f1", // índigo
+  "#06b6d4", // ciano
+];
+
 export function presenceWindowMs(): number {
   return PRESENCE_WINDOW_MS;
+}
+
+export function nickColor(nick: string): string {
+  let hash = 0;
+  for (let i = 0; i < nick.length; i++) {
+    hash = (hash * 31 + nick.charCodeAt(i)) | 0;
+  }
+  return NICK_COLORS[Math.abs(hash) % NICK_COLORS.length];
 }
 
 export async function upsertPresence(
@@ -34,10 +59,10 @@ export async function upsertPresence(
 export async function listOnlineUsers(
   db: Dialect,
   windowMs = PRESENCE_WINDOW_MS,
-): Promise<string[]> {
+): Promise<OnlineUser[]> {
   const cutoff = new Date(Date.now() - windowMs);
   const { rows }: { rows: Record<string, unknown>[] } = await db.query(
-    `select distinct u.handle
+    `select distinct u.id as user_id, u.handle as nick
        from presence_sessions p
        join users u on u.id = p.user_id::uuid
        where p.user_id is not null
@@ -45,7 +70,17 @@ export async function listOnlineUsers(
        order by p.last_seen_at desc`,
     [cutoff],
   );
-  return rows.map((row) => String(row.handle ?? "")).filter(Boolean);
+  return rows
+    .map((row) => {
+      const nick = String(row.nick ?? "");
+      if (!nick) return null;
+      return {
+        nick,
+        userId: String(row.user_id ?? ""),
+        color: nickColor(nick),
+      };
+    })
+    .filter((user): user is OnlineUser => user !== null);
 }
 
 export async function countPresence(

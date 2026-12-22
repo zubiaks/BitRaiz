@@ -30,12 +30,31 @@ export async function GET() {
     return noStore({ error: "Base de dados indisponível." }, 503);
   }
 
+  let currentUserId: string | null = null;
+  let currentUserHandle: string | null = null;
+  try {
+    const user = await currentUser();
+    if (user) {
+      currentUserId = user.id;
+      currentUserHandle = user.handle;
+    }
+  } catch {
+    // Sem sessão — continua como anónimo.
+  }
+
   try {
     const [presence, utilizadores] = await Promise.all([
       countPresence(db),
       listOnlineUsers(db),
     ]);
-    return noStore({ ...presence, utilizadores });
+    return noStore({
+      ...presence,
+      utilizadores,
+      currentUser:
+        currentUserId && currentUserHandle
+          ? { id: currentUserId, handle: currentUserHandle }
+          : null,
+    });
   } finally {
     // O dialect é partilhado em cache — não fecha por pedido.
   }

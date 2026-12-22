@@ -13,13 +13,29 @@ import styles from "@/components/forum/Forum.module.css";
 const PRESENCE_URL = "/api/forum/presenca";
 const POLL_MS = 30_000;
 
+type OnlineUser = {
+  nick: string;
+  userId: string;
+  color: string;
+};
+
+type CurrentUser = {
+  id: string;
+  handle: string;
+};
+
 type PresencePayload = {
   registados: number;
   visitantes: number;
-  utilizadores: string[];
+  utilizadores: OnlineUser[];
+  currentUser: CurrentUser | null;
 };
 
-export function OnlineUsersBar() {
+export function OnlineUsersBar({
+  currentUser,
+}: {
+  currentUser?: CurrentUser | null;
+} = {}) {
   const [presence, setPresence] = useState<PresencePayload | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scheduleRef = useRef<(() => void) | null>(null);
@@ -64,6 +80,19 @@ export function OnlineUsersBar() {
   if (!presence) return null;
 
   const { registados, visitantes, utilizadores } = presence;
+  const me = currentUser ?? presence.currentUser ?? null;
+  const meId = me?.id ?? null;
+
+  const COLOR_LABELS: Record<string, string> = {
+    "#3b82f6": "membro",
+    "#10b981": "moderador",
+    "#a855f7": "desenvolvedor",
+    "#f59e0b": "colaborador",
+    "#ef4444": "fundador",
+    "#ec4899": "designer",
+    "#6366f1": "suporte",
+    "#06b6d4": "embaixador",
+  };
 
   return (
     <aside className={styles.onlineBar} aria-label="Utilizadores online">
@@ -77,10 +106,23 @@ export function OnlineUsersBar() {
         </span>
       </div>
       <ul className={styles.onlineBarList}>
-        {utilizadores.map((nick) => (
-          <li key={nick} className={styles.onlineBarNick}>
-            <span className={styles.onlineBarDot} aria-hidden="true" />
-            {nick}
+        {utilizadores.map((user) => (
+          <li
+            key={user.userId}
+            className={styles.onlineBarNick}
+            style={{ color: user.color }}
+            title={user.userId === meId ? "Tu" : user.nick}
+          >
+            <span
+              className={styles.onlineBarDot}
+              style={{ background: user.color }}
+              aria-hidden="true"
+            />
+            {user.userId === meId ? (
+              <span className={styles.onlineBarMe}>{user.nick}</span>
+            ) : (
+              user.nick
+            )}
           </li>
         ))}
         {utilizadores.length === 0 && registados === 0 && (
@@ -98,6 +140,23 @@ export function OnlineUsersBar() {
         <p className={styles.onlineBarVisitors}>
           {visitantes} visitante{visitantes !== 1 ? "s" : ""} a ler
         </p>
+      )}
+      {utilizadores.length > 0 && (
+        <details className={styles.onlineBarGlossary}>
+          <summary>Cores dos utilizadores</summary>
+          <ul className={styles.onlineBarGlossaryList}>
+            {Object.entries(COLOR_LABELS).map(([color, label]) => (
+              <li key={color} className={styles.onlineBarGlossaryItem}>
+                <span
+                  className={styles.onlineBarDot}
+                  style={{ background: color }}
+                  aria-hidden="true"
+                />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </aside>
   );
