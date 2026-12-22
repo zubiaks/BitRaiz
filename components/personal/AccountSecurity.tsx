@@ -203,7 +203,7 @@ export default function AccountSecurity() {
   useEffect(() => {
     // Carregamento inicial: o fetch é externo e o estado é atualizado dentro
     // dele; a regra do React não deve bloquear este efeito de montagem.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- [AccountSecurity.tsx] motivo: refresh() faz await e só então seta estado, por isso não há ciclo de estado síncrono | rever quando: chamar refresh() a partir de uma ação explícita em vez do efeito de montagem
     void refresh();
   }, [refresh]);
 
@@ -305,7 +305,7 @@ export default function AccountSecurity() {
         step: "success",
         error: null,
       }));
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- [AccountSecurity.tsx] motivo: navegação completa pós-associação para /definicoes, onde o Link não acomoda o redirecionamento | rever quando: a rota de associação passar a redirecionar com status 302 num endpoint próprio
       window.location.href = `/api/auth/github?voltar=${encodeURIComponent("/definicoes")}`;
       return;
     }

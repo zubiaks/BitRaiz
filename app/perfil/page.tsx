@@ -76,7 +76,7 @@ export default async function Page({ searchParams }: Props) {
       <div className="stack">
         <div className={styles.userCard}>
           {user.avatarUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element -- avatar de outro domínio, sem otimização do Next
+            // eslint-disable-next-line @next/next/no-img-element -- [perfil/page.tsx] motivo: avatar externo de dimensões variáveis sem domínio fixo no next.config | rever quando: migrar avatares para Cloudflare R2 ou detetar impacto em LCP/CLS
             <img
               className={styles.avatar}
               src={user.avatarUrl}

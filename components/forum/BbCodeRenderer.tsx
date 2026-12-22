@@ -114,7 +114,7 @@ function renderInlineNodes(
       case "image":
         return (
           <span key={key} className="my-2 block">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- [BbCodeRenderer.tsx] motivo: imagens [img] de BBCode com URL arbitrária, sem domínio configurável | rever quando: validar allowlist de domínios ou passar para next/image */}
             <img
               src={node.src}
               alt={node.alt}

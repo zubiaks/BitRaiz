@@ -100,7 +100,7 @@ export default function GlobalError({
             </button>
             {/* Navegação completa, não `<Link>`: nesta fronteira o router pode
                 ser exactamente o que falhou. */}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- [global-error.tsx] motivo: erro global em que o router pode ser exactamente o que falhou; navegação completa necessária | rever quando: ter um router estável na fronteira de erro */}
             <a
               href="/"
               style={{

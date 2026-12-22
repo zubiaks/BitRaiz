@@ -70,7 +70,7 @@ export function useAccountFavourites(): AccountFavourites {
   // setState nunca acontece de forma síncrona dentro do efeito — é o que o
   // lint não consegue ver sozinho. O comentário existe para quem o apagar.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- [useAccountFavourites.ts] motivo: load() só seta estado depois do await do fetch, sem ciclo síncrono | rever quando: extrair a recuperação inicial para uma chamada explícita
     void load();
   }, [load]);
 

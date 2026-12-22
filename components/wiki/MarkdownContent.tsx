@@ -162,7 +162,7 @@ export default function MarkdownContent({ source }: MarkdownContentProps) {
       if (isSafeHref(src)) {
         nodes.push(
           <figure className="mdFigure" key={index}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- [MarkdownContent.tsx] motivo: imagens de Markdown com URL arbitrária do autor, sem domínio configurável no next.config | rever quando: limitar domínios de imagem ou passar para next/image com allowlist */}
             <img src={src.trim()} alt={alt} loading="lazy" decoding="async" />
             {alt ? <figcaption>{alt}</figcaption> : null}
           </figure>,
