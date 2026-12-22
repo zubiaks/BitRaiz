@@ -1,6 +1,6 @@
 export const MEDIA_LIMITS = {
-  avatar: { maxBytes: 2 * 1024 * 1024, maxWidth: 512, maxHeight: 512 },
-  signature: { maxBytes: 1 * 1024 * 1024, maxWidth: 1024, maxHeight: 384 },
+  avatar: { maxBytes: 4 * 1024 * 1024, maxWidth: 800, maxHeight: 800 },
+  signature: { maxBytes: 2 * 1024 * 1024, maxWidth: 1600, maxHeight: 600 },
 } as const;
 
 export type MediaKind = "avatar" | "signature";
