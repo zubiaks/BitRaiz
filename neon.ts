@@ -35,6 +35,9 @@ import { defineConfig } from "@neon/config/v1";
 export default defineConfig({
   auth: true,
   dataApi: true,
+  buckets: {
+    media: { access: "public_read" },
+  },
 
   branch: (branch) => {
     // Branches que já existem ficam como estão: este ficheiro decide o que

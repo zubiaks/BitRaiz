@@ -82,7 +82,7 @@ beforeEach(async () => {
     } as unknown as CookiesReturn),
   );
 
-  await store.createIdentity("u1", "github", "111", null);
+  await store.createIdentity("u1", "github", "github-subject-42", null);
   await store.createSession(
     "u1",
     null,
@@ -119,7 +119,7 @@ describe("GET /api/auth/exportar", () => {
     expect(json.identities).toHaveLength(1);
     expect(json.identities[0].provider).toBe("github");
     expect(JSON.stringify(json)).not.toContain(tokenHash);
-    expect(JSON.stringify(json)).not.toContain("111");
+    expect(JSON.stringify(json)).not.toContain("github-subject-42");
 
     expect(json.sessions).toHaveLength(1);
     expect(json.sessions[0].authMethod).toBe("github");

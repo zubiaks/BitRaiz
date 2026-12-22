@@ -6,6 +6,7 @@ import { authEnabled, currentUser } from "@/lib/auth";
 import { spacesEnabled } from "@/lib/spaces";
 import { REAUTH_MESSAGE } from "@/lib/auth/step-up";
 import AreaHeader from "@/components/layout/AreaHeader";
+import { MediaUpload } from "@/components/profile/MediaUpload";
 import styles from "./Perfil.module.css";
 
 export const metadata: Metadata = {
@@ -103,6 +104,38 @@ export default async function Page({ searchParams }: Props) {
             </p>
           </div>
         </div>
+
+        <section className="stack" aria-labelledby="media-title">
+          <h2
+            id="media-title"
+            className={styles.dangerTitle}
+            style={{ color: "inherit" }}
+          >
+            Avatar e assinatura
+          </h2>
+          <div className="stack">
+            <div>
+              <p className={styles.fine} style={{ marginBottom: "0.5rem" }}>
+                Avatar
+              </p>
+              <MediaUpload
+                kind="avatar"
+                currentUrl={user.avatarUrl}
+                displayName={user.displayName}
+              />
+            </div>
+            <div>
+              <p className={styles.fine} style={{ marginBottom: "0.5rem" }}>
+                Assinatura
+              </p>
+              <MediaUpload
+                kind="signature"
+                currentUrl={user.signature}
+                displayName={user.displayName}
+              />
+            </div>
+          </div>
+        </section>
 
         <dl className={styles.details}>
           <div>
