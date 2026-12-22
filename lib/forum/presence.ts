@@ -31,6 +31,23 @@ export async function upsertPresence(
   );
 }
 
+export async function listOnlineUsers(
+  db: Dialect,
+  windowMs = PRESENCE_WINDOW_MS,
+): Promise<string[]> {
+  const cutoff = new Date(Date.now() - windowMs);
+  const { rows }: { rows: Record<string, unknown>[] } = await db.query(
+    `select distinct u.handle
+       from presence_sessions p
+       join users u on u.id = p.user_id::uuid
+       where p.user_id is not null
+         and p.last_seen_at >= $1
+       order by p.last_seen_at desc`,
+    [cutoff],
+  );
+  return rows.map((row) => String(row.handle ?? "")).filter(Boolean);
+}
+
 export async function countPresence(
   db: Dialect,
   windowMs = PRESENCE_WINDOW_MS,

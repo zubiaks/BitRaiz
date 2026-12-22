@@ -29,6 +29,64 @@ type Load = {
 
 type LinkStep = "idle" | "method" | "email" | "otp" | "passkey" | "success";
 
+type MethodItem = {
+  id: string;
+  label: string;
+  associated: boolean;
+  pending?: boolean;
+};
+
+function AssociationRow({
+  method,
+  onAssociate,
+}: {
+  method: MethodItem;
+  onAssociate: (id: string) => void;
+}) {
+  const isDisabled = method.associated || Boolean(method.pending);
+
+  return (
+    <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+      <span style={{ minWidth: 10 }}>{method.label}</span>
+      {method.associated && (
+        <span style={{ fontSize: "0.85rem", opacity: 0.75 }}>Associado</span>
+      )}
+      <button
+        type="button"
+        aria-label={
+          method.associated
+            ? `${method.label}: já associado`
+            : method.pending
+              ? `${method.label}: a associar`
+              : `${method.label}: associar`
+        }
+        disabled={isDisabled}
+        aria-disabled={isDisabled}
+        aria-pressed={method.associated}
+        title={
+          method.associated
+            ? `Este método já está associado`
+            : method.pending
+              ? "A associar…"
+              : undefined
+        }
+        onClick={() => onAssociate(method.id)}
+        style={{
+          minWidth: 110,
+          opacity: isDisabled ? 0.6 : 1,
+          cursor: isDisabled ? "not-allowed" : "pointer",
+        }}
+      >
+        {method.pending
+          ? "A associar…"
+          : method.associated
+            ? "Já associado"
+            : "Associar"}
+      </button>
+    </div>
+  );
+}
+
 const METHOD_LABEL: Record<string, string> = {
   github: "GitHub",
   magic_link: "Link mágico",
@@ -605,6 +663,9 @@ export default function AccountSecurity() {
   }
 
   const lastIdentity = load.identities.length <= 1;
+  const associatedProviders = new Set(
+    load.identities.map((identity) => identity.provider),
+  );
 
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
@@ -665,7 +726,7 @@ export default function AccountSecurity() {
           </p>
         ) : null}
 
-        {link.step !== "idle" && link.error ? (
+        {link.error ? (
           <p className="error" role="alert">
             {link.error}
           </p>
@@ -683,20 +744,31 @@ export default function AccountSecurity() {
 
           {link.step === "idle" ? (
             <>
-              <button
-                type="button"
-                onClick={() => void startLink("github")}
-                disabled={busy !== null}
-              >
-                Associar GitHub
-              </button>
-              <button
-                type="button"
-                onClick={() => void startPasskeyRegistration()}
-                disabled={busy !== null}
-              >
-                Associar passkey
-              </button>
+              <AssociationRow
+                method={{
+                  id: "github",
+                  label: "GitHub",
+                  associated: associatedProviders.has("github"),
+                }}
+                onAssociate={() => void startLink("github")}
+              />
+              <AssociationRow
+                method={{
+                  id: "magic_link",
+                  label: "Link mágico",
+                  associated: associatedProviders.has("magic_link"),
+                }}
+                onAssociate={() => void startLink("magic_link")}
+              />
+              <AssociationRow
+                method={{
+                  id: "passkey",
+                  label: "Passkey",
+                  associated: associatedProviders.has("passkey"),
+                  pending: busy === "passkey-send",
+                }}
+                onAssociate={() => void startPasskeyRegistration()}
+              />
             </>
           ) : null}
 

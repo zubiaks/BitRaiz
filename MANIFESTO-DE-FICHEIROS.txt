@@ -146,6 +146,7 @@
 ./app/espacos/page.tsx
 ./app/forum/[slug]/page.tsx
 ./app/forum/filters-bar.tsx
+./app/forum/layout.tsx
 ./app/forum/node/[nodeId]/page.tsx
 ./app/forum/novo/page.tsx
 ./app/forum/page.tsx
@@ -216,6 +217,7 @@
 ./components/forum/NotificationBadge.tsx
 ./components/forum/NotificationPreferences.test.tsx
 ./components/forum/NotificationPreferences.tsx
+./components/forum/OnlineUsersBar.tsx
 ./components/forum/PresenceHeartbeat.tsx
 ./components/forum/ThreadAuthorActions.tsx
 ./components/forum/ThreadMuteToggle.test.tsx

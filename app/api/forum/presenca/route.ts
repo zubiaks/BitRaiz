@@ -4,6 +4,7 @@ import { getPostgresDialect } from "@/lib/db/postgres";
 import {
   cleanupPresence,
   countPresence,
+  listOnlineUsers,
   upsertPresence,
 } from "@/lib/forum/presence";
 
@@ -30,8 +31,11 @@ export async function GET() {
   }
 
   try {
-    const presence = await countPresence(db);
-    return noStore(presence);
+    const [presence, utilizadores] = await Promise.all([
+      countPresence(db),
+      listOnlineUsers(db),
+    ]);
+    return noStore({ ...presence, utilizadores });
   } finally {
     // O dialect é partilhado em cache — não fecha por pedido.
   }

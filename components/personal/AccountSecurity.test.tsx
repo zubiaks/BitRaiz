@@ -150,4 +150,103 @@ describe("AccountSecurity", () => {
     });
     expect(link.getAttribute("href")).toBe("/entrar?voltar=/definicoes");
   });
+
+  it("desativa o botão de associar para método já associado e não chama fetch", async () => {
+    const fetchSpy = vi.fn(async () =>
+      response(200, { identities: [identity], sessions: [session] }),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+
+    render(<AccountSecurity />);
+
+    const button = await screen.findByRole("button", { name: /já associado/i });
+
+    expect((button as HTMLButtonElement).disabled).toBe(true);
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+
+    // Limpa as chamadas do carregamento inicial antes de verificar o clique.
+    fetchSpy.mockClear();
+
+    fireEvent.click(button);
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("volta ao início com erro quando o link já pertence a outra conta (409)", async () => {
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const method = init?.method ?? "GET";
+        if (url.includes("/api/auth/link/challenge") && method === "POST") {
+          return response(409, { error: "identity_in_use" });
+        }
+        if (url.includes("/api/auth/identities")) {
+          return response(200, { identities: [identity] });
+        }
+        return response(200, { sessions: [session] });
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<AccountSecurity />);
+
+    const magicButton = await screen.findByRole("button", {
+      name: /link mágico: associar/i,
+    });
+    fireEvent.click(magicButton);
+
+    const emailInput = await screen.findByLabelText(/E-mail para associar/);
+    fireEvent.change(emailInput, { target: { value: "outro@exemplo.pt" } });
+    fireEvent.click(screen.getByRole("button", { name: /Enviar código/ }));
+
+    expect(
+      await screen.findByText(/já está associado a outra conta/i),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText(/E-mail para associar/)).toBeNull();
+    expect(
+      screen.getByRole("button", { name: /link mágico: associar/i }),
+    ).toBeTruthy();
+  });
+
+  it("mantém o código quando a ligação já pertence a outra conta (409)", async () => {
+    const fetchMock = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const method = init?.method ?? "GET";
+        if (url.includes("/api/auth/link/challenge") && method === "POST") {
+          return response(200, { challengeId: "ch1", requiresOtp: true });
+        }
+        if (url.includes("/api/auth/link/complete") && method === "POST") {
+          return response(409, { error: "identity_in_use" });
+        }
+        if (url.includes("/api/auth/identities")) {
+          return response(200, { identities: [identity] });
+        }
+        return response(200, { sessions: [session] });
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<AccountSecurity />);
+
+    const magicButton = await screen.findByRole("button", {
+      name: /link mágico: associar/i,
+    });
+    fireEvent.click(magicButton);
+
+    const emailInput = await screen.findByLabelText(/E-mail para associar/);
+    fireEvent.change(emailInput, { target: { value: "outro@exemplo.pt" } });
+    fireEvent.click(screen.getByRole("button", { name: /Enviar código/ }));
+
+    const otpInput = await screen.findByLabelText(/Código de 6 dígitos/);
+    fireEvent.change(otpInput, { target: { value: "123456" } });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Associar com código/ }),
+    );
+
+    expect(await screen.findByText(/já pertence a outra conta/i)).toBeTruthy();
+    expect(screen.getByLabelText(/Código de 6 dígitos/)).toBeTruthy();
+    expect(screen.queryByText(/Método associado com sucesso/i)).toBeNull();
+  });
 });
