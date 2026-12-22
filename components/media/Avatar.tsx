@@ -6,9 +6,17 @@ interface AvatarProps {
   src: string | null;
   displayName: string;
   size?: number;
+  width?: number;
+  height?: number;
 }
 
-export function Avatar({ src, displayName, size = 40 }: AvatarProps) {
+export function Avatar({
+  src,
+  displayName,
+  size = 40,
+  width,
+  height,
+}: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const initials =
     displayName
@@ -17,6 +25,8 @@ export function Avatar({ src, displayName, size = 40 }: AvatarProps) {
       .slice(0, 2)
       .join("") || "?";
 
+  const boxWidth = width ?? size;
+  const boxHeight = height ?? size;
   const showImage = src && !failed;
 
   return (
@@ -25,25 +35,25 @@ export function Avatar({ src, displayName, size = 40 }: AvatarProps) {
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        width: size,
-        height: size,
-        minWidth: size,
-        minHeight: size,
-        borderRadius: "9999px",
+        width: boxWidth,
+        height: boxHeight,
+        minWidth: boxWidth,
+        minHeight: boxHeight,
+        borderRadius: "0.5rem",
         overflow: "hidden",
         background: "color-mix(in srgb, var(--muted) 70%, transparent)",
-        fontSize: Math.round(size / 3.2) + "px",
+        fontSize: Math.round(Math.min(boxWidth, boxHeight) / 3.2) + "px",
         fontWeight: 700,
         lineHeight: 1,
       }}
     >
       {showImage ? (
-        // eslint-disable-next-line @next/next/no-img-element -- [Avatar.tsx] motivo: avatar de utilizador com URL R2 de dimensão variável e fallback para iniciais | rever quando: migrar avatares para next/image com domínio R2 configurado
+        // eslint-disable-next-line @next/next/no-img-element -- [Avatar.tsx] motivo: avatar de utilizador com URL de storage de dimensão variável e fallback para iniciais | rever quando: migrar avatares para next/image com domínio de storage configurado
         <img
           src={src}
           alt=""
-          width={size}
-          height={size}
+          width={boxWidth}
+          height={boxHeight}
           style={{
             width: "100%",
             height: "100%",
