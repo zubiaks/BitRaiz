@@ -151,16 +151,22 @@ describe("components/forum/ThreadMuteToggle", () => {
 
     fireEvent.click(button);
 
+    // Garante que o PATCH foi efetivamente disparado antes de afirmar o estado final.
     await waitFor(() => {
-      expect(
-        screen
-          .getByRole("button", { name: /Silenciar tópico/ })
-          .getAttribute("aria-pressed"),
-      ).toBe("false");
-      expect(screen.queryByRole("status")).not.toBeNull();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
-    const status = screen.getByRole("status");
+    // findByRole faz polling assíncrono: espera pelo role="status" com a
+    // mensagem de erro final, eliminando a corrida entre o fetch simulado e a
+    // leitura síncrona do nó (flake sob carga do pre-push).
+    const status = await screen.findByRole("status", undefined, {
+      timeout: 5000,
+    });
     expect(status.textContent).toContain("Não foi possível atualizar");
+    expect(
+      screen
+        .getByRole("button", { name: /Silenciar tópico/ })
+        .getAttribute("aria-pressed"),
+    ).toBe("false");
   });
 });
