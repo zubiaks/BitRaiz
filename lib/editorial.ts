@@ -274,7 +274,7 @@ function parseScoreBreakdown(
       throw new Error();
     }
 
-    return parsed.map((item, index) => {
+    return parsed.map((item) => {
       if (
         !item ||
         typeof item.label !== "string" ||
