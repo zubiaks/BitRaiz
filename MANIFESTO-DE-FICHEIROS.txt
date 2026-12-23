@@ -644,6 +644,6 @@
 ./tests/wiki-frontmatter.test.ts
 ./tsconfig.json
 ./tsconfig.tsbuildinfo
-./vercel.json
 ./types/README.md
+./vercel.json
 ./vitest.config.mts
