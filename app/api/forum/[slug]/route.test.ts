@@ -80,7 +80,7 @@ describe("/api/forum/[slug]", () => {
 
     const res = await POST(
       new NextRequest(
-        "http://localhost/api/forum/arp-gratuito-e-conflitos-vlan",
+        "http://localhost/api/forum/resolver-conflito-merge-git",
         {
           method: "POST",
           body: JSON.stringify({ author: "X", body: "Olá mundo" }),
@@ -94,30 +94,35 @@ describe("/api/forum/[slug]", () => {
   });
 
   it("chama dispatchReplyNotifications com dados da resposta persistida", async () => {
+    const criado = await createForumThread({
+      title: "Resolver conflito merge git",
+      body: "Teste de resposta com resolução de conflitos de merge.",
+      category: "ajuda",
+    });
+    if (!criado.ok) throw new Error("Falha ao criar tópico de teste");
+    const slug = criado.thread.slug;
+
     vi.mocked(currentUser).mockResolvedValue({
       id: "user-actor",
       handle: "actor",
     } as never);
 
     const res = await POST(
-      new NextRequest(
-        "http://localhost/api/forum/arp-gratuito-e-conflitos-vlan",
-        {
-          method: "POST",
-          body: JSON.stringify({
-            author: "Actor",
-            body: "Concordo @alice e @bob",
-          }),
-        },
-      ),
-      context("arp-gratuito-e-conflitos-vlan"),
+      new NextRequest(`http://localhost/api/forum/${slug}`, {
+        method: "POST",
+        body: JSON.stringify({
+          author: "Actor",
+          body: "Concordo @alice e @bob",
+        }),
+      }),
+      context(slug),
     );
 
     expect(res.status).toBe(201);
 
     expect(dispatchReplyNotifications).toHaveBeenCalledTimes(1);
     const call = vi.mocked(dispatchReplyNotifications).mock.calls[0][0];
-    expect(call.threadSlug).toBe("arp-gratuito-e-conflitos-vlan");
+    expect(call.threadSlug).toBe(slug);
     expect(call.replyId).toEqual(expect.any(String));
     expect(call.actorUserId).toBe("user-actor");
     expect(call.threadAuthorUserId).toBe("");
@@ -141,7 +146,7 @@ describe("/api/forum/[slug]", () => {
     const criado = await createForumThread({
       title: "Tópico com autor identificado",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor do Tópico",
       authorId: "user-thread-author",
     });
@@ -193,7 +198,7 @@ describe("/api/forum/[slug]", () => {
 
     const res = await POST(
       new NextRequest(
-        "http://localhost/api/forum/arp-gratuito-e-conflitos-vlan",
+        "http://localhost/api/forum/resolver-conflito-merge-git",
         {
           method: "POST",
           body: JSON.stringify({ author: "X" }),
@@ -213,7 +218,7 @@ describe("/api/forum/[slug]", () => {
     } as never);
 
     const req = new NextRequest(
-      "http://localhost/api/forum/arp-gratuito-e-conflitos-vlan",
+      "http://localhost/api/forum/resolver-conflito-merge-git",
       { method: "POST", body: "não é json" },
     );
 
@@ -233,7 +238,7 @@ describe("/api/forum/[slug]", () => {
     const criado = await createForumThread({
       title: "Título original",
       body: "Corpo original com mais de dez caracteres.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-author",
     });
@@ -266,7 +271,7 @@ describe("/api/forum/[slug]", () => {
 
     const res = await PATCH(
       new NextRequest(
-        "http://localhost/api/forum/arp-gratuito-e-conflitos-vlan",
+        "http://localhost/api/forum/resolver-conflito-merge-git",
         {
           method: "PATCH",
           body: JSON.stringify({ title: "Novo título" }),
@@ -288,7 +293,7 @@ describe("/api/forum/[slug]", () => {
     const criado = await createForumThread({
       title: "Tópico do autor",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-autor",
     });
@@ -317,7 +322,7 @@ describe("/api/forum/[slug]", () => {
     const criado = await createForumThread({
       title: "Tópico trancado",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-autor",
       locked: true,
@@ -348,7 +353,7 @@ describe("/api/forum/[slug]", () => {
     const criado = await createForumThread({
       title: "Tópico para remover",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-autor",
     });
@@ -373,7 +378,7 @@ describe("/api/forum/[slug]", () => {
 
     const res = await DELETE(
       new NextRequest(
-        "http://localhost/api/forum/arp-gratuito-e-conflitos-vlan",
+        "http://localhost/api/forum/resolver-conflito-merge-git",
         {
           method: "DELETE",
         },
@@ -394,7 +399,7 @@ describe("/api/forum/[slug]", () => {
     const criado = await createForumThread({
       title: "Tópico do autor",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-autor",
     });
@@ -431,7 +436,7 @@ describe("/api/forum/[slug]/[replyId]", () => {
     const criado = await createForumThread({
       title: "Tópico",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-autor",
     });
@@ -479,7 +484,7 @@ describe("/api/forum/[slug]/[replyId]", () => {
     const criado = await createForumThread({
       title: "Tópico",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-autor",
     });
@@ -516,7 +521,7 @@ describe("/api/forum/[slug]/[replyId]", () => {
     const criado = await createForumThread({
       title: "Tópico",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Autor",
       authorId: "user-autor",
     });

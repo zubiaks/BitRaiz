@@ -72,7 +72,7 @@ export function MediaUpload({
     <div className="stack" style={{ gap: "0.75rem" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
         {kind === "avatar" ? (
-          <Avatar src={previewUrl} displayName={displayName} size={72} />
+          <Avatar src={previewUrl} displayName={displayName} size={120} />
         ) : (
           <Signature src={previewUrl} />
         )}

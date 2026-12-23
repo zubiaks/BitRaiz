@@ -2,10 +2,12 @@ import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { appendAuditEntry } from "@/lib/admin/audit";
+import { getPostgresDialect } from "@/lib/db/postgres";
 import { createForumThread, getForumThreads } from "@/lib/forum";
 import { subjectFromAuthUser, userCan } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
 import { validateForumPostPayload } from "@/lib/forum/post-payload";
+import { markMediaUploadsAttached } from "@/lib/media/uploads";
 import type { ForumNodeBranch } from "@/lib/forum/tree";
 import { applyForumFilters, parseForumFilters } from "@/lib/forum/filters";
 
@@ -112,6 +114,53 @@ export async function POST(request: Request) {
       ? (payload as Record<string, unknown>)
       : {};
 
+  // Validação de categoryId e prefixId (taxonomia nova)
+  const categoryId =
+    typeof rawRecord.categoryId === "string" ? rawRecord.categoryId.trim() : "";
+  const prefixId =
+    typeof rawRecord.prefixId === "string" ? rawRecord.prefixId.trim() : null;
+
+  if (categoryId) {
+    const cRes = await (
+      await getPostgresDialect()
+    ).query(
+      `select id, is_staff_only from forum_categories where id = $1 limit 1`,
+      [categoryId],
+    );
+    const cat = cRes.rows[0];
+    if (!cat) {
+      return NextResponse.json({ error: "Área inválida." }, { status: 400 });
+    }
+    const isStaff =
+      userCan(user, "forum:moderate") || userCan(user, "forum:moderate_all");
+    if (cat.is_staff_only && !isStaff) {
+      return NextResponse.json(
+        { error: "Sem permissão para esta área." },
+        { status: 403 },
+      );
+    }
+  }
+  if (prefixId) {
+    const pRes = await (
+      await getPostgresDialect()
+    ).query(
+      `select id, is_staff_only from forum_prefixes where id = $1 limit 1`,
+      [prefixId],
+    );
+    const pref = pRes.rows[0];
+    if (!pref) {
+      return NextResponse.json({ error: "Prefixo inválido." }, { status: 400 });
+    }
+    const isStaff =
+      userCan(user, "forum:moderate") || userCan(user, "forum:moderate_all");
+    if (pref.is_staff_only && !isStaff) {
+      return NextResponse.json(
+        { error: "Sem permissão para este prefixo." },
+        { status: 403 },
+      );
+    }
+  }
+
   const result = await createForumThread({
     title: data.title,
     body: data.body,
@@ -128,11 +177,17 @@ export async function POST(request: Request) {
     nodeId: data.nodeId,
     pinned: data.pinned,
     locked: data.locked,
+    categoryId,
+    prefixId,
   });
 
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 400 });
   }
+
+  await markMediaUploadsAttached(data.mediaKeys).catch(() => {
+    // Não falha a criação do tópico se a marcação de anexos falhar.
+  });
 
   if (data.announceInStaff) {
     await appendAuditEntry({

@@ -44,20 +44,39 @@ describe("lib/forum/store", () => {
 
     expect(threads).toHaveLength(SEED_FORUM_THREADS.length);
     expect(threads.map((t) => t.id)).toEqual(
-      expect.arrayContaining(["seed-arp", "seed-linux-ssh"]),
+      expect.arrayContaining(["seed-nginx-502", "seed-lab-dns"]),
     );
   });
 
   it("filtra tópicos por categoria, estado aberto e pesquisa textual", async () => {
-    const redes = await listForumThreads({ category: "redes" });
-    expect(redes.every((t) => t.category === "redes")).toBe(true);
+    const redes = await listForumThreads({ category: "ajuda" });
+    expect(redes.every((t) => t.category === "ajuda")).toBe(true);
 
     const abertos = await listForumThreads({ onlyOpen: true });
     expect(abertos.every((t) => !t.resolved)).toBe(true);
 
     const porTag = await listForumThreads({ q: "authorized_keys" });
     expect(porTag).toHaveLength(1);
-    expect(porTag[0]?.slug).toBe("ssh-chaves-e-permissoes-vm-linux");
+    expect(porTag[0]?.slug).toBe("chaves-ssh-permissoes-vm");
+  });
+
+  it("filtra tópicos por prefixo (slug)", async () => {
+    const criado = await createForumThread({
+      title: "Tópico com prefixo de teste",
+      body: "Corpo do tópico.",
+      category: "ajuda",
+      prefixId: "duvida",
+    });
+    expect(criado.ok).toBe(true);
+    if (!criado.ok) return;
+    const id = criado.thread.id;
+
+    const porPrefixo = await listForumThreads({ prefix: "duvida" });
+    expect(porPrefixo.some((t) => t.id === id)).toBe(true);
+    expect(porPrefixo.every((t) => t.prefixId === "duvida")).toBe(true);
+
+    const outro = await listForumThreads({ prefix: "bug" });
+    expect(outro.some((t) => t.id === id)).toBe(false);
   });
 
   it("devolve null quando o slug não existe", async () => {
@@ -68,7 +87,7 @@ describe("lib/forum/store", () => {
     const tituloCurto = await createForumThread({
       title: "DNS",
       body: "Descrição válida com mais de dez caracteres.",
-      category: "redes",
+      category: "ajuda",
     });
     expect(tituloCurto).toEqual({
       ok: false,
@@ -78,7 +97,7 @@ describe("lib/forum/store", () => {
     const corpoCurto = await createForumThread({
       title: "Problema com DHCP",
       body: "curto",
-      category: "redes",
+      category: "ajuda",
     });
     expect(corpoCurto).toEqual({
       ok: false,
@@ -101,7 +120,7 @@ describe("lib/forum/store", () => {
     const primeiro = await createForumThread({
       title: "DHCP Relay entre VLANs",
       body: "Como validar o helper address no router da aula prática.",
-      category: "redes",
+      category: "ajuda",
       tags: tagsInput,
       labHref: "/laboratorios/redes/laboratorio-002-dns",
     });
@@ -119,7 +138,7 @@ describe("lib/forum/store", () => {
     const segundo = await createForumThread({
       title: "DHCP Relay entre VLANs",
       body: "Segunda tentativa com o mesmo título para testar colisão de slug.",
-      category: "redes",
+      category: "ajuda",
       labHref: "https://exemplo.invalid/externo",
     });
 
@@ -153,7 +172,7 @@ describe("lib/forum/store", () => {
       error: "Tópico não encontrado.",
     });
 
-    const adicionada = await addForumReply("arp-gratuito-e-conflitos-vlan", {
+    const adicionada = await addForumReply("resolver-conflito-merge-git", {
       author: "Inês",
       body: "Confirma também o arp -d no cliente antes de repetir o ping.",
     });
@@ -165,16 +184,16 @@ describe("lib/forum/store", () => {
 
     const encontrados = await listForumThreads({ q: "arp -d" });
     expect(
-      encontrados.some((t) => t.slug === "arp-gratuito-e-conflitos-vlan"),
+      encontrados.some((t) => t.slug === "resolver-conflito-merge-git"),
     ).toBe(true);
 
     const resolvido = await toggleForumThreadResolved(
-      "arp-gratuito-e-conflitos-vlan",
+      "resolver-conflito-merge-git",
     );
     expect(resolvido?.resolved).toBe(true);
 
     const reaberto = await toggleForumThreadResolved(
-      "arp-gratuito-e-conflitos-vlan",
+      "resolver-conflito-merge-git",
     );
     expect(reaberto?.resolved).toBe(false);
 
@@ -201,7 +220,7 @@ describe("lib/forum/store", () => {
     const criado = await createForumThread({
       title: "Tópico com autor identificado",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Ana",
       authorId: "user-123",
     });
@@ -214,7 +233,7 @@ describe("lib/forum/store", () => {
     const criado = await createForumThread({
       title: "Tópico sem autor identificado",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Ana",
     });
     expect(criado.ok).toBe(true);

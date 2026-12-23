@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { authEnabled, currentUser } from "@/lib/auth";
 import { githubConfig } from "@/lib/auth/github";
+import { googleConfig } from "@/lib/auth/google";
 import { safeReturnTo } from "@/lib/auth/tokens";
 import { emailAuthEnabled } from "@/lib/email";
 import { EmailLoginMethods } from "@/components/auth/EmailLoginMethods";
@@ -43,6 +44,7 @@ export default async function Page({ searchParams }: Props) {
 
   const user = await currentUser();
   const githubReady = authEnabled() && githubConfig() !== null;
+  const googleReady = authEnabled() && googleConfig() !== null;
   const emailReady = emailAuthEnabled();
   const showConfirm = Boolean(token) && !erro;
   const returnTo = safeReturnTo(voltar);
@@ -92,6 +94,19 @@ export default async function Page({ searchParams }: Props) {
                       }`}
                     >
                       Entrar com o GitHub
+                    </a>
+                  </div>
+                ) : null}
+
+                {googleReady ? (
+                  <div className="cluster">
+                    <a
+                      className="actionPrimary"
+                      href={`/api/auth/google${
+                        voltar ? `?voltar=${encodeURIComponent(voltar)}` : ""
+                      }`}
+                    >
+                      Entrar com o Google
                     </a>
                   </div>
                 ) : null}

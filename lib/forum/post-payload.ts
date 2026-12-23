@@ -25,6 +25,7 @@ export type ValidatedForumPostInput = {
   pinned: boolean;
   locked: boolean;
   announceInStaff: boolean;
+  mediaKeys: string[];
 };
 
 export type ForumPostValidationResult =
@@ -52,7 +53,7 @@ function normalizeCategory(value: unknown): ForumCategory {
   ) {
     return value as ForumCategory;
   }
-  return "redes";
+  return "ajuda";
 }
 
 function normalizeTags(value: unknown): string[] {
@@ -148,6 +149,11 @@ export function validateForumPostPayload(
     };
   }
 
+  const rawMediaKeys = rawBody.mediaKeys;
+  const mediaKeys: string[] = Array.isArray(rawMediaKeys)
+    ? rawMediaKeys.filter((k): k is string => typeof k === "string")
+    : [];
+
   return {
     ok: true,
     data: {
@@ -160,6 +166,7 @@ export function validateForumPostPayload(
       pinned: canModerate ? requestedPin : false,
       locked: canModerate ? requestedLock : false,
       announceInStaff: canStaffAnnounce ? requestedAnnounce : false,
+      mediaKeys,
     },
   };
 }

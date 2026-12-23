@@ -20,7 +20,8 @@ export type AreaId =
   | "personal"
   | "account"
   | "blogs"
-  | "reviews";
+  | "reviews"
+  | "pm";
 
 export type AreaTheme = {
   id: AreaId;
@@ -124,6 +125,14 @@ export const AREA_THEMES: Record<AreaId, AreaTheme> = {
     headerBg: "color-mix(in srgb, #d97706 20%, var(--surface))",
     accent: "#fcd34d",
   },
+  pm: {
+    id: "pm",
+    label: "Mensagens",
+    brand: "#0ea5e9",
+    ink: "#ffffff",
+    headerBg: "color-mix(in srgb, #0ea5e9 20%, var(--surface))",
+    accent: "#38bdf8",
+  },
 } as const;
 
 /** Deteta a área atual a partir do pathname. */
@@ -140,6 +149,8 @@ export function areaFromPathname(pathname: string): AreaId {
   if (pathname.startsWith("/meu-espaco")) return "spaces";
   if (pathname.startsWith("/blogs")) return "blogs";
   if (pathname.startsWith("/reviews")) return "reviews";
+  if (pathname.startsWith("/mensagens") || pathname.startsWith("/pm"))
+    return "pm";
   return "home";
 }
 

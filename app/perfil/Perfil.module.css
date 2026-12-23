@@ -1,6 +1,12 @@
 /* Perfil — só o que é próprio desta página.
    Largura, espaçamento, ações e avisos vêm de globals.css. */
 
+.profilePage {
+  width: min(64rem, calc(100dvw - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
 .title {
   margin: 0;
   font-size: clamp(1.6rem, 3.5vw, 2.1rem);
@@ -17,8 +23,8 @@
 .avatar,
 .avatarFallback {
   flex: 0 0 auto;
-  width: 72px;
-  height: 72px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   border: 1px solid var(--border);
 }
@@ -29,7 +35,7 @@
   justify-content: center;
   background: var(--surface-overlay);
   color: var(--muted);
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 700;
 }
 

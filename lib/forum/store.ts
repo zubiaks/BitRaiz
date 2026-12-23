@@ -127,6 +127,7 @@ async function writeAllThreads(threads: StoredForumThread[]): Promise<void> {
 
 export type ListForumQuery = {
   category?: string;
+  prefix?: string;
   q?: string;
   onlyOpen?: boolean;
 };
@@ -142,6 +143,7 @@ export async function listForumThreads(
       if (query.category && isForumCategory(query.category)) {
         if (thread.category !== query.category) return false;
       }
+      if (query.prefix && thread.prefixId !== query.prefix) return false;
       if (query.onlyOpen && thread.resolved) return false;
       if (!q) return true;
 
@@ -185,6 +187,8 @@ export type CreateForumThreadInput = {
   nodeId?: unknown;
   pinned?: unknown;
   locked?: unknown;
+  categoryId?: unknown;
+  prefixId?: unknown;
 };
 
 export async function createForumThread(
@@ -196,7 +200,7 @@ export async function createForumThread(
   const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
   const category: ForumCategory = isForumCategory(input.category)
     ? input.category
-    : "duvidas";
+    : "ajuda";
   const author =
     normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
   const authorId =
@@ -219,9 +223,16 @@ export async function createForumThread(
   const slugTaken = threads.some((t) => t.slug === baseSlug);
   const suffix = slugTaken ? `-${Date.now().toString(36).slice(-4)}` : "";
 
+  const maxShortId =
+    threads.reduce(
+      (max, t) => (t.shortId != null && t.shortId > max ? t.shortId : max),
+      0,
+    ) + 1;
+
   const thread: StoredForumThread = {
     id: `thread-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
     slug: `${baseSlug}${suffix}`,
+    shortId: maxShortId,
     category,
     title,
     body,
@@ -233,6 +244,7 @@ export async function createForumThread(
     nodeId: normaliseNodeId(input.nodeId),
     pinned: input.pinned === true,
     locked: input.locked === true,
+    prefixId: typeof input.prefixId === "string" ? input.prefixId : null,
     resolved: false,
     createdAt: new Date().toISOString(),
     replies: [],
@@ -325,6 +337,130 @@ export async function toggleForumThreadLocked(
   return updated;
 }
 
+export async function getForumThreadByShortId(
+  shortId: number,
+): Promise<StoredForumThread | null> {
+  const threads = await readAllThreads();
+  return threads.find((thread) => thread.shortId === shortId) ?? null;
+}
+
+export type ListRepliesQuery = {
+  page?: number;
+  pageSize?: number;
+};
+
+export async function listForumReplies(
+  threadId: string,
+  query: ListRepliesQuery = {},
+): Promise<{
+  replies: ForumReply[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}> {
+  const threads = await readAllThreads();
+  const thread = threads.find((t) => t.id === threadId);
+  if (!thread) {
+    return { replies: [], total: 0, page: 1, pageSize: 20, totalPages: 0 };
+  }
+
+  const page = Math.max(1, query.page ?? 1);
+  const pageSize = Math.max(1, query.pageSize ?? 20);
+  const total = thread.replies.length;
+  const totalPages = Math.ceil(total / pageSize);
+  const start = (page - 1) * pageSize;
+  const replies = thread.replies.slice(start, start + pageSize);
+
+  return { replies, total, page, pageSize, totalPages };
+}
+
+export async function toggleForumThreadSolution(
+  slug: string,
+  replyId: string,
+): Promise<StoredForumThread | null> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) return null;
+
+  const thread = threads[index];
+  const replyExists = thread.replies.some((r) => r.id === replyId);
+  if (!replyExists) return null;
+
+  const nextSolutionId = thread.solutionReplyId === replyId ? null : replyId;
+
+  const updated: StoredForumThread = {
+    ...thread,
+    solutionReplyId: nextSolutionId,
+    resolved: nextSolutionId !== null,
+  };
+
+  const next = [...threads];
+  next[index] = updated;
+  await writeAllThreads(next);
+  return updated;
+}
+
+export async function setForumThreadSolution(
+  slug: string,
+  replyId: string | null,
+): Promise<StoredForumThread | null> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) return null;
+
+  const thread = threads[index];
+  if (replyId !== null) {
+    const replyExists = thread.replies.some((r) => r.id === replyId);
+    if (!replyExists) return null;
+  }
+
+  const updated: StoredForumThread = {
+    ...thread,
+    solutionReplyId: replyId,
+    resolved: replyId !== null,
+  };
+
+  const next = [...threads];
+  next[index] = updated;
+  await writeAllThreads(next);
+  return updated;
+}
+
+export async function deleteForumThreadByAuthor(
+  slug: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const threads = await readAllThreads();
+  const index = threads.findIndex((t) => t.slug === slug);
+  if (index === -1) {
+    return { ok: false, error: "Tópico não encontrado." };
+  }
+
+  const thread = threads[index];
+  // Não permite apagar se existirem respostas de outros utilizadores.
+  const hasOtherReplies = thread.replies.some(
+    (r) => r.authorId && r.authorId !== thread.authorId,
+  );
+  if (hasOtherReplies) {
+    return {
+      ok: false,
+      error:
+        "Não é possível apagar este tópico porque já tem respostas de outros utilizadores.",
+    };
+  }
+
+  const next: StoredForumThread = {
+    ...threads[index],
+    deletedByAuthorAt: new Date().toISOString(),
+    body: "",
+  };
+
+  const nextThreads = [...threads];
+  nextThreads[index] = next;
+  await writeAllThreads(nextThreads);
+  return { ok: true };
+}
+
 export async function editForumThread(
   slug: string,
   input: { title?: unknown; body?: unknown },
@@ -363,27 +499,6 @@ export async function editForumThread(
   nextThreads[index] = next;
   await writeAllThreads(nextThreads);
   return { ok: true, thread: next };
-}
-
-export async function deleteForumThreadByAuthor(
-  slug: string,
-): Promise<{ ok: true } | { ok: false; error: string }> {
-  const threads = await readAllThreads();
-  const index = threads.findIndex((t) => t.slug === slug);
-  if (index === -1) {
-    return { ok: false, error: "Tópico não encontrado." };
-  }
-
-  const next: StoredForumThread = {
-    ...threads[index],
-    deletedByAuthorAt: new Date().toISOString(),
-    body: "",
-  };
-
-  const nextThreads = [...threads];
-  nextThreads[index] = next;
-  await writeAllThreads(nextThreads);
-  return { ok: true };
 }
 
 export async function editForumReply(
@@ -462,6 +577,51 @@ export async function deleteForumReplyByAuthor(
   nextThreads[index] = next;
   await writeAllThreads(nextThreads);
   return { ok: true };
+}
+
+export async function anonymizeForumUser(
+  userId: string,
+): Promise<{ threadsAnonymised: number; repliesAnonymised: number }> {
+  const threads = await readAllThreads();
+  let threadsAnonymised = 0;
+  let repliesAnonymised = 0;
+
+  const next = threads.map((thread) => {
+    let changed = false;
+    let nextThread = thread;
+
+    if (thread.authorId === userId) {
+      nextThread = {
+        ...nextThread,
+        author: "[Utilizador Eliminado]",
+        authorId: null,
+      };
+      changed = true;
+      threadsAnonymised += 1;
+    }
+
+    const nextReplies = nextThread.replies.map((reply) => {
+      if (reply.authorId === userId) {
+        repliesAnonymised += 1;
+        return {
+          ...reply,
+          author: "[Utilizador Eliminado]",
+          authorId: null,
+        };
+      }
+      return reply;
+    });
+
+    if (nextReplies !== nextThread.replies) {
+      nextThread = { ...nextThread, replies: nextReplies };
+      changed = true;
+    }
+
+    return changed ? nextThread : thread;
+  });
+
+  await writeAllThreads(next);
+  return { threadsAnonymised, repliesAnonymised };
 }
 
 export async function hideForumReply(

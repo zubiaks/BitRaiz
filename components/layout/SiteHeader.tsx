@@ -19,6 +19,7 @@ import { areaTheme } from "@/lib/area";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
+import NotificationBell from "./NotificationBell";
 import { authEnabled } from "@/lib/auth/client";
 import styles from "./SiteHeader.module.css";
 
@@ -143,6 +144,7 @@ export default function SiteHeader({
 
         <div className={styles.trailing}>
           <ThemeToggle compact />
+          {user ? <NotificationBell initialUnread={0} /> : null}
           <button
             ref={toggleRef}
             type="button"

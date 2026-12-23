@@ -140,7 +140,7 @@ function mapThreadRow(
   const rawCategory = asString(row.category);
   const category: ForumCategory = isForumCategory(rawCategory)
     ? rawCategory
-    : "duvidas";
+    : "ajuda";
 
   const rowVibe = asNullableString(row.vibe);
   const vibe = rowVibe
@@ -155,10 +155,14 @@ function mapThreadRow(
     typeof row.locked === "boolean"
       ? row.locked
       : (metaOverride?.locked ?? false);
+  const shortId = typeof row.short_id === "number" ? row.short_id : undefined;
+  const solutionReplyId = asNullableString(row.solution_reply_id);
+  const prefixId = asNullableString(row.prefix_id);
 
   return {
     id: asString(row.id),
     slug: asString(row.slug),
+    ...(shortId !== undefined ? { shortId } : {}),
     category,
     title: asString(row.title),
     body: asString(row.body),
@@ -167,6 +171,7 @@ function mapThreadRow(
     tags: parseTagsColumn(row.tags),
     labHref: asNullableString(row.lab_href),
     resolved: asBoolean(row.resolved),
+    ...(solutionReplyId !== undefined ? { solutionReplyId } : {}),
     createdAt: toIso(row.created_at),
     editedAt: toIsoOrNull(row.edited_at),
     deletedByAuthorAt: toIsoOrNull(row.deleted_by_author_at),
@@ -175,6 +180,7 @@ function mapThreadRow(
     ...(nodeId ? { nodeId } : {}),
     pinned,
     locked,
+    prefixId,
   };
 }
 
@@ -191,7 +197,7 @@ export class PostgresForumStore implements ForumStore {
     if (this.supportsExtendedCols !== null) return this.supportsExtendedCols;
     try {
       await this.db.query(
-        `select edited_at, deleted_by_author_at, vibe, node_id, pinned, locked from forum_threads limit 0`,
+        `select edited_at, deleted_by_author_at, vibe, node_id, pinned, locked, short_id, solution_reply_id, prefix_id from forum_threads limit 0`,
       );
       this.supportsExtendedCols = true;
     } catch {
@@ -206,7 +212,7 @@ export class PostgresForumStore implements ForumStore {
   ): Promise<StoredForumThread | null> {
     const ext = await this.hasExtendedColumns();
     const selectCols = ext
-      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, edited_at, deleted_by_author_at, vibe, node_id, pinned, locked"
+      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, edited_at, deleted_by_author_at, vibe, node_id, pinned, locked, short_id, solution_reply_id, prefix_id"
       : "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at";
 
     const { rows }: QueryResult = await db.query(
@@ -247,11 +253,15 @@ export class PostgresForumStore implements ForumStore {
     if (query.onlyOpen) {
       conditions.push(`resolved = false`);
     }
+    if (query.prefix && ext) {
+      params.push(query.prefix);
+      conditions.push(`prefix_id = $${params.length}`);
+    }
 
     const where =
       conditions.length > 0 ? `where ${conditions.join(" and ")}` : "";
     const selectCols = ext
-      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, edited_at, deleted_by_author_at, vibe, node_id, pinned, locked"
+      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, edited_at, deleted_by_author_at, vibe, node_id, pinned, locked, short_id, solution_reply_id, prefix_id"
       : "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at";
 
     const { rows }: QueryResult = await this.db.query(
@@ -333,7 +343,7 @@ export class PostgresForumStore implements ForumStore {
     const body = normaliseText(input.body, FORUM_LIMITS.bodyMax);
     const category: ForumCategory = isForumCategory(input.category)
       ? input.category
-      : "duvidas";
+      : "ajuda";
     const author =
       normaliseText(input.author, FORUM_LIMITS.authorMax) || "Membro";
     const authorId =
@@ -368,14 +378,27 @@ export class PostgresForumStore implements ForumStore {
     const pinned = input.pinned === true;
     const locked = input.locked === true;
     const now = new Date().toISOString();
+    const categoryId =
+      typeof input.categoryId === "string" && input.categoryId
+        ? String(input.categoryId)
+        : null;
+    const prefixId =
+      typeof input.prefixId === "string" && input.prefixId
+        ? String(input.prefixId)
+        : null;
+
+    const shortIdRes = await this.db.query(
+      `select coalesce(max(short_id), 0) as max_id from forum_threads`,
+    );
+    const shortId = Number(shortIdRes.rows[0]?.max_id ?? 0) + 1;
 
     const ext = await this.hasExtendedColumns();
     const { rows } = ext
       ? await this.db.query(
           `insert into forum_threads (
-             id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at, vibe, node_id, pinned, locked
-           ) values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, false, $10, $11, $12, $13, $14, $15)
-           returning id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked`,
+             id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at, vibe, node_id, pinned, locked, short_id, category_id, prefix_id
+           ) values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, false, $10, $11, $12, $13, $14, $15, $16, $17, $18)
+           returning id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked, short_id`,
           [
             id,
             slug,
@@ -392,6 +415,9 @@ export class PostgresForumStore implements ForumStore {
             nodeId ?? null,
             pinned,
             locked,
+            shortId,
+            categoryId,
+            prefixId,
           ],
         )
       : await this.db.query(
@@ -418,6 +444,18 @@ export class PostgresForumStore implements ForumStore {
     if (!row) {
       return { ok: false, error: "Falha ao criar o tópico." };
     }
+
+    // Sincroniza contadores da área.
+    await this.db
+      .query(
+        `update forum_categories
+          set threads_count = threads_count + 1,
+              last_thread_id = $1,
+              last_activity_at = $2
+        where id = (select category_id from forum_threads where id = $1)`,
+        [id, now],
+      )
+      .catch(() => {});
 
     if (!ext) {
       this.metaByThreadId.set(id, { vibe, nodeId, pinned, locked });
@@ -488,6 +526,17 @@ export class PostgresForumStore implements ForumStore {
         threadId,
       ]);
 
+      await tx
+        .query(
+          `update forum_categories
+            set replies_count = replies_count + 1,
+                last_thread_id = $1,
+                last_activity_at = $2
+          where id = (select category_id from forum_threads where id = $1)`,
+          [threadId, now],
+        )
+        .catch(() => {});
+
       const updated = await this.fetchThreadBySlug(tx, slug);
       if (!updated) {
         return { ok: false, error: "Tópico não encontrado." };
@@ -524,6 +573,156 @@ export class PostgresForumStore implements ForumStore {
       if (res.rows.length === 0) return null;
       return this.fetchThreadBySlug(tx, slug);
     });
+  }
+
+  async getThreadByShortId(shortId: number): Promise<StoredForumThread | null> {
+    const ext = await this.hasExtendedColumns();
+    const selectCols = ext
+      ? "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, edited_at, deleted_by_author_at, vibe, node_id, pinned, locked, short_id, solution_reply_id, prefix_id"
+      : "id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at";
+
+    const { rows }: QueryResult = await this.db.query(
+      `select ${selectCols}
+         from forum_threads
+         where short_id = $1
+         limit 1`,
+      [shortId],
+    );
+    const row = rows[0];
+    if (!row) return null;
+
+    const threadId = asString(row.id);
+    const replyRes: QueryResult = await this.db.query(
+      `select id, thread_id, author, body, created_at
+         from forum_replies
+         where thread_id = $1
+         order by created_at asc`,
+      [threadId],
+    );
+
+    return mapThreadRow(
+      row,
+      replyRes.rows.map(mapReplyRow),
+      this.metaByThreadId.get(threadId),
+    );
+  }
+
+  async listReplies(
+    threadId: string,
+    query: { page?: number; pageSize?: number } = {},
+  ): Promise<{
+    replies: ForumReply[];
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  }> {
+    const page = Math.max(1, query.page ?? 1);
+    const pageSize = Math.max(1, query.pageSize ?? 20);
+    const offset = (page - 1) * pageSize;
+
+    const { rows: countRows }: QueryResult = await this.db.query(
+      `select count(*) from forum_replies where thread_id = $1`,
+      [threadId],
+    );
+    const total = Number(countRows[0]?.count ?? 0);
+
+    const { rows }: QueryResult = await this.db.query(
+      `select id, thread_id, author, body, created_at
+         from forum_replies
+         where thread_id = $1
+         order by created_at asc
+         limit $2 offset $3`,
+      [threadId, pageSize, offset],
+    );
+
+    const totalPages = Math.ceil(total / pageSize);
+    return {
+      replies: rows.map(mapReplyRow),
+      total,
+      page,
+      pageSize,
+      totalPages,
+    };
+  }
+
+  async toggleSolution(
+    slug: string,
+    replyId: string,
+  ): Promise<StoredForumThread | null> {
+    return this.db.transaction(async (tx) => {
+      const res = await tx.query(
+        `select id from forum_replies where id = $1 and thread_id = (
+          select id from forum_threads where slug = $2
+        ) limit 1`,
+        [replyId, slug],
+      );
+      if (res.rows.length === 0) return null;
+
+      const nextSolutionId = await (async () => {
+        const cur = await tx.query(
+          `select solution_reply_id from forum_threads where slug = $1`,
+          [slug],
+        );
+        return cur.rows[0]?.solution_reply_id === replyId ? null : replyId;
+      })();
+
+      await tx.query(
+        `update forum_threads
+           set solution_reply_id = $1, resolved = $2, updated_at = now()
+         where slug = $3`,
+        [nextSolutionId, nextSolutionId !== null, slug],
+      );
+      return this.fetchThreadBySlug(tx, slug);
+    });
+  }
+
+  async setSolution(
+    slug: string,
+    replyId: string | null,
+  ): Promise<StoredForumThread | null> {
+    return this.db.transaction(async (tx) => {
+      if (replyId !== null) {
+        const res = await tx.query(
+          `select id from forum_replies where id = $1 and thread_id = (
+            select id from forum_threads where slug = $2
+          ) limit 1`,
+          [replyId, slug],
+        );
+        if (res.rows.length === 0) return null;
+      }
+
+      await tx.query(
+        `update forum_threads
+           set solution_reply_id = $1, resolved = $2, updated_at = now()
+         where slug = $3`,
+        [replyId, replyId !== null, slug],
+      );
+      return this.fetchThreadBySlug(tx, slug);
+    });
+  }
+
+  async anonymizeForumUser(
+    userId: string,
+  ): Promise<{ threadsAnonymised: number; repliesAnonymised: number }> {
+    const threadRes = await this.db.query(
+      `update forum_threads
+         set author = '[Utilizador Eliminado]', author_id = null
+       where author_id = $1
+       returning id`,
+      [userId],
+    );
+    const threadsAnonymised = threadRes.rowCount;
+
+    const replyRes = await this.db.query(
+      `update forum_replies
+         set author = '[Utilizador Eliminado]', author_id = null
+       where author_id = $1`,
+      [userId],
+    );
+    const repliesAnonymised = replyRes.rowCount;
+
+    return { threadsAnonymised, repliesAnonymised };
   }
 
   async editThread(
@@ -590,6 +789,22 @@ export class PostgresForumStore implements ForumStore {
     slug: string,
   ): Promise<{ ok: true } | { ok: false; error: string }> {
     return this.db.transaction(async (tx) => {
+      // Não permite apagar se existirem respostas de outros utilizadores.
+      const otherRes = await tx.query(
+        `select 1 from forum_replies r
+           join forum_threads t on t.id = r.thread_id
+           where t.slug = $1 and r.author_id is not null and r.author_id <> t.author_id
+           limit 1`,
+        [slug],
+      );
+      if (otherRes.rows.length > 0) {
+        return {
+          ok: false,
+          error:
+            "Não é possível apagar este tópico porque já tem respostas de outros utilizadores.",
+        };
+      }
+
       const now = new Date().toISOString();
       const ext = await this.hasExtendedColumns();
       if (ext) {

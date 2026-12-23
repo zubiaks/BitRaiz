@@ -36,7 +36,7 @@ export default async function Page({ searchParams }: Props) {
 
   if (!user) {
     return (
-      <div className="pageNarrow">
+      <div className={styles.profilePage}>
         <AreaHeader
           area="personal"
           title="Perfil"
@@ -64,7 +64,7 @@ export default async function Page({ searchParams }: Props) {
   ].join("/");
 
   return (
-    <div className="pageNarrow">
+    <div className={styles.profilePage}>
       <AreaHeader
         area="personal"
         title={user.displayName}

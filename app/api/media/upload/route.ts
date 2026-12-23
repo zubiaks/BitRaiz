@@ -11,6 +11,9 @@ import { mediaKey, parseMediaKey } from "@/lib/media/keys";
 import { detectMime } from "@/lib/media/validation";
 import { normalizeImage } from "@/lib/media/normalize";
 import { storageClientFromEnv } from "@/lib/media/storage-client";
+import { checkMediaUploadRateLimit } from "@/lib/media/rate-limit";
+import { buildForumMediaKey } from "@/lib/media/upload-config";
+import { FORUM_UPLOAD_LIMITS } from "@/lib/media/upload-config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -94,7 +97,10 @@ function isSafeRemoteUrl(raw: string): boolean {
   return true;
 }
 
-async function fetchRemoteBuffer(url: string): Promise<Buffer | null> {
+async function fetchRemoteBuffer(
+  url: string,
+  maxBytes: number,
+): Promise<Buffer | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -104,9 +110,9 @@ async function fetchRemoteBuffer(url: string): Promise<Buffer | null> {
     });
     if (!res.ok) return null;
     const contentLength = res.headers.get("content-length");
-    if (contentLength && Number(contentLength) > MAX_FILE_BYTES) return null;
+    if (contentLength && Number(contentLength) > maxBytes) return null;
     const arr = await res.arrayBuffer();
-    if (arr.byteLength > MAX_FILE_BYTES) return null;
+    if (arr.byteLength > maxBytes) return null;
     return Buffer.from(arr);
   } catch {
     return null;
@@ -129,8 +135,30 @@ export async function POST(request: NextRequest) {
   }
 
   const kind = formData.get("kind");
-  if (kind !== "avatar" && kind !== "signature") {
+  if (kind !== "avatar" && kind !== "signature" && kind !== "forum") {
     return badRequest("kind-invalido");
+  }
+  const isForum = kind === "forum";
+  const sizeLimit = isForum ? FORUM_UPLOAD_LIMITS.maxBytes : MAX_FILE_BYTES;
+
+  if (isForum) {
+    try {
+      const rate = await checkMediaUploadRateLimit(user.id);
+      if (!rate.allowed) {
+        return NextResponse.json(
+          {
+            error: "limite-de-uploads",
+            retryAfterSeconds: rate.retryAfterSeconds,
+          },
+          {
+            status: 429,
+            headers: { "cache-control": "no-store" },
+          },
+        );
+      }
+    } catch {
+      return storageError();
+    }
   }
 
   const urlField = formData.get("url");
@@ -146,21 +174,30 @@ export async function POST(request: NextRequest) {
   if (hasUrl) {
     const rawUrl = String(urlField).trim();
     if (!isSafeRemoteUrl(rawUrl)) return badUrl();
-    const fetched = await fetchRemoteBuffer(rawUrl);
+    const fetched = await fetchRemoteBuffer(rawUrl, sizeLimit);
     if (!fetched) return badFormat();
     buffer = fetched;
   } else {
     const file = fileField as File;
     if (file.size <= 0) return badRequest("ficheiro-vazio");
-    if (file.size > MAX_FILE_BYTES) return tooLarge();
+    if (file.size > sizeLimit) return tooLarge();
     buffer = Buffer.from(await file.arrayBuffer());
   }
 
   if (buffer.length <= 0) return badRequest("ficheiro-vazio");
-  if (buffer.length > MAX_FILE_BYTES) return tooLarge();
+  if (buffer.length > sizeLimit) return tooLarge();
 
   const mime = detectMime(buffer);
-  if (!mime || !(mime in ALLOWED_MEDIA_TYPES)) {
+  if (!mime) return badFormat();
+  if (isForum) {
+    if (
+      mime !== "image/png" &&
+      mime !== "image/jpeg" &&
+      mime !== "image/webp"
+    ) {
+      return badFormat();
+    }
+  } else if (!(mime in ALLOWED_MEDIA_TYPES)) {
     return badFormat();
   }
 
@@ -177,9 +214,15 @@ export async function POST(request: NextRequest) {
   const storage = storageClientFromEnv();
   if (!storage) return notConfigured();
 
-  const currentUrl = kind === "avatar" ? user.avatarUrl : user.signature;
+  const currentUrl = isForum
+    ? null
+    : kind === "avatar"
+      ? user.avatarUrl
+      : user.signature;
   const nextVersion = versionFromUrl(currentUrl) + 1;
-  const key = mediaKey(kind, user.id, nextVersion, "webp");
+  const key = isForum
+    ? buildForumMediaKey(user.id, "webp")
+    : mediaKey(kind, user.id, nextVersion, "webp");
 
   let putResult: { url: string };
   try {
@@ -191,6 +234,13 @@ export async function POST(request: NextRequest) {
     });
   } catch {
     return storageError();
+  }
+
+  if (isForum) {
+    return NextResponse.json(
+      { url: putResult.url, key },
+      { headers: { "cache-control": "no-store" } },
+    );
   }
 
   try {

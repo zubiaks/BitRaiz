@@ -242,7 +242,7 @@ describe("PostgresForumStore", () => {
       store.createThread({
         title: "abc",
         body: "Descrição suficientemente longa para testar.",
-        category: "duvidas",
+        category: "ajuda",
       }),
     ).resolves.toEqual({
       ok: false,
@@ -253,7 +253,7 @@ describe("PostgresForumStore", () => {
       store.createThread({
         title: "Título válido",
         body: "curto",
-        category: "duvidas",
+        category: "ajuda",
       }),
     ).resolves.toEqual({
       ok: false,
@@ -265,7 +265,7 @@ describe("PostgresForumStore", () => {
     const first = await store.createThread({
       title: "DNS com dig e PTR",
       body: "Não consigo resolver o PTR no laboratório.",
-      category: "redes",
+      category: "ajuda",
       author: "  Ana  ",
       tags: ["DNS", "dns", "PTR"],
       labHref: "/laboratorios/redes/laboratorio-002-dns",
@@ -283,7 +283,7 @@ describe("PostgresForumStore", () => {
     const second = await store.createThread({
       title: "DNS com dig e PTR",
       body: "Segundo tópico com o mesmo título.",
-      category: "redes",
+      category: "ajuda",
       labHref: "https://exemplo.invalid/fora",
     });
     expect(second.ok).toBe(true);
@@ -297,7 +297,7 @@ describe("PostgresForumStore", () => {
     const created = await store.createThread({
       title: "Tópico com autor identificado",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Ana",
       authorId: "user-123",
     });
@@ -310,7 +310,7 @@ describe("PostgresForumStore", () => {
     const created = await store.createThread({
       title: "Tópico sem autor identificado",
       body: "Corpo válido com mais de dez caracteres aqui.",
-      category: "redes",
+      category: "ajuda",
       author: "Ana",
     });
     expect(created.ok).toBe(true);

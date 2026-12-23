@@ -19,7 +19,7 @@ describe("lib/forum/moderation", () => {
     const created = await createForumThread({
       title: "Tópico para bloquear",
       body: "Conteúdo do tópico para teste de bloqueio.",
-      category: "duvidas",
+      category: "ajuda",
     });
     if (!created.ok) throw new Error("createForumThread failed");
     const slug = created.thread.slug;
@@ -35,7 +35,7 @@ describe("lib/forum/moderation", () => {
     const created = await createForumThread({
       title: "Tópico para moderação de resposta",
       body: "Conteúdo do tópico para teste de ocultação de resposta.",
-      category: "duvidas",
+      category: "ajuda",
     });
     if (!created.ok) throw new Error("createForumThread failed");
     const slug = created.thread.slug;
@@ -68,7 +68,7 @@ describe("lib/forum/moderation", () => {
     const created = await createForumThread({
       title: "Tópico sem respostas",
       body: "Conteúdo do tópico sem respostas para teste.",
-      category: "duvidas",
+      category: "ajuda",
     });
     if (!created.ok) throw new Error("createForumThread failed");
 

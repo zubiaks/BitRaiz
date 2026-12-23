@@ -2,12 +2,11 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Primeiro rollout: descomenta a linha Report-Only, observa violações na
-// consola do browser em todas as páginas, e só depois muda para a versão
-// que bloqueia. Se mudares agora sem testar, um inline script do Next que
-// eu não previ bloqueia a hidratação e a página fica "morta".
+// Neon Object Storage (avatares/assinaturas): o endpoint S3 da Neon serve
+// as imagens dos buckets públicos. Adicionado dinamicamente via env ao CSP.
+const neonStorageHost = process.env.AWS_ENDPOINT_URL_S3?.trim();
+
 const CSP_HEADER = "Content-Security-Policy";
-// const CSP_HEADER = 'Content-Security-Policy-Report-Only';
 
 const csp = [
   "default-src 'self'",
@@ -25,7 +24,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
 
   // data: para eventuais SVG inline em data-URI (ex.: ícones). GA4 pixel.
-  "img-src 'self' data: https://www.google-analytics.com",
+  // Neon Object Storage (avatares/assinaturas) via AWS_ENDPOINT_URL_S3.
+  `img-src 'self' data: https://www.google-analytics.com${neonStorageHost ? ` ${neonStorageHost}` : ""}`,
 
   // next/font self-hospeda as fontes em /_next/static/media — não há
   // pedido a fonts.googleapis.com em runtime.

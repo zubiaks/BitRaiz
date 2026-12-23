@@ -1,9 +1,12 @@
 import {
   S3Client,
   PutObjectCommand,
+  GetObjectCommand,
   DeleteObjectCommand,
   HeadObjectCommand,
 } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { detectMime } from "./validation";
 
 export interface StoredObject {
   key: string;
@@ -12,8 +15,27 @@ export interface StoredObject {
   metadata?: Record<string, string>;
 }
 
+export interface PresignedUpload {
+  url: string;
+  method: "PUT";
+  headers: Record<string, string>;
+  publicUrl: string;
+}
+
+export interface VerifiedImage {
+  contentType: string;
+  size: number;
+  mime: string;
+}
+
 export interface StorageClient {
   put(obj: StoredObject): Promise<{ url: string }>;
+  presignPut(input: {
+    key: string;
+    contentType: string;
+    expiresIn?: number;
+  }): Promise<PresignedUpload>;
+  verifyImage(key: string, maxBytes: number): Promise<VerifiedImage | null>;
   delete(key: string): Promise<void>;
   exists(key: string): Promise<boolean>;
 }
@@ -24,6 +46,34 @@ export class InMemoryStorageClient implements StorageClient {
   async put(obj: StoredObject): Promise<{ url: string }> {
     this.store.set(obj.key, obj);
     return { url: `memory://${obj.key}` };
+  }
+
+  async presignPut(input: {
+    key: string;
+    contentType: string;
+    expiresIn?: number;
+  }): Promise<PresignedUpload> {
+    return {
+      url: `memory://${input.key}`,
+      method: "PUT",
+      headers: { "Content-Type": input.contentType },
+      publicUrl: `memory://${input.key}`,
+    };
+  }
+
+  async verifyImage(
+    key: string,
+    maxBytes: number,
+  ): Promise<VerifiedImage | null> {
+    const obj = this.store.get(key);
+    if (!obj || obj.body.length > maxBytes) return null;
+    const mime = detectMime(obj.body);
+    if (!mime) return null;
+    return {
+      contentType: obj.contentType,
+      size: obj.body.length,
+      mime,
+    };
   }
 
   async delete(key: string): Promise<void> {
@@ -65,6 +115,10 @@ export class NeonStorageClient implements StorageClient {
     );
   }
 
+  private publicUrlFor(key: string): string {
+    return `${this.publicBase}/${this.bucket}/${key}`;
+  }
+
   async put(obj: StoredObject): Promise<{ url: string }> {
     await this.client.send(
       new PutObjectCommand({
@@ -76,7 +130,53 @@ export class NeonStorageClient implements StorageClient {
         CacheControl: "public, max-age=31536000, immutable",
       }),
     );
-    return { url: `${this.publicBase}/${this.bucket}/${obj.key}` };
+    return { url: this.publicUrlFor(obj.key) };
+  }
+
+  async presignPut(input: {
+    key: string;
+    contentType: string;
+    expiresIn?: number;
+  }): Promise<PresignedUpload> {
+    const url = await getSignedUrl(
+      this.client,
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: input.key,
+        ContentType: input.contentType,
+      }),
+      { expiresIn: input.expiresIn ?? 60 },
+    );
+    return {
+      url,
+      method: "PUT",
+      headers: { "Content-Type": input.contentType },
+      publicUrl: this.publicUrlFor(input.key),
+    };
+  }
+
+  async verifyImage(
+    key: string,
+    maxBytes: number,
+  ): Promise<VerifiedImage | null> {
+    try {
+      const response = await this.client.send(
+        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+      );
+      const body = response.Body
+        ? Buffer.from(await response.Body.transformToByteArray())
+        : Buffer.alloc(0);
+      if (body.length === 0 || body.length > maxBytes) return null;
+      const mime = detectMime(body);
+      if (!mime) return null;
+      return {
+        contentType: response.ContentType ?? mime,
+        size: body.length,
+        mime,
+      };
+    } catch {
+      return null;
+    }
   }
 
   async delete(key: string): Promise<void> {

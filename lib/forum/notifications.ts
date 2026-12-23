@@ -6,7 +6,7 @@
  * e da UI, como tudo o resto no projeto.
  */
 
-export type NotificationKind = "reply" | "mention" | "moderation";
+export type NotificationKind = "reply" | "mention" | "moderation" | "solution";
 
 export type ReportStatus = "open" | "resolved" | "dismissed";
 

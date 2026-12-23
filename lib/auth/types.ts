@@ -45,6 +45,12 @@ export type AuthUser = {
   bio: string | null;
   /** Assinatura opcional renderizada abaixo das respostas (máx. 180 chars). */
   signature: string | null;
+  /** Equipa/grupo do utilizador no fórum (ex.: "Moderação", "Desenvolvimento"). */
+  team?: string | null;
+  /** Cargo/papel visível no fórum (ex.: "Administrador", "Membro"). */
+  rank?: string | null;
+  /** Pontos de reputação no fórum (default 0). */
+  karma: number;
 };
 
 /** Uma conta tal como é guardada. Hoje igual a `AuthUser`. */
@@ -97,6 +103,9 @@ export function toAuthUser(user: StoredUser): AuthUser {
     createdAt: user.createdAt,
     bio: user.bio ?? null,
     signature: user.signature ?? null,
+    team: user.team ?? null,
+    rank: user.rank ?? null,
+    karma: user.karma ?? 0,
   };
 }
 

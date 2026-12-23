@@ -159,9 +159,7 @@ describe("components/forum/ThreadMuteToggle", () => {
     // findByRole faz polling assíncrono: espera pelo role="status" com a
     // mensagem de erro final, eliminando a corrida entre o fetch simulado e a
     // leitura síncrona do nó (flake sob carga do pre-push).
-    const status = await screen.findByRole("status", undefined, {
-      timeout: 5000,
-    });
+    const status = await screen.findByRole("status", {}, { timeout: 5000 });
     expect(status.textContent).toContain("Não foi possível atualizar");
     expect(
       screen

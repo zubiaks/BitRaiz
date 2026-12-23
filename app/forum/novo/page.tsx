@@ -1,135 +1,108 @@
+/**
+ * BitRaiz — Criar novo tópico do fórum.
+ *
+ * Delegado ao ForumComposer (editor clássico simples).
+ */
+
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
-import { subjectFromAuthUser, userCan } from "@/lib/forum/access";
-import { getForumDirectoryTree } from "@/lib/forum/directory";
-import type { ForumNodeBranch } from "@/lib/forum/tree";
-import { FORUM_CATEGORY_LABELS, isForumCategory } from "@/lib/forum/types";
+import { userCan } from "@/lib/forum/access";
+import { getComposerTaxonomy } from "@/lib/forum/queries";
+import AreaHeader from "@/components/layout/AreaHeader";
 import ForumComposer from "@/components/forum/ForumComposer";
-import ForumNavBar from "@/components/forum/ForumNavBar";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
 
 type PageProps = {
-  searchParams: Promise<{
-    categoria?: string;
-    node?: string;
-  }>;
+  searchParams: Promise<{ category?: string; title?: string }>;
 };
-
-type NodeOption = {
-  id: string;
-  label: string;
-  kind: "area" | "folder" | "subfolder";
-  isLocked?: boolean;
-};
-
-function flattenTreeOptions(
-  branches: readonly ForumNodeBranch[],
-  depth = 0,
-): NodeOption[] {
-  const out: NodeOption[] = [];
-  for (const branch of branches) {
-    const prefix = depth === 0 ? "" : `${"  ".repeat(depth)}↳ `;
-    out.push({
-      id: branch.id,
-      label: `${prefix}${branch.name}`,
-      kind: branch.kind,
-      isLocked: branch.isLocked,
-    });
-    if (branch.children.length > 0) {
-      out.push(...flattenTreeOptions(branch.children, depth + 1));
-    }
-  }
-  return out;
-}
-
-function findNodeInTree(
-  branches: readonly ForumNodeBranch[],
-  targetId: string,
-): ForumNodeBranch | null {
-  for (const branch of branches) {
-    if (branch.id === targetId) return branch;
-    const nested = findNodeInTree(branch.children, targetId);
-    if (nested) return nested;
-  }
-  return null;
-}
 
 export default async function NewForumThreadPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const user = await currentUser();
-  const subject = subjectFromAuthUser(user);
-  const directoryTree = getForumDirectoryTree(user);
-  const nodeOptions = flattenTreeOptions(directoryTree);
-  const canAccessAdmin = userCan(user, "admin:access");
+  const canPost = user ? userCan(user, "forum:post") : false;
+  const isStaff = user ? userCan(user, "forum:moderate") : false;
+  const taxonomy = await getComposerTaxonomy(isStaff);
+  const defaultCategoryId = params.category
+    ? taxonomy.sections
+        .flatMap((s) => s.categories)
+        .find((c) => c.slug === params.category)?.id
+    : undefined;
+  const defaultTitle = params.title?.trim() || undefined;
 
-  const selectedNode = params.node
-    ? findNodeInTree(directoryTree, params.node)
-    : null;
-
-  const defaultCategory = isForumCategory(params.categoria)
-    ? params.categoria
-    : (selectedNode?.legacyCategory ?? "redes");
-
-  const breadcrumbs = [
-    { label: "Fórum", href: "/forum" },
-    ...(selectedNode
-      ? [
-          {
-            label: selectedNode.name,
-            href: `/forum/node/${encodeURIComponent(selectedNode.id)}`,
-          },
-        ]
-      : []),
-    { label: "Novo tópico" },
-  ];
-
-  return (
-    <main className={`container ${styles.page}`}>
-      <ForumNavBar
-        breadcrumbs={breadcrumbs}
-        canAccessAdmin={canAccessAdmin}
-        activeTab="node"
-      />
-
-      <header className={styles.hero}>
-        <div>
-          <p className={styles.eyebrow}>Editor do fórum</p>
-          <h1 className={styles.title}>Criar novo tópico</h1>
-          <p className={styles.subtitle}>
-            Secção predefinida:{" "}
-            <strong>{FORUM_CATEGORY_LABELS[defaultCategory]}</strong>
-            {selectedNode ? (
-              <>
-                {" "}
-                · Pasta: <strong>{selectedNode.name}</strong>
-              </>
-            ) : null}
-          </p>
-        </div>
-      </header>
-
-      {user ? (
-        <ForumComposer
-          role={subject.role}
-          defaultCategory={defaultCategory}
-          nodeOptions={nodeOptions}
-          defaultNodeId={selectedNode?.id ?? ""}
+  if (!user) {
+    return (
+      <main className={`container ${styles.page}`}>
+        <AreaHeader
+          area="forum"
+          title="Criar novo tópico"
+          description="Precisas de sessão aberta para criar um tópico no fórum."
+          breadcrumbs={[
+            { label: "Início", href: "/" },
+            { label: "Fórum", href: "/forum" },
+            { label: "Novo tópico", href: "/forum/novo" },
+          ]}
         />
-      ) : (
-        <section className={styles.composerBox} aria-label="Iniciar sessão">
-          <p className={styles.threadExcerpt}>
-            Inicia sessão para criar posts, anexar mídia ou responder nos
-            tópicos.
+        <section className={styles.emptyState} aria-label="Convidado">
+          <h2>Inicia sessão para criar um tópico</h2>
+          <p>
+            Cria uma conta ou entra com o GitHub para abrir conversas no fórum.
           </p>
-          <div style={{ marginTop: "0.75rem" }}>
+          <div style={{ marginTop: "1rem" }}>
             <Link href="/entrar" className={styles.btnPrimary}>
               Entrar
             </Link>
           </div>
         </section>
-      )}
+      </main>
+    );
+  }
+
+  if (!canPost) {
+    return (
+      <main className={`container ${styles.page}`}>
+        <AreaHeader
+          area="forum"
+          title="Criar novo tópico"
+          description="Não tens permissão para criar tópicos no fórum."
+          breadcrumbs={[
+            { label: "Início", href: "/" },
+            { label: "Fórum", href: "/forum" },
+            { label: "Novo tópico", href: "/forum/novo" },
+          ]}
+        />
+        <section className={styles.emptyState} aria-label="Sem permissão">
+          <h2>Sem permissão para criar tópicos</h2>
+          <p>
+            A tua conta não tem permissão para criar tópicos no fórum. Contacta
+            a moderação se achas que isto é um erro.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main className={`container ${styles.page}`}>
+      <AreaHeader
+        area="forum"
+        title="Criar novo tópico"
+        description={
+          "Escolhe a categoria, escreve a mensagem e publica a tua conversa."
+        }
+        breadcrumbs={[
+          { label: "Início", href: "/" },
+          { label: "Fórum", href: "/forum" },
+          { label: "Novo tópico", href: "/forum/novo" },
+        ]}
+      />
+
+      <ForumComposer
+        defaultCategoryId={defaultCategoryId}
+        defaultTitle={defaultTitle}
+        taxonomy={taxonomy}
+      />
     </main>
   );
 }

@@ -23,6 +23,7 @@
  */
 
 import type { Dialect } from "@/lib/db/dialect";
+import { seedForumTaxonomy } from "@/lib/forum/seed-taxonomy";
 
 export type Migration = {
   /** `0001_contributions` — o número é o que ordena e o que fica registado. */
@@ -571,7 +572,7 @@ export const MIGRATIONS: Migration[] = [
       await db.query(`
         create table if not exists webauthn_credentials (
           id             uuid primary key,
-          user_id        text not null references users(id) on delete cascade,
+          user_id        uuid not null references users(id) on delete cascade,
           credential_id  text not null unique,
           public_key_b64 text not null,
           sign_count     bigint not null default 0 check (sign_count >= 0),
@@ -592,7 +593,7 @@ export const MIGRATIONS: Migration[] = [
       await db.query(`
         create table if not exists webauthn_challenges (
           id            uuid primary key,
-          user_id       text references users(id) on delete cascade,
+          user_id       uuid references users(id) on delete cascade,
           purpose       text not null check (purpose in ('registration', 'authentication', 'step_up')),
           challenge_hash text not null unique,
           expires_at    timestamptz not null,
@@ -609,7 +610,7 @@ export const MIGRATIONS: Migration[] = [
       await db.query(`
         create table if not exists recovery_codes (
           id         uuid primary key,
-          user_id    text not null references users(id) on delete cascade,
+          user_id    uuid not null references users(id) on delete cascade,
           code_hash  text not null,
           used_at    timestamptz,
           created_at timestamptz not null default now()
@@ -651,7 +652,7 @@ export const MIGRATIONS: Migration[] = [
       await db.query(`
         create table if not exists forum_notifications (
           id             uuid primary key,
-          user_id        text not null references users(id) on delete cascade,
+          user_id        uuid not null references users(id) on delete cascade,
           actor_user_id  text,
           thread_slug    text not null,
           reply_id       text,
@@ -672,7 +673,7 @@ export const MIGRATIONS: Migration[] = [
           id               uuid primary key,
           thread_slug      text,
           reply_id         text,
-          reporter_user_id text references users(id) on delete set null,
+          reporter_user_id uuid references users(id) on delete set null,
           reason           text not null,
           status           text not null
                            check (status in ('open', 'resolved', 'dismissed')),
@@ -704,7 +705,7 @@ export const MIGRATIONS: Migration[] = [
       // moderation globalmente. Default: tudo ativo (sem linha = padrão).
       await db.query(`
         create table if not exists forum_notification_preferences (
-          user_id            text primary key references users(id) on delete cascade,
+          user_id            uuid primary key references users(id) on delete cascade,
           notify_replies     boolean not null default true,
           notify_mentions    boolean not null default true,
           notify_moderation  boolean not null default true,
@@ -716,7 +717,7 @@ export const MIGRATIONS: Migration[] = [
       // desse tópico mesmo que as preferências globais estejam ativas.
       await db.query(`
         create table if not exists forum_thread_mutes (
-          user_id      text not null references users(id) on delete cascade,
+          user_id      uuid not null references users(id) on delete cascade,
           thread_slug  text not null,
           created_at   timestamptz not null default now(),
           primary key (user_id, thread_slug)
@@ -758,7 +759,7 @@ export const MIGRATIONS: Migration[] = [
       // Independente de notificações, mutes e regras de moderação.
       await db.query(`
         create table if not exists forum_thread_bookmarks (
-          user_id      text not null references users(id) on delete cascade,
+          user_id      uuid not null references users(id) on delete cascade,
           thread_slug  text not null,
           created_at   timestamptz not null default now(),
           primary key (user_id, thread_slug)
@@ -778,7 +779,7 @@ export const MIGRATIONS: Migration[] = [
       await db.query(`
         create table if not exists presence_sessions (
           session_key   text not null primary key,
-          user_id       text references users(id) on delete cascade,
+          user_id       uuid references users(id) on delete cascade,
           last_seen_at  timestamptz not null default now()
         )
       `);
@@ -819,7 +820,7 @@ export const MIGRATIONS: Migration[] = [
       // de `now()` do servidor — importante para o MemoryDialect em testes.
       await db.query(`
         create table if not exists forum_thread_reads (
-          user_id      text not null references users(id) on delete cascade,
+          user_id      uuid not null references users(id) on delete cascade,
           thread_slug  text not null,
           last_read_at timestamptz not null,
           primary key (user_id, thread_slug)
@@ -841,7 +842,7 @@ export const MIGRATIONS: Migration[] = [
       await db.query(`
         create table if not exists activity_mentions (
           id                text primary key,
-          target_user_id    text not null references users(id) on delete cascade,
+          target_user_id    uuid not null references users(id) on delete cascade,
           source_type       text not null
                             check (source_type in ('mention', 'reply_mention', 'thread_activity')),
           source_id         text not null,
@@ -869,6 +870,270 @@ export const MIGRATIONS: Migration[] = [
         `create index if not exists activity_mentions_target_area_idx
            on activity_mentions (target_user_id, area)`,
       );
+    },
+  },
+  {
+    name: "0023_forum_team_rank",
+    async up(db) {
+      // Rank e equipa do utilizador no fórum: mostrados no avatar e no autor
+      // do tópico/resposta. O rank vem do env (ex.: admin) e a equipa é uma
+      // adesão opcional (ex.: "Moderação").
+      await db.query(`
+        alter table users
+          add column if not exists team text
+      `);
+      await db.query(`
+        alter table users
+          add column if not exists rank text
+      `);
+    },
+  },
+  {
+    name: "0024_forum_short_id_solution_karma",
+    async up(db) {
+      // Karma do utilizador no fórum.
+      await db.query(`
+        alter table users
+          add column if not exists karma integer not null default 0
+      `);
+
+      // shortId numérico curto para URLs públicas de tópico.
+      // A coluna começa preenchível; o preenchimento de threads existentes é
+      // feito na camada da aplicação (ler `shortId ?? index+1`).
+      await db.query(`
+        alter table forum_threads
+          add column if not exists short_id integer
+      `);
+      await db.query(`
+        create unique index if not exists forum_threads_short_id_idx
+          on forum_threads (short_id)
+      `);
+
+      // Ligação da resposta marcada como solução.
+      await db.query(`
+        alter table forum_threads
+          add column if not exists solution_reply_id text
+            references forum_replies(id) on delete set null
+      `);
+    },
+  },
+  {
+    name: "0025_media_upload_rate_limits",
+    async up(db) {
+      // Janela deslizante por hora para uploads de fórum: uma linha por
+      // utilizador e hora. O counter usa UPSERT no Postgres; em memória a
+      // aplicação mantém o próprio contador e esta tabela fica só para o
+      // adapter de produção.
+      await db.query(`
+        create table if not exists media_upload_rate_limits (
+          key           text primary key,
+          window_start  timestamptz not null,
+          count         integer not null default 0,
+          updated_at    timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists media_upload_rate_limits_window_start_idx
+           on media_upload_rate_limits (window_start)`,
+      );
+    },
+  },
+  {
+    name: "0026_media_uploads",
+    async up(db) {
+      // Rastreio de uploads de imagem do fórum para detetar e limpar ficheiros
+      // órfãos (upload confirmado mas nunca anexado a um tópico ou resposta).
+      await db.query(`
+        create table if not exists media_uploads (
+          key          text primary key,
+          user_id      uuid not null references users(id) on delete cascade,
+          status       text not null default 'pending'
+                       check (status in ('pending', 'attached', 'orphaned')),
+          url          text,
+          created_at   timestamptz not null default now(),
+          attached_at  timestamptz
+        )
+      `);
+      await db.query(
+        `create index if not exists media_uploads_user_status_idx
+           on media_uploads (user_id, status)`,
+      );
+      await db.query(
+        `create index if not exists media_uploads_created_at_idx
+           on media_uploads (created_at)`,
+      );
+    },
+  },
+  {
+    name: "0027_forum_hierarchy_and_prefixes",
+    async up(db) {
+      // ── Blocos principais (secções) que agrupam as áreas na página /forum.
+      await db.query(`
+        create table if not exists forum_sections (
+          id            text primary key,
+          slug          text not null unique,
+          title         text not null,
+          description   text,
+          display_order integer not null default 0,
+          created_at    timestamptz not null default now()
+        )
+      `);
+
+      // ── Áreas / subfóruns. Contadores desnaturalizados evitam COUNT(*) e
+      //     JOIN pesados a cada carregamento da página /forum.
+      await db.query(`
+        create table if not exists forum_categories (
+          id               text primary key,
+          section_id       text not null,
+          slug             text not null unique,
+          name             text not null,
+          description      text not null,
+          icon             text not null default 'folder',
+          display_order    integer not null default 0,
+          is_staff_only    boolean not null default false,
+          threads_count    integer not null default 0,
+          replies_count    integer not null default 0,
+          last_thread_id   text,
+          last_activity_at timestamptz,
+          created_at       timestamptz not null default now()
+        )
+      `);
+      await db.query(
+        `create index if not exists idx_forum_categories_section_order
+           on forum_categories (section_id, display_order)`,
+      );
+
+      // ── Prefixos de tópico ([Dúvida], [Guia], etc.), usados para etiquetar
+      //     e filtrar tópicos dentro de cada área.
+      await db.query(`
+        create table if not exists forum_prefixes (
+          id             text primary key,
+          slug           text not null unique,
+          label          text not null,
+          color_token    text not null,
+          display_order  integer not null default 0,
+          is_staff_only  boolean not null default false
+        )
+      `);
+
+      // Ligação aos tópicos existentes: cada thread pertence a uma área e
+      // pode ter um prefixo opcional. `is_pinned` separa tópicos fixos.
+      await db.query(
+        `alter table forum_threads
+           add column if not exists category_id text`,
+      );
+      await db.query(
+        `alter table forum_threads
+           add column if not exists prefix_id text`,
+      );
+      await db.query(
+        `alter table forum_threads
+           add column if not exists is_pinned boolean not null default false`,
+      );
+      await db.query(
+        `alter table forum_threads
+           add column if not exists is_locked boolean not null default false`,
+      );
+      await db.query(
+        `create index if not exists idx_forum_threads_category_pinned_activity
+           on forum_threads (category_id, is_pinned desc, updated_at desc)`,
+      );
+      await db.query(
+        `create index if not exists idx_forum_threads_prefix
+           on forum_threads (prefix_id) where prefix_id is not null`,
+      );
+
+      // Seed idempotente da taxonomia (só no Postgres; o motor de teste em
+      // memória cria as tabelas mas deixa-as vazias, o que é suficiente).
+      if (db.kind === "postgres") {
+        await seedForumTaxonomy(db);
+
+        // Mapeia categorias antigas (coluna `category`) para os novos IDs de
+        // categoria, com fallback para duvidas-aula, para nenhum tópico ficar
+        // órfão.
+        await db.query(
+          `update forum_threads
+             set category_id = 'duvidas-aula'
+           where category = 'ajuda' and category_id is null`,
+        );
+        await db.query(
+          `update forum_threads
+             set category_id = 'labs-wiki'
+           where category = 'laboratorios' and category_id is null`,
+        );
+        await db.query(
+          `update forum_threads
+             set category_id = 'projetos-showcase'
+           where category = 'projetos' and category_id is null`,
+        );
+        await db.query(
+          `update forum_threads
+             set category_id = 'carreira-offtopic'
+           where category = 'carreira' and category_id is null`,
+        );
+        await db.query(
+          `update forum_threads
+             set category_id = 'meta-bitraiz'
+           where category = 'meta' and category_id is null`,
+        );
+        await db.query(
+          `update forum_threads
+             set category_id = 'duvidas-aula'
+           where category_id is null`,
+        );
+
+        // Recalcula contadores desnaturalizados de cada categoria.
+        await db.query(`
+          update forum_categories c
+          set threads_count = (
+            select count(*) from forum_threads t
+            where t.category_id = c.id
+          ),
+          replies_count = (
+            select count(*) from forum_replies r
+            join forum_threads t on t.id = r.thread_id
+            where t.category_id = c.id
+          )
+        `);
+      }
+    },
+  },
+  {
+    name: "0028_forum_notifications",
+    async up(db) {
+      // A tabela forum_notifications já existe (migração 0014). Acrescenta
+      // colunas que faltam para suportar menções, soluções e metadados.
+      await db.query(`
+        alter table forum_notifications
+          add column if not exists target_type text,
+          add column if not exists target_id text,
+          add column if not exists target_title text,
+          add column if not exists metadata jsonb default '{}'::jsonb
+      `);
+      await db.query(`
+        create index if not exists forum_notifications_user_unread_idx
+          on forum_notifications (user_id, read_at, created_at desc)
+          where read_at is null;
+      `);
+    },
+  },
+  {
+    name: "0029_forum_fulltext_search",
+    async up(db) {
+      // Pesquisa full-text nativa com tsvector/GIN em português. O motor de
+      // memória (testes) não executa índices GIN nem funções de tsvector, por
+      // isso este passo é ignorado nele; a query tem um fallback em JS.
+      if (db.kind === "memory") return;
+      await db.query(`
+        create index if not exists idx_forum_threads_fts
+          on forum_threads
+          using gin (to_tsvector('portuguese', coalesce(title, '') || ' ' || coalesce(body, '')))
+      `);
+      await db.query(`
+        create index if not exists idx_forum_replies_fts
+          on forum_replies
+          using gin (to_tsvector('portuguese', coalesce(body, '')))
+      `);
     },
   },
 ];

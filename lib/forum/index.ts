@@ -11,20 +11,26 @@ import { getPostgresDialect } from "@/lib/db/postgres";
 import { PostgresForumStore } from "@/lib/forum/stores/postgres-store";
 import {
   addForumReply as addLocalForumReply,
+  anonymizeForumUser as anonymizeLocalForumUser,
   createForumThread as createLocalForumThread,
   deleteForumReplyByAuthor as deleteLocalForumReplyByAuthor,
   deleteForumThreadByAuthor as deleteLocalForumThreadByAuthor,
   editForumReply as editLocalForumReply,
   editForumThread as editLocalForumThread,
+  getForumThreadByShortId as getLocalForumThreadByShortId,
   getForumThreadBySlug as getLocalForumThreadBySlug,
   hideForumReply as hideLocalForumReply,
+  listForumReplies as listLocalForumReplies,
   listForumThreads as listLocalForumThreads,
   resetForumStoreForTests,
   restoreForumReply as restoreLocalForumReply,
   toggleForumThreadLocked as toggleLocalForumThreadLocked,
   toggleForumThreadResolved as toggleLocalForumThreadResolved,
+  toggleForumThreadSolution as toggleLocalForumThreadSolution,
+  setForumThreadSolution as setLocalForumThreadSolution,
   type CreateForumThreadInput,
   type ListForumQuery,
+  type ListRepliesQuery,
   type StoredForumThread,
 } from "./store";
 import {
@@ -36,13 +42,24 @@ import type { ForumNotificationsStore } from "./notifications";
 import { createMemoryThreadReadsStore } from "./reads-memory";
 import { PostgresThreadReadsStore } from "./stores/postgres-reads";
 import type { ForumReadsStore } from "./reads";
-import type { ForumThread } from "./types";
+import type { ForumReply, ForumThread } from "./types";
 import { mapForumThreadToSearchItem } from "@/lib/search-index";
 import type { SearchableItem } from "@/lib/search";
 
 export interface ForumStore {
   listThreads(query?: ListForumQuery): Promise<ForumThread[]>;
   getThreadBySlug(slug: string): Promise<ForumThread | null>;
+  getThreadByShortId(shortId: number): Promise<ForumThread | null>;
+  listReplies(
+    threadId: string,
+    query?: ListRepliesQuery,
+  ): Promise<{
+    replies: ForumReply[];
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  }>;
   createThread(
     input: CreateForumThreadInput,
   ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }>;
@@ -52,6 +69,14 @@ export interface ForumStore {
   ): Promise<{ ok: true; thread: ForumThread } | { ok: false; error: string }>;
   toggleResolved(slug: string): Promise<StoredForumThread | null>;
   toggleLocked(slug: string): Promise<StoredForumThread | null>;
+  toggleSolution(
+    slug: string,
+    replyId: string,
+  ): Promise<StoredForumThread | null>;
+  setSolution(
+    slug: string,
+    replyId: string | null,
+  ): Promise<StoredForumThread | null>;
   hideReply(slug: string, replyId: string): Promise<StoredForumThread | null>;
   restoreReply(
     slug: string,
@@ -77,21 +102,29 @@ export interface ForumStore {
     slug: string,
     replyId: string,
   ): Promise<{ ok: true } | { ok: false; error: string }>;
+  anonymizeForumUser(
+    userId: string,
+  ): Promise<{ threadsAnonymised: number; repliesAnonymised: number }>;
 }
 
 const localForumStore: ForumStore = {
   listThreads: listLocalForumThreads,
   getThreadBySlug: getLocalForumThreadBySlug,
+  getThreadByShortId: getLocalForumThreadByShortId,
+  listReplies: listLocalForumReplies,
   createThread: createLocalForumThread,
   addReply: addLocalForumReply,
   toggleResolved: toggleLocalForumThreadResolved,
   toggleLocked: toggleLocalForumThreadLocked,
+  toggleSolution: toggleLocalForumThreadSolution,
+  setSolution: setLocalForumThreadSolution,
   hideReply: hideLocalForumReply,
   restoreReply: restoreLocalForumReply,
   editThread: editLocalForumThread,
   deleteThreadByAuthor: deleteLocalForumThreadByAuthor,
   editReply: editLocalForumReply,
   deleteReplyByAuthor: deleteLocalForumReplyByAuthor,
+  anonymizeForumUser: anonymizeLocalForumUser,
 };
 
 let cachedStorePromise: Promise<ForumStore> | null = null;
@@ -189,6 +222,38 @@ export async function deleteForumReplyByAuthor(slug: string, replyId: string) {
   return store.deleteReplyByAuthor(slug, replyId);
 }
 
+export async function getThreadByShortId(shortId: number) {
+  const store = await getForumStore();
+  return store.getThreadByShortId(shortId);
+}
+
+export async function listThreadReplies(
+  threadId: string,
+  query?: ListRepliesQuery,
+) {
+  const store = await getForumStore();
+  return store.listReplies(threadId, query);
+}
+
+export async function toggleForumThreadSolution(slug: string, replyId: string) {
+  const store = await getForumStore();
+  return store.toggleSolution(slug, replyId);
+}
+
+export async function setForumThreadSolution(
+  slug: string,
+  replyId: string | null,
+) {
+  const store = await getForumStore();
+  return store.setSolution(slug, replyId);
+}
+
+export async function anonymizeForumUser(userId: string) {
+  const store = await getForumStore();
+  return store.anonymizeForumUser(userId);
+}
+
+export { resetForumStoreForTests, resetForumNotificationsStoreForTests };
 let cachedNotificationsStorePromise: Promise<ForumNotificationsStore> | null =
   null;
 
@@ -235,5 +300,3 @@ function getForumThreadReadsStore(): Promise<ForumReadsStore> {
 export async function getForumThreadReads() {
   return getForumThreadReadsStore();
 }
-
-export { resetForumStoreForTests, resetForumNotificationsStoreForTests };

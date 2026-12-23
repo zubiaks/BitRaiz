@@ -1,9 +1,10 @@
 export const MEDIA_LIMITS = {
   avatar: { maxBytes: 4 * 1024 * 1024, maxWidth: 400, maxHeight: 200 },
   signature: { maxBytes: 2 * 1024 * 1024, maxWidth: 1600, maxHeight: 600 },
+  forum: { maxBytes: 2 * 1024 * 1024, maxWidth: 2400, maxHeight: 2400 },
 } as const;
 
-export type MediaKind = "avatar" | "signature";
+export type MediaKind = "avatar" | "signature" | "forum";
 
 export const ALLOWED_MEDIA_TYPES = {
   "image/webp": "webp",

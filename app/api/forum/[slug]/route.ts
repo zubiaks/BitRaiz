@@ -10,6 +10,7 @@ import {
 } from "@/lib/forum";
 import { userCan } from "@/lib/forum/access";
 import { dispatchReplyNotifications } from "@/lib/forum/notify-reply";
+import { markMediaUploadsAttached } from "@/lib/media/uploads";
 
 type RouteContext = {
   params: Promise<{ slug: string }>;
@@ -59,8 +60,13 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   const payload = raw as Record<string, unknown>;
+  const rawMediaKeys = payload.mediaKeys;
+  const mediaKeys: string[] = Array.isArray(rawMediaKeys)
+    ? rawMediaKeys.filter((k): k is string => typeof k === "string")
+    : [];
+
   const result = await addForumReply(slug, {
-    author: payload.author,
+    author: user.displayName?.trim() || user.handle,
     authorId: user.id,
     body: payload.body,
   });
@@ -69,6 +75,10 @@ export async function POST(request: Request, context: RouteContext) {
     const status = result.error === "Tópico não encontrado." ? 404 : 400;
     return NextResponse.json({ error: result.error }, { status });
   }
+
+  await markMediaUploadsAttached(mediaKeys).catch(() => {
+    // Não falha a resposta se a marcação de anexos falhar.
+  });
 
   const reply = result.thread.replies[result.thread.replies.length - 1];
 

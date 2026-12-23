@@ -26,7 +26,7 @@ import type { AuthProvider, Session, StoredUser } from "@/lib/auth/types";
 const USER_COLUMNS_BASE =
   "id, handle, display_name, email, avatar_url, created_at, provider, provider_id";
 const USER_COLUMNS_EXT =
-  "id, handle, display_name, email, avatar_url, bio, signature, created_at, provider, provider_id";
+  "id, handle, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id";
 
 function toIso(value: unknown): string {
   if (value instanceof Date) return value.toISOString();
@@ -42,6 +42,9 @@ function toUser(row: Record<string, unknown>): StoredUser {
     avatarUrl: row.avatar_url == null ? null : String(row.avatar_url),
     bio: row.bio == null ? null : String(row.bio),
     signature: row.signature == null ? null : String(row.signature),
+    team: row.team == null ? null : String(row.team),
+    rank: row.rank == null ? null : String(row.rank),
+    karma: typeof row.karma === "number" ? row.karma : Number(row.karma ?? 0),
     createdAt: toIso(row.created_at),
     provider: row.provider as AuthProvider,
     providerId: String(row.provider_id),
@@ -135,9 +138,15 @@ export class PostgresAuthStore implements AuthStore {
 
       await this.db.query(
         `update users
-            set display_name = $1, email = $2, avatar_url = $3, updated_at = now()
-          where id = $4`,
-        [user.displayName, nextEmail, user.avatarUrl, existing.id],
+            set display_name = $1, email = $2, avatar_url = $3, karma = $4, updated_at = now()
+          where id = $5`,
+        [
+          user.displayName,
+          nextEmail,
+          user.avatarUrl,
+          user.karma ?? 0,
+          existing.id,
+        ],
       );
 
       return {
@@ -145,6 +154,7 @@ export class PostgresAuthStore implements AuthStore {
         displayName: user.displayName,
         email: nextEmail,
         avatarUrl: user.avatarUrl,
+        karma: user.karma ?? existing.karma,
       };
     }
 
@@ -152,20 +162,21 @@ export class PostgresAuthStore implements AuthStore {
 
     await this.db.query(
       `insert into users
-         (id, handle, display_name, email, avatar_url, provider, provider_id)
-       values ($1, $2, $3, $4, $5, $6, $7)`,
+         (id, handle, display_name, email, avatar_url, karma, provider, provider_id)
+       values ($1, $2, $3, $4, $5, $6, $7, $8)`,
       [
         user.id,
         handle,
         user.displayName,
         user.email,
         user.avatarUrl,
+        user.karma ?? 0,
         user.provider,
         user.providerId,
       ],
     );
 
-    return { ...user, handle };
+    return { ...user, handle, karma: user.karma ?? 0 };
   }
 
   /** `ana`, `ana-2`, `ana-3`… Um handle nunca rouba o lugar a outro. */

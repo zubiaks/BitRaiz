@@ -248,6 +248,12 @@ export default async function Page({ params }: Props) {
           )}
 
           <footer className={styles.footer}>
+            <Link
+              className={styles.backLink}
+              href={`/forum/novo?category=labs-wiki&title=${encodeURIComponent(`Discussão: ${a.title}`)}`}
+            >
+              Discutir este artigo no Fórum →
+            </Link>{" "}
             <Link href="/wiki" className={styles.backLink}>
               ← Voltar à Wiki
             </Link>

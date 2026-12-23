@@ -35,6 +35,13 @@ describe("MemoryDialect", () => {
       "0020_member_profile_extras",
       "0021_forum_thread_reads",
       "0022_activity_mentions",
+      "0023_forum_team_rank",
+      "0024_forum_short_id_solution_karma",
+      "0025_media_upload_rate_limits",
+      "0026_media_uploads",
+      "0027_forum_hierarchy_and_prefixes",
+      "0028_forum_notifications",
+      "0029_forum_fulltext_search",
     ]);
 
     const again = await migrate(db);
@@ -62,6 +69,13 @@ describe("MemoryDialect", () => {
       "0020_member_profile_extras",
       "0021_forum_thread_reads",
       "0022_activity_mentions",
+      "0023_forum_team_rank",
+      "0024_forum_short_id_solution_karma",
+      "0025_media_upload_rate_limits",
+      "0026_media_uploads",
+      "0027_forum_hierarchy_and_prefixes",
+      "0028_forum_notifications",
+      "0029_forum_fulltext_search",
     ]);
   });
 

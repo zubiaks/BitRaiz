@@ -6,22 +6,74 @@
  */
 
 export const FORUM_CATEGORIES = [
-  "redes",
-  "linux",
-  "git",
+  "ajuda",
   "laboratorios",
-  "duvidas",
+  "projetos",
+  "carreira",
+  "meta",
 ] as const;
 
 export type ForumCategory = (typeof FORUM_CATEGORIES)[number];
 
-export const FORUM_CATEGORY_LABELS: Record<ForumCategory, string> = {
-  redes: "Redes & TCP/IP",
-  linux: "Linux & CLI",
-  git: "Git",
-  laboratorios: "Laboratórios",
-  duvidas: "Dúvidas de Aula",
+/** Informação legível de uma categoria: nome amigável e descrição para não-técnicos. */
+export type ForumCategoryInfo = {
+  /** Nome curto apresentado na interface (sem jargon). */
+  label: string;
+  /** Descrição em linguagem simples do que se discute aqui. */
+  description: string;
+  /** Cor de marca da categoria (usada em badges e links). */
+  brand: string;
 };
+
+export const FORUM_CATEGORY_INFOS: Record<ForumCategory, ForumCategoryInfo> = {
+  ajuda: {
+    label: "Ajuda & Dúvidas",
+    description:
+      "Dúvidas gerais de Linux, redes, programação e resolução de problemas.",
+    brand: "#6366f1",
+  },
+  laboratorios: {
+    label: "Laboratórios Práticos",
+    description:
+      "Exercícios do Lab Zero, sugestões para a Wiki e dúvidas sobre as bancadas.",
+    brand: "#27d3ff",
+  },
+  projetos: {
+    label: "Projetos",
+    description:
+      "Partilha o que estás a construir, pede feedback ou procura colaboradores.",
+    brand: "#22c55e",
+  },
+  carreira: {
+    label: "Carreira",
+    description:
+      "Mercado de TI em Portugal, recomendações de software open-source e hardware.",
+    brand: "#f59e0b",
+  },
+  meta: {
+    label: "Meta",
+    description:
+      "Sugestões para a plataforma, reporte de bugs e anúncios oficiais da BitRaiz.",
+    brand: "#a855f7",
+  },
+};
+
+/** Nome amigável da categoria (compatível com o uso anterior). */
+export const FORUM_CATEGORY_LABELS: Record<ForumCategory, string> =
+  Object.fromEntries(
+    Object.entries(FORUM_CATEGORY_INFOS).map(([key, info]) => [
+      key,
+      info.label,
+    ]),
+  ) as Record<ForumCategory, string> as Record<ForumCategory, string>;
+
+export const FORUM_CATEGORY_DESCRIPTIONS: Record<ForumCategory, string> =
+  Object.fromEntries(
+    Object.entries(FORUM_CATEGORY_INFOS).map(([key, info]) => [
+      key,
+      info.description,
+    ]),
+  ) as Record<ForumCategory, string> as Record<ForumCategory, string>;
 
 export const FORUM_LIMITS = {
   titleMin: 5,
@@ -47,6 +99,7 @@ export type ForumReply = {
 export type ForumThread = {
   id: string;
   slug: string;
+  shortId?: number;
   category: ForumCategory;
   title: string;
   body: string;
@@ -56,6 +109,9 @@ export type ForumThread = {
   labHref?: string;
   resolved: boolean;
   locked?: boolean;
+  pinned?: boolean;
+  prefixId?: string | null;
+  solutionReplyId?: string | null;
   createdAt: string;
   editedAt?: string | null;
   deletedByAuthorAt?: string | null;
@@ -83,23 +139,111 @@ export function slugifyForumTitle(title: string): string {
 
 export const SEED_FORUM_THREADS: readonly ForumThread[] = [
   {
-    id: "seed-arp",
-    slug: "arp-gratuito-e-conflitos-vlan",
-    category: "redes",
-    title:
-      "Como diagnosticar conflitos ARP entre VLANs no Packet Tracer / Lab DNS?",
-    body: "Notas rápidas da aula prática: quando verificar a tabela ARP, limpar entradas estáticas e confirmar o gateway antes de culpar o DNS.",
-    author: "Turma CET",
-    tags: ["arp", "vlan", "dns"],
-    labHref: "/laboratorios/redes/laboratorio-002-dns",
+    id: "seed-nginx-502",
+    slug: "erro-502-bad-gateway-nginx-php-fpm",
+    shortId: 1,
+    category: "ajuda",
+    title: "Erro 502 Bad Gateway no Nginx com PHP-FPM",
+    body: "Estou a configurar um servidor com Nginx + PHP-FPM e todas as páginas PHP devolvem 502 Bad Gateway. O ficheiro php-fpm.sock existe e tem permissões corretas. Alguém já passou por isto?",
+    author: "Ana Silva",
+    tags: ["nginx", "php-fpm", "502"],
     resolved: false,
     createdAt: "2026-12-10T10:00:00.000Z",
     replies: [],
   },
   {
-    id: "seed-linux-ssh",
-    slug: "ssh-chaves-e-permissoes-vm-linux",
-    category: "linux",
+    id: "seed-linux-terminal",
+    slug: "primeiros-passos-terminal-linux",
+    shortId: 2,
+    category: "ajuda",
+    title: "Primeiros passos no terminal Linux",
+    body: "Não consigo navegar por pastas no terminal. Qual a diferença entre cd, ls e pwd? Preciso de uma lista de comandos básicos para começar.",
+    author: "Bruno Costa",
+    tags: ["linux", "terminal", "iniciante"],
+    resolved: true,
+    solutionReplyId: "seed-reply-terminal-1",
+    createdAt: "2026-12-11T14:30:00.000Z",
+    replies: [
+      {
+        id: "seed-reply-terminal-1",
+        author: "Turma CET",
+        authorId: null,
+        body: "Usa `pwd` para ver onde estás, `ls` para listar ficheiros e `cd pasta` para entrar numa pasta. Começa por `cd ~` para ir à tua pasta pessoal.",
+        createdAt: "2026-12-11T15:00:00.000Z",
+      },
+    ],
+  },
+  {
+    id: "seed-git-conflito",
+    slug: "resolver-conflito-merge-git",
+    shortId: 3,
+    category: "projetos",
+    title: "Como resolver conflitos de merge no Git",
+    body: "Fiz merge de um branch e deu conflito em vários ficheiros. Não quero perder alterações de ninguém. Qual o fluxo seguro para resolver?",
+    author: "Carla Mendes",
+    tags: ["git", "merge", "conflito"],
+    resolved: false,
+    createdAt: "2026-12-12T09:15:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-lab-dns",
+    slug: "laboratorio-dns-configuracao-bind",
+    shortId: 4,
+    category: "laboratorios",
+    title: "Configurar DNS com Bind no Lab Zero",
+    body: "No laboratório de redes não consigo fazer a resolução de nomes funcionar com o Bind. O ficheiro named.conf.local parece correto mas as consultas falham.",
+    author: "David Sousa",
+    tags: ["dns", "bind", "laboratorios"],
+    labHref: "/laboratorios/redes/laboratorio-002-dns",
+    resolved: false,
+    createdAt: "2026-12-12T16:45:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-emprego-ti",
+    slug: "primeiro-emprego-ti-portugal",
+    shortId: 5,
+    category: "carreira",
+    title: "Primeiro emprego em TI em Portugal",
+    body: "Acabei o curso e estou a procurar o primeiro emprego em TI. Alguma recomendação de certificações open-source que valorizem no mercado português?",
+    author: "Eva Ribeiro",
+    tags: ["carreira", "emprego", "certificacoes"],
+    resolved: false,
+    createdAt: "2026-12-13T11:00:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-hardware-router",
+    slug: "escolher-router-casa-gigabit",
+    shortId: 6,
+    category: "carreira",
+    title: "Router gigabit para casa: recomendação",
+    body: "Preciso de um router que aguante fibra gigabit sem sobreaquecer. Algo com openWRT seria ideal. Que modelos recomendam?",
+    author: "Filipe Alves",
+    tags: ["hardware", "router", "rede"],
+    resolved: false,
+    createdAt: "2026-12-14T10:30:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-meta-sugestao",
+    slug: "sugestao-nova-categoria-devops",
+    shortId: 7,
+    category: "meta",
+    title: "Sugestão: nova categoria DevOps no fórum",
+    body: "Acho que faltava uma categoria dedicada a CI/CD, Docker e Kubernetes. Seria útil para quem está a aprender automação de infraestrutura.",
+    author: "Gabriela Lima",
+    tags: ["meta", "sugestao", "devops"],
+    resolved: false,
+    createdAt: "2026-12-14T18:00:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-ssh-chaves",
+    slug: "chaves-ssh-permissoes-vm",
+    shortId: 8,
+    category: "ajuda",
     title: "Permissões ~/.ssh e primeiro acesso na VM Linux",
     body: "Checklist de 60 segundos: chmod 700 ~/.ssh, chmod 600 authorized_keys e validação de serviço antes do teste prático.",
     author: "Turma CET",
@@ -107,6 +251,58 @@ export const SEED_FORUM_THREADS: readonly ForumThread[] = [
     labHref: "/laboratorios/linux/laboratorio-001-vm-linux",
     resolved: true,
     createdAt: "2026-12-12T18:30:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-projeto-automacao",
+    slug: "projeto-automacao-backup-bash",
+    shortId: 9,
+    category: "projetos",
+    title: "Script de backup automático em Bash",
+    body: "Partilho um script que faz backup incremental de pastas importantes para um disco externo. Aceito sugestões de melhoria.",
+    author: "Hugo Nunes",
+    tags: ["bash", "backup", "automacao"],
+    resolved: false,
+    createdAt: "2026-12-15T09:00:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-certificacao-rede",
+    slug: "certificacao-rede-ccna-ou-comptia",
+    shortId: 10,
+    category: "carreira",
+    title: "CCNA ou CompTIA Network+ para começar?",
+    body: "Estou a decidir entre CCNA e Network+ para a primeira certificação de redes. Qual tem mais saída em Portugal atualmente?",
+    author: "Ines Duarte",
+    tags: ["certificacao", "rede", "carreira"],
+    resolved: false,
+    createdAt: "2026-12-15T13:20:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-editor-codigo",
+    slug: "melhor-editor-codigo-python-2026",
+    shortId: 11,
+    category: "projetos",
+    title: "Melhor editor de código para Python em 2026",
+    body: "Estou a indeciso entre VS Code, PyCharm e Neovim. Alguém pode comparar prós e contras para desenvolvimento Python?",
+    author: "João Pereira",
+    tags: ["editor", "python", "vscode", "neovim"],
+    resolved: false,
+    createdAt: "2026-12-16T08:45:00.000Z",
+    replies: [],
+  },
+  {
+    id: "seed-anuncio-forum",
+    slug: "anuncio-lancamento-forum-bitraiz",
+    shortId: 12,
+    category: "meta",
+    title: "Lançamento do fórum da comunidade BitRaiz",
+    body: "O fórum está aberto! Usem este espaço para tirar dúvidas, partilhar projetos e ajudar uns aos outros. Leiam as regras antes de postar.",
+    author: "Equipa BitRaiz",
+    tags: ["anuncio", "regras", "meta"],
+    resolved: false,
+    createdAt: "2026-12-10T09:00:00.000Z",
     replies: [],
   },
 ];
@@ -192,7 +388,7 @@ export const SEED_FORUM_NODES: readonly ForumNode[] = [
     position: 20,
     visibility: "public",
     isLocked: false,
-    legacyCategory: "redes",
+    legacyCategory: "ajuda",
   },
   {
     id: "area-sistemas",
@@ -204,7 +400,7 @@ export const SEED_FORUM_NODES: readonly ForumNode[] = [
     position: 30,
     visibility: "public",
     isLocked: false,
-    legacyCategory: "linux",
+    legacyCategory: "ajuda",
   },
   {
     id: "area-codigo",
@@ -216,7 +412,7 @@ export const SEED_FORUM_NODES: readonly ForumNode[] = [
     position: 40,
     visibility: "public",
     isLocked: false,
-    legacyCategory: "git",
+    legacyCategory: "projetos",
   },
   {
     id: "area-labs",
@@ -251,6 +447,6 @@ export const SEED_FORUM_NODES: readonly ForumNode[] = [
     position: 90,
     visibility: "public",
     isLocked: false,
-    legacyCategory: "duvidas",
+    legacyCategory: "ajuda",
   },
 ];

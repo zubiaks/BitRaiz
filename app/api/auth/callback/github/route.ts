@@ -136,6 +136,7 @@ export async function GET(request: NextRequest) {
           createdAt: new Date().toISOString(),
           bio: null,
           signature: null,
+          karma: 0,
           provider: GITHUB_PROVIDER,
           providerId: profile.providerId,
         };
@@ -171,6 +172,7 @@ export async function GET(request: NextRequest) {
           createdAt: new Date().toISOString(),
           bio: null,
           signature: null,
+          karma: 0,
           provider: GITHUB_PROVIDER,
           providerId: profile.providerId,
         };

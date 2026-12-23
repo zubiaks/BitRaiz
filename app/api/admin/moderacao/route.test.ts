@@ -77,7 +77,7 @@ describe("/api/admin/moderacao", () => {
     await createForumThread({
       title: "Tópico denunciado",
       body: "Conteúdo.",
-      category: "duvidas",
+      category: "ajuda",
     });
 
     const res = await GET(
@@ -228,7 +228,7 @@ describe("/api/admin/moderacao", () => {
     const created = await createForumThread({
       title: "Tópico para bloquear",
       body: "Conteúdo do tópico para teste de bloqueio.",
-      category: "duvidas",
+      category: "ajuda",
     });
     if (!created.ok) throw new Error("createForumThread failed");
     const slug = created.thread.slug;
@@ -262,7 +262,7 @@ describe("/api/admin/moderacao", () => {
     const created = await createForumThread({
       title: "Tópico para ocultar resposta",
       body: "Conteúdo do tópico para teste de ocultação.",
-      category: "duvidas",
+      category: "ajuda",
     });
     if (!created.ok) throw new Error("createForumThread failed");
     const slug = created.thread.slug;

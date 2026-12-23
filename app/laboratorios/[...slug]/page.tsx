@@ -187,6 +187,13 @@ export default async function LabDetailPage({ params }: Props) {
               slug={lab.slug.join("/")}
               title={lab.title}
             />
+
+            <Link
+              href={`/forum/novo?category=labs-wiki&title=${encodeURIComponent(`Discussão: ${lab.title}`)}`}
+              className={styles.btnPrimary}
+            >
+              Discutir no Fórum
+            </Link>
           </div>
 
           <section aria-labelledby="lab-facts-title">
@@ -299,6 +306,13 @@ export default async function LabDetailPage({ params }: Props) {
         )}
 
         <footer className={styles.footer}>
+          <Link
+            href={`/forum/novo?category=labs-wiki&title=${encodeURIComponent(`Discussão: ${lab.title}`)}`}
+            className={styles.btnPrimary}
+          >
+            Discutir este laboratório
+          </Link>
+
           <Link href="/laboratorios" className={styles.backLink}>
             ← Voltar aos Laboratórios
           </Link>

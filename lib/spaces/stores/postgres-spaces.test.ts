@@ -20,6 +20,7 @@ const GESTOR = {
   avatarUrl: null,
   bio: null,
   signature: null,
+  karma: 0,
   createdAt: "2026-12-09T10:00:00.000Z",
   provider: "github" as const,
   providerId: "1",

@@ -240,6 +240,7 @@ export async function signInWithMagicLink(
       createdAt: new Date().toISOString(),
       bio: null,
       signature: null,
+      karma: 0,
       provider: "magic_link",
       providerId: normalized,
     });

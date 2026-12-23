@@ -190,7 +190,7 @@ describe("lib/personal/sync-client", () => {
         collections: [
           {
             id: "col-redes",
-            name: "Redes",
+            name: "ajuda",
             createdAt: "2026-12-01T10:00:00.000Z",
             items: [
               {

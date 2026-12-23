@@ -195,6 +195,27 @@ function ReviewsIcon({ className, size = 22 }: IconProps) {
   );
 }
 
+function PMIcon({ className, size = 22 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <polyline points="17 11 19 13 17 15" />
+      <polyline points="2 11 2 15 6 15" />
+    </svg>
+  );
+}
+
 function AccountIcon({ className, size = 22 }: IconProps) {
   return (
     <svg
@@ -227,6 +248,7 @@ export const AREA_ICONS: Record<AreaId, (props: IconProps) => ReactElement> = {
   account: AccountIcon,
   blogs: BlogsIcon,
   reviews: ReviewsIcon,
+  pm: PMIcon,
 };
 
 function HomeIcon({ className, size = 22 }: IconProps) {

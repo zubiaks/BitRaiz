@@ -5,6 +5,7 @@ import { subjectFromAuthUser, userCan } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
 import type { ForumNodeBranch } from "@/lib/forum/tree";
 import { getForumThreads } from "@/lib/forum";
+import { getComposerTaxonomy } from "@/lib/forum/queries";
 import { bbcodeToPlainText } from "@/lib/forum/bbcode";
 import { FORUM_CATEGORY_LABELS } from "@/lib/forum/types";
 import CategoryActionBar from "@/components/forum/CategoryActionBar";
@@ -42,29 +43,11 @@ function collectDescendantIds(branch: ForumNodeBranch): Set<string> {
   return ids;
 }
 
-function flattenOptions(branches: readonly ForumNodeBranch[], depth = 0) {
-  const out: Array<{
-    id: string;
-    label: string;
-    kind: "area" | "folder" | "subfolder";
-    isLocked?: boolean;
-  }> = [];
-  for (const b of branches) {
-    out.push({
-      id: b.id,
-      label: `${depth === 0 ? "" : `${"  ".repeat(depth)}↳ `}${b.name}`,
-      kind: b.kind,
-      isLocked: b.isLocked,
-    });
-    if (b.children.length > 0)
-      out.push(...flattenOptions(b.children, depth + 1));
-  }
-  return out;
-}
-
 export default async function ForumNodePage({ params }: PageProps) {
   const { nodeId } = await params;
   const user = await currentUser();
+  const isStaff = user ? userCan(user, "forum:moderate") : false;
+  const taxonomy = await getComposerTaxonomy(isStaff);
   const subject = subjectFromAuthUser(user);
   const directoryTree = getForumDirectoryTree(user);
   const found = findNodeWithPath(directoryTree, nodeId);
@@ -155,7 +138,7 @@ export default async function ForumNodePage({ params }: PageProps) {
 
       <CategoryActionBar
         role={subject.role}
-        category={node.legacyCategory ?? "redes"}
+        category={node.legacyCategory ?? "ajuda"}
         categoryLabel={node.name}
         nodeId={node.id}
         nodeLocked={node.isLocked}
@@ -223,10 +206,8 @@ export default async function ForumNodePage({ params }: PageProps) {
 
       {user ? (
         <ForumComposer
-          role={subject.role}
-          defaultCategory={node.legacyCategory ?? "redes"}
-          nodeOptions={flattenOptions(directoryTree)}
-          defaultNodeId={node.id}
+          defaultCategoryId={node.legacyCategory ?? undefined}
+          taxonomy={taxonomy ?? undefined}
         />
       ) : null}
     </main>
