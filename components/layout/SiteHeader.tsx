@@ -20,7 +20,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import NotificationBell from "./NotificationBell";
-import { authEnabled } from "@/lib/auth/client";
 import styles from "./SiteHeader.module.css";
 
 const NAV_ITEMS = [
@@ -81,7 +80,7 @@ export default function SiteHeader({
   }, [rightOpen, mobileOpen]);
 
   const handleSignOut = async () => {
-    if (!authEnabled() || signingOut) return;
+    if (signingOut) return;
     setMobileOpen(false);
     setRightOpen(false);
     setSigningOut(true);

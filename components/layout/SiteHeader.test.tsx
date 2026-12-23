@@ -25,12 +25,6 @@ vi.mock("next/navigation", () => ({
   useRouter: () => mockRouter,
 }));
 
-let mockAuthEnabledValue = false;
-
-vi.mock("@/lib/auth/client", () => ({
-  authEnabled: () => mockAuthEnabledValue,
-}));
-
 const mockFetch = vi.fn();
 vi.stubGlobal("fetch", mockFetch);
 
@@ -53,7 +47,6 @@ describe("components/layout/SiteHeader", () => {
 
   beforeEach(() => {
     mockPathname = "/";
-    mockAuthEnabledValue = false;
     mockFetch.mockReset();
     mockRouter.push.mockReset();
     mockRouter.replace.mockReset();
@@ -103,8 +96,6 @@ describe("components/layout/SiteHeader", () => {
   });
 
   it("sem autenticação: mostra 'Entrar' no menu da conta", async () => {
-    mockAuthEnabledValue = false;
-
     render(<SiteHeader user={defaultUser} />);
 
     const accountButton = screen.getByRole("button", { name: /Entrar/ });
@@ -118,7 +109,6 @@ describe("components/layout/SiteHeader", () => {
   });
 
   it("com autenticação: mostra 'Sair (nome)' no menu da conta", async () => {
-    mockAuthEnabledValue = true;
     const user = {
       id: "user-1",
       displayName: "Ana",
@@ -138,7 +128,6 @@ describe("components/layout/SiteHeader", () => {
   });
 
   it("clicar em Sair chama POST /api/auth/sair", async () => {
-    mockAuthEnabledValue = true;
     const user = {
       id: "user-1",
       displayName: "Ana",
@@ -171,7 +160,6 @@ describe("components/layout/SiteHeader", () => {
   });
 
   it("não navega quando o logout falha", async () => {
-    mockAuthEnabledValue = true;
     const user = {
       id: "user-1",
       displayName: "Ana",
