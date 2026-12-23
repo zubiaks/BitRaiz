@@ -52,4 +52,5 @@ playwright-report/
 # Ferramentas locais (config de CLI, auto-gerados pelo Next)
 .neon/
 .vercel/
+.kilo/
 AGENTS.md
