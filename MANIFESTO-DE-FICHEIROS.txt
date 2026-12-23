@@ -162,7 +162,6 @@
 ./app/espacos/page.tsx
 ./app/forum/[slug]/page.tsx
 ./app/forum/c/[category]/page.tsx
-./app/forum/filters-bar.tsx
 ./app/forum/layout.tsx
 ./app/forum/node/[nodeId]/page.tsx
 ./app/forum/novo/page.tsx
@@ -224,8 +223,6 @@
 ./components/cookies/CookieConsentBanner.tsx
 ./components/forum/AreaRow.tsx
 ./components/forum/AuthorAvatar.tsx
-./components/forum/BbCodeRenderer.test.tsx
-./components/forum/BbCodeRenderer.tsx
 ./components/forum/BookmarkToggle.tsx
 ./components/forum/CategoryActionBar.tsx
 ./components/forum/CategoryRow.tsx
@@ -239,7 +236,6 @@
 ./components/forum/ForumReplyForm.test.tsx
 ./components/forum/ForumReplyForm.tsx
 ./components/forum/ForumSidebar.tsx
-./components/forum/ForumThreadActions.tsx
 ./components/forum/MarkdownRenderer.tsx
 ./components/forum/NewRepliesButton.tsx
 ./components/forum/NotificationBadge.test.tsx
