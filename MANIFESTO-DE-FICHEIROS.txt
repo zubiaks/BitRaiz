@@ -221,16 +221,12 @@
 ./components/community/ContributionForm.tsx
 ./components/cookies/CookieConsentBanner.module.css
 ./components/cookies/CookieConsentBanner.tsx
-./components/forum/AreaRow.tsx
 ./components/forum/AuthorAvatar.tsx
-./components/forum/BookmarkToggle.tsx
 ./components/forum/CategoryActionBar.tsx
 ./components/forum/CategoryRow.tsx
-./components/forum/CopyCodeButton.tsx
 ./components/forum/Forum.module.css
 ./components/forum/ForumComposer.test.tsx
 ./components/forum/ForumComposer.tsx
-./components/forum/ForumModerationActions.tsx
 ./components/forum/ForumNavBar.tsx
 ./components/forum/ForumPostCard.tsx
 ./components/forum/ForumReplyForm.test.tsx
@@ -247,7 +243,6 @@
 ./components/forum/PresenceHeartbeat.tsx
 ./components/forum/QuoteButton.tsx
 ./components/forum/SolutionBanner.tsx
-./components/forum/ThreadAuthorActions.tsx
 ./components/forum/ThreadModerationBar.tsx
 ./components/forum/ThreadMuteToggle.test.tsx
 ./components/forum/ThreadMuteToggle.tsx
@@ -282,8 +277,6 @@
 ./components/personal/FavouriteButton.tsx
 ./components/personal/LabProgress.module.css
 ./components/personal/LabProgress.tsx
-./components/personal/LearningSummary.module.css
-./components/personal/LearningSummary.tsx
 ./components/personal/PersonalProvider.tsx
 ./components/personal/StudyChecklist.tsx
 ./components/personal/StudySettingsCard.tsx
@@ -531,9 +524,6 @@
 ./lib/loader-utils.ts
 ./lib/markdown.test.ts
 ./lib/media/config.ts
-./lib/media/fallback.ts
-./lib/media/headers.ts
-./lib/media/index.ts
 ./lib/media/keys.test.ts
 ./lib/media/keys.ts
 ./lib/media/normalize.ts
