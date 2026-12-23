@@ -362,7 +362,9 @@ export async function getCategoryThreadsData(
   const dataParams: SqlValue[] = [...params, pageSize, offset];
   const rows = await db.query(
     `select t.id, t.short_id, t.slug, t.title, t.author, t.author_id,
-            t.created_at, t.updated_at, t.views_count, t.replies_count,
+            t.created_at, t.updated_at,
+            (select count(*)::int from forum_replies r where r.thread_id = t.id) as replies_count,
+            0::int as views_count,
             t.prefix_id, t.is_pinned, t.is_locked, t.resolved,
             p.label as prefix_label, p.color_token as prefix_color,
             u.avatar_url as author_avatar
