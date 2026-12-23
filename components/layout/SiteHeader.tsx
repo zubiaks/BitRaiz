@@ -16,7 +16,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { areaTheme } from "@/lib/area";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import NotificationBell from "./NotificationBell";
@@ -40,9 +40,11 @@ export default function SiteHeader({
   user: { id: string; displayName: string; avatarUrl: string | null } | null;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const theme = areaTheme(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [rightOpen, setRightOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   const menuId = useId();
   const mobileId = useId();
@@ -79,15 +81,20 @@ export default function SiteHeader({
   }, [rightOpen, mobileOpen]);
 
   const handleSignOut = async () => {
-    if (!authEnabled()) return;
+    if (!authEnabled() || signingOut) return;
     setMobileOpen(false);
     setRightOpen(false);
+    setSigningOut(true);
     try {
-      await fetch("/api/auth/sair", { method: "POST" });
+      const response = await fetch("/api/auth/sair", { method: "POST" });
+      if (!response.ok) return;
+      router.push("/");
+      router.refresh();
     } catch {
-      // Ignorar erros de logout.
+      // Se a requisição falhar, mantém a sessão e permite tentar novamente.
+    } finally {
+      setSigningOut(false);
     }
-    // navegação feita pelo router do layout se necessário
   };
 
   return (

@@ -744,31 +744,37 @@ export default function AccountSecurity() {
 
           {link.step === "idle" ? (
             <>
-              <AssociationRow
-                method={{
-                  id: "github",
-                  label: "GitHub",
-                  associated: associatedProviders.has("github"),
-                }}
-                onAssociate={() => void startLink("github")}
-              />
-              <AssociationRow
-                method={{
-                  id: "magic_link",
-                  label: "Link mágico",
-                  associated: associatedProviders.has("magic_link"),
-                }}
-                onAssociate={() => void startLink("magic_link")}
-              />
-              <AssociationRow
-                method={{
-                  id: "passkey",
-                  label: "Passkey",
-                  associated: associatedProviders.has("passkey"),
-                  pending: busy === "passkey-send",
-                }}
-                onAssociate={() => void startPasskeyRegistration()}
-              />
+              {!associatedProviders.has("github") ? (
+                <AssociationRow
+                  method={{
+                    id: "github",
+                    label: "GitHub",
+                    associated: false,
+                  }}
+                  onAssociate={() => void startLink("github")}
+                />
+              ) : null}
+              {!associatedProviders.has("magic_link") ? (
+                <AssociationRow
+                  method={{
+                    id: "magic_link",
+                    label: "Link mágico",
+                    associated: false,
+                  }}
+                  onAssociate={() => void startLink("magic_link")}
+                />
+              ) : null}
+              {!associatedProviders.has("passkey") ? (
+                <AssociationRow
+                  method={{
+                    id: "passkey",
+                    label: "Passkey",
+                    associated: false,
+                    pending: busy === "passkey-send",
+                  }}
+                  onAssociate={() => void startPasskeyRegistration()}
+                />
+              ) : null}
             </>
           ) : null}
 

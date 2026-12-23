@@ -12,15 +12,17 @@ import SiteHeader from "./SiteHeader";
 
 let mockPathname = "/";
 
+const mockRouter = {
+  push: vi.fn(),
+  replace: vi.fn(),
+  back: vi.fn(),
+  forward: vi.fn(),
+  refresh: vi.fn(),
+};
+
 vi.mock("next/navigation", () => ({
   usePathname: () => mockPathname,
-  useRouter: () => ({
-    push: vi.fn(),
-    replace: vi.fn(),
-    back: vi.fn(),
-    forward: vi.fn(),
-    refresh: vi.fn(),
-  }),
+  useRouter: () => mockRouter,
 }));
 
 let mockAuthEnabledValue = false;
@@ -53,6 +55,11 @@ describe("components/layout/SiteHeader", () => {
     mockPathname = "/";
     mockAuthEnabledValue = false;
     mockFetch.mockReset();
+    mockRouter.push.mockReset();
+    mockRouter.replace.mockReset();
+    mockRouter.back.mockReset();
+    mockRouter.forward.mockReset();
+    mockRouter.refresh.mockReset();
   });
 
   it("renderiza a marca e a navegação principal", () => {
@@ -138,9 +145,7 @@ describe("components/layout/SiteHeader", () => {
       avatarUrl: null,
     };
 
-    mockFetch.mockResolvedValue(
-      Response.redirect(new URL("http://localhost/"), 303),
-    );
+    mockFetch.mockResolvedValue(Response.json({ ok: true }));
 
     render(<SiteHeader user={user} />);
 
@@ -160,6 +165,36 @@ describe("components/layout/SiteHeader", () => {
       expect(mockFetch).toHaveBeenCalledWith("/api/auth/sair", {
         method: "POST",
       });
+      expect(mockRouter.push).toHaveBeenCalledWith("/");
+      expect(mockRouter.refresh).toHaveBeenCalled();
     });
+  });
+
+  it("não navega quando o logout falha", async () => {
+    mockAuthEnabledValue = true;
+    const user = {
+      id: "user-1",
+      displayName: "Ana",
+      avatarUrl: null,
+    };
+
+    mockFetch.mockResolvedValue(
+      Response.json({ error: "erro" }, { status: 500 }),
+    );
+
+    render(<SiteHeader user={user} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /Sair \(Ana\)/i }));
+
+    const sairButton = await screen.findByRole("button", { name: /^Sair$/ });
+    fireEvent.click(sairButton);
+
+    await waitFor(() => {
+      expect(mockFetch).toHaveBeenCalledWith("/api/auth/sair", {
+        method: "POST",
+      });
+    });
+    expect(mockRouter.push).not.toHaveBeenCalled();
+    expect(mockRouter.refresh).not.toHaveBeenCalled();
   });
 });

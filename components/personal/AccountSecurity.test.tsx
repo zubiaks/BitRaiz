@@ -151,26 +151,37 @@ describe("AccountSecurity", () => {
     expect(link.getAttribute("href")).toBe("/entrar?voltar=/definicoes");
   });
 
-  it("desativa o botão de associar para método já associado e não chama fetch", async () => {
-    const fetchSpy = vi.fn(async () =>
+  it("não repete o método já associado na lista de associação", async () => {
+    const fetchMock = vi.fn(async () =>
       response(200, { identities: [identity], sessions: [session] }),
     );
-    vi.stubGlobal("fetch", fetchSpy);
+    vi.stubGlobal("fetch", fetchMock);
 
     render(<AccountSecurity />);
 
-    const button = await screen.findByRole("button", { name: /já associado/i });
+    // O método continua visível uma vez na lista de métodos, com ação de
+    // desassociar.
+    expect(
+      await screen.findByRole("button", { name: /^Desassociar GitHub/ }),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getAllByText("GitHub")
+        .filter((element) => !element.classList.contains("sr-only")),
+    ).toHaveLength(1);
 
-    expect((button as HTMLButtonElement).disabled).toBe(true);
-    expect(button.getAttribute("aria-disabled")).toBe("true");
-    expect(button.getAttribute("aria-pressed")).toBe("true");
+    // Não deve haver uma segunda linha "GitHub / Associado / Já associado".
+    expect(
+      screen.queryByRole("button", { name: /GitHub: já associado/i }),
+    ).toBeNull();
 
-    // Limpa as chamadas do carregamento inicial antes de verificar o clique.
-    fetchSpy.mockClear();
-
-    fireEvent.click(button);
-
-    expect(fetchSpy).not.toHaveBeenCalled();
+    // Os métodos ainda não associados continuam disponíveis.
+    expect(
+      screen.getByRole("button", { name: /Link mágico: associar/i }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: /Passkey: associar/i }),
+    ).toBeTruthy();
   });
 
   it("volta ao início com erro quando o link já pertence a outra conta (409)", async () => {

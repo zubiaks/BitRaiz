@@ -4,7 +4,22 @@ const isDev = process.env.NODE_ENV !== "production";
 
 // Neon Object Storage (avatares/assinaturas): o endpoint S3 da Neon serve
 // as imagens dos buckets públicos. Adicionado dinamicamente via env ao CSP.
-const neonStorageHost = process.env.AWS_ENDPOINT_URL_S3?.trim();
+const neonStorageHost = (() => {
+  const raw = process.env.AWS_ENDPOINT_URL_S3?.trim();
+  if (!raw) return "";
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return raw.replace(/\/+$/, "");
+  }
+})();
+
+// Avatares OAuth vêm de provedores externos. Sem isto o CSP bloqueia as
+// imagens em produção, mesmo que funcionem localmente.
+const avatarHosts = [
+  "https://avatars.githubusercontent.com",
+  "https://lh3.googleusercontent.com",
+];
 
 const CSP_HEADER = "Content-Security-Policy";
 
@@ -24,8 +39,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
 
   // data: para eventuais SVG inline em data-URI (ex.: ícones). GA4 pixel.
-  // Neon Object Storage (avatares/assinaturas) via AWS_ENDPOINT_URL_S3.
-  `img-src 'self' data: https://www.google-analytics.com${neonStorageHost ? ` ${neonStorageHost}` : ""}`,
+  // Avatares OAuth (GitHub/Google) e Neon Object Storage via AWS_ENDPOINT_URL_S3.
+  `img-src 'self' data: https://www.google-analytics.com ${avatarHosts.join(" ")}${neonStorageHost ? ` ${neonStorageHost}` : ""}`,
 
   // next/font self-hospeda as fontes em /_next/static/media — não há
   // pedido a fonts.googleapis.com em runtime.
