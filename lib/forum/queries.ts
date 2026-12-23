@@ -214,7 +214,7 @@ export async function getComposerTaxonomy(
     `select id, section_id, slug, name, description, is_staff_only, display_order from forum_categories order by display_order asc`,
   );
   const prefRes = await db.query(
-    `select id, slug, label, color_token, is_staff_only, display_order from forum_prefixes where is_active = true order by display_order asc`,
+    `select id, slug, label, color_token, is_staff_only, display_order from forum_prefixes order by display_order asc`,
   );
 
   const sections = (secRes.rows as SectionRow[]).map((s) => ({
@@ -309,7 +309,7 @@ export async function getCategoryThreadsData(
   if (!cat) return null;
 
   const prefixesRes = await db.query(
-    `select id, slug, label, color_token from forum_prefixes where is_active = true order by display_order asc`,
+    `select id, slug, label, color_token from forum_prefixes order by display_order asc`,
   );
   type CategoryPrefixRow = {
     id: string;
