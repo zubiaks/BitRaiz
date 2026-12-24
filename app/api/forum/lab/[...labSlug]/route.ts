@@ -50,10 +50,7 @@ export async function GET(
   // 3. Requer autenticação para criar o tópico-mãe.
   const user = await currentUser();
   if (!user || !userCan(user, "forum:post")) {
-    return NextResponse.json(
-      { error: "Autenticação obrigatória para criar o tópico-mãe." },
-      { status: 401 },
-    );
+    return NextResponse.redirect(new URL("/entrar", request.url), 302);
   }
 
   // 4. Criação automática (get-or-create com backstop do índice único).
