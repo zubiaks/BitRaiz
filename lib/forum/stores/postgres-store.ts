@@ -170,6 +170,7 @@ function mapThreadRow(
     authorId: asNullableString(row.author_id) ?? null,
     tags: parseTagsColumn(row.tags),
     labHref: asNullableString(row.lab_href),
+    linkedLabSlug: asNullableString(row.linked_lab_slug) ?? null,
     resolved: asBoolean(row.resolved),
     ...(solutionReplyId !== undefined ? { solutionReplyId } : {}),
     createdAt: toIso(row.created_at),
@@ -386,6 +387,10 @@ export class PostgresForumStore implements ForumStore {
       typeof input.prefixId === "string" && input.prefixId
         ? String(input.prefixId)
         : null;
+    const linkedLabSlug =
+      typeof input.linkedLabSlug === "string" && input.linkedLabSlug.length > 0
+        ? input.linkedLabSlug
+        : null;
 
     const shortIdRes = await this.db.query(
       `select coalesce(max(short_id), 0) as max_id from forum_threads`,
@@ -396,9 +401,9 @@ export class PostgresForumStore implements ForumStore {
     const { rows } = ext
       ? await this.db.query(
           `insert into forum_threads (
-             id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, updated_at, vibe, node_id, pinned, locked, short_id, category_id, prefix_id
-           ) values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, false, $10, $11, $12, $13, $14, $15, $16, $17, $18)
-           returning id, slug, category, title, body, author, author_id, tags, lab_href, resolved, created_at, vibe, node_id, pinned, locked, short_id`,
+             id, slug, category, title, body, author, author_id, tags, lab_href, linked_lab_slug, resolved, created_at, updated_at, vibe, node_id, pinned, locked, is_pinned, is_locked, short_id, category_id, prefix_id
+            ) values ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, false, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
+            returning id, slug, category, title, body, author, author_id, tags, lab_href, linked_lab_slug, resolved, created_at, vibe, node_id, pinned, locked, short_id`,
           [
             id,
             slug,
@@ -409,10 +414,13 @@ export class PostgresForumStore implements ForumStore {
             authorId,
             JSON.stringify(tags),
             labHref,
+            linkedLabSlug,
             now,
             now,
             vibe,
             nodeId ?? null,
+            pinned,
+            locked,
             pinned,
             locked,
             shortId,

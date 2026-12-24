@@ -1136,6 +1136,24 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0030_forum_lab_threads",
+    async up(db) {
+      // Liga um tópico-mãe do fórum a um laboratório específico do site,
+      // permitindo um "tópico oficial de dúvidas" por lab sem fragmentação.
+      await db.query(`
+        alter table forum_threads
+          add column if not exists linked_lab_slug text
+      `);
+      // Índice único parcial: cada lab tem no máximo 1 tópico-mãe oficial.
+      // Protege contra condições de corrida em criações simultâneas.
+      await db.query(`
+        create unique index if not exists idx_forum_threads_linked_lab_slug
+          on forum_threads (linked_lab_slug)
+          where linked_lab_slug is not null
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

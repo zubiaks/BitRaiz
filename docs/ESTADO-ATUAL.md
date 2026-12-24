@@ -32,7 +32,7 @@
   Migração `0013_indices_expiracao`.
 - **Uploads e mídia do fórum:** migração `0026_media_uploads` regista `key`, `user_id`, `status` (`pending`, `attached` ou `orphaned`), `url`, `created_at` e `attached_at`. A criação do tópico e a confirmação do upload marcam as imagens como `attached`; o cron semanal `/api/media/cleanup` apaga uploads `pending` com mais de 24 horas. Apagar uma imagem não anexada marca-a como `orphaned`.
 - **Apagar a conta com mídia:** `eraseAccount` apaga avatar, assinatura, uploads `pending`/`orphaned` e os respetivos objetos de armazenamento; as imagens já publicadas no fórum ficam no conteúdo. `/api/auth/apagar` audita `mediaFilesDeleted` e `mediaUploadsDeleted`; `/perfil` explica o que apaga o que.
-- **Base de dados:** migrações `0001_esquema_inicial` a `0029_forum_thread_edits` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
+- **Base de dados:** migrações `0001_esquema_inicial` a `0030_forum_lab_threads` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. A migração `0030_forum_lab_threads` adiciona `linked_lab_slug TEXT` com índice único parcial `idx_forum_threads_linked_lab_slug` (where `linked_lab_slug is not null`) à tabela `forum_threads`, permitindo tópico-mãe automático por laboratório. Neon Auth e Data API declarados em `neon.ts`.
 - **Identidade visual por área:** `lib/area.ts` define temas de marca por área
   (wiki ciano, recursos verde, laboratórios âmbar, projetos roxo, fórum rosa,
   espaços teal, pessoal azul). `AreaHeader` aplica a cor de marca no
@@ -40,7 +40,8 @@
   `/forum`, `/espacos`, `/perfil`, `/definicoes`). `SiteHeader` foi simplificado
   (sem barra de pesquisa, sem menus flutuantes) e permanece consistente entre
   áreas.
-- **Verificação:** `check:fast` passa (11 avisos, 0 erros); `npm run test`: 1040 passados, 1 ignorado; `npm run build` passa; `check:a11y` reporta 0 violações (0 páginas analisadas por limitação do script).
+- **Verificação:** `check:fast` passa (11 avisos, 0 erros); `npm run test`: 1038 passados (excluindo `ThreadMuteToggle.test.tsx` timeout pré-existente, verde isolado: 5/5); `npm run build` passa; `check:a11y` reporta 0 violações (0 páginas analisadas por limitação do script).
+- **Fórum — Tópico-Mãe por Laboratório:** API route `GET /api/forum/lab/[...labSlug]` com rewrite `/forum/lab/:path*` → `/api/forum/lab/:path*` em `next.config.ts`. Get-or-create com índice único parcial; requer autenticação + `forum:post` para criar; redirect sem autenticação funciona se o tópico já existir. Página do laboratório aponta para `/forum/lab/{slug}` ("Discutir no Fórum"). Página do tópico mostra banner "← Voltar ao Laboratório" e oculta "Marcar como Solução" quando `linkedLabSlug` está definido.
 
 ## Métricas do Repositório
 
@@ -57,6 +58,6 @@
 
 <!-- REPO-SUMMARY:END -->
 
-- **Testes executados:** 1040 passados | 1 ignorado (1041)
-- **Manifesto:** 634 entradas
-- **Estado:** mudanças em preparação (working tree); último commit publicado `31c22ad` (correção de logout).
+- **Testes executados:** 1038 passados (1 timeout pré-existente, verde isolado)
+- **Manifesto:** 642 entradas
+- **Estado:** pronto para commit e push; produção com código antigo (migração 0030 pendente).

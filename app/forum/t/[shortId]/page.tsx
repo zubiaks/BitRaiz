@@ -52,7 +52,7 @@ export default async function ForumThreadShortIdPage({
   const info = FORUM_CATEGORY_INFOS[thread.category];
   const isAuthor = Boolean(user && thread.authorId === user.id);
   const isMod = user ? userCan(user, "forum:moderate") : false;
-  const canToggleSolution = isAuthor || isMod;
+  const canToggleSolution = (isAuthor || isMod) && !thread.linkedLabSlug;
 
   const page = Math.max(1, parseInt(pageParam ?? "1", 10) || 1);
   const pageSize = 20;
@@ -97,6 +97,25 @@ export default async function ForumThreadShortIdPage({
         <span aria-hidden="true">·</span>
         <Link href="/forum">Fórum</Link>
       </nav>
+
+      {/* Banner de contexto do laboratório */}
+      {thread.linkedLabSlug && (
+        <section
+          className={styles.labContextBanner}
+          aria-label="Contexto do laboratório"
+        >
+          <Link
+            href={`/laboratorios/${thread.linkedLabSlug}`}
+            className={styles.labContextLink}
+          >
+            ← Voltar ao Laboratório
+          </Link>
+          <span aria-hidden="true">·</span>
+          <span className={styles.labContextLabel}>
+            Tópico oficial de dúvidas deste laboratório
+          </span>
+        </section>
+      )}
 
       {/* Cabeçalho do Tópico */}
       <div className={styles.threadLayout}>

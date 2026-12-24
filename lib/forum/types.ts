@@ -107,6 +107,7 @@ export type ForumThread = {
   authorId?: string | null;
   tags?: readonly string[];
   labHref?: string;
+  linkedLabSlug?: string | null;
   resolved: boolean;
   locked?: boolean;
   pinned?: boolean;

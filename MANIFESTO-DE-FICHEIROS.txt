@@ -121,6 +121,7 @@
 ./app/api/forum/[slug]/solution/route.ts
 ./app/api/forum/bookmarks/route.test.ts
 ./app/api/forum/bookmarks/route.ts
+./app/api/forum/lab/[...labSlug]/route.ts
 ./app/api/forum/notificacoes/ler/route.ts
 ./app/api/forum/notificacoes/preferencias/route.test.ts
 ./app/api/forum/notificacoes/preferencias/route.ts
@@ -224,6 +225,9 @@
 ./components/forum/AuthorAvatar.tsx
 ./components/forum/CategoryActionBar.tsx
 ./components/forum/CategoryRow.tsx
+./components/forum/ClientMarkdownPreview.tsx
+./components/forum/EmojiPickerPopover.module.css
+./components/forum/EmojiPickerPopover.tsx
 ./components/forum/Forum.module.css
 ./components/forum/ForumComposer.test.tsx
 ./components/forum/ForumComposer.tsx
@@ -242,6 +246,9 @@
 ./components/forum/Pre.tsx
 ./components/forum/PresenceHeartbeat.tsx
 ./components/forum/QuoteButton.tsx
+./components/forum/RichMarkdownEditor.module.css
+./components/forum/RichMarkdownEditor.test.tsx
+./components/forum/RichMarkdownEditor.tsx
 ./components/forum/SolutionBanner.tsx
 ./components/forum/ThreadModerationBar.tsx
 ./components/forum/ThreadMuteToggle.test.tsx
@@ -494,6 +501,7 @@
 ./lib/forum/filters.test.ts
 ./lib/forum/filters.ts
 ./lib/forum/index.ts
+./lib/forum/markdown-schema.ts
 ./lib/forum/moderation.test.ts
 ./lib/forum/notifications-memory.test.ts
 ./lib/forum/notifications-memory.ts

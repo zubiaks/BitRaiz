@@ -189,7 +189,7 @@ export default async function LabDetailPage({ params }: Props) {
             />
 
             <Link
-              href={`/forum/novo?category=labs-wiki&title=${encodeURIComponent(`Discussão: ${lab.title}`)}`}
+              href={`/forum/lab/${lab.slug.join("/")}`}
               className={styles.btnPrimary}
             >
               Discutir no Fórum
@@ -307,7 +307,7 @@ export default async function LabDetailPage({ params }: Props) {
 
         <footer className={styles.footer}>
           <Link
-            href={`/forum/novo?category=labs-wiki&title=${encodeURIComponent(`Discussão: ${lab.title}`)}`}
+            href={`/forum/lab/${lab.slug.join("/")}`}
             className={styles.btnPrimary}
           >
             Discutir este laboratório

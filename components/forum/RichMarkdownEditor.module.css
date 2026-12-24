@@ -1,0 +1,298 @@
+.wrapper {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(
+    in srgb,
+    var(--surface-raised, var(--background)) 70%,
+    transparent
+  );
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 0.2rem 0.35rem;
+  background: var(--border);
+}
+
+.tool,
+.menu > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tool:hover,
+.menu > summary:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.tool:focus-visible,
+.menu > summary:focus-visible {
+  outline: 2px solid var(--ring, currentColor);
+  outline-offset: 1px;
+}
+
+.menu > summary {
+  list-style: none;
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu {
+  position: relative;
+}
+
+.menuList {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised, var(--background));
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+}
+
+.menuItem {
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.linkWrap {
+  position: relative;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 50;
+  display: grid;
+  gap: 0.35rem;
+  width: min(18rem, 90vw);
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised, var(--background));
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+}
+
+.popover label {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.popover input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.45rem;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.popoverActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.btn {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.viewSwitch {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.viewButton {
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.viewButton + .viewButton {
+  border-left: 1px solid var(--border);
+}
+
+.viewButton[aria-pressed="true"] {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-weight: 600;
+}
+
+.split {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.editorPane,
+.previewPane {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  padding: 0.6rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+}
+
+.dropOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, #6366f1 12%, transparent);
+  border: 2px dashed #6366f1;
+  border-radius: var(--radius-sm);
+  color: #6366f1;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.editorPane {
+  position: relative;
+}
+
+.previewScroll {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.preview {
+  padding: 0.7rem 0.8rem;
+}
+
+.preview :global(details) {
+  margin: 0.75rem 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.preview :global(summary) {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.preview :global(details > :last-child) {
+  margin-bottom: 0;
+}
+
+.status,
+.error {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.status {
+  opacity: 0.8;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

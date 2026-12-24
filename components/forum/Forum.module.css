@@ -294,6 +294,35 @@
   border-style: dashed;
 }
 
+/* ── Banner de contexto do laboratório (tópico-mãe) ──────────────── */
+
+.labContextBanner {
+  margin: 0 0 1rem 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.labContextLink {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.labContextLink:hover {
+  text-decoration: underline;
+}
+
+.labContextLabel {
+  opacity: 0.75;
+}
+
 /* ── Tópico individual ───────────────────────────────────────────── */
 
 .threadLayout {

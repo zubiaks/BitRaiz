@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { FORUM_LIMITS } from "@/lib/forum/types";
-import { buildImageMarkdown, insertAtCursor } from "@/lib/forum/editor";
+import RichMarkdownEditor from "./RichMarkdownEditor";
 import { useForumImageUpload } from "./useForumImageUpload";
 import styles from "./Forum.module.css";
 
@@ -12,46 +12,6 @@ const DRAFT_STORAGE_KEY = "bitraiz:forum-composer-draft:v4";
 const DRAFT_EVENT_NAME = "bitraiz:forum-composer-draft-change:v4";
 
 const QUICK_TAGS = ["ajuda", "dica", "duvida", "geral"] as const;
-
-type SnippetAction = {
-  label: string;
-  title: string;
-  open: string;
-  close: string;
-  placeholder: string;
-};
-
-const SNIPPETS: readonly SnippetAction[] = [
-  {
-    label: "B",
-    title: "Negrito",
-    open: "**",
-    close: "**",
-    placeholder: "texto",
-  },
-  { label: "I", title: "Itálico", open: "*", close: "*", placeholder: "texto" },
-  {
-    label: "Code",
-    title: "Código",
-    open: "```\n",
-    close: "\n```",
-    placeholder: "código",
-  },
-  {
-    label: "Quote",
-    title: "Citação",
-    open: "> ",
-    close: "",
-    placeholder: "citação",
-  },
-  {
-    label: "Link",
-    title: "Ligação",
-    open: "[",
-    close: "](url)",
-    placeholder: "texto",
-  },
-];
 
 function readStoredDraft(): {
   title: string;
@@ -125,9 +85,6 @@ export default function ForumComposer({
   };
 }) {
   const router = useRouter();
-  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [dragging, setDragging] = useState(false);
   const {
     uploadFile,
     uploading,
@@ -224,91 +181,6 @@ export default function ForumComposer({
     setTagsText(parsed.tagsText);
     setDraftSavedAt("Rascunho restaurado");
     setDraftDismissed(true);
-  }
-
-  function applySnippet(snippet: SnippetAction) {
-    const el = textareaRef.current;
-    if (!el) {
-      setBody(
-        (prev) =>
-          `${prev}${snippet.open}${snippet.placeholder}${snippet.close}`,
-      );
-      return;
-    }
-    const start = el.selectionStart ?? body.length;
-    const end = el.selectionEnd ?? body.length;
-    const selected = body.slice(start, end) || snippet.placeholder;
-    const next = `${body.slice(0, start)}${snippet.open}${selected}${snippet.close}${body.slice(end)}`;
-    setBody(next);
-    requestAnimationFrame(() => {
-      el.focus();
-      const cursorStart = start + snippet.open.length;
-      const cursorEnd = cursorStart + selected.length;
-      el.setSelectionRange(cursorStart, cursorEnd);
-    });
-  }
-
-  async function insertFiles(files: FileList | null) {
-    const list = Array.from(files ?? []).filter((file) =>
-      file.type.startsWith("image/"),
-    );
-    if ((files?.length ?? 0) > list.length) {
-      setError("Só imagens são permitidas.");
-      return;
-    }
-    if (list.length === 0) return;
-
-    const el = textareaRef.current;
-    let start = el?.selectionStart ?? body.length;
-    let end = el?.selectionEnd ?? body.length;
-    let current = body;
-    const inserted: string[] = [];
-
-    for (const file of list) {
-      const result = await uploadFile(file);
-      if (!result) continue;
-      const markdown = buildImageMarkdown(result.url, "imagem");
-      inserted.push(markdown);
-      const insertion = insertAtCursor(current, start, end, markdown);
-      current = insertion.value;
-      start = insertion.selectionStart;
-      end = insertion.selectionStart;
-      setUploadedImageKeys((prev) => [...prev, result.key]);
-    }
-
-    if (inserted.length === 0) return;
-
-    setBody(current);
-    requestAnimationFrame(() => {
-      el?.focus();
-      el?.setSelectionRange(start, end);
-    });
-  }
-
-  function handlePaste(event: React.ClipboardEvent<HTMLTextAreaElement>) {
-    const files = event.clipboardData?.files;
-    if (!files || files.length === 0) return;
-    event.preventDefault();
-    clearError();
-    void insertFiles(files);
-  }
-
-  function handleDragOver(event: React.DragEvent<HTMLDivElement>) {
-    if (!Array.from(event.dataTransfer.types).includes("Files")) return;
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "copy";
-    setDragging(true);
-  }
-
-  function handleDragLeave() {
-    setDragging(false);
-  }
-
-  function handleDrop(event: React.DragEvent<HTMLDivElement>) {
-    event.preventDefault();
-    setDragging(false);
-    clearError();
-    void insertFiles(event.dataTransfer.files);
   }
 
   function toggleTag(tag: string) {
@@ -537,111 +409,29 @@ export default function ForumComposer({
           </div>
         </div>
 
-        <label>
+        <div>
           <span className={styles.label}>Mensagem</span>
-          <div className={styles.formatBar}>
-            <button
-              type="button"
-              title="Inserir imagem"
-              aria-label="Inserir imagem"
-              className={styles.btn}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              Img
-            </button>
-            {SNIPPETS.map((s) => (
-              <button
-                key={s.label}
-                type="button"
-                title={s.title}
-                className={styles.btn}
-                onClick={() => applySnippet(s)}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-          <div
-            style={{ position: "relative" }}
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-          >
-            <textarea
-              ref={textareaRef}
-              rows={10}
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
-              onPaste={handlePaste}
-              maxLength={FORUM_LIMITS.bodyMax}
-              placeholder="Escreve a tua mensagem aqui…"
-              className={styles.textarea}
-              required
-              minLength={FORUM_LIMITS.bodyMin}
-            />
-            {dragging ? (
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "grid",
-                  placeItems: "center",
-                  background: "rgba(99, 102, 241, 0.12)",
-                  border: "2px dashed #6366f1",
-                  borderRadius: "0.5rem",
-                  pointerEvents: "none",
-                  fontSize: "0.9rem",
-                }}
-              >
-                Solte a imagem para anexar
-              </div>
-            ) : null}
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            multiple
-            style={{ display: "none" }}
-            onChange={(event) => {
-              clearError();
-              void insertFiles(event.target.files);
-              event.target.value = "";
-            }}
+          <RichMarkdownEditor
+            id="forum-composer-body"
+            value={body}
+            onChange={setBody}
+            rows={10}
+            maxLength={FORUM_LIMITS.bodyMax}
+            minLength={FORUM_LIMITS.bodyMin}
+            required
+            placeholder="Escreve a tua mensagem aqui…"
+            uploadFile={uploadFile}
+            uploading={uploading}
+            uploadError={uploadError}
+            onUploaded={(key) =>
+              setUploadedImageKeys((prev) =>
+                prev.includes(key) ? prev : [...prev, key],
+              )
+            }
+            onUploadError={setError}
+            onClearUploadError={clearError}
           />
-          {uploading > 0 ? (
-            <p
-              role="status"
-              style={{
-                margin: "0.35rem 0 0",
-                fontSize: "0.8rem",
-                opacity: 0.8,
-              }}
-            >
-              A enviar imagem…
-            </p>
-          ) : null}
-          {uploadError ? (
-            <p
-              role="alert"
-              style={{
-                margin: "0.35rem 0 0",
-                fontSize: "0.8rem",
-                color: "#dc2626",
-              }}
-            >
-              {uploadError}{" "}
-              <button
-                type="button"
-                className={styles.btn}
-                onClick={clearError}
-                style={{ fontSize: "0.75rem" }}
-              >
-                Fechar
-              </button>
-            </p>
-          ) : null}
-        </label>
+        </div>
 
         <label style={{ display: "contents" }}>
           <span className={styles.label}>Tags (opcional)</span>

@@ -183,6 +183,7 @@ export type CreateForumThreadInput = {
   authorId?: unknown;
   tags?: unknown;
   labHref?: unknown;
+  linkedLabSlug?: unknown;
   vibe?: unknown;
   nodeId?: unknown;
   pinned?: unknown;

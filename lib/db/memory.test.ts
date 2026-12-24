@@ -42,6 +42,7 @@ describe("MemoryDialect", () => {
       "0027_forum_hierarchy_and_prefixes",
       "0028_forum_notifications",
       "0029_forum_fulltext_search",
+      "0030_forum_lab_threads",
     ]);
 
     const again = await migrate(db);
@@ -76,6 +77,7 @@ describe("MemoryDialect", () => {
       "0027_forum_hierarchy_and_prefixes",
       "0028_forum_notifications",
       "0029_forum_fulltext_search",
+      "0030_forum_lab_threads",
     ]);
   });
 

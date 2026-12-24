@@ -1,29 +1,11 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize from "rehype-sanitize";
 import rehypePrettyCode from "rehype-pretty-code";
 import { createHighlighter } from "shiki";
 import Pre from "./Pre";
-
-const sanitizeSchema = {
-  ...defaultSchema,
-  attributes: {
-    ...defaultSchema.attributes,
-    img: [
-      ...(defaultSchema.attributes?.img ?? []),
-      "alt",
-      "title",
-      "width",
-      "height",
-      "loading",
-      "decoding",
-    ],
-  },
-  protocols: {
-    ...defaultSchema.protocols,
-    src: ["https"],
-  },
-};
+import { sanitizeSchema } from "@/lib/forum/markdown-schema";
 
 const LANGUAGES = [
   "bash",
@@ -76,6 +58,7 @@ export default async function MarkdownRenderer({ source }: { source: string }) {
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[
+        rehypeRaw,
         [rehypeSanitize, sanitizeSchema],
         [
           rehypePrettyCode,
