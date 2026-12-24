@@ -199,6 +199,7 @@
 
 .btnPrimary {
   display: inline-block;
+  margin-left: 0.75rem;
   padding: 0.6rem 1.2rem;
   border: 1px solid var(--labs);
   border-radius: 0.75rem;
@@ -206,6 +207,7 @@
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
+  font-size: 0.86rem;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease;
