@@ -1,7 +1,7 @@
 # Estado Atual — BitRaiz
 
 - **Versão do pacote:** ver `package.json` (`0.31.0`)
-- **Data de referência:** 2026-12-21
+- **Data de referência:** 2026-12-24
 - **Responsável:** Equipa BitRaiz
 
 ## Resumo Operacional
@@ -30,9 +30,9 @@
   códigos expirados (`pruneExpiredData`); alertas de segurança por e-mail em
   eventos críticos (novo método, revogação global, regeneração de códigos).
   Migração `0013_indices_expiracao`.
-- **Base de dados:** migrações `0001_esquema_inicial` a `0021_forum_thread_reads`
-  aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e
-  Data API declarados em `neon.ts`.
+- **Uploads e mídia do fórum:** migração `0026_media_uploads` regista `key`, `user_id`, `status` (`pending`, `attached` ou `orphaned`), `url`, `created_at` e `attached_at`. A criação do tópico e a confirmação do upload marcam as imagens como `attached`; o cron semanal `/api/media/cleanup` apaga uploads `pending` com mais de 24 horas. Apagar uma imagem não anexada marca-a como `orphaned`.
+- **Apagar a conta com mídia:** `eraseAccount` apaga avatar, assinatura, uploads `pending`/`orphaned` e os respetivos objetos de armazenamento; as imagens já publicadas no fórum ficam no conteúdo. `/api/auth/apagar` audita `mediaFilesDeleted` e `mediaUploadsDeleted`; `/perfil` explica o que apaga o que.
+- **Base de dados:** migrações `0001_esquema_inicial` a `0029_forum_thread_edits` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
 - **Identidade visual por área:** `lib/area.ts` define temas de marca por área
   (wiki ciano, recursos verde, laboratórios âmbar, projetos roxo, fórum rosa,
   espaços teal, pessoal azul). `AreaHeader` aplica a cor de marca no
@@ -40,19 +40,23 @@
   `/forum`, `/espacos`, `/perfil`, `/definicoes`). `SiteHeader` foi simplificado
   (sem barra de pesquisa, sem menus flutuantes) e permanece consistente entre
   áreas.
-- **Verificação:** suíte de testes, `lint`, `typecheck`, `build` e `check:a11y` a passar sem erros.
+- **Verificação:** `check:fast` passa (11 avisos, 0 erros); `npm run test`: 1040 passados, 1 ignorado; `npm run build` passa; `check:a11y` reporta 0 violações (0 páginas analisadas por limitação do script).
 
 ## Métricas do Repositório
 
 <!-- REPO-SUMMARY:START -->
 
-- **Versão:** `0.25.0`
-- **Branch / Commit:** `main` (`84db53f`)
+- **Versão:** `0.31.0`
+- **Branch / Commit:** `main` (`31c22ad`)
 - **Wiki (`content/wiki`):** 19
 - **Laboratórios (`content/laboratorios`):** 15
 - **Recursos (`content/recursos`):** 23
 - **Projetos (`content/projetos`):** 2
 - **Total de conteúdos:** 59
-- **Testes (`tests/`):** 6 | **Módulos:** 42 | **Total:** 48
+- **Testes (`tests/`):** 6 | **Módulos:** 76 | **Total:** 82
 
 <!-- REPO-SUMMARY:END -->
+
+- **Testes executados:** 1040 passados | 1 ignorado (1041)
+- **Manifesto:** 634 entradas
+- **Estado:** mudanças em preparação (working tree); último commit publicado `31c22ad` (correção de logout).

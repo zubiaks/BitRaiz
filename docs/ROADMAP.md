@@ -1,7 +1,13 @@
 # Roadmap
 
 Versão atual: **0.31.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
-Última atualização: 2026-12-21.
+Última atualização: 2026-12-24.
+
+## 0.31.1 — concluído (não publicado) · Limpeza de uploads e eliminação de mídia
+
+- **Uploads de fórum:** migração `0026_media_uploads` regista `key`, `user_id`, `status` (`pending`, `attached` ou `orphaned`), `url`, `created_at` e `attached_at`. `POST /api/forum/[slug]` e a confirmação do upload marcam as imagens como `attached`; o cron semanal `/api/media/cleanup` apaga uploads `pending` com mais de 24 horas. Uploads órfãos são apagados com a conta.
+- **Apagar a conta:** `eraseAccount` apaga avatar, assinatura, uploads `pending`/`orphaned` e os respetivos objetos de armazenamento; preserva as imagens já publicadas no fórum, que fazem parte do conteúdo. `/api/auth/apagar` audita `mediaFilesDeleted` e `mediaUploadsDeleted`; `/perfil` explica o que apaga o que.
+- **Testes e verificação:** teste de regressão com armazenamento em memória confirma 4 objetos e 2 registos apagados e a preservação de anexos. A suíte completa passa com 1040 passados e 1 ignorado; `typecheck`, `build` e `check:a11y` passam (o script de acessibilidade analisa 0 páginas por limitação conhecida).
 
 ## 0.31.0 — concluído · Leituras de tópico do fórum e selo "Novo"
 
@@ -624,7 +630,6 @@ Conteúdo editorial:
 Futuro (sem data):
 
 - Níveis e distintivos (o Regulamento, artigo 17, já os define)
-- Fórum / discussão, quando a condição de `COMUNIDADE.md` for atingida
 
 ## Histórico
 

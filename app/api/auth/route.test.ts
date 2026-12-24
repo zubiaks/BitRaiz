@@ -380,9 +380,13 @@ describe("app/api/auth/sessions", () => {
       "authSessionsRevoked",
       "contributionsAnonymised",
       "identitiesDeleted",
+      "mediaFilesDeleted",
+      "mediaUploadsDeleted",
       "repliesAnonymised",
       "threadsAnonymised",
     ]);
+    expect(events[0].metadata.mediaFilesDeleted).toBe(0);
+    expect(events[0].metadata.mediaUploadsDeleted).toBe(0);
     expect(JSON.stringify(events[0].metadata)).not.toContain("ana@exemplo.pt");
   });
 });

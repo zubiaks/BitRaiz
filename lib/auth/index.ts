@@ -207,12 +207,18 @@ export async function getFavouriteStore(): Promise<FavouriteStore> {
 export async function eraseCurrentAccount(
   userId: string,
 ): Promise<ErasedAccount> {
-  const [{ getPostgresDialect }, { eraseAccount }] = await Promise.all([
-    import("@/lib/db/postgres"),
-    import("@/lib/auth/stores/postgres-account"),
-  ]);
+  const [{ getPostgresDialect }, { eraseAccount }, { storageClientFromEnv }] =
+    await Promise.all([
+      import("@/lib/db/postgres"),
+      import("@/lib/auth/stores/postgres-account"),
+      import("@/lib/media/storage-client"),
+    ]);
 
-  return eraseAccount(await getPostgresDialect(), userId);
+  return eraseAccount(
+    await getPostgresDialect(),
+    userId,
+    storageClientFromEnv(),
+  );
 }
 
 /** Id para uma conta nova. `uuid` porque é o tipo da coluna desde a 0001. */

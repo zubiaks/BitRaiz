@@ -20,19 +20,20 @@ verificados e laboratórios práticos — sem conta, sem bloqueios, ao teu ritmo
 | **Legal**            | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                    |
 | **Consentimento**    | banner global                                                                            | GA4 só após consentimento expresso              |
 | **O meu espaço**     | `/meu-espaco`                                                                            | Favoritos, histórico, preferências no browser   |
-| **Entrar / Perfil**  | `/entrar`, `/perfil`                                                                     | OAuth GitHub — opcional, sem chaves fica oculto |
+| **Fórum**            | `/forum`                                                                                 | Tópicos, respostas, anúncios e anexos de imagem |
+| **Entrar / Perfil**  | `/entrar`, `/perfil`                                                                     | GitHub, link por e-mail ou passkey — opcional   |
 | **Espaços fechados** | `/espacos`                                                                               | Anel 3: grupos por convite — opcional           |
 
 Contagens exatas de artigos, recursos e laboratórios: `npm run manifest`.
 
-**Ainda não existe:** fórum, mensagens privadas, níveis e recompensas. Ver
+**Não existe:** mensagens privadas, níveis e recompensas. Ver
 [`ROADMAP.md`](./docs/ROADMAP.md) para o que vem a seguir.
 
 **Funcionalidades opcionais:** OAuth GitHub, base de dados PostgreSQL e
 espaços fechados ficam **desligados** se as variáveis de ambiente
 correspondentes não estiverem definidas. Sem elas, `/entrar` diz «não
-disponível», `/espacos` devolve 404 e todo o resto da plataforma funciona
-como sempre. Ver [`docs/ESTADO-ATUAL.md`](./docs/ESTADO-ATUAL.md).
+disponível», `/espacos` devolve 404 e o fórum continua a funcionar só em
+modo de leitura. Ver [`docs/ESTADO-ATUAL.md`](./docs/ESTADO-ATUAL.md).
 
 ---
 

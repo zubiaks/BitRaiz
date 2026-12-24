@@ -5,10 +5,12 @@
  * Apagar uma conta — e só isso. Um sítio único onde se vê o que sai e o que
  * fica, em vez de três `delete` espalhados por rotas diferentes.
  *
- * O que **sai**: o utilizador, todas as sessões, os favoritos e os projetos
- * pessoais. Os três últimos já têm `on delete cascade` no esquema, mas o
- * cascade do Postgres não conta a ninguém quantas linhas levou — e o
- * utilizador tem direito a saber o que se apagou.
+ * O que **sai**: o utilizador, todas as sessões, os favoritos, os projetos
+ * pessoais, o avatar, a assinatura e os uploads de fórum que não estão anexados.
+ * Os últimos já têm `on delete cascade` no esquema, mas o cascade do Postgres
+ * não conta a ninguém quantas linhas levou — e o utilizador tem direito a saber
+ * o que se apagou. Os ficheiros de storage são apagados aqui, porque o cascade
+ * não os alcança.
  *
  * O que **fica**, e porquê:
  * - **Contribuições.** São conteúdo editorial revisto e publicado. Apagá-las
@@ -30,6 +32,8 @@ import "server-only";
 
 import type { Dialect, SqlValue } from "@/lib/db/dialect";
 import type { ErasedAccount } from "@/lib/auth/store";
+import { eraseMediaForUser } from "@/lib/media/erase";
+import type { StorageClient } from "@/lib/media/storage-client";
 
 /** O nome que fica nas contribuições de quem apagou a conta. */
 export const DELETED_MEMBER = "Membro eliminado";
@@ -46,6 +50,7 @@ async function count(
 export async function eraseAccount(
   db: Dialect,
   userId: string,
+  storage: StorageClient | null = null,
 ): Promise<ErasedAccount> {
   if (!userId.trim()) {
     return {
@@ -68,6 +73,8 @@ export async function eraseAccount(
       bookmarksDeleted: 0,
       profileExtrasCleared: 0,
       threadReadsDeleted: 0,
+      mediaFilesDeleted: 0,
+      mediaUploadsDeleted: 0,
     };
   }
 
@@ -92,7 +99,7 @@ export async function eraseAccount(
 
     // (b) Contribuições por e-mail (ler o e-mail antes de apagar o user).
     const { rows: account } = await tx.query(
-      `select email from users where id = $1`,
+      `select email, avatar_url, signature from users where id = $1`,
       [userId],
     );
     const email =
@@ -180,6 +187,14 @@ export async function eraseAccount(
       [userId],
     );
 
+    const mediaErasure = await eraseMediaForUser(
+      tx,
+      userId,
+      storage,
+      account[0]?.avatar_url == null ? null : String(account[0].avatar_url),
+      account[0]?.signature == null ? null : String(account[0].signature),
+    );
+
     // (c6) Leituras de tópico do fórum (0021): remove os registos do utilizador.
     const threadReadsDeleted = await count(
       tx,
@@ -225,6 +240,8 @@ export async function eraseAccount(
       bookmarksDeleted,
       profileExtrasCleared,
       threadReadsDeleted,
+      mediaFilesDeleted: mediaErasure.objectsDeleted,
+      mediaUploadsDeleted: mediaErasure.rowsDeleted,
     };
   });
 }

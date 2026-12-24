@@ -192,10 +192,12 @@ export default async function Page({ searchParams }: Props) {
           </h2>
 
           <p className={styles.dangerText}>
-            Apaga a conta, as sessões, os favoritos e os projetos que tenhas
-            aqui. As contribuições que já foram revistas e publicadas ficam, mas
+            Apaga a conta, as sessões, os favoritos, os projetos, o avatar, a
+            assinatura e os uploads de fórum que não estão anexados a um tópico.
+            As contribuições que já foram revistas e publicadas ficam, mas
             deixam de ter autor: passam a dizer «Membro eliminado» e o e-mail é
-            apagado. É imediato e não se desfaz.
+            apagado. As imagens já publicadas nos tópicos fazem parte do
+            conteúdo e ficam. É imediato e não se desfaz.
           </p>
 
           {erroTexto ? (

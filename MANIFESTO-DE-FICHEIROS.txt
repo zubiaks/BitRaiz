@@ -524,6 +524,7 @@
 ./lib/loader-utils.ts
 ./lib/markdown.test.ts
 ./lib/media/config.ts
+./lib/media/erase.ts
 ./lib/media/keys.test.ts
 ./lib/media/keys.ts
 ./lib/media/normalize.ts

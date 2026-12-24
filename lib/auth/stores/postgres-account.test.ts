@@ -7,6 +7,7 @@ import {
   DELETED_MEMBER,
   eraseAccount,
 } from "@/lib/auth/stores/postgres-account";
+import { InMemoryStorageClient } from "@/lib/media/storage-client";
 
 /**
  * Apagar uma conta.
@@ -158,6 +159,62 @@ describe("eraseAccount", () => {
       ["c-002"],
     );
     expect(rows[0].author_name).toBe("Bruno");
+  });
+
+  it("apaga avatar, assinatura e uploads não anexados, preservando anexos", async () => {
+    const { db } = await setup();
+    const storage = new InMemoryStorageClient();
+    const keys = [
+      "avatars/u-001/v1.webp",
+      "signatures/u-001/v1.webp",
+      "forum/u-001/pending.webp",
+      "forum/u-001/orphaned.webp",
+      "forum/u-001/attached.webp",
+    ];
+
+    for (const key of keys) {
+      await storage.put({
+        key,
+        contentType: "image/webp",
+        body: Buffer.from("imagem"),
+      });
+    }
+
+    await db.query(
+      `update users set avatar_url = $1, signature = $2 where id = $3`,
+      [
+        `https://cdn.example/${keys[0]}`,
+        `https://cdn.example/${keys[1]}`,
+        "u-001",
+      ],
+    );
+
+    for (const row of [
+      { key: keys[2], status: "pending" },
+      { key: keys[3], status: "orphaned" },
+      { key: keys[4], status: "attached" },
+    ]) {
+      await db.query(
+        `insert into media_uploads (key, user_id, status, url)
+         values ($1, 'u-001', $2, $3)`,
+        [row.key, row.status, `https://cdn.example/${row.key}`],
+      );
+    }
+
+    const erased = await eraseAccount(db, "u-001", storage);
+
+    expect(erased.mediaFilesDeleted).toBe(4);
+    expect(erased.mediaUploadsDeleted).toBe(2);
+
+    for (const key of keys.slice(0, 4)) {
+      expect(await storage.exists(key)).toBe(false);
+    }
+    expect(await storage.exists(keys[4])).toBe(true);
+
+    const remaining = await db.query(
+      `select key, status from media_uploads where user_id = 'u-001'`,
+    );
+    expect(remaining.rows).toEqual([{ key: keys[4], status: "attached" }]);
   });
 
   it("apagar uma conta que já não existe não é um erro", async () => {

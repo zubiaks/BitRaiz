@@ -1,12 +1,18 @@
 # Política de Privacidade da BitRaiz
 
-**Versão:** 1.4
+**Versão:** 1.5
 
-**Entrada em vigor:** 08/12/2026
+**Entrada em vigor:** 24/12/2026
 
-**Última alteração:** 19/12/2026
+**Última alteração:** 24/12/2026
 
 **Responsável pelo tratamento:** Zubiaks
+
+> **Alteração v1.5 (2026-12-24):** o fórum e os uploads de imagem estão ativos.
+> A Política passa a descrever contas, perfis, publicações do fórum, imagens
+> anexadas, avatar, assinatura, eliminação da conta e a remoção de ficheiros.
+> As secções de mensagens privadas e recompensas continuam a descrever apenas
+> o regime previsto; os espaços fechados por convite já existem.
 
 > **Alteração v1.4 (2026-12-19):** entra o login por link por e-mail, através
 > do Resend, como segunda via para quem não tem GitHub. O link é de uso único
@@ -20,9 +26,9 @@
 
 > Esta Política explica, em linguagem clara, que dados pessoais podem ser tratados pela BitRaiz, para que são utilizados, durante quanto tempo são conservados e como cada pessoa pode exercer os seus direitos.
 
-> **Nota de implementação (19/12/2026, v1.4):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. **Não tem mensagens privadas, espaços privados, recompensas nem comunicações comerciais por email.** Tem contas, com entrada pelo GitHub ou por um link de autenticação enviado por e-mail através do Resend: o que é guardado é o nome, o handle, o avatar e um e-mail verificado, e mais nada. Não há passwords, não há data de nascimento, não há perguntas de segurança. As secções desta Política relativas a mensagens privadas, espaços privados e recompensas descrevem o regime que será aplicado se forem implementados e serão revistas antes. O que a Plataforma efetivamente trata hoje: a medição de utilização por Google Analytics 4 (após consentimento); os registos técnicos essenciais do alojamento; os dados da conta, para quem a criar; o e-mail e os eventos de autenticação necessários para enviar e validar um link de login — por pouco tempo e sem conter o link em claro —; quando alguém submete uma contribuição — o texto submetido, o nome indicado (que pode ser vazio, ficando «Anónimo») e o email de contacto, que nunca é publicado e serve apenas para responder; e os favoritos, que continuam a viver no browser do leitor e só passam para a conta se ele carregar no botão para isso.
+> **Nota de implementação (24/12/2026, v1.5):** A Plataforma utiliza o Google Analytics 4 apenas após consentimento expresso para medição e análise. **Não tem mensagens privadas, recompensas nem comunicações comerciais por email.** Tem contas, com entrada pelo GitHub, por um link de autenticação enviado por e-mail através do Resend ou por passkey; o que é guardado inclui o nome, o handle, o e-mail verificado, o avatar, a apresentação, a assinatura e os metadados de autenticação. Não há passwords, não há data de nascimento, não há perguntas de segurança. O fórum permite publicar tópicos, respostas e imagens; as imagens ficam em armazenamento de objetos e são referenciadas pelo conteúdo publicado. Os avatares, assinaturas e uploads de fórum não anexados são apagados na eliminação da conta; os anexos já publicados fazem parte do conteúdo. As secções relativas a mensagens privadas, espaços privados e recompensas descrevem o regime previsto ou, no caso dos espaços fechados, o que já existe; a aplicação efetiva está indicada em cada secção.
 
-> **Estado atual (19/12/2026, v1.4):** a Plataforma é pública. O conteúdo — artigos, recursos, laboratórios e projetos — continua estático e continua a ler-se sem conta nenhuma. O que mudou: existem **contas**, criadas com o GitHub ou com um link por e-mail e apagáveis pela própria pessoa em `/perfil`; existem **perfis**, visíveis apenas para o próprio; e os favoritos de quem tem conta podem ser copiados do browser para ela. O espaço pessoal continua a ser o principal: favoritos, histórico e preferências vivem **no browser do leitor** e nunca são enviados sem uma ação dele. As secções que descrevem mensagens privadas, espaços privados e níveis ficam como **regras para quando existirem** — não como funcionalidades anunciadas. Nenhuma tem data prevista, e nenhuma será aberta sem aviso prévio.
+> **Estado atual (24/12/2026, v1.5):** a Plataforma é pública. O conteúdo — artigos, recursos, laboratórios, projetos e o fórum — continua a ler-se sem conta; o fórum permite tópicos, respostas e imagens. Existem **contas** (GitHub, link por e-mail ou passkey), **perfis** públicos no que for publicado e **espaços fechados** por convite. Favoritos, histórico e preferências vivem **no browser do leitor** e só passam para a conta com ação explícita. O avatar, a assinatura e os uploads de fórum são guardados em armazenamento de objetos; os não anexados são apagados na eliminação da conta. As secções de mensagens privadas e recompensas descrevem apenas o regime futuro; não existem essas funcionalidades.
 
 ---
 
@@ -57,7 +63,7 @@
 ## 1. Objeto e âmbito
 
 1. A presente Política aplica-se ao tratamento de dados pessoais realizado no **BitRaiz**, adiante designado por **Plataforma**.
-2. A Política abrange a utilização da base de conhecimento, fórum, perfis, mensagens privadas, recompensas, laboratórios, projetos e espaços privados. Atualmente, apenas a base de conhecimento, os laboratórios, os recursos e os projetos estão disponíveis.
+2. A Política abrange a utilização da base de conhecimento, fórum, perfis, mensagens privadas, recompensas, laboratórios, projetos, espaços privados e uploads de imagem. Atualmente, estão ativos a base de conhecimento, os laboratórios, os recursos, os projetos, o fórum, os espaços fechados por convite e as contas; mensagens privadas e recompensas não estão ativas.
 3. A Política complementa o Regulamento e o Código de Conduta da Plataforma.
 4. O tratamento deverá respeitar o Regulamento (UE) 2016/679, ou **RGPD**, a Lei n.º 58/2019 e demais legislação portuguesa aplicável.
 
@@ -96,7 +102,7 @@ A BitRaiz deve tratar dados pessoais segundo os princípios de:
 
 ## 4. Dados pessoais tratados
 
-Consoante as funcionalidades utilizadas, podem ser tratados os seguintes dados. Atualmente, apenas os pontos 4.6 e parte de 4.3 (conteúdo editorial da base de conhecimento) se aplicam, além dos dados que uma pessoa escolhe enviar numa contribuição (texto, nome indicado e email de contacto) — os restantes descrevem o regime previsto para versões futuras.
+Consoante as funcionalidades utilizadas, podem ser tratados os seguintes dados. Atualmente aplicam-se 4.1 (contas e autenticação), 4.2 (perfil e preferências), 4.3 (participação no fórum e contribuições), 4.6 (dados técnicos e de segurança), bem como os dados de avatar, assinatura e uploads de imagem; 4.4 e 4.5 descrevem apenas regimes futuros.
 
 ### 4.1. Conta e autenticação
 
@@ -116,19 +122,23 @@ também os desafios e as sessões associados.
 
 ### 4.2. Perfil e preferências
 
-- Avatar;
-- Apresentação;
+- Avatar (URL e chave de armazenamento);
+- Assinatura e apresentação;
 - Áreas de interesse;
 - Ligações públicas escolhidas pelo membro;
 - Idioma, tema e preferências de interface;
 - Preferências de acessibilidade;
-- Conteúdos guardados e seguidos.
+- Conteúdos guardados e seguidos;
+- Metadados de uploads de avatar, assinatura e fórum (chave, estado, data e URL).
 
 Os campos não essenciais são facultativos e ficam vazios ou privados por defeito. As preferências de acessibilidade não devem ser usadas para inferir ou divulgar informação de saúde.
 
 ### 4.3. Participação
 
 - Publicações, respostas, comentários e reações;
+- Tópicos, respostas e imagens publicadas no fórum;
+- Notificações, menções, denúncias e moderação;
+- Registos de leitura de tópicos e preferências de notificação;
 - Conteúdos propostos e histórico de edição;
 - Recursos, projetos e laboratórios;
 - Atividade de revisão e moderação;
@@ -158,7 +168,8 @@ Os campos não essenciais são facultativos e ficam vazios ou privados por defei
 - Navegador, sistema operativo e tipo de dispositivo;
 - Identificadores de sessão;
 - Páginas ou ações solicitadas;
-- Tentativas de autenticação (não aplicável: não há autenticação);
+- Tentativas de autenticação, incluindo sucesso, falha e método;
+- Metadados de uploads e de ficheiros de armazenamento (chave, utilizador, estado, data);
 - Registos de erro e eventos de segurança.
 
 A Plataforma não solicita categorias especiais de dados pessoais. Os membros devem evitar publicar dados de saúde, convicções, dados biométricos ou outras informações sensíveis.
@@ -169,21 +180,25 @@ A Plataforma não solicita categorias especiais de dados pessoais. Os membros de
 
 ## 5. Finalidades e fundamentos jurídicos
 
-Os dados podem ser tratados para as seguintes finalidades. Atualmente, aplicam-se "Medir a utilização geral da área pública", os registos técnicos essenciais do alojamento, a resposta a contribuições submetidas e o envio/validação de uma ligação de autenticação.
+Os dados podem ser tratados para as seguintes finalidades. Atualmente aplicam-se a medição da utilização geral, os registos técnicos essenciais, a gestão da conta e da autenticação, a resposta a contribuições, a publicação e moderação do fórum, o armazenamento e servir de imagens e a eliminação da conta. As linhas marcadas como previstas só se aplicariam no futuro.
 
-| Finalidade                               | Dados principais                                                            | Fundamento jurídico                                      |
-| ---------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Criar e gerir a conta                    | Email, nome de utilizador e identificador                                   | Execução dos termos aceites pelo membro                  |
-| Autenticar e proteger a conta            | Sessões, IP e eventos de segurança                                          | Execução dos termos e interesse legítimo em segurança    |
-| Enviar e validar uma ligação de login    | E-mail, evento de pedido e hash do token                                    | Execução dos termos e interesse legítimo em segurança    |
-| Disponibilizar conteúdos e participação  | Publicações, autoria e histórico                                            | Execução dos termos                                      |
-| Operar espaços privados                  | Adesão, função e atividade privada                                          | Execução dos termos e interesse legítimo dos membros     |
-| Disponibilizar PM                        | Remetente, destinatário e conteúdo                                          | Execução dos termos                                      |
-| Moderar e prevenir abusos                | Conteúdos, denúncias e registos                                             | Interesse legítimo em segurança e cumprimento das regras |
-| Gerir recompensas                        | XP, distintivos e histórico                                                 | Execução dos termos                                      |
-| Cumprir obrigações legais                | Dados estritamente necessários                                              | Obrigação jurídica                                       |
-| Enviar comunicações opcionais            | Email e preferências                                                        | Consentimento                                            |
-| Medir a utilização geral da área pública | Identificadores, páginas consultadas e dados técnicos do Google Analytics 4 | Consentimento                                            |
+| Finalidade                               | Dados principais                                                            | Fundamento jurídico                                          |
+| ---------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Criar e gerir a conta                    | Email, nome de utilizador e identificador                                   | Execução dos termos aceites pelo membro                      |
+| Autenticar e proteger a conta            | Sessões, IP e eventos de segurança                                          | Execução dos termos e interesse legítimo em segurança        |
+| Enviar e validar uma ligação de login    | E-mail, evento de pedido e hash do token                                    | Execução dos termos e interesse legítimo em segurança        |
+| Gerir perfil e preferências              | Avatar, assinatura, apresentação e preferências                             | Execução dos termos                                          |
+| Publicar e moderar o fórum               | Tópicos, respostas, imagens, notificações e denúncias                       | Execução dos termos e interesse legítimo em segurança        |
+| Armazenar e servir imagens               | Chaves, URLs, metadados e conteúdos de imagem                               | Execução dos termos e interesse legítimo em segurança        |
+| Eliminar a conta e exercer direitos      | Dados da conta, registos de eliminação e respetivos anonimizações           | Execução dos termos, obrigação jurídica e interesse legítimo |
+| Disponibilizar conteúdos e participação  | Publicações, autoria e histórico                                            | Execução dos termos                                          |
+| Operar espaços privados (previsto)       | Adesão, função e atividade privada                                          | Execução dos termos e interesse legítimo dos membros         |
+| Disponibilizar PM (previsto)             | Remetente, destinatário e conteúdo                                          | Execução dos termos                                          |
+| Moderar e prevenir abusos                | Conteúdos, denúncias e registos                                             | Interesse legítimo em segurança e cumprimento das regras     |
+| Gerir recompensas (previsto)             | XP, distintivos e histórico                                                 | Execução dos termos                                          |
+| Cumprir obrigações legais                | Dados estritamente necessários                                              | Obrigação jurídica                                           |
+| Enviar comunicações opcionais            | Email e preferências                                                        | Consentimento                                                |
+| Medir a utilização geral da área pública | Identificadores, páginas consultadas e dados técnicos do Google Analytics 4 | Consentimento                                                |
 
 1. Quando o tratamento se basear no consentimento, este deve ser livre, específico, informado e inequívoco.
 2. O consentimento pode ser retirado a qualquer momento, sem afetar a licitude do tratamento anterior.
@@ -198,13 +213,13 @@ Os dados podem ser tratados para as seguintes finalidades. Atualmente, aplicam-s
 
 ## 6. Dados públicos e perfis
 
-1. O nome de utilizador, avatar, apresentação, publicações públicas, projetos públicos, nível e distintivos públicos podem ser visíveis a visitantes.
+1. O nome de utilizador, handle, avatar, apresentação, assinatura, publicações do fórum, contribuições publicadas e projetos públicos podem ser visíveis a visitantes.
 2. O endereço de email, preferências de acessibilidade, dados de autenticação e pertença a espaços privados não são públicos.
 3. Cada campo facultativo deve indicar claramente quem o poderá consultar.
 4. Os perfis não devem revelar automaticamente a participação em cursos, turmas, grupos, equipas ou projetos privados.
 5. Os conteúdos públicos podem ser indexados por motores de pesquisa. A eliminação na Plataforma pode não produzir remoção imediata de cópias ou resultados mantidos por terceiros.
 
-Não existem perfis públicos nem dados de utilizador publicados. Uma contribuição aceite é publicada no mural apenas com o nome indicado (ou «Anónimo»); o email nunca é publicado.
+As contribuições aceite e as publicações do fórum são públicas no que forem publicadas, com o nome indicado (ou «Membro eliminado» depois da eliminação da conta); o email nunca é publicado. Os anexos de imagem já publicados fazem parte do conteúdo e ficam visíveis enquanto o tópico estiver publicado.
 
 [Voltar ao índice](#índice)
 
@@ -226,7 +241,7 @@ Não existem perfis públicos nem dados de utilizador publicados. Uma contribui�
 6. Contribuições integradas em conteúdos coletivos podem ser mantidas quando necessário, devendo ser anonimizadas quando adequado.
 7. Os acessos administrativos excecionais devem ser limitados, justificados e registados.
 
-Os espaços privados não existem.
+Os espaços fechados por convite existem. São invisíveis por defeito e só acessíveis a membros, convidados individualmente e administradores com necessidade justificada.
 
 [Voltar ao índice](#índice)
 
@@ -267,9 +282,9 @@ O sistema de recompensas não existe.
 
 ## 10. Dados técnicos, cookies e armazenamento local
 
-1. A Plataforma pode utilizar cookies e armazenamento local estritamente necessários para:
-   - Manter sessões autenticadas (quando as contas existirem);
-   - Proteger contas e formulários (quando as contas existirem);
+1. A Plataforma utiliza cookies e armazenamento local estritamente necessários para:
+   - Manter sessões autenticadas (`bitraiz_sessao`, 30 dias, renovada a cada utilização) e o rascunho OAuth (`bitraiz_oauth`, 10 minutos);
+   - Proteger contas e formulários;
    - Guardar a escolha de consentimento (armazenamento local);
    - Guardar preferências de idioma, tema e acessibilidade (hoje apenas no browser do leitor, nunca em servidor);
    - Assegurar o funcionamento técnico.
@@ -284,6 +299,7 @@ O sistema de recompensas não existe.
 6. A recusa ou retirada do consentimento impede recolhas futuras pelo Google Analytics. A Plataforma tenta remover os cookies `_ga` associados ao domínio atual, mas não consegue eliminar automaticamente dados já enviados ou cookies definidos noutros domínios.
 7. A recusa de cookies opcionais não pode impedir a utilização das funções essenciais.
 8. A lista concreta de cookies, finalidades e durações consta da Política de Cookies.
+9. As imagens e avatares não usam cookies: ficam em armazenamento de objetos e são referenciadas por URL pública no conteúdo. O acesso à URL não identifica o utilizador por si só.
 
 [Voltar ao índice](#índice)
 
@@ -291,27 +307,31 @@ O sistema de recompensas não existe.
 
 ## 11. Conservação dos dados
 
-Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os seguintes prazos. Atualmente, apenas as linhas de registos técnicos, escolha de consentimento, contribuições e Google Analytics 4 se aplicam.
+Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os seguintes prazos. As contas, sessões, desafios, fórum, uploads e logs estão ativos; PM e recompensas não estão e as respetivas linhas ficam marcadas como previstas.
 
 | Categoria                             |                                                      Prazo previsto |
 | ------------------------------------- | ------------------------------------------------------------------: |
 | Conta ativa                           |                                           Enquanto permanecer ativa |
 | Conta não confirmada                  |                                                             30 dias |
 | Convite não aceite                    |                                                30 dias após expirar |
-| Sessões e tokens                      |                                    Até expirarem ou serem revogados |
+| Sessões e tokens                      |            Até expirarem (30 dias para a sessão) ou serem revogados |
 | Desafios de e-mail (links/códigos)    |        15 minutos (link) ou 10 minutos (código), depois de apagados |
+| Uploads de fórum pendentes            |    Até 24 horas, limpos pelo cron semanal (até 7 dias no pior caso) |
+| Registos de upload não anexados       |              Apagados com a conta ou pelo limpador quando aplicável |
+| Anexos de fórum já publicados         | Enquanto o tópico estiver publicado; o registo apaga-se com a conta |
+| Fórum e contribuições                 |  Enquanto forem úteis, com anonimização do autor e apagar do e-mail |
 | Registos de auditoria de autenticação |                    Até 12 meses, apenas o necessário para segurança |
 | Registos técnicos normais             |                                                             90 dias |
 | Escolha de consentimento no navegador |                            Até nova escolha ou limpeza do navegador |
 | Dados do Google Analytics 4           |                      14 meses (retenção configurada na propriedade) |
 | Registos ligados a incidente          |                                      Até 12 meses após encerramento |
-| PM normais                            | Até eliminação pelo utilizador, sujeito ao limite técnico publicado |
-| PM denunciadas                        |                             Até 12 meses após conclusão do processo |
+| PM normais (previsto)                 | Até eliminação pelo utilizador, sujeito ao limite técnico publicado |
+| PM denunciadas (previsto)             |                             Até 12 meses após conclusão do processo |
 | Denúncias e moderação comum           |                                          12 meses após encerramento |
 | Registo mínimo de infração grave      |                  Até 3 anos, quando necessário para prevenir evasão |
 | Pedidos de direitos                   |                                            3 anos após encerramento |
 | Cópias de segurança                   |                                  Rotação máxima prevista de 90 dias |
-| Conta eliminada                       |                           Eliminação ou anonimização em até 30 dias |
+| Conta eliminada                       |            Eliminação ou anonimização imediata; backups até 90 dias |
 | Conteúdos públicos colaborativos      |             Enquanto forem úteis, com anonimização quando aplicável |
 
 1. Um prazo pode ser prolongado por litígio, obrigação legal ou incidente de segurança, limitando-se o tratamento ao necessário.
@@ -328,14 +348,13 @@ Salvo obrigação legal ou necessidade devidamente fundamentada, aplicam-se os s
 2. Cada prestador deve ficar sujeito a deveres de confidencialidade, segurança e tratamento apenas segundo instruções legítimas.
 3. A lista de prestadores reflete o estado atual. As linhas não aplicáveis serão preenchidas quando os serviços forem contratados:
 
-| Prestador                       | Serviço                                          | Local do tratamento                                 | Informação adicional                                                                      |
-| ------------------------------- | ------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| A confirmar antes do lançamento | Alojamento                                       | A confirmar                                         | Serviço de alojamento estático / edge; sem base de dados                                  |
-| Não aplicável                   | Base de dados e autenticação                     | —                                                   | Será preenchido quando a autenticação for implementada                                    |
-| Não aplicável                   | Armazenamento                                    | —                                                   | Será preenchido quando houver uploads de utilizadores                                     |
-| Não aplicável                   | Armazenamento                                    | —                                                   | Será preenchido quando houver uploads de utilizadores                                     |
-| Resend                          | Email transacional (ligações de autenticação)    | A confirmar (região e contratos do Resend)          | Envio de links de login ao endereço indicado; sem marketing e sem guardar o link em claro |
-| Google                          | Google Analytics 4, condicionado a consentimento | A confirmar (região configurada na propriedade GA4) | Medição da utilização geral da área pública; publicidade e Google Signals desativados     |
+| Prestador | Serviço                                           | Local do tratamento                                 | Informação adicional                                                                      |
+| --------- | ------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Vercel    | Alojamento e edge                                 | A confirmar                                         | Servir o site e as rotas; processa pedidos e sessões                                      |
+| Neon      | Base de dados Postgres e armazenamento de objetos | A confirmar (região Neon)                           | Contas, fórum, sessões, contribuições e ficheiros de imagem                               |
+| GitHub    | Identidade OAuth e avatar público                 | A confirmar                                         | Validar o login e apresentar o avatar indicado pelo utilizador                            |
+| Resend    | Email transacional (ligações de autenticação)     | A confirmar (região e contratos do Resend)          | Envio de links de login ao endereço indicado; sem marketing e sem guardar o link em claro |
+| Google    | Google Analytics 4, condicionado a consentimento  | A confirmar (região configurada na propriedade GA4) | Medição da utilização geral da área pública; publicidade e Google Signals desativados     |
 
 4. Os dados também podem ser comunicados a autoridades quando exista obrigação legal ou pedido válido.
 5. A Plataforma não vende dados pessoais.
@@ -374,12 +393,12 @@ A Plataforma deve adotar medidas proporcionais ao risco, incluindo:
 
 Nenhum sistema é totalmente isento de risco. A Plataforma não garante segurança absoluta, mas compromete-se a adotar medidas técnicas e organizativas adequadas.
 
-Aplicam-se as medidas compatíveis com uma plataforma com contas opcionais:
+Aplicam-se as medidas compatíveis com uma plataforma com contas:
 HTTPS obrigatório, cabeçalhos de segurança (CSP, HSTS, COOP, CORP), sessões
 opacas e revogáveis, hashes para tokens e desafios, limites de pedidos e
-revisão de acessos. Quando há conta, os dados ficam numa base de dados gerida,
-com acesso restrito e backups do prestador; quando não há conta, o espaço
-pessoal fica no browser do leitor.
+revisão de acessos. Os dados ficam numa base de dados gerida, com acesso
+restrito e backups do prestador; os ficheiros ficam em armazenamento de
+objetos com chaves e acesso por registo.
 
 [Voltar ao índice](#índice)
 
@@ -422,8 +441,10 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
    - Todas as sessões abertas, em todos os dispositivos;
    - Os favoritos guardados na conta;
    - Os projetos pessoais;
-   - O e-mail e o avatar.
-5. São **mantidos, sem autor**: as contribuições já revistas e publicadas passam a identificar o autor como **Membro eliminado**, e o e-mail de contacto é apagado na mesma operação. O texto fica porque é conteúdo editorial que outras pessoas leram, ligaram e citaram; apagá-lo deixaria buracos que não são do interesse de ninguém.
+   - O e-mail, o avatar, a assinatura e as chaves de armazenamento associadas;
+   - Os uploads de fórum pendentes ou órfãos e os respetivos ficheiros;
+   - Os registos de upload não anexados e as preferências/notificações pessoais.
+5. São **mantidos, sem autor**: as contribuições e as publicações do fórum já revistas e publicadas passam a identificar o autor como **Membro eliminado**, e o e-mail de contacto é apagado na mesma operação. O texto fica porque é conteúdo editorial que outras pessoas leram, ligaram e citaram; apagá-lo deixaria buracos que não são do interesse de ninguém. As imagens já anexadas a esses conteúdos fazem parte do conteúdo e ficam visíveis enquanto o tópico estiver publicado; os registos de anexo são apagados com a conta.
 6. **O que fica no browser não é apagado connosco.** O espaço pessoal (`/meu-espaco`) vive no dispositivo de quem o usa, e apagá-lo é uma ação à parte, no mesmo sítio, com o seu próprio botão.
 7. Não existem cópias de segurança próprias com dados de contas: a base de dados é gerida por um prestador que mantém as suas, sujeitas à rotação normal desse prestador.
 8. Não é conservado nenhum registo mínimo: não há sanções, não há litígios pendentes e não há obrigação legal que o exija. Se algum dia houver, será dito aqui e com prazo.
@@ -438,7 +459,7 @@ Nos termos aplicáveis, cada pessoa pode exercer os direitos de:
 4. A participação de menores em futuros espaços educativos só poderá ocorrer após definição de regras próprias, verificação do fundamento jurídico e, quando necessário, autorização do representante legal.
 5. Até essas regras existirem, não devem ser criadas contas para menores de 16 anos.
 
-Não há registo, pelo que esta secção só se aplicará quando existir sistema de contas.
+Não há registo de menores; aplica-se o regime acima quando existir conta.
 
 [Voltar ao índice](#índice)
 
@@ -496,7 +517,7 @@ Não existem decisões automatizadas com efeitos sobre utilizadores.
 
 ## 22. Comunicações sobre privacidade
 
-1. Os pedidos devem ser enviados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Quando existirem contas, será também possível enviá-los por mensagem privada ao responsável.
+1. Os pedidos devem ser enviados para **[zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)**. Contas existentes podem também pedir eliminação diretamente em `/perfil`; as solicitações por email são tratadas no prazo indicado no ponto 15.
 2. As mensagens urgentes devem utilizar o assunto **URGENTE — Privacidade**.
 3. Informações confidenciais não devem ser publicadas em fóruns, comentários ou perfis.
 4. Palavras-passe, códigos de autenticação, chaves privadas e credenciais nunca devem ser enviados.
@@ -510,6 +531,7 @@ Não existem decisões automatizadas com efeitos sobre utilizadores.
 
 | Versão |    Data    | Alteração                                                                                                                                                                         |
 | :----: | :--------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|  1.5   | 24/12/2026 | Fórum e uploads de imagem ativos; contas, perfis, avatar/assinatura, eliminação de ficheiros e retenção atualizados; espaços fechados descritos como ativos                       |
 |  1.0   | 01/12/2026 | Primeira versão da Política de Privacidade, incluindo Google Analytics 4 sujeito a consentimento                                                                                  |
 |  1.2   | 09/12/2026 | Identidade BitRaiz; notas de estado atualizadas (contribuições, espaço pessoal no browser, tema); chave de consentimento renomeada com migração                                   |
 |  1.4   | 19/12/2026 | Login por link por e-mail via Resend; desafios de uso único, limites, resposta neutra e conservação/auditoria atualizados                                                         |
@@ -518,8 +540,8 @@ Não existem decisões automatizadas com efeitos sobre utilizadores.
 
 ---
 
-**Política de Privacidade da BitRaiz · Versão 1.4**
-**Entrada em vigor:** 08/12/2026
+**Política de Privacidade da BitRaiz · Versão 1.5**
+**Entrada em vigor:** 24/12/2026
 **Responsável pelo tratamento:** Zubiaks
 
 **Comunicações:** [zubiaks@outlook.pt](mailto:zubiaks@outlook.pt)

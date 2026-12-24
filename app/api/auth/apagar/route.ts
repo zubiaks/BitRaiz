@@ -68,6 +68,8 @@ export async function POST(request: NextRequest) {
         threadsAnonymised: erased.threadsAnonymised,
         repliesAnonymised: erased.repliesAnonymised,
         contributionsAnonymised: erased.contributionsAnonymised,
+        mediaFilesDeleted: erased.mediaFilesDeleted,
+        mediaUploadsDeleted: erased.mediaUploadsDeleted,
       },
     });
   } catch {

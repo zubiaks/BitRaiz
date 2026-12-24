@@ -103,4 +103,8 @@ export type ErasedAccount = {
   profileExtrasCleared: number;
   /** Leituras de tópico do fórum (0021) removidas. */
   threadReadsDeleted: number;
+  /** Ficheiros de avatar/assinatura e uploads não anexados removidos. */
+  mediaFilesDeleted: number;
+  /** Registos `media_uploads` pendentes/órfãos removidos. */
+  mediaUploadsDeleted: number;
 };
