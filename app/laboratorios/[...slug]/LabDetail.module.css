@@ -197,6 +197,31 @@
   outline-offset: 3px;
 }
 
+.btnPrimary {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--labs);
+  border-radius: 0.75rem;
+  background: var(--labs);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btnPrimary:hover {
+  background: rgb(245 158 11 / 90%);
+  border-color: rgb(245 158 11 / 100%);
+  text-decoration: none;
+}
+
+.btnPrimary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
 .nextLabsGroup {
   display: flex;
   flex-wrap: wrap;
