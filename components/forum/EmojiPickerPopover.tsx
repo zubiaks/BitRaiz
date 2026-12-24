@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./EmojiPickerPopover.module.css";
 
 const EXPRESSIONS = [
@@ -62,7 +62,6 @@ export default function EmojiPickerPopover({
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const titleId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -90,19 +89,13 @@ export default function EmojiPickerPopover({
         className={styles.button}
         aria-label="Inserir emoji"
         aria-expanded={open}
-        aria-controls={titleId}
         onClick={() => setOpen((value) => !value)}
       >
         😊
       </button>
 
       {open ? (
-        <div
-          id={titleId}
-          className={styles.popover}
-          role="dialog"
-          aria-label="Emojis"
-        >
+        <div className={styles.popover} role="dialog" aria-label="Emojis">
           {CATEGORIES.map((category) => (
             <section key={category.title}>
               <h2 className={styles.title}>{category.title}</h2>
