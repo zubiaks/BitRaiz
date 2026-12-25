@@ -62,12 +62,12 @@ export async function listOnlineUsers(
 ): Promise<OnlineUser[]> {
   const cutoff = new Date(Date.now() - windowMs);
   const { rows }: { rows: Record<string, unknown>[] } = await db.query(
-    `select distinct u.id as user_id, u.handle as nick
+    `select distinct on (u.id) u.id as user_id, u.handle as nick
        from presence_sessions p
        join users u on u.id = p.user_id::uuid
        where p.user_id is not null
          and p.last_seen_at >= $1
-       order by p.last_seen_at desc`,
+       order by u.id, p.last_seen_at desc`,
     [cutoff],
   );
   return rows
