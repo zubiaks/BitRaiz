@@ -1,6 +1,6 @@
 # Contas — como funcionam e o que tens de fazer
 
-**Estado:** código pronto · 2026-12-20 · versão 0.21.4
+**Estado:** código pronto · 2026-12-25 · projeto 0.31.0
 **Decisões:** [ADR-012](DECISOES-ARQUITETURA.md) (OAuth, nunca passwords) e
 [ADR-015](DECISOES-ARQUITETURA.md) (sessões em tabela, PKCE). O login por
 link, o login por código, a ligação explícita de contas e os passkeys/WebAuthn
@@ -28,42 +28,87 @@ vez — se o perderes, geras outro.
 > O callback tem de ser **exatamente** o endereço de produção. Um `http` em vez
 > de `https`, ou uma barra a mais, e o GitHub recusa com `redirect_uri_mismatch`.
 
-### 1.2 Definir as variáveis
+### 1.2 Criar a OAuth Client do Google
 
-No `.env.local` (local) e na **Vercel** → Settings → Environment Variables:
+Google Cloud Console → **APIs e Serviços** → **Credenciais** → **Create
+Credentials** → **OAuth 2.0 Client IDs**.
+
+| Campo                         | Valor                                                         |
+| ----------------------------- | ------------------------------------------------------------- |
+| Application type              | **Web application**                                           |
+| Authorized JavaScript origins | `https://camada-zero-one.vercel.app`                          |
+| Authorized redirect URIs      | `https://camada-zero-one.vercel.app/api/auth/callback/google` |
+
+Guarda o **Client ID** e o **Client Secret**. O Google exige `https` em
+produção; `http` só faz sentido em localhost.
+
+> O redirect URI tem de ser exatamente `{NEXT_PUBLIC_SITE_URL}/api/auth/callback/google`.
+> Um domínio ou uma barra a mais faz o Google recusar com
+> `redirect_uri_mismatch`. Se o site responder em outro domínio, registra esse
+> domínio também (e usa-o em `GOOGLE_REDIRECT_URI`, se precisar).
+
+### 1.3 Definir as variáveis
+
+No `.env.local` (local) e na **Vercel** → Settings → Environment Variables
+(Production, e Preview/Development se fores testar aí):
 
 ```
 COMMUNITY_DATABASE_URL=postgres://…
 GITHUB_CLIENT_ID=Iv1.abc123…
 GITHUB_CLIENT_SECRET=ghs_…
+GOOGLE_CLIENT_ID=…
+GOOGLE_CLIENT_SECRET=…
 RESEND_API_KEY=re_…
 EMAIL_FROM=BitRaiz <no-reply@seudominio.pt>
 ```
 
-O `COMMUNITY_DATABASE_URL` é obrigatório: uma conta sem sítio onde viver não é
-uma conta. Sem ele, `/entrar` explica que o início de sessão não está
-disponível e o resto da plataforma continua a funcionar.
+- `COMMUNITY_DATABASE_URL` é obrigatório: uma conta sem sítio onde viver não é
+  uma conta. Sem ele, `/entrar` explica que o início de sessão não está
+  disponível e o resto da plataforma continua a funcionar.
+- `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` são opcionais: sem eles, o botão
+  "Entrar com o Google" fica escondido e o GitHub continua a funcionar.
+- Para o login por e-mail, `RESEND_API_KEY` e `EMAIL_FROM` são também
+  obrigatórios. Verifica o domínio em Resend → Domains antes de criar a API
+  key; sem domínio verificado, o Resend recusa o envio. `EMAIL_FROM` tem de
+  usar um endereço desse domínio. Se faltar qualquer uma destas três coisas,
+  `/entrar` oferece GitHub (e Google, se configurado) e esconde o formulário
+  por e-mail.
+- Estes valores são segredos: não os comites nem os colentes neste chat. A
+  Vercel guarda-os cifrados. Depois de os adicionar, promove/redeploy para que
+  a aplicação os leia (variáveis novas só valem no próximo deploy).
 
-Para o login por e-mail, `RESEND_API_KEY` e `EMAIL_FROM` são também obrigatórios.
-Verifica o domínio em Resend → Domains antes de criar a API key; sem domínio
-verificado, o Resend recusa o envio. `EMAIL_FROM` tem de usar um endereço desse
-domínio. Se faltar qualquer uma destas três coisas, `/entrar` continua a
-oferecer GitHub e esconde o formulário por e-mail.
-
-### 1.3 Aplicar o esquema
+### 1.4 Aplicar o esquema
 
 ```bash
 npm run db:migrate
 ```
 
-Corre as migrações `0002_contas`, `0010_email_challenges` e
-`0011_email_rate_limits`, que criam as identidades, os desafios por e-mail e
+Corre as migrações `0002_contas`, `0010_email_challenges` e `0011_email_rate_limits`, que criam as identidades, os desafios por e-mail e
 os contadores de limitação. Seguro de repetir.
 
-### 1.4 Verificar
+### 1.5 Verificar
 
-Abre `/entrar`, entra com o GitHub, e confirma que `/perfil` mostra o teu nome.
-`npm run db:status` diz o que está aplicado.
+1. Redepoya a Vercel depois de adicionar/alterar variáveis.
+2. Abre `/entrar`: deve ver GitHub, Google (se configurado) e o seletor
+   "Por link"/"Por código" (se e-mail configurado).
+3. Entra com o Google e confirma que `/perfil` mostra o nome/avatar. Se o
+   e-mail já pertencer a outra conta, o app recusa em vez de fundir contas.
+4. Pede um link por e-mail para um endereço que tu controles; abre o link e
+   confirma a sessão em `/perfil`. Repete com "Por código" e introduz os 6
+   dígitos.
+5. Faz logout e confirma que a sessão termina. `npm run db:status` diz o que
+   está aplicado.
+6. Rodar `npm test`, `npm run typecheck` e `npm run lint` antes de abrir ao
+   público.
+
+Se alguma etapa falhar:
+
+- `redirect_uri_mismatch` (Google) → o redirect URI do cliente não coincide
+  exatamente com `{NEXT_PUBLIC_SITE_URL}/api/auth/callback/google`.
+- Erro de domínio/`403` no Resend → o domínio de `EMAIL_FROM` não está
+  verificado.
+- `/entrar` sem Google/e-mail → variáveis em falta ou não promovidas ao
+  environment certo (Production).
 
 ---
 
