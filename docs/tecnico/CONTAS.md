@@ -73,9 +73,27 @@ EMAIL_FROM=BitRaiz <no-reply@seudominio.pt>
   usar um endereço desse domínio. Se faltar qualquer uma destas três coisas,
   `/entrar` oferece GitHub (e Google, se configurado) e esconde o formulário
   por e-mail.
-- Estes valores são segredos: não os comites nem os colentes neste chat. A
+- Estes valores são segredos: não os comites nem os coloques neste chat. A
   Vercel guarda-os cifrados. Depois de os adicionar, promove/redeploy para que
   a aplicação os leia (variáveis novas só valem no próximo deploy).
+
+### 1.3.1 Notas de configuração (evita falhas comuns)
+
+- **Domínio nos callbacks:** usa sempre o domínio real do projeto
+  (`https://camada-zero-one.vercel.app/...`), nunca o genérico `https://vercel.app`.
+  O callback é `{NEXT_PUBLIC_SITE_URL}/api/auth/callback/{provider}`.
+- **Google OAuth — publicação:** para testes internos com a turma, mantém o
+  OAuth client em **Testing** e adiciona os e-mails dos utilizadores de teste
+  (Google Cloud → OAuth consent screen → Test users). A publicação em
+  **Production** só é necessária para lançamento público; os scopes pedidos
+  (`openid email profile`) são básicos e não exigem verificação extra do Google.
+- **Segredo de sessão:** este projeto usa sessões próprias em Postgres
+  (`COMMUNITY_DATABASE_URL` + cookie `httpOnly`), não NextAuth/Auth.js, Clerk,
+  Supabase Auth nem Better Auth. Por isso `AUTH_SECRET`/`NEXTAUTH_SECRET` e
+  `NEXTAUTH_URL` **não são necessários**; basta `NEXT_PUBLIC_SITE_URL`.
+- **Resend em produção:** não uses `onboarding@resend.dev` em produção — serve
+  apenas para testes rápidos. Verifica o domínio no DNS (SPF, DKIM e DMARC) e
+  põe `EMAIL_FROM` num endereço desse domínio.
 
 ### 1.4 Aplicar o esquema
 
@@ -88,7 +106,7 @@ os contadores de limitação. Seguro de repetir.
 
 ### 1.5 Verificar
 
-1. Redepoya a Vercel depois de adicionar/alterar variáveis.
+1. Faz redeploy na Vercel depois de adicionar/alterar variáveis.
 2. Abre `/entrar`: deve ver GitHub, Google (se configurado) e o seletor
    "Por link"/"Por código" (se e-mail configurado).
 3. Entra com o Google e confirma que `/perfil` mostra o nome/avatar. Se o
