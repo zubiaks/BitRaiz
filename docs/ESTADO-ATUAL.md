@@ -60,4 +60,4 @@
 
 - **Testes executados:** 1038 passados (1 timeout pré-existente, verde isolado)
 - **Manifesto:** 642 entradas
-- **Estado:** fixes de hidratação aplicados e validados localmente (build 3101: `/forum/t/[shortId]` e `/forum/pesquisa?q=...` 200 sem erros de console; `lib/forum/queries.ts` deixou de ler `forum_threads.views_count/replies_count`, inexistentes); commit e push pendentes.
+- **Estado:** fixes de hidratação aplicados e validados (build 3101: `/forum/t/[shortId]` e `/forum/pesquisa?q=...` 200 sem erros de console; `lib/forum/queries.ts` deixou de ler `forum_threads.views_count/replies_count`, inexistentes); commit c026e09 e push concluídos.
