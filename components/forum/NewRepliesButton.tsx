@@ -1,10 +1,11 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 async function fetchReplyCount(slug: string): Promise<number> {
-  const res = await fetch(`/api/forum/${encodeURIComponent(slug)}`);
+  const res = await fetch(`/api/forum/${encodeURIComponent(slug)}`, {
+    cache: "no-store",
+  });
   if (!res.ok) return 0;
   const data = await res.json();
   const thread = data?.thread;
@@ -22,19 +23,55 @@ export default function NewRepliesButton({
   pageSize: number;
   total: number;
 }) {
+  const [remoteCount, setRemoteCount] = useState<number | null>(null);
   const [newReplies, setNewReplies] = useState(0);
   const baseCount = (page - 1) * pageSize;
 
-  const { data: remoteCount } = useQuery({
-    queryKey: ["forum-replies-count", slug],
-    queryFn: () => fetchReplyCount(slug),
-    refetchInterval: 20000,
-    refetchOnWindowFocus: true,
-  });
+  const load = useCallback(async () => {
+    try {
+      setRemoteCount(await fetchReplyCount(slug));
+    } catch {
+      setRemoteCount(null);
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    let active = true;
+
+    const apply = (count: number) => {
+      if (active) setRemoteCount(count);
+    };
+
+    void fetchReplyCount(slug)
+      .then(apply)
+      .catch(() => {
+        if (active) setRemoteCount(null);
+      });
+
+    const timer = window.setInterval(() => {
+      void fetchReplyCount(slug)
+        .then(apply)
+        .catch(() => {});
+    }, 20000);
+
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [slug]);
+
+  useEffect(() => {
+    function onFocus() {
+      void load();
+    }
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [load]);
 
   const handleLoad = useCallback(() => {
     setNewReplies(0);
-  }, []);
+    void load();
+  }, [load]);
 
   const pending =
     remoteCount != null && remoteCount > baseCount + total
