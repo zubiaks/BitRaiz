@@ -343,6 +343,22 @@ export async function syncPersonalStateLocalFirst(
   const since = readLastSyncAt();
   const payload = buildSyncPayload(localState, since);
 
+  // Se não há cookie de sessão, não há sentido em tentar sincronizar:
+  // evitar o pedido 401 (e o respetivo aviso na consola do browser) para
+  // visitantes que nunca iniciaram sessão. O estado local continua válido.
+  if (
+    typeof document !== "undefined" &&
+    !document.cookie
+      .split(";")
+      .some(
+        (c) =>
+          c.trim().startsWith("bitraiz_session=") ||
+          c.trim().startsWith("session="),
+      )
+  ) {
+    return { state: localState, synced: false, reason: "unauthorized" };
+  }
+
   try {
     const response = await fetch("/api/progresso/sync", {
       method: "POST",
