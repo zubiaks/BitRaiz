@@ -60,6 +60,7 @@ export function authorizeUrl(
   const url = new URL(AUTHORIZE_URL);
   url.searchParams.set("client_id", config.clientId);
   url.searchParams.set("redirect_uri", config.redirectUri);
+  url.searchParams.set("response_type", "code");
   url.searchParams.set("scope", GOOGLE_SCOPE);
   url.searchParams.set("state", state);
   url.searchParams.set("code_challenge", challenge);
