@@ -1320,3 +1320,126 @@
   padding: 0.45rem 0.6rem;
   font-size: 0.85rem;
 }
+
+/* ── Barra discreta de utilizadores online (topo do fórum) ── */
+
+.onlineBar {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.onlineBarHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.onlineBarLabel {
+  font-weight: 700;
+}
+
+.onlineBarCount {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.onlineBarList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.onlineBarNick {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.onlineBarDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.onlineBarMe {
+  font-weight: 700;
+}
+
+.onlineBarEmpty {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.onlineBarVisitors {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.onlineBarGlossary {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+}
+
+.onlineBarGlossary summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  padding: 0.15rem 0;
+}
+
+.onlineBarGlossaryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+}
+
+.onlineBarGlossaryItem {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 720px) {
+  .onlineBar {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.82rem;
+  }
+  .onlineBarHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .onlineBarList {
+    gap: 0.3rem;
+  }
+  .onlineBarNick {
+    font-size: 0.75rem;
+    padding: 0.12rem 0.45rem;
+  }
+}
