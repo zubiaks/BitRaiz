@@ -1165,6 +1165,47 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0032_mensagens_privadas",
+    async up(db) {
+      // Conversas 1:1 entre dois utilizadores. A restricao de unicidade garante
+      // que nao ha duas conversas para o mesmo par (independente da ordem).
+      await db.query(`
+        create table if not exists private_conversations (
+          id              uuid primary key,
+          participant_a_id text not null,
+          participant_b_id text not null,
+          created_at      timestamptz not null default now(),
+          updated_at      timestamptz not null default now()
+        )
+      `);
+      await db.query(`
+        create unique index if not exists idx_private_conversations_participants
+          on private_conversations (least(participant_a_id, participant_b_id), greatest(participant_a_id, participant_b_id))
+      `);
+
+      // Mensagens dentro de uma conversa.
+      await db.query(`
+        create table if not exists private_messages (
+          id              uuid primary key,
+          conversation_id text not null,
+          sender_id       text not null,
+          body            text not null,
+          read_at         timestamptz,
+          created_at      timestamptz not null default now()
+        )
+      `);
+      await db.query(`
+        create index if not exists idx_private_messages_conversation_created
+          on private_messages (conversation_id, created_at desc)
+      `);
+      await db.query(`
+        create index if not exists idx_private_messages_unread
+          on private_messages (conversation_id, read_at)
+          where read_at is null
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

@@ -108,7 +108,11 @@ function methodLabel(method: string): string {
   return METHOD_LABEL[method] ?? method;
 }
 
-export default function AccountSecurity() {
+export default function AccountSecurity({
+  googleEnabled = false,
+}: {
+  googleEnabled?: boolean;
+}) {
   const [load, setLoad] = useState<Load>({
     identities: [],
     sessions: [],
@@ -299,14 +303,16 @@ export default function AccountSecurity() {
       provider,
       error: null,
     }));
-    if (provider === "github") {
+    if (provider === "github" || provider === "google") {
       setLink((current) => ({
         ...current,
         step: "success",
         error: null,
       }));
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- [AccountSecurity.tsx] motivo: navegação completa pós-associação para /definicoes, onde o Link não acomoda o redirecionamento | rever quando: a rota de associação passar a redirecionar com status 302 num endpoint próprio
-      window.location.href = `/api/auth/github?voltar=${encodeURIComponent("/definicoes")}`;
+      window.location.href = `/api/auth/${provider}?voltar=${encodeURIComponent(
+        "/definicoes",
+      )}`;
       return;
     }
 
@@ -744,6 +750,16 @@ export default function AccountSecurity() {
 
           {link.step === "idle" ? (
             <>
+              {!associatedProviders.has("google") && googleEnabled ? (
+                <AssociationRow
+                  method={{
+                    id: "google",
+                    label: "Google",
+                    associated: false,
+                  }}
+                  onAssociate={() => void startLink("google")}
+                />
+              ) : null}
               {!associatedProviders.has("github") ? (
                 <AssociationRow
                   method={{

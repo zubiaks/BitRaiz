@@ -44,6 +44,7 @@ describe("MemoryDialect", () => {
       "0029_forum_fulltext_search",
       "0030_forum_lab_threads",
       "0031_user_nick",
+      "0032_mensagens_privadas",
     ]);
 
     const again = await migrate(db);
@@ -80,6 +81,7 @@ describe("MemoryDialect", () => {
       "0029_forum_fulltext_search",
       "0030_forum_lab_threads",
       "0031_user_nick",
+      "0032_mensagens_privadas",
     ]);
   });
 

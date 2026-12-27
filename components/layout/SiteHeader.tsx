@@ -176,6 +176,9 @@ export default function SiteHeader({
                   <a className={styles.menuItem} href="/definicoes">
                     Definições
                   </a>
+                  <Link className={styles.menuItem} href="/mensagens">
+                    Mensagens
+                  </Link>
                   <hr className={styles.menuDivider} />
                   <button className={styles.menuItem} onClick={handleSignOut}>
                     Sair
@@ -240,6 +243,11 @@ export default function SiteHeader({
                     <a className={styles.mobileLink} href="/definicoes">
                       Definições
                     </a>
+                  </li>
+                  <li className={styles.mobileNavItem}>
+                    <Link className={styles.mobileLink} href="/mensagens">
+                      Mensagens
+                    </Link>
                   </li>
                   <li className={styles.mobileNavItem}>
                     <button

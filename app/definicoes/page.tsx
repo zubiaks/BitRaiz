@@ -3,6 +3,7 @@ import Link from "next/link";
 import AreaHeader from "@/components/layout/AreaHeader";
 import AccountSecurity from "@/components/personal/AccountSecurity";
 import NickSettings from "@/components/personal/NickSettings";
+import { googleConfig } from "@/lib/auth/google";
 import StudySettingsCard from "@/components/personal/StudySettingsCard";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import NotificationPreferences from "@/components/forum/NotificationPreferences";
@@ -18,9 +19,10 @@ export const metadata: Metadata = {
 
 export default async function DefinicoesPage() {
   const user = await currentUser();
+  const googleEnabled = authEnabled() && googleConfig() !== null;
 
   return (
-    <div className="pageNarrow">
+    <div className="pageNarrow" style={{ minHeight: "100vh" }}>
       <AreaHeader
         area="personal"
         title="Preferências da plataforma"
@@ -57,7 +59,7 @@ export default async function DefinicoesPage() {
             outros dispositivos.
           </p>
           {authEnabled() ? (
-            <AccountSecurity />
+            <AccountSecurity googleEnabled={googleEnabled} />
           ) : (
             <p className="note">
               Contas e sessões só estão disponíveis com autenticação
