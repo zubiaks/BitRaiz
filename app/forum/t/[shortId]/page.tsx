@@ -12,8 +12,8 @@ import ForumReplyForm from "@/components/forum/ForumReplyForm";
 import NewRepliesButton from "@/components/forum/NewRepliesButton";
 import SolutionBanner from "@/components/forum/SolutionBanner";
 import ThreadModerationBar from "@/components/forum/ThreadModerationBar";
-import ForumPostCard from "@/components/forum/ForumPostCard";
 import ThreadEditInline from "@/components/forum/ThreadEditInline";
+import ForumPostCard from "@/components/forum/ForumPostCard";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -78,18 +78,7 @@ export default async function ForumThreadShortIdPage({
     : null;
 
   const modTaxonomy = isMod ? await getComposerTaxonomy(true) : null;
-  const modCategories = modTaxonomy
-    ? modTaxonomy.sections.flatMap((s) =>
-        s.categories.map((c) => ({
-          id: c.id,
-          name: c.name,
-          sectionTitle: s.title,
-        })),
-      )
-    : [];
-  const modPrefixes = modTaxonomy
-    ? modTaxonomy.prefixes.map((p) => ({ id: p.id, label: p.label }))
-    : [];
+  void modTaxonomy;
 
   return (
     <main className={`container ${styles.page}`}>
@@ -152,10 +141,6 @@ export default async function ForumThreadShortIdPage({
               slug={thread.slug}
               isPinned={Boolean(thread.pinned)}
               isLocked={Boolean(thread.locked)}
-              categoryId={thread.category}
-              prefixId={thread.prefixId ?? null}
-              categories={modCategories}
-              prefixes={modPrefixes}
             />
           )}
 
@@ -195,6 +180,13 @@ export default async function ForumThreadShortIdPage({
                   slug={thread.slug}
                   initialTitle={thread.title}
                   initialBody={thread.body}
+                />
+              )}
+              {isMod && (
+                <ThreadModerationBar
+                  slug={thread.slug}
+                  isPinned={Boolean(thread.pinned)}
+                  isLocked={Boolean(thread.locked)}
                 />
               )}
             </>

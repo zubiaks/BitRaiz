@@ -1,80 +1,63 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import styles from "@/components/forum/Forum.module.css";
+import { useRouter } from "next/navigation";
 
 type Props = {
   slug: string;
   isPinned: boolean;
   isLocked: boolean;
-  categoryId: string | null;
-  prefixId: string | null;
-  categories: { id: string; name: string; sectionTitle: string }[];
-  prefixes: { id: string; label: string }[];
 };
 
-export default function ThreadModerationBar(props: Props) {
+export default function ThreadModerationBar({
+  slug,
+  isPinned,
+  isLocked,
+}: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
-  async function patch(payload: Record<string, unknown>) {
+  async function toggle(field: "isPinned" | "isLocked") {
     setBusy(true);
     try {
-      await fetch(`/api/forum/${encodeURIComponent(props.slug)}/moderate`, {
+      const res = await fetch(`/api/forum/${slug}/moderate`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          [field === "isPinned" ? "isPinned" : "isLocked"]: !(field ===
+          "isPinned"
+            ? isPinned
+            : isLocked),
+        }),
       });
-      router.refresh();
+      if (res.ok) router.refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove() {
+    if (!confirm("Remover este tópico permanentemente?")) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/forum/${slug}`, { method: "DELETE" });
+      if (res.ok) router.push("/forum");
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className={styles.modBar}>
-      <button
-        type="button"
-        className={styles.btn}
-        disabled={busy}
-        onClick={() => patch({ isPinned: !props.isPinned })}
-      >
-        {props.isPinned ? "📌 Desafixar" : "📌 Fixar no topo"}
+    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+      <button type="button" disabled={busy} onClick={() => toggle("isPinned")}>
+        {isPinned ? "Desfixar" : "Fixar"}
       </button>
-      <button
-        type="button"
-        className={styles.btn}
-        disabled={busy}
-        onClick={() => patch({ isLocked: !props.isLocked })}
-      >
-        {props.isLocked ? "🔓 Destrancar" : "🔒 Trancar tópico"}
+      <button type="button" disabled={busy} onClick={() => toggle("isLocked")}>
+        {isLocked ? "Desbloquear" : "Bloquear"}
       </button>
-      <select
-        className={styles.select}
-        disabled={busy}
-        defaultValue={props.categoryId ?? ""}
-        onChange={(e) => patch({ categoryId: e.target.value })}
-      >
-        {props.categories.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.sectionTitle} › {c.name}
-          </option>
-        ))}
-      </select>
-      <select
-        className={styles.select}
-        disabled={busy}
-        defaultValue={props.prefixId ?? ""}
-        onChange={(e) => patch({ prefixId: e.target.value || null })}
-      >
-        <option value="">Sem prefixo</option>
-        {props.prefixes.map((p) => (
-          <option key={p.id} value={p.id}>
-            {p.label}
-          </option>
-        ))}
-      </select>
+      <button type="button" disabled={busy} onClick={remove}>
+        Remover
+      </button>
     </div>
   );
 }
