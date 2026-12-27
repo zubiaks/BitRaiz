@@ -37,7 +37,15 @@ export type AuditAction =
   | "link.challenge_expired"
   | "email.challenge_requested"
   | "email.challenge_verified"
-  | "email.challenge_rejected";
+  | "email.challenge_rejected"
+  | "user.banned"
+  | "user.unbanned"
+  | "forum.category_created"
+  | "forum.category_updated"
+  | "forum.category_deleted"
+  | "forum.prefix_created"
+  | "forum.prefix_updated"
+  | "forum.prefix_deleted";
 
 export type AuditTargetType =
   | "user"
@@ -50,7 +58,9 @@ export type AuditTargetType =
   | "email_challenge"
   | "account"
   | "forum_notification"
-  | "forum_report";
+  | "forum_report"
+  | "forum_category"
+  | "forum_prefix";
 
 export type AuditMetadataValue =
   | string

@@ -67,6 +67,29 @@
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
+.btnMod {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.6rem;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btnMod.btnModDanger {
+  color: var(--destructive);
+  border-color: var(--destructive);
+}
+
+.btnMod:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* ── Categorias (página inicial) ─────────────────────────────────── */
 
 .categoriesGrid {

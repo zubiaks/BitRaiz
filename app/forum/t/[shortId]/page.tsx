@@ -174,6 +174,7 @@ export default async function ForumThreadShortIdPage({
                   user ? resolveRoleFromEnv(user.handle, "member") : null
                 }
                 currentUserKarma={user?.karma ?? 0}
+                isMod={isMod}
               />
               {(isAuthor || isMod) && (
                 <ThreadEditInline
@@ -259,6 +260,7 @@ export default async function ForumThreadShortIdPage({
                     user ? resolveRoleFromEnv(user.handle, "member") : null
                   }
                   currentUserKarma={user?.karma ?? 0}
+                  isMod={isMod}
                 />
               );
             })}

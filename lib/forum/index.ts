@@ -28,6 +28,9 @@ import {
   toggleForumThreadResolved as toggleLocalForumThreadResolved,
   toggleForumThreadSolution as toggleLocalForumThreadSolution,
   setForumThreadSolution as setLocalForumThreadSolution,
+  banUser as banLocalForumUser,
+  unbanUser as unbanLocalForumUser,
+  listBannedUsers as listLocalBannedUsers,
   type CreateForumThreadInput,
   type ListForumQuery,
   type ListRepliesQuery,
@@ -105,6 +108,25 @@ export interface ForumStore {
   anonymizeForumUser(
     userId: string,
   ): Promise<{ threadsAnonymised: number; repliesAnonymised: number }>;
+  banUser(
+    userId: string,
+    reason: string,
+    moderatorId: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }>;
+  unbanUser(
+    userId: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }>;
+  listBannedUsers(): Promise<
+    Array<{
+      id: string;
+      handle: string;
+      display_name: string;
+      email: string;
+      banned_at: string | null;
+      banned_reason: string | null;
+      banned_by: string | null;
+    }>
+  >;
 }
 
 const localForumStore: ForumStore = {
@@ -125,6 +147,9 @@ const localForumStore: ForumStore = {
   editReply: editLocalForumReply,
   deleteReplyByAuthor: deleteLocalForumReplyByAuthor,
   anonymizeForumUser: anonymizeLocalForumUser,
+  banUser: banLocalForumUser,
+  unbanUser: unbanLocalForumUser,
+  listBannedUsers: listLocalBannedUsers,
 };
 
 let cachedStorePromise: Promise<ForumStore> | null = null;
@@ -139,9 +164,9 @@ function getForumStore(): Promise<ForumStore> {
   }
 
   cachedStorePromise = getPostgresDialect().then(
-    (dialect) => new PostgresForumStore(dialect),
+    (dialect) => new PostgresForumStore(dialect) as ForumStore,
   );
-  return cachedStorePromise;
+  return cachedStorePromise as Promise<ForumStore>;
 }
 
 export const getForumThreads = cache(async (query: ListForumQuery = {}) => {
@@ -246,6 +271,25 @@ export async function setForumThreadSolution(
 ) {
   const store = await getForumStore();
   return store.setSolution(slug, replyId);
+}
+
+export async function banForumUser(
+  userId: string,
+  reason: string,
+  moderatorId: string,
+) {
+  const store = await getForumStore();
+  return store.banUser(userId, reason, moderatorId);
+}
+
+export async function unbanForumUser(userId: string) {
+  const store = await getForumStore();
+  return store.unbanUser(userId);
+}
+
+export async function getBannedUsers() {
+  const store = await getForumStore();
+  return store.listBannedUsers();
 }
 
 export async function anonymizeForumUser(userId: string) {

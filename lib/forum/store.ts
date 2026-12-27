@@ -7,6 +7,7 @@
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { getPostgresDialect } from "@/lib/db/postgres";
 import {
   FORUM_LIMITS,
   type ForumCategory,
@@ -670,4 +671,65 @@ async function toggleForumReplyHidden(
 
 export function resetForumStoreForTests(): void {
   memoryFallback = null;
+}
+
+export async function banUser(
+  userId: string,
+  reason: string,
+  moderatorId: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const dialect = await getPostgresDialect();
+  try {
+    await dialect.query(
+      `update users set banned_at = now(), banned_reason = $2, banned_by = $3 where id = $1`,
+      [userId, reason, moderatorId],
+    );
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Não foi possível banir o utilizador." };
+  }
+}
+
+export async function unbanUser(
+  userId: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const dialect = await getPostgresDialect();
+  try {
+    await dialect.query(
+      `update users set banned_at = null, banned_reason = null, banned_by = null where id = $1`,
+      [userId],
+    );
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Não foi possível desbanir o utilizador." };
+  }
+}
+
+export async function listBannedUsers(): Promise<
+  Array<{
+    id: string;
+    handle: string;
+    display_name: string;
+    email: string;
+    banned_at: string | null;
+    banned_reason: string | null;
+    banned_by: string | null;
+  }>
+> {
+  const dialect = await getPostgresDialect();
+  const res = await dialect.query(`
+    select id, handle, display_name, email, banned_at, banned_reason, banned_by
+    from users
+    where banned_at is not null
+    order by banned_at desc
+  `);
+  return res.rows as Array<{
+    id: string;
+    handle: string;
+    display_name: string;
+    email: string;
+    banned_at: string | null;
+    banned_reason: string | null;
+    banned_by: string | null;
+  }>;
 }

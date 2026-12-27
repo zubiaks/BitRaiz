@@ -1215,8 +1215,9 @@ export const MIGRATIONS: Migration[] = [
         alter table forum_categories
           add column if not exists color text
       `);
+    },
   },
-}];
+];
 
 /** Nome do registo de migrações aplicadas. */
 export const MIGRATIONS_TABLE = "schema_migrations";

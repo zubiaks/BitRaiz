@@ -2,6 +2,7 @@ import Link from "next/link";
 import MarkdownRenderer from "@/components/forum/MarkdownRenderer";
 import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
 import QuoteButton from "@/components/forum/QuoteButton";
+import PostModActions from "@/components/forum/PostModActions";
 import styles from "@/components/forum/Forum.module.css";
 
 type AuthorMeta = {
@@ -40,6 +41,7 @@ type ForumPostCardProps = {
   isOriginal: boolean;
   currentUserRole?: string | null;
   currentUserKarma?: number;
+  isMod?: boolean;
 };
 
 function formatDate(iso: string): string {
@@ -104,6 +106,7 @@ export default function ForumPostCard({
   isOriginal,
   currentUserRole,
   currentUserKarma,
+  isMod,
 }: ForumPostCardProps) {
   const displayName = authorMeta?.displayName ?? post.author;
   const avatarUrl = authorMeta?.avatarUrl ?? null;
@@ -228,6 +231,15 @@ export default function ForumPostCard({
                 Desmarcar solução
               </button>
             </form>
+          )}
+          {isMod && (
+            <PostModActions
+              slug={thread.slug}
+              replyId={post.id}
+              isHidden={post.hidden}
+              isAuthorPost={isAuthor}
+              onUpdate={() => {}}
+            />
           )}
         </div>
       </div>

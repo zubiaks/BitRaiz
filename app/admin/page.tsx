@@ -6,10 +6,12 @@ import { getAvailableAdminModules } from "@/lib/admin/modules";
 import { getAuditStore } from "@/lib/admin/audit";
 import { subjectFromAuthUser } from "@/lib/forum/access";
 import { getForumDirectoryTree } from "@/lib/forum/directory";
-import { getForumNotifications } from "@/lib/forum";
+import { getForumNotifications, getBannedUsers } from "@/lib/forum";
 import DirectoryTreePreview from "@/components/admin/DirectoryTreePreview";
 import { ModerationSection } from "./moderacao-section";
 import { AuditoriaSection } from "./auditoria-section";
+import { BannedUsersSection } from "./banned-users-section";
+import { CategoriesPrefixesSection } from "./categories-prefixes-section";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +36,7 @@ export default async function AdminPage({
 
   const notificationsStore = await getForumNotifications();
   const openReports = await notificationsStore.listReports("open", 10, 0);
+  const bannedUsers = await getBannedUsers();
 
   return (
     <main className={`container ${styles.page}`}>
@@ -153,6 +156,10 @@ export default async function AdminPage({
       <ModerationSection initialReports={openReports} />
 
       <AuditoriaSection initialThreadSlug={auditoriaThread} />
+
+      <BannedUsersSection initialUsers={bannedUsers} />
+
+      <CategoriesPrefixesSection initialCategories={[]} initialPrefixes={[]} />
 
       <p>
         <Link href="/forum">Voltar ao fórum</Link>

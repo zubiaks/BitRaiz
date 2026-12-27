@@ -733,6 +733,64 @@ export class PostgresForumStore implements ForumStore {
     return { threadsAnonymised, repliesAnonymised };
   }
 
+  async banUser(
+    userId: string,
+    reason: string,
+    moderatorId: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }> {
+    try {
+      await this.db.query(
+        `update users set banned_at = now(), banned_reason = $2, banned_by = $3 where id = $1`,
+        [userId, reason, moderatorId],
+      );
+      return { ok: true };
+    } catch {
+      return { ok: false, error: "Não foi possível banir o utilizador." };
+    }
+  }
+
+  async unbanUser(
+    userId: string,
+  ): Promise<{ ok: true } | { ok: false; error: string }> {
+    try {
+      await this.db.query(
+        `update users set banned_at = null, banned_reason = null, banned_by = null where id = $1`,
+        [userId],
+      );
+      return { ok: true };
+    } catch {
+      return { ok: false, error: "Não foi possível desbanir o utilizador." };
+    }
+  }
+
+  async listBannedUsers(): Promise<
+    Array<{
+      id: string;
+      handle: string;
+      display_name: string;
+      email: string;
+      banned_at: string | null;
+      banned_reason: string | null;
+      banned_by: string | null;
+    }>
+  > {
+    const res = await this.db.query(`
+      select id, handle, display_name, email, banned_at, banned_reason, banned_by
+      from users
+      where banned_at is not null
+      order by banned_at desc
+    `);
+    return res.rows as Array<{
+      id: string;
+      handle: string;
+      display_name: string;
+      email: string;
+      banned_at: string | null;
+      banned_reason: string | null;
+      banned_by: string | null;
+    }>;
+  }
+
   async editThread(
     slug: string,
     input: { title?: unknown; body?: unknown },
