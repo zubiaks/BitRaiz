@@ -38,6 +38,8 @@ type ForumPostCardProps = {
   };
   canToggleSolution: boolean;
   isOriginal: boolean;
+  currentUserRole?: string | null;
+  currentUserKarma?: number;
 };
 
 function formatDate(iso: string): string {
@@ -100,10 +102,14 @@ export default function ForumPostCard({
   thread,
   canToggleSolution,
   isOriginal,
+  currentUserRole,
+  currentUserKarma,
 }: ForumPostCardProps) {
   const displayName = authorMeta?.displayName ?? post.author;
   const avatarUrl = authorMeta?.avatarUrl ?? null;
-  const role = authorMeta?.role ?? null;
+  const isOwnPost = post.authorId !== null && post.authorId === authorMeta?.id;
+  const role = (isOwnPost ? currentUserRole : authorMeta?.role) ?? null;
+  const karma = isOwnPost ? currentUserKarma : undefined;
   const roleBadge = roleLabel(role);
   const isAuthor = post.authorId === thread.authorId;
 
@@ -118,7 +124,9 @@ export default function ForumPostCard({
         <AuthorAvatar
           displayName={displayName}
           size={56}
-          role={isAuthor ? "member" : undefined}
+          role={role ?? undefined}
+          karma={karma}
+          src={avatarUrl}
         />
         <div className={styles.postAuthorName}>{displayName}</div>
         {roleBadge && (

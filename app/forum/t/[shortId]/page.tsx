@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
+import { resolveRoleFromEnv } from "@/lib/auth/permissions";
 import { getThreadByShortId, listThreadReplies } from "@/lib/forum";
 import { getComposerTaxonomy } from "@/lib/forum/queries";
 import { FORUM_CATEGORY_INFOS } from "@/lib/forum/types";
@@ -12,6 +13,7 @@ import NewRepliesButton from "@/components/forum/NewRepliesButton";
 import SolutionBanner from "@/components/forum/SolutionBanner";
 import ThreadModerationBar from "@/components/forum/ThreadModerationBar";
 import ForumPostCard from "@/components/forum/ForumPostCard";
+import ThreadEditInline from "@/components/forum/ThreadEditInline";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -159,30 +161,43 @@ export default async function ForumThreadShortIdPage({
 
           {/* Post Original (#1) — apenas na Página 1 */}
           {page === 1 && (
-            <ForumPostCard
-              post={{
-                id: thread.id,
-                author: thread.author,
-                authorId: thread.authorId ?? null,
-                body: thread.body,
-                createdAt: thread.createdAt,
-                editedAt: thread.editedAt ?? null,
-                deletedByAuthorAt: thread.deletedByAuthorAt ?? null,
-                hidden: false,
-              }}
-              authorMeta={null}
-              sequentialNumber={1}
-              isSolution={false}
-              thread={{
-                shortId: thread.shortId ?? null,
-                slug: thread.slug,
-                solutionReplyId: thread.solutionReplyId ?? null,
-                authorId: thread.authorId ?? null,
-                isLocked: thread.locked ?? false,
-              }}
-              canToggleSolution={canToggleSolution}
-              isOriginal={true}
-            />
+            <>
+              <ForumPostCard
+                post={{
+                  id: thread.id,
+                  author: thread.author ?? "",
+                  authorId: thread.authorId ?? null,
+                  body: thread.body,
+                  createdAt: thread.createdAt,
+                  editedAt: thread.editedAt ?? null,
+                  deletedByAuthorAt: thread.deletedByAuthorAt ?? null,
+                  hidden: false,
+                }}
+                authorMeta={null}
+                sequentialNumber={1}
+                isSolution={false}
+                thread={{
+                  shortId: thread.shortId ?? null,
+                  slug: thread.slug,
+                  solutionReplyId: thread.solutionReplyId ?? null,
+                  authorId: thread.authorId ?? null,
+                  isLocked: thread.locked ?? false,
+                }}
+                canToggleSolution={canToggleSolution}
+                isOriginal
+                currentUserRole={
+                  user ? resolveRoleFromEnv(user.handle, "member") : null
+                }
+                currentUserKarma={user?.karma ?? 0}
+              />
+              {(isAuthor || isMod) && (
+                <ThreadEditInline
+                  slug={thread.slug}
+                  initialTitle={thread.title}
+                  initialBody={thread.body}
+                />
+              )}
+            </>
           )}
         </article>
       </div>
@@ -248,6 +263,10 @@ export default async function ForumThreadShortIdPage({
                   }}
                   canToggleSolution={canToggleSolution}
                   isOriginal={false}
+                  currentUserRole={
+                    user ? resolveRoleFromEnv(user.handle, "member") : null
+                  }
+                  currentUserKarma={user?.karma ?? 0}
                 />
               );
             })}
