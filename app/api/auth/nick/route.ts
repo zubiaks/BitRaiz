@@ -30,6 +30,16 @@ export async function PATCH(request: NextRequest) {
   const user = await currentUser();
   if (!user) return unauthorized();
 
+  if (user.nick) {
+    return NextResponse.json(
+      {
+        error: "bloqueado",
+        message: "O nick já está definido e não pode ser alterado.",
+      },
+      { status: 409 },
+    );
+  }
+
   let raw: unknown;
   try {
     raw = await request.json();

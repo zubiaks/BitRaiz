@@ -9,7 +9,11 @@ import {
   type DragEvent,
   type KeyboardEvent,
 } from "react";
-import { buildImageMarkdown, insertAtCursor } from "@/lib/forum/editor";
+import {
+  buildImageMarkdown,
+  buildVideoMarkdown,
+  insertAtCursor,
+} from "@/lib/forum/editor";
 import ClientMarkdownPreview from "./ClientMarkdownPreview";
 import EmojiPickerPopover from "./EmojiPickerPopover";
 import styles from "./RichMarkdownEditor.module.css";
@@ -80,36 +84,80 @@ export default function RichMarkdownEditor({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const codeMenuRef = useRef<HTMLDetailsElement | null>(null);
   const linkPopoverRef = useRef<HTMLDivElement | null>(null);
+  const linkButtonRef = useRef<HTMLButtonElement | null>(null);
+  const imagePopoverRef = useRef<HTMLDivElement | null>(null);
+  const imageButtonRef = useRef<HTMLButtonElement | null>(null);
+  const videoPopoverRef = useRef<HTMLDivElement | null>(null);
+  const videoButtonRef = useRef<HTMLButtonElement | null>(null);
   const linkInputRef = useRef<HTMLInputElement | null>(null);
+  const imageUrlInputRef = useRef<HTMLInputElement | null>(null);
+  const videoUrlInputRef = useRef<HTMLInputElement | null>(null);
   const previewScrollRef = useRef<HTMLDivElement | null>(null);
   const valueRef = useRef(value);
   const [dragging, setDragging] = useState(false);
   const [mode, setMode] = useState<"write" | "preview" | "split">("write");
   const [showLink, setShowLink] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
+  const [showImageUrl, setShowImageUrl] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
+  const [showVideoUrl, setShowVideoUrl] = useState(false);
+  const [videoUrl, setVideoUrl] = useState("");
 
   useEffect(() => {
     valueRef.current = value;
   }, [value]);
 
   useEffect(() => {
-    if (!showLink) return;
+    if (!showLink && !showImageUrl && !showVideoUrl) return;
 
     function closeOnOutside(event: PointerEvent) {
-      if (!linkPopoverRef.current?.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const linkPopover = linkPopoverRef.current;
+      const imagePopover = imagePopoverRef.current;
+      const videoPopover = videoPopoverRef.current;
+      const linkButton = linkButtonRef.current;
+      const imageButton = imageButtonRef.current;
+      const videoButton = videoButtonRef.current;
+
+      const insideLinkPopover = linkPopover?.contains(target);
+      const insideImagePopover = imagePopover?.contains(target);
+      const insideVideoPopover = videoPopover?.contains(target);
+      const insideLinkButton = linkButton?.contains(target);
+      const insideImageButton = imageButton?.contains(target);
+      const insideVideoButton = videoButton?.contains(target);
+
+      if (showLink && !insideLinkPopover && !insideLinkButton) {
         setShowLink(false);
+      }
+      if (showImageUrl && !insideImagePopover && !insideImageButton) {
+        setShowImageUrl(false);
+      }
+      if (showVideoUrl && !insideVideoPopover && !insideVideoButton) {
+        setShowVideoUrl(false);
       }
     }
 
     document.addEventListener("pointerdown", closeOnOutside);
     return () => document.removeEventListener("pointerdown", closeOnOutside);
-  }, [showLink]);
+  }, [showLink, showImageUrl, showVideoUrl]);
 
   useEffect(() => {
     if (!showLink) return;
     linkInputRef.current?.focus();
     linkInputRef.current?.select();
   }, [showLink]);
+
+  useEffect(() => {
+    if (!showImageUrl) return;
+    imageUrlInputRef.current?.focus();
+    imageUrlInputRef.current?.select();
+  }, [showImageUrl]);
+
+  useEffect(() => {
+    if (!showVideoUrl) return;
+    videoUrlInputRef.current?.focus();
+    videoUrlInputRef.current?.select();
+  }, [showVideoUrl]);
 
   const applyEdit = useCallback(
     (next: string, start: number, end: number) => {
@@ -221,13 +269,51 @@ export default function RichMarkdownEditor({
     [applyEdit],
   );
 
+  const applyImageUrl = useCallback(
+    (rawUrl: string) => {
+      const url = rawUrl.trim();
+      if (!url) return;
+
+      const el = textareaRef.current;
+      const current = valueRef.current;
+      const start = el?.selectionStart ?? current.length;
+      const end = el?.selectionEnd ?? current.length;
+      const markdown = buildImageMarkdown(url, "imagem");
+      const next = `${current.slice(0, start)}${markdown}${current.slice(end)}`;
+      const selectionStart = start + markdown.length;
+      applyEdit(next, selectionStart, selectionStart);
+      setShowImageUrl(false);
+      setImageUrl("");
+    },
+    [applyEdit],
+  );
+
+  const applyVideoUrl = useCallback(
+    (rawUrl: string) => {
+      const url = rawUrl.trim();
+      if (!url) return;
+
+      const el = textareaRef.current;
+      const current = valueRef.current;
+      const start = el?.selectionStart ?? current.length;
+      const end = el?.selectionEnd ?? current.length;
+      const markdown = buildVideoMarkdown(url, "vídeo");
+      const next = `${current.slice(0, start)}${markdown}${current.slice(end)}`;
+      const selectionStart = start + markdown.length;
+      applyEdit(next, selectionStart, selectionStart);
+      setShowVideoUrl(false);
+      setVideoUrl("");
+    },
+    [applyEdit],
+  );
+
   async function insertFiles(files: FileList | null) {
     const list = Array.from(files ?? []);
     if (list.length === 0) return;
 
     const images = list.filter((file) => file.type.startsWith("image/"));
     if (images.length !== list.length) {
-      onUploadError?.("Só imagens são permitidas.");
+      onUploadError?.("Só imagens são permitidas no upload de ficheiro.");
       return;
     }
 
@@ -455,6 +541,7 @@ export default function RichMarkdownEditor({
         <div className={styles.group}>
           <div className={styles.linkWrap}>
             <button
+              ref={linkButtonRef}
               type="button"
               className={styles.tool}
               title="Ligação (Ctrl+K)"
@@ -509,18 +596,132 @@ export default function RichMarkdownEditor({
             ) : null}
           </div>
 
+          <div className={styles.linkWrap}>
+            <button
+              ref={imageButtonRef}
+              type="button"
+              className={styles.tool}
+              title="Imagem por URL"
+              aria-label="Imagem por URL"
+              aria-expanded={showImageUrl}
+              onClick={() => setShowImageUrl((value) => !value)}
+            >
+              Img URL
+            </button>
+            {showImageUrl ? (
+              <div
+                ref={imagePopoverRef}
+                className={styles.popover}
+                role="group"
+                aria-label="URL da imagem"
+              >
+                <label htmlFor="rich-image-url">URL da imagem</label>
+                <input
+                  id="rich-image-url"
+                  ref={imageUrlInputRef}
+                  type="url"
+                  value={imageUrl}
+                  onChange={(event) => setImageUrl(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      applyImageUrl(imageUrl);
+                    }
+                  }}
+                  placeholder="https://exemplo.com/imagem.png"
+                />
+                <div className={styles.popoverActions}>
+                  <button
+                    type="button"
+                    className={styles.btn}
+                    onClick={() => applyImageUrl(imageUrl)}
+                  >
+                    Inserir
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.btn}
+                    onClick={() => {
+                      setShowImageUrl(false);
+                      setImageUrl("");
+                    }}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <div className={styles.linkWrap}>
+            <button
+              ref={videoButtonRef}
+              type="button"
+              className={styles.tool}
+              title="Vídeo por URL"
+              aria-label="Vídeo por URL"
+              aria-expanded={showVideoUrl}
+              onClick={() => setShowVideoUrl((value) => !value)}
+            >
+              Vídeo
+            </button>
+            {showVideoUrl ? (
+              <div
+                ref={videoPopoverRef}
+                className={styles.popover}
+                role="group"
+                aria-label="URL do vídeo"
+              >
+                <label htmlFor="rich-video-url">URL do vídeo</label>
+                <input
+                  id="rich-video-url"
+                  ref={videoUrlInputRef}
+                  type="url"
+                  value={videoUrl}
+                  onChange={(event) => setVideoUrl(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      applyVideoUrl(videoUrl);
+                    }
+                  }}
+                  placeholder="https://exemplo.com/video.mp4"
+                />
+                <div className={styles.popoverActions}>
+                  <button
+                    type="button"
+                    className={styles.btn}
+                    onClick={() => applyVideoUrl(videoUrl)}
+                  >
+                    Inserir
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.btn}
+                    onClick={() => {
+                      setShowVideoUrl(false);
+                      setVideoUrl("");
+                    }}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </div>
+
           <button
             type="button"
             className={styles.tool}
-            title="Inserir imagem"
-            aria-label="Inserir imagem"
+            title="Enviar imagem (arquivo)"
+            aria-label="Enviar imagem"
             onClick={() => fileInputRef.current?.click()}
           >
-            Img
+            📎
           </button>
-
-          <EmojiPickerPopover onInsert={insertText} />
         </div>
+
+        <EmojiPickerPopover onInsert={insertText} />
 
         <div className={styles.actions}>
           <div

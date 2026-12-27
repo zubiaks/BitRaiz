@@ -168,6 +168,13 @@ export function canManageTargetRole(
   return true;
 }
 
+export function resolveRankFromKarma(karma: number): string {
+  if (karma >= 100) return "veterano";
+  if (karma >= 50) return "contribuidor";
+  if (karma >= 10) return "colaborador";
+  return "membro";
+}
+
 export function resolveRoleFromEnv(
   loginOrId: string | undefined | null,
   fallback: UserRole = "member",

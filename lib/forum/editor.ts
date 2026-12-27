@@ -41,3 +41,11 @@ export function extractImageUrls(body: string): string[] {
   }
   return urls;
 }
+
+export function buildVideoMarkdown(url: string, alt: string): string {
+  const safeAlt = alt
+    .replace(/[\r\n]+/g, " ")
+    .slice(0, 200)
+    .trim();
+  return `<video controls src="${url}" alt="${safeAlt || "vídeo"}" preload="metadata" playsinline style="max-width:100%;height:auto;border-radius:var(--radius-sm);border:1px solid var(--border);"></video>`;
+}

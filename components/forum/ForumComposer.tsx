@@ -475,7 +475,7 @@ export default function ForumComposer({
           <span className={styles.composerHint}>
             Título: mínimo {FORUM_LIMITS.titleMin} car. · Mensagem: mínimo{" "}
             {FORUM_LIMITS.bodyMin} car. · Imagens: até 2 MB, PNG/JPEG/WebP (cole
-            ou arraste).
+            ou arraste). Inserir imagem/vídeo por URL com os botões da barra.
           </span>
           <div style={{ display: "flex", gap: "0.5rem" }}>
             <button type="button" className={styles.btn} onClick={clearDraft}>
@@ -511,8 +511,9 @@ export default function ForumComposer({
         O tópico será publicado na categoria escolhida e aparecerá no índice do
         fórum. Qualquer pessoa poderá lê-lo e responder. Usa Markdown:
         **negrito**, *itálico*, `código`, {" > "} citação e [ligação](url).
-        Podes também colar ou arrastar imagens diretamente na mensagem (até 2 MB
-        cada).
+        Podes colar ou arrastar imagens diretamente na mensagem (até 2 MB cada)
+        ou inserir imagem e vídeo por URL usando os botões da barra de
+        formatação.
       </p>
     </section>
   );

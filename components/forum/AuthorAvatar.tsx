@@ -1,6 +1,7 @@
 "use client";
 
 import { USER_ROLE_COLORS, USER_ROLE_LABELS } from "@/lib/auth/permissions";
+import { resolveRankFromKarma } from "@/lib/auth/permissions";
 
 interface AuthorAvatarProps {
   displayName: string;
@@ -9,6 +10,7 @@ interface AuthorAvatarProps {
   team?: string | null;
   size?: number;
   src?: string | null;
+  karma?: number;
 }
 
 export function AuthorAvatar({
@@ -18,6 +20,7 @@ export function AuthorAvatar({
   team,
   size = 64,
   src,
+  karma,
 }: AuthorAvatarProps) {
   const hexColor =
     role && USER_ROLE_COLORS[role as keyof typeof USER_ROLE_COLORS]
@@ -28,6 +31,52 @@ export function AuthorAvatar({
     role && USER_ROLE_LABELS[role as keyof typeof USER_ROLE_LABELS]
       ? USER_ROLE_LABELS[role as keyof typeof USER_ROLE_LABELS]
       : "Membro";
+
+  const resolvedRank =
+    rank || (karma !== undefined ? resolveRankFromKarma(karma) : null);
+
+  // Moldura por role/rank
+  const frameStyle: React.CSSProperties = (() => {
+    if (role === "admin") {
+      return {
+        border: "2px solid #dc2626",
+        boxShadow: "0 0 8px 2px rgba(220, 38, 38, 0.4)",
+        borderRadius: "0.7rem",
+      };
+    }
+    if (role === "moderator" || role === "mod") {
+      return {
+        border: "2px solid #2563eb",
+        boxShadow: "0 0 6px 1px rgba(37, 99, 235, 0.3)",
+        borderRadius: "0.7rem",
+      };
+    }
+    if (resolvedRank === "veterano") {
+      return {
+        border: "2px solid #7c3aed",
+        boxShadow: "0 0 6px 1px rgba(124, 58, 237, 0.3)",
+        borderRadius: "0.7rem",
+      };
+    }
+    if (resolvedRank === "contribuidor") {
+      return {
+        border: "2px solid #10b981",
+        boxShadow: "0 0 5px 1px rgba(16, 185, 129, 0.25)",
+        borderRadius: "0.7rem",
+      };
+    }
+    if (resolvedRank === "colaborador") {
+      return {
+        border: "2px solid #f59e0b",
+        boxShadow: "0 0 5px 1px rgba(245, 158, 11, 0.25)",
+        borderRadius: "0.7rem",
+      };
+    }
+    return {
+      border: "1px solid currentColor",
+      borderRadius: "0.6rem",
+    };
+  })();
 
   const initials =
     displayName
@@ -56,9 +105,7 @@ export function AuthorAvatar({
           height: Math.round(size * 0.75),
           minWidth: size,
           minHeight: Math.round(size * 0.75),
-          borderRadius: "0.6rem",
           overflow: "hidden",
-          border: "1px solid currentColor",
           background: isMuted
             ? "color-mix(in srgb, currentColor 12%, transparent)"
             : "color-mix(in srgb, var(--muted) 70%, transparent)",
@@ -66,6 +113,7 @@ export function AuthorAvatar({
           fontSize: Math.round(size / 3.2) + "px",
           fontWeight: 700,
           lineHeight: 1,
+          ...frameStyle,
         }}
         title={team ? `${displayName} · ${team}` : displayName}
       >
@@ -85,7 +133,7 @@ export function AuthorAvatar({
         )}
       </span>
       <div style={{ textAlign: "center" }}>
-        {rank ? (
+        {resolvedRank ? (
           <span
             style={{
               display: "inline-block",

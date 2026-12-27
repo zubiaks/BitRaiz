@@ -10,6 +10,7 @@ import {
 } from "@/lib/forum";
 import { userCan } from "@/lib/forum/access";
 import { dispatchReplyNotifications } from "@/lib/forum/notify-reply";
+import { getPostgresDialect } from "@/lib/db/postgres";
 import { markMediaUploadsAttached } from "@/lib/media/uploads";
 
 type RouteContext = {
@@ -79,6 +80,14 @@ export async function POST(request: Request, context: RouteContext) {
   await markMediaUploadsAttached(mediaKeys).catch(() => {
     // Não falha a resposta se a marcação de anexos falhar.
   });
+
+  // Recompensa de karma por responder (+1).
+  const dialect = await getPostgresDialect();
+  await dialect
+    .query("update users set karma = karma + 1 where id = $1", [user.id])
+    .catch(() => {
+      // Silencioso: não falha a resposta.
+    });
 
   const reply = result.thread.replies[result.thread.replies.length - 1];
 

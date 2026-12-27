@@ -79,21 +79,26 @@ export default function NickSettings({ currentNick, handle }: NickProps) {
           placeholder="exemplo: zubiaks"
           value={nick}
           onChange={(event) => setNick(event.target.value)}
-          disabled={busy}
+          disabled={busy || !!currentNick}
         />
         <p className="note" style={{ fontSize: "0.8rem", margin: 0 }}>
           De 3 a 30 caracteres. Só letras, números, traços e underline.
+          {currentNick ? " Depois de definido, não pode ser alterado." : ""}
         </p>
       </div>
       <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-        <button type="button" onClick={() => void save()} disabled={busy}>
+        <button
+          type="button"
+          onClick={() => void save()}
+          disabled={busy || !!currentNick}
+        >
           {busy ? "A gravar…" : "Gravar nick"}
         </button>
-        {currentNick ? (
+        {currentNick ? null : (
           <button type="button" onClick={() => void limpar()} disabled={busy}>
             Limpar nick
           </button>
-        ) : null}
+        )}
       </div>
       {message ? (
         <p

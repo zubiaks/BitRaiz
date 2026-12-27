@@ -17,10 +17,12 @@ export default async function ForumLayout({
   const user = await currentUser();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-      <OnlineUsersBar
-        currentUser={user ? { id: user.id, handle: user.handle } : null}
-      />
       <main style={{ flex: 1 }}>{children}</main>
+      <div className="container">
+        <OnlineUsersBar
+          currentUser={user ? { id: user.id, handle: user.handle } : null}
+        />
+      </div>
       <PresenceHeartbeat />
     </div>
   );

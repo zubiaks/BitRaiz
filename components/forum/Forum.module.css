@@ -171,6 +171,45 @@
   flex-wrap: wrap;
 }
 
+/──
+  Barra
+  de
+  prefixos
+  (categoria)
+  ───────────────────────────────────
+  .prefixBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.prefixPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.14rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prefixPill:hover {
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.prefixPillActive {
+  border-color: var(--link);
+  background: color-mix(in srgb, var(--link) 10%, transparent);
+  color: var(--link);
+}
+
 .topicsTable {
   margin-top: 1rem;
   border: 1px solid var(--border);

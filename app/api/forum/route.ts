@@ -193,6 +193,15 @@ export async function POST(request: Request) {
     // Não falha a criação do tópico se a marcação de anexos falhar.
   });
 
+  // Recompensa de karma por criar tópico (+1).
+  await (
+    await getPostgresDialect()
+  )
+    .query("update users set karma = karma + 1 where id = $1", [user.id])
+    .catch(() => {
+      // Silencioso: não falha a criação do tópico.
+    });
+
   if (data.announceInStaff) {
     await appendAuditEntry({
       actorId: subject.id,
