@@ -23,11 +23,6 @@ import type { Dialect } from "@/lib/db/dialect";
 import type { AuthStore } from "@/lib/auth/store";
 import type { AuthProvider, Session, StoredUser } from "@/lib/auth/types";
 
-const USER_COLUMNS_BASE =
-  "id, handle, nick, display_name, email, avatar_url, created_at, provider, provider_id";
-const USER_COLUMNS_EXT =
-  "id, handle, nick, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id";
-
 function toIso(value: unknown): string {
   if (value instanceof Date) return value.toISOString();
   return String(value ?? "");
@@ -58,6 +53,7 @@ export class PostgresAuthStore implements AuthStore {
   constructor(private readonly db: Dialect) {}
 
   private supportsExtendedUserCols: boolean | null = null;
+  private supportsNickCol: boolean | null = null;
 
   private async hasExtendedUserColumns(): Promise<boolean> {
     if (this.supportsExtendedUserCols !== null)
@@ -71,10 +67,26 @@ export class PostgresAuthStore implements AuthStore {
     return this.supportsExtendedUserCols;
   }
 
+  private async hasNickColumn(): Promise<boolean> {
+    if (this.supportsNickCol !== null) return this.supportsNickCol;
+    try {
+      await this.db.query(`select nick from users limit 0`);
+      this.supportsNickCol = true;
+    } catch {
+      this.supportsNickCol = false;
+    }
+    return this.supportsNickCol;
+  }
+
   private async userColumns(): Promise<string> {
-    return (await this.hasExtendedUserColumns())
-      ? USER_COLUMNS_EXT
-      : USER_COLUMNS_BASE;
+    const withNick = await this.hasNickColumn();
+    const base = withNick
+      ? "id, handle, nick, display_name, email, avatar_url, created_at, provider, provider_id"
+      : "id, handle, display_name, email, avatar_url, created_at, provider, provider_id";
+    const ext = withNick
+      ? "id, handle, nick, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id"
+      : "id, handle, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id";
+    return (await this.hasExtendedUserColumns()) ? ext : base;
   }
 
   async findUserByProvider(
@@ -134,23 +146,39 @@ export class PostgresAuthStore implements AuthStore {
       user.providerId,
     );
 
-    if (existing) {
-      const nextEmail = user.email ?? existing.email;
-      const nextNick = user.nick ?? existing.nick;
+    const withNick = await this.hasNickColumn();
+    const nextEmail = user.email ?? existing?.email ?? null;
+    const nextNick = user.nick ?? existing?.nick ?? null;
 
-      await this.db.query(
-        `update users
-            set display_name = $1, email = $2, avatar_url = $3, karma = $4, nick = $5, updated_at = now()
-          where id = $6`,
-        [
-          user.displayName,
-          nextEmail,
-          user.avatarUrl,
-          user.karma ?? 0,
-          nextNick,
-          existing.id,
-        ],
-      );
+    if (existing) {
+      if (withNick) {
+        await this.db.query(
+          `update users
+              set display_name = $1, email = $2, avatar_url = $3, karma = $4, nick = $5, updated_at = now()
+            where id = $6`,
+          [
+            user.displayName,
+            nextEmail,
+            user.avatarUrl,
+            user.karma ?? 0,
+            nextNick,
+            existing.id,
+          ],
+        );
+      } else {
+        await this.db.query(
+          `update users
+              set display_name = $1, email = $2, avatar_url = $3, karma = $4, updated_at = now()
+            where id = $5`,
+          [
+            user.displayName,
+            nextEmail,
+            user.avatarUrl,
+            user.karma ?? 0,
+            existing.id,
+          ],
+        );
+      }
 
       return {
         ...existing,
@@ -165,22 +193,40 @@ export class PostgresAuthStore implements AuthStore {
     const handle = await this.freeHandle(user.handle);
     const nick = user.nick ?? null;
 
-    await this.db.query(
-      `insert into users
-         (id, handle, nick, display_name, email, avatar_url, karma, provider, provider_id)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [
-        user.id,
-        handle,
-        nick,
-        user.displayName,
-        user.email,
-        user.avatarUrl,
-        user.karma ?? 0,
-        user.provider,
-        user.providerId,
-      ],
-    );
+    if (withNick) {
+      await this.db.query(
+        `insert into users
+           (id, handle, nick, display_name, email, avatar_url, karma, provider, provider_id)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        [
+          user.id,
+          handle,
+          nick,
+          user.displayName,
+          user.email,
+          user.avatarUrl,
+          user.karma ?? 0,
+          user.provider,
+          user.providerId,
+        ],
+      );
+    } else {
+      await this.db.query(
+        `insert into users
+           (id, handle, display_name, email, avatar_url, karma, provider, provider_id)
+         values ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        [
+          user.id,
+          handle,
+          user.displayName,
+          user.email,
+          user.avatarUrl,
+          user.karma ?? 0,
+          user.provider,
+          user.providerId,
+        ],
+      );
+    }
 
     return { ...user, handle, nick, karma: user.karma ?? 0 };
   }
@@ -205,6 +251,13 @@ export class PostgresAuthStore implements AuthStore {
 
     const existing = await this.findUserById(userId);
     if (!existing) throw new Error("Utilizador não encontrado.");
+
+    const withNick = await this.hasNickColumn();
+    if (!withNick) {
+      throw new Error(
+        "A coluna de nick ainda não está disponível na base de dados.",
+      );
+    }
 
     if (trimmed) {
       const ocupante = await this.findUserByHandle(trimmed);
