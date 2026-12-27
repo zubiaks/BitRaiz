@@ -237,6 +237,7 @@ export async function signInWithMagicLink(
       displayName: displayNameFromEmail(normalized),
       email: normalized,
       avatarUrl: null,
+      nick: null,
       createdAt: new Date().toISOString(),
       bio: null,
       signature: null,

@@ -24,9 +24,9 @@ import type { AuthStore } from "@/lib/auth/store";
 import type { AuthProvider, Session, StoredUser } from "@/lib/auth/types";
 
 const USER_COLUMNS_BASE =
-  "id, handle, display_name, email, avatar_url, created_at, provider, provider_id";
+  "id, handle, nick, display_name, email, avatar_url, created_at, provider, provider_id";
 const USER_COLUMNS_EXT =
-  "id, handle, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id";
+  "id, handle, nick, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id";
 
 function toIso(value: unknown): string {
   if (value instanceof Date) return value.toISOString();
@@ -37,6 +37,7 @@ function toUser(row: Record<string, unknown>): StoredUser {
   return {
     id: String(row.id),
     handle: String(row.handle),
+    nick: row.nick == null ? null : String(row.nick),
     displayName: String(row.display_name),
     email: row.email == null ? null : String(row.email),
     avatarUrl: row.avatar_url == null ? null : String(row.avatar_url),
@@ -135,16 +136,18 @@ export class PostgresAuthStore implements AuthStore {
 
     if (existing) {
       const nextEmail = user.email ?? existing.email;
+      const nextNick = user.nick ?? existing.nick;
 
       await this.db.query(
         `update users
-            set display_name = $1, email = $2, avatar_url = $3, karma = $4, updated_at = now()
-          where id = $5`,
+            set display_name = $1, email = $2, avatar_url = $3, karma = $4, nick = $5, updated_at = now()
+          where id = $6`,
         [
           user.displayName,
           nextEmail,
           user.avatarUrl,
           user.karma ?? 0,
+          nextNick,
           existing.id,
         ],
       );
@@ -155,18 +158,21 @@ export class PostgresAuthStore implements AuthStore {
         email: nextEmail,
         avatarUrl: user.avatarUrl,
         karma: user.karma ?? existing.karma,
+        nick: nextNick,
       };
     }
 
     const handle = await this.freeHandle(user.handle);
+    const nick = user.nick ?? null;
 
     await this.db.query(
       `insert into users
-         (id, handle, display_name, email, avatar_url, karma, provider, provider_id)
-       values ($1, $2, $3, $4, $5, $6, $7, $8)`,
+         (id, handle, nick, display_name, email, avatar_url, karma, provider, provider_id)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
       [
         user.id,
         handle,
+        nick,
         user.displayName,
         user.email,
         user.avatarUrl,
@@ -176,7 +182,43 @@ export class PostgresAuthStore implements AuthStore {
       ],
     );
 
-    return { ...user, handle, karma: user.karma ?? 0 };
+    return { ...user, handle, nick, karma: user.karma ?? 0 };
+  }
+
+  /** Define ou altera o nick publico do utilizador. Devolve o nick gravado. */
+  async updateNick(
+    userId: string,
+    nick: string | null,
+  ): Promise<string | null> {
+    const trimmed = nick?.trim();
+    if (trimmed && trimmed.length < 3) {
+      throw new Error("O nick precisa de pelo menos 3 caracteres.");
+    }
+    if (trimmed && trimmed.length > 30) {
+      throw new Error("O nick pode ter no máximo 30 caracteres.");
+    }
+    if (trimmed && !/^[a-z0-9_-]+$/i.test(trimmed)) {
+      throw new Error(
+        "O nick so pode conter letras, numeros, traços e underline.",
+      );
+    }
+
+    const existing = await this.findUserById(userId);
+    if (!existing) throw new Error("Utilizador não encontrado.");
+
+    if (trimmed) {
+      const ocupante = await this.findUserByHandle(trimmed);
+      if (ocupante && ocupante.id !== userId) {
+        throw new Error("Este nick já está em uso.");
+      }
+    }
+
+    await this.db.query(
+      `update users set nick = $1, updated_at = now() where id = $2`,
+      [trimmed ?? null, userId],
+    );
+
+    return trimmed ?? null;
   }
 
   /** `ana`, `ana-2`, `ana-3`… Um handle nunca rouba o lugar a outro. */

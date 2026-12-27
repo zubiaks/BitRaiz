@@ -37,6 +37,8 @@ export type AuthProvider = (typeof AUTH_PROVIDERS)[number];
 export type AuthUser = {
   id: string;
   handle: string;
+  /** Nick publico, escolhido pelo utilizador. Unico. Quando preenchido, substitui o handle como nome de exibicao. */
+  nick: string | null;
   displayName: string;
   email: string | null;
   avatarUrl: string | null;
@@ -97,6 +99,7 @@ export function toAuthUser(user: StoredUser): AuthUser {
   return {
     id: user.id,
     handle: user.handle,
+    nick: user.nick ?? null,
     displayName: user.displayName,
     email: user.email,
     avatarUrl: safeAvatarUrl(user.avatarUrl),

@@ -30,6 +30,7 @@ const user = {
   displayName: "U1",
   email: null,
   avatarUrl: null,
+  nick: null,
   bio: null,
   signature: null,
   karma: 0,

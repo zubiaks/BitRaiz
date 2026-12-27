@@ -51,6 +51,7 @@ const user = {
   displayName: "Ana",
   email: "ana@exemplo.pt",
   avatarUrl: null,
+  nick: null,
   bio: null,
   signature: null,
   karma: 0,

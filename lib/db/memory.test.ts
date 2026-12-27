@@ -43,6 +43,7 @@ describe("MemoryDialect", () => {
       "0028_forum_notifications",
       "0029_forum_fulltext_search",
       "0030_forum_lab_threads",
+      "0031_user_nick",
     ]);
 
     const again = await migrate(db);
@@ -78,6 +79,7 @@ describe("MemoryDialect", () => {
       "0028_forum_notifications",
       "0029_forum_fulltext_search",
       "0030_forum_lab_threads",
+      "0031_user_nick",
     ]);
   });
 

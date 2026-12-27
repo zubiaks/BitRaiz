@@ -46,6 +46,9 @@ export interface AuthStore {
    */
   upsertUser(user: StoredUser): Promise<StoredUser>;
 
+  /** Define ou altera o nick publico do utilizador. */
+  updateNick(userId: string, nick: string | null): Promise<string | null>;
+
   createSession(session: Session): Promise<Session>;
 
   /** Devolve a sessão **só** se não estiver expirada. */

@@ -18,6 +18,7 @@ const GESTOR = {
   displayName: "Ana",
   email: null,
   avatarUrl: null,
+  nick: null,
   bio: null,
   signature: null,
   karma: 0,

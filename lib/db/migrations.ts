@@ -1154,6 +1154,17 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0031_user_nick",
+    async up(db) {
+      // Nick publico, escolhido pelo utilizador. Unico e opcional: quando
+      // preenchido, substitui o handle/email como nome de exibicao no forum.
+      await db.query(`
+        alter table users
+          add column if not exists nick text unique
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

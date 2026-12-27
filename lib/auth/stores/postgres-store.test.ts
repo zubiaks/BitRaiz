@@ -16,6 +16,7 @@ function user(overrides: Partial<StoredUser> = {}): StoredUser {
   return {
     id: "u-001",
     handle: "ana",
+    nick: null,
     displayName: "Ana Silva",
     email: "ana@example.com",
     avatarUrl: "https://avatars.example/ana.png",

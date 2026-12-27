@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AreaHeader from "@/components/layout/AreaHeader";
 import AccountSecurity from "@/components/personal/AccountSecurity";
+import NickSettings from "@/components/personal/NickSettings";
 import StudySettingsCard from "@/components/personal/StudySettingsCard";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import NotificationPreferences from "@/components/forum/NotificationPreferences";
-import { authEnabled } from "@/lib/auth";
+import { authEnabled, currentUser } from "@/lib/auth";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function DefinicoesPage() {
+export default async function DefinicoesPage() {
+  const user = await currentUser();
+
   return (
     <div className="pageNarrow">
       <AreaHeader
@@ -35,6 +38,16 @@ export default function DefinicoesPage() {
         </section>
 
         <StudySettingsCard />
+
+        {authEnabled() && user ? (
+          <section aria-labelledby="definicoes-nick">
+            <h2 id="definicoes-nick">Nick público</h2>
+            <NickSettings
+              currentNick={user.nick ?? null}
+              handle={user.handle}
+            />
+          </section>
+        ) : null}
 
         <section aria-labelledby="definicoes-conta">
           <h2 id="definicoes-conta">Conta e sessões</h2>
