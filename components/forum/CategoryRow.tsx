@@ -22,6 +22,7 @@ type CategoryRowProps = {
     name: string;
     description: string;
     icon: string;
+    color: string | null;
     threadsCount: number;
     repliesCount: number;
     lastThread: {
@@ -61,12 +62,24 @@ export default function CategoryRow({ category }: CategoryRowProps) {
 
       {/* Zona 2: Info da Área */}
       <div className={styles.categoryRowInfo}>
-        <Link
-          href={`/forum/c/${category.slug}`}
-          className={styles.categoryRowTitle}
+        <div
+          className={styles.categoryRowTitleWrap}
+          style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
         >
-          {category.name}
-        </Link>
+          <Link
+            href={`/forum/c/${category.slug}`}
+            className={styles.categoryRowTitle}
+          >
+            {category.name}
+          </Link>
+          {category.color && (
+            <span
+              className={styles.categoryRowColorDot}
+              style={{ background: category.color }}
+              aria-hidden="true"
+            />
+          )}
+        </div>
         <p className={styles.categoryRowDesc}>{category.description}</p>
       </div>
 
@@ -95,7 +108,12 @@ export default function CategoryRow({ category }: CategoryRowProps) {
                 {category.lastThread.title}
               </Link>
               <span className={styles.categoryRowLastMeta}>
-                {category.lastThread.author}
+                <span
+                  className={styles.categoryRowLastAuthor}
+                  style={category.color ? { color: category.color } : undefined}
+                >
+                  {category.lastThread.author}
+                </span>
                 {category.lastActivityAt && (
                   <> · {minutesAgo(category.lastActivityAt)}</>
                 )}

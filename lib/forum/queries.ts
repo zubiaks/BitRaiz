@@ -16,6 +16,7 @@ export type ForumHomeCategory = {
   name: string;
   description: string;
   icon: string;
+  color: string | null;
   displayOrder: number;
   isStaffOnly: boolean;
   threadsCount: number;
@@ -67,7 +68,7 @@ export async function getForumHomeData(): Promise<ForumHomeData> {
     ),
     dialect.query(
       `select c.id, c.section_id, c.slug, c.name, c.description, c.icon,
-              c.display_order, c.is_staff_only, c.threads_count, c.replies_count,
+              c.color, c.display_order, c.is_staff_only, c.threads_count, c.replies_count,
               c.last_thread_id, c.last_activity_at,
               t.id as last_thread_id, t.short_id as last_thread_short_id,
               t.slug as last_thread_slug, t.title as last_thread_title,
@@ -115,6 +116,7 @@ export async function getForumHomeData(): Promise<ForumHomeData> {
       name: row.name as string,
       description: row.description as string,
       icon: row.icon as string,
+      color: row.color != null ? String(row.color) : null,
       displayOrder: Number(row.display_order ?? 0),
       isStaffOnly: Boolean(row.is_staff_only),
       threadsCount: Number(row.threads_count ?? 0),

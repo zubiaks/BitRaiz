@@ -96,6 +96,35 @@ export default async function ForumPage() {
         <ForumSidebar latestThreads={data.latestThreads} stats={data.stats} />
       </div>
 
+      {/* Legenda de cores das categorias */}
+      {(() => {
+        const colored = data.sections.flatMap((s) =>
+          s.categories.filter((c) => c.color),
+        );
+        if (colored.length === 0) return null;
+        return (
+          <section className={styles.categoryColorLegend} aria-label="Cores das categorias">
+            <h2 className={styles.categoryColorLegendTitle}>
+              Cores das categorias
+            </h2>
+            <ul className={styles.categoryColorLegendList}>
+              {colored.map((c) => (
+                <li key={c.id} className={styles.categoryColorLegendItem}>
+                  <span
+                    className={styles.categoryColorLegendDot}
+                    style={{ background: c.color! }}
+                    aria-hidden="true"
+                  />
+                  <Link href={`/forum/c/${c.slug}`} className={styles.categoryColorLegendName}>
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })()}
+
       {!user && (
         <section className={styles.emptyState} aria-label="Convidado">
           <h2>Inicia sessão para participar</h2>

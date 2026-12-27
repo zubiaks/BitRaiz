@@ -1206,7 +1206,17 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
-];
+  {
+    name: "0033_forum_category_colors",
+    async up(db) {
+      // Cor opcional de cada categoria do fórum, usada para colorir o nick do
+      // autor do último tópico e numa legenda na página inicial.
+      await db.query(`
+        alter table forum_categories
+          add column if not exists color text
+      `);
+  },
+}];
 
 /** Nome do registo de migrações aplicadas. */
 export const MIGRATIONS_TABLE = "schema_migrations";
