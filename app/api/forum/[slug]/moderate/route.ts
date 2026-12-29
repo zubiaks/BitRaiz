@@ -32,7 +32,7 @@ export async function PATCH(
 
   // Thread actual
   const tRes = await db.query(
-    `select id, category_id, replies_count from forum_threads where slug = $1 limit 1`,
+    `select id, category_id from forum_threads where slug = $1 limit 1`,
     [slug],
   );
   const thread = tRes.rows[0];
@@ -43,7 +43,12 @@ export async function PATCH(
     );
   const threadId = String(thread.id);
   const oldCategoryId = thread.category_id ? String(thread.category_id) : null;
-  const repliesCount = Number(thread.replies_count ?? 0);
+  // Contar respostas do tópico
+  const rCount = await db.query(
+    `select count(*)::int as c from forum_replies where thread_id = $1`,
+    [threadId],
+  );
+  const repliesCount = Number(rCount.rows[0]?.c ?? 0);
 
   // Validações
   if (body.categoryId) {
