@@ -11,7 +11,9 @@ describe("components/forum/ForumReplyForm", () => {
   it("renders the reply form with image button", () => {
     render(<ForumReplyForm slug="slug-de-teste" />);
     expect(screen.getByPlaceholderText(/Escreve a tua resposta/i)).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Img URL/i })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: /Imagem por URL/i }),
+    ).toBeTruthy();
     expect(screen.getByRole("button", { name: /Responder/i })).toBeTruthy();
   });
 });
