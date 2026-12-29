@@ -20,8 +20,6 @@ describe("components/forum/ForumComposer", () => {
     render(<ForumComposer />);
     expect(screen.getByText(/Novo tópico/i)).toBeTruthy();
     expect(screen.getByPlaceholderText(/Escreve a tua mensagem/i)).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: /Inserir imagem/i }),
-    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Img URL/i })).toBeTruthy();
   });
 });
