@@ -22,7 +22,7 @@ export default async function DefinicoesPage() {
   const googleEnabled = authEnabled() && googleConfig() !== null;
 
   return (
-    <div className="pageNarrow" style={{ minHeight: "100vh" }}>
+    <div className="page" style={{ minHeight: "100vh" }}>
       <AreaHeader
         area="personal"
         title="Preferências da plataforma"

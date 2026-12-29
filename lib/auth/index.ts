@@ -145,8 +145,13 @@ export async function startSession(
   const authStore = await getAuthStore();
   const canonical = await authStore.upsertUser(user);
 
-  const token = randomToken();
+  // Só uma sessão ativa por utilizador: revoga as anteriores antes de criar
+  // a nova. Senão cada login via GitHub (ou outro provedor) acumula uma
+  // sessão nova e o utilizador vê várias sessões do mesmo provedor em /definicoes.
   const identityStore = await getIdentityStore();
+  await identityStore.deleteSessionsForUser(canonical.id);
+
+  const token = randomToken();
   const createdAt = new Date();
   const expiresAt = new Date(
     createdAt.getTime() + SESSION_DAYS * 24 * 60 * 60 * 1000,

@@ -23,6 +23,7 @@ import type { Dialect, SqlValue } from "@/lib/db/dialect";
 import type { SpaceStore, SpaceView } from "@/lib/spaces/store";
 import type {
   Space,
+  SpaceInvite,
   SpaceMaterial,
   SpaceMember,
   SpaceRole,
@@ -53,6 +54,19 @@ function toMaterial(row: Record<string, unknown>): SpaceMaterial {
     published: Boolean(row.published),
     createdAt: iso(row.created_at),
     updatedAt: iso(row.updated_at),
+  };
+}
+
+function toInvite(row: Record<string, unknown>): SpaceInvite {
+  return {
+    code: String(row.code),
+    spaceId: String(row.space_id),
+    role: row.role as SpaceRole,
+    maxUses: Number(row.max_uses),
+    uses: Number(row.uses),
+    expiresAt: row.expires_at == null ? null : iso(row.expires_at),
+    createdAt: iso(row.created_at),
+    createdBy: row.created_by == null ? null : String(row.created_by),
   };
 }
 
@@ -319,5 +333,205 @@ export class PostgresSpaceStore implements SpaceStore {
 
       return { space: toSpace(spaceRows[0]), role };
     });
+  }
+
+  private async isAdmin(userId: string): Promise<boolean> {
+    const { rows } = await this.db.query(
+      `select role from users where id = $1`,
+      [userId],
+    );
+    return rows.length > 0 && String(rows[0].role) === "admin";
+  }
+
+  async createSpace(
+    userId: string,
+    input: { slug: string; name: string; description?: string },
+  ): Promise<Space | null> {
+    if (!(await this.isAdmin(userId))) return null;
+
+    const id = crypto.randomUUID();
+    const now = new Date();
+
+    await this.db.query(
+      `insert into spaces (id, slug, name, description, created_at)
+       values ($1, $2, $3, $4, $5)`,
+      [id, input.slug, input.name, input.description ?? null, now],
+    );
+
+    await this.db.query(
+      `insert into space_members (space_id, user_id, role, joined_at)
+       values ($1, $2, $3, $4)`,
+      [id, userId, "gestor", now],
+    );
+
+    return {
+      id,
+      slug: input.slug,
+      name: input.name,
+      description: input.description ?? "",
+      createdAt: now.toISOString(),
+    };
+  }
+
+  async spaceIdBySlug(slug: string): Promise<string | null> {
+    const { rows } = await this.db.query(
+      `select id from spaces where slug = $1`,
+      [slug],
+    );
+    if (rows.length === 0) return null;
+    return String(rows[0].id);
+  }
+
+  async listAllSpaces(
+    userId: string,
+  ): Promise<Array<Space & { role: SpaceRole }>> {
+    if (!(await this.isAdmin(userId))) return [];
+    const { rows } = await this.db.query(
+      `select id, slug, name, description, created_at from spaces order by name`,
+    );
+
+    return rows.map((row) => ({
+      ...toSpace(row),
+      role: "admin" as SpaceRole,
+    }));
+  }
+
+  async updateSpace(
+    userId: string,
+    slug: string,
+    patch: { name?: string; description?: string },
+  ): Promise<Space | null> {
+    if (!(await this.isAdmin(userId))) return null;
+
+    const { rows: spaceRows } = await this.db.query(
+      `select id from spaces where slug = $1`,
+      [slug],
+    );
+    if (spaceRows.length === 0) return null;
+    const spaceId = String(spaceRows[0].id);
+
+    const { name, description } = patch;
+    const now = new Date();
+
+    if (name !== undefined) {
+      await this.db.query(
+        `update spaces set name = $1, updated_at = $2 where id = $3`,
+        [name, now, spaceId],
+      );
+    }
+    if (description !== undefined) {
+      await this.db.query(
+        `update spaces set description = $1, updated_at = $2 where id = $3`,
+        [description ?? null, now, spaceId],
+      );
+    }
+
+    const { rows } = await this.db.query(
+      `select id, slug, name, description, created_at from spaces where id = $1`,
+      [spaceId],
+    );
+    return rows.length > 0 ? toSpace(rows[0]) : null;
+  }
+
+  async deleteSpace(userId: string, slug: string): Promise<boolean> {
+    if (!(await this.isAdmin(userId))) return false;
+
+    const { rows } = await this.db.query(
+      `select id from spaces where slug = $1`,
+      [slug],
+    );
+    if (rows.length === 0) return false;
+    const spaceId = String(rows[0].id);
+
+    // Apagar convites e membros em cascata: a base de dados não tem ON DELETE
+    // CASCADE nestas tabelas (migração 0003), por isso fazemos à mão.
+    await this.db.query(`delete from space_invites where space_id = $1`, [
+      spaceId,
+    ]);
+    await this.db.query(`delete from space_members where space_id = $1`, [
+      spaceId,
+    ]);
+    await this.db.query(`delete from space_materials where space_id = $1`, [
+      spaceId,
+    ]);
+
+    const result = await this.db.query(`delete from spaces where id = $1`, [
+      spaceId,
+    ]);
+
+    return result.rowCount > 0;
+  }
+
+  async createInvite(
+    userId: string,
+    spaceId: string,
+    input: {
+      role?: SpaceRole;
+      maxUses?: number;
+      expiresAt?: string | null;
+    },
+  ): Promise<SpaceInvite | null> {
+    const member = await this.membership(userId, spaceId);
+    if (!member || (member.role !== "gestor" && !(await this.isAdmin(userId))))
+      return null;
+
+    const id = crypto.randomUUID();
+    const now = new Date();
+    const role = input.role ?? "membro";
+    const maxUses = input.maxUses ?? 1;
+
+    await this.db.query(
+      `insert into space_invites
+       (code, space_id, role, max_uses, uses, expires_at, created_by, created_at)
+       values ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [id, spaceId, role, maxUses, 0, input.expiresAt ?? null, userId, now],
+    );
+
+    return {
+      code: id,
+      spaceId,
+      role,
+      maxUses,
+      uses: 0,
+      expiresAt: input.expiresAt ?? null,
+      createdAt: now.toISOString(),
+      createdBy: userId,
+    };
+  }
+
+  async listInvites(
+    userId: string,
+    spaceId: string,
+  ): Promise<SpaceInvite[] | null> {
+    const member = await this.membership(userId, spaceId);
+    if (!member || (member.role !== "gestor" && !(await this.isAdmin(userId))))
+      return null;
+
+    const { rows } = await this.db.query(
+      `select code, space_id, role, max_uses, uses, expires_at, created_at, created_by
+         from space_invites
+        where space_id = $1
+        order by created_at desc`,
+      [spaceId],
+    );
+
+    return rows.map(toInvite);
+  }
+
+  async revokeInvite(
+    userId: string,
+    spaceId: string,
+    code: string,
+  ): Promise<boolean> {
+    const member = await this.membership(userId, spaceId);
+    if (!member || (member.role !== "gestor" && !(await this.isAdmin(userId))))
+      return false;
+
+    const result = await this.db.query(
+      `delete from space_invites where code = $1 and space_id = $2`,
+      [code, spaceId],
+    );
+
+    return result.rowCount > 0;
   }
 }

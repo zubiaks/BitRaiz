@@ -52,6 +52,8 @@ export default async function Page() {
     store.listSpacesFor(user.id),
   );
 
+  const isAdmin = user.role === "admin";
+
   return (
     <div className="page">
       <AreaHeader
@@ -63,6 +65,17 @@ export default async function Page() {
           { label: "Espaços", href: "/espacos" },
         ]}
       />
+
+      {isAdmin && (
+        <div className="cluster" style={{ marginBottom: "1.5rem" }}>
+          <Link className="actionPrimary" href="/espacos/novo">
+            Criar espaço
+          </Link>
+          <Link className="actionSecondary" href="/espacos/gerir">
+            Gerir todos os espaços
+          </Link>
+        </div>
+      )}
 
       {spaces.length === 0 ? (
         <div className="stack">

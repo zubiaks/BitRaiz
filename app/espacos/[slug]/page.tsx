@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getSpaceStore, spacesEnabled } from "@/lib/spaces";
 import AreaHeader from "@/components/layout/AreaHeader";
@@ -48,6 +49,14 @@ export default async function Page({ params }: Props) {
         materials={view.materials}
         canManage={view.role === "gestor"}
       />
+
+      {view.role === "gestor" && (
+        <div className="cluster" style={{ marginTop: "1.5rem" }}>
+          <Link className="actionPrimary" href={`/espacos/${slug}/convites`}>
+            Gerir convites
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

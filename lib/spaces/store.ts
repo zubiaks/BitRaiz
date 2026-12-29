@@ -17,7 +17,12 @@
  * - lib/spaces/stores/postgres-spaces.ts
  */
 
-import type { Space, SpaceMaterial, SpaceRole } from "@/lib/spaces/types";
+import type {
+  Space,
+  SpaceInvite,
+  SpaceMaterial,
+  SpaceRole,
+} from "@/lib/spaces/types";
 
 export type SpaceStore = {
   /** O espaço, se `userId` for membro. `null` em qualquer outro caso. */
@@ -71,6 +76,58 @@ export type SpaceStore = {
     userId: string,
     code: string,
   ) => Promise<{ space: Space; role: SpaceRole } | null>;
+
+  // ── Gestão de espaços (apenas admin) ──────────────────────────────────────
+
+  /** Criar um espaço. O utilizador que cria fica automaticamente como gestor. */
+  createSpace: (
+    userId: string,
+    input: { slug: string; name: string; description?: string },
+  ) => Promise<Space | null>;
+
+  /** Resolve um slug para o `id` do espaço, independentemente de pertença. */
+  spaceIdBySlug: (slug: string) => Promise<string | null>;
+
+  /** Listar todos os espaços, independentemente de pertença. Apenas admin. */
+  listAllSpaces: (
+    userId: string,
+  ) => Promise<Array<Space & { role: SpaceRole }>>;
+
+  /** Atualizar nome/descrição de um espaço. Apenas admin. */
+  updateSpace: (
+    userId: string,
+    slug: string,
+    patch: { name?: string; description?: string },
+  ) => Promise<Space | null>;
+
+  /** Apagar um espaço e tudo o que lhe pertence. Apenas admin. */
+  deleteSpace: (userId: string, slug: string) => Promise<boolean>;
+
+  // ── Gestão de convites (apenas admin) ─────────────────────────────────────
+
+  /** Criar um convite para um espaço. Apenas admin ou gestor do espaço. */
+  createInvite: (
+    userId: string,
+    spaceId: string,
+    input: {
+      role?: SpaceRole;
+      maxUses?: number;
+      expiresAt?: string | null;
+    },
+  ) => Promise<SpaceInvite | null>;
+
+  /** Listar convites de um espaço. Apenas admin ou gestor do espaço. */
+  listInvites: (
+    userId: string,
+    spaceId: string,
+  ) => Promise<SpaceInvite[] | null>;
+
+  /** Revogar um convite (apagar para não ser usado). Apenas admin ou gestor. */
+  revokeInvite: (
+    userId: string,
+    spaceId: string,
+    code: string,
+  ) => Promise<boolean>;
 };
 
 /** O que a rota devolve: o espaço, o teu papel, e os materiais publicados. */

@@ -54,6 +54,8 @@ export type SpaceInvite = {
   maxUses: number;
   uses: number;
   expiresAt: string | null;
+  createdAt: string;
+  createdBy: string | null;
 };
 
 export function isSpaceRole(value: unknown): value is SpaceRole {
