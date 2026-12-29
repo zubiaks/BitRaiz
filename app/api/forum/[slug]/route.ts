@@ -82,12 +82,14 @@ export async function POST(request: Request, context: RouteContext) {
   });
 
   // Recompensa de karma por responder (+1).
-  const dialect = await getPostgresDialect();
-  await dialect
-    .query("update users set karma = karma + 1 where id = $1", [user.id])
-    .catch(() => {
-      // Silencioso: não falha a resposta.
-    });
+  const dialect = await getPostgresDialect().catch(() => null);
+  if (dialect) {
+    await dialect
+      .query("update users set karma = karma + 1 where id = $1", [user.id])
+      .catch(() => {
+        // Silencioso: não falha a resposta.
+      });
+  }
 
   const reply = result.thread.replies[result.thread.replies.length - 1];
 
