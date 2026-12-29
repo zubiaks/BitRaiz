@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: Props) {
     : "/espacos/entrar";
 
   return (
-    <div className="pageNarrow">
+    <div className="page">
       <AreaHeader
         area="spaces"
         title="Entrar num espaço"
