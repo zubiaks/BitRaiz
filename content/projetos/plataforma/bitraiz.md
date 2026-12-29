@@ -75,8 +75,8 @@ gerados por código (`npm run diagrams`), não desenhados à mão.
 
 O Regulamento e o Código de Conduta já descrevem contas, perfis, mensagens
 privadas, moderação e espaços fechados. Contas OAuth GitHub, perfis, favoritos
-sincronizados e espaços fechados por convite já estão implementados como
-camadas opcionais; fórum, mensagens privadas e níveis de participação continuam
+sincronizados, espaços fechados por convite e fórum já estão implementados como
+camadas opcionais; mensagens privadas e níveis de participação continuam
 fora da versão pública.
 
 Um fórum exige moderação diária e volume inicial de participantes. Um fórum
@@ -95,7 +95,7 @@ quem contribuiu.
   fechados está pronto; falta configurar as variáveis de ambiente (`COMMUNITY_DATABASE_URL`,
   `GITHUB_CLIENT_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`) no ambiente de produção.
 - **Contacto**: falta um endereço de correio dedicado para pedidos de privacidade e acessibilidade.
-- **Fórum e mensagens privadas**: fora até haver tração que os justifique.
+- **Mensagens privadas e níveis de participação**: fora até haver tração que os justifique.
 - **Pesquisa global**: hoje a pesquisa é por área, não no sítio inteiro.
 
 ## Ligações
