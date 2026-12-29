@@ -38,13 +38,6 @@ export default async function AdminPage({
   const notificationsStore = await getForumNotifications();
   const openReports = await notificationsStore.listReports("open", 10, 0);
   const bannedUsers = await getBannedUsers();
-  const rolesRes = await fetch(
-    `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/api/admin/roles`,
-    {
-      headers: { cookie: "" },
-    },
-  ).catch(() => null);
-  // Instead, fetch directly from DB
   const { getPostgresDialect } = await import("@/lib/db/postgres");
   const db = await getPostgresDialect();
   const rolesRows = await db.query(
