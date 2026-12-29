@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
-import { getPostgresDialect } from "@/lib/db/postgres";
 import { storageClientFromEnv } from "@/lib/media/storage-client";
 import {
   FORUM_UPLOAD_LIMITS,

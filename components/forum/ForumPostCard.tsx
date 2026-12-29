@@ -1,4 +1,3 @@
-import Link from "next/link";
 import MarkdownRenderer from "@/components/forum/MarkdownRenderer";
 import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
 import QuoteButton from "@/components/forum/QuoteButton";
@@ -42,6 +41,7 @@ type ForumPostCardProps = {
   currentUserRole?: string | null;
   currentUserKarma?: number;
   isMod?: boolean;
+  isLoggedIn: boolean;
 };
 
 function formatDate(iso: string): string {
@@ -107,6 +107,7 @@ export default function ForumPostCard({
   currentUserRole,
   currentUserKarma,
   isMod,
+  isLoggedIn,
 }: ForumPostCardProps) {
   const displayName = authorMeta?.displayName ?? post.author;
   const avatarUrl = authorMeta?.avatarUrl ?? null;
@@ -207,7 +208,11 @@ export default function ForumPostCard({
 
         {/* Barra de Ações */}
         <div className={styles.postActionsBar}>
-          <QuoteButton author={displayName} content={post.body} />
+          <QuoteButton
+            author={displayName}
+            content={post.body}
+            isLoggedIn={isLoggedIn}
+          />
           {canToggleSolution && !isOriginal && !thread.solutionReplyId && (
             <form
               action={`/api/forum/${thread.slug}/solution`}

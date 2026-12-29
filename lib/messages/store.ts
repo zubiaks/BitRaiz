@@ -67,7 +67,10 @@ export interface MessagesStore {
   ): Promise<Conversation | null>;
 
   /** Busca uma conversa existente entre dois utilizadores ou cria uma nova. */
-  findOrCreateConversation(userId: string, otherUserId: string): Promise<string>;
+  findOrCreateConversation(
+    userId: string,
+    otherUserId: string,
+  ): Promise<string>;
 
   /** Lista mensagens de uma conversa (mais recentes primeiro). */
   listMessages(
@@ -84,7 +87,7 @@ export interface MessagesStore {
   ): Promise<Message>;
 
   /** Marca todas as mensagens de uma conversa como lidas para o utilizador. */
-  markAsRead(conversationId: string, userId: string): Promise<void>;
+  markAsRead(conversationId: string): Promise<void>;
 
   /** Contagem de mensagens nao lidas de um utilizador em todas as conversas. */
   getUnreadCount(userId: string): Promise<number>;

@@ -21,7 +21,7 @@ function noStore() {
 }
 
 /** GET — lista de conversas com resumo da ultima mensagem. */
-export async function GET(_request: NextRequest) {
+export async function GET() {
   const user = await currentUser();
   if (!user) {
     return NextResponse.json(
@@ -96,7 +96,16 @@ export async function POST(request: NextRequest) {
       otherUserId,
     );
     return NextResponse.json(
-      { conversationId, otherParticipant: { id: other.id, handle: other.handle, nick: other.nick, displayName: other.displayName, avatarUrl: other.avatarUrl } },
+      {
+        conversationId,
+        otherParticipant: {
+          id: other.id,
+          handle: other.handle,
+          nick: other.nick,
+          displayName: other.displayName,
+          avatarUrl: other.avatarUrl,
+        },
+      },
       { status: 201 },
     );
   } catch {

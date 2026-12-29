@@ -1,12 +1,27 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 type QuoteButtonProps = {
   author: string;
   content: string;
+  isLoggedIn: boolean;
 };
 
-export default function QuoteButton({ author, content }: QuoteButtonProps) {
+export default function QuoteButton({
+  author,
+  content,
+  isLoggedIn,
+}: QuoteButtonProps) {
+  const router = useRouter();
+
   const handleClick = () => {
+    if (!isLoggedIn) {
+      router.push(
+        `/entrar?voltar=${encodeURIComponent(window.location.pathname)}`,
+      );
+      return;
+    }
     const quoted = content
       .split("\n")
       .map((line) => `> ${line}`)

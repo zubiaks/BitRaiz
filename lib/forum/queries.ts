@@ -331,6 +331,7 @@ export async function getCategoryThreadsData(
     updated_at: string;
     views_count: number;
     replies_count: number;
+    last_author_name: string | null;
     prefix_id: string | null;
     is_pinned: boolean;
     is_locked: boolean;
@@ -364,18 +365,19 @@ export async function getCategoryThreadsData(
   const dataParams: SqlValue[] = [...params, pageSize, offset];
   const rows = await db.query(
     `select t.id, t.short_id, t.slug, t.title, t.author, t.author_id,
-            t.created_at, t.updated_at,
-            (select count(*)::int from forum_replies r where r.thread_id = t.id) as replies_count,
-            0::int as views_count,
-            t.prefix_id, t.is_pinned, t.is_locked, t.resolved,
-            p.label as prefix_label, p.color_token as prefix_color,
-            u.avatar_url as author_avatar
-       from forum_threads t
-       left join forum_prefixes p on p.id = t.prefix_id
-       left join users u on u.id = t.author_id
-       where ${where.join(" and ")}
-       order by t.is_pinned desc, t.updated_at desc
-       limit $${params.length + 1} offset $${params.length + 2}`,
+              t.created_at, t.updated_at,
+              (select count(*)::int from forum_replies r where r.thread_id = t.id) as replies_count,
+              t.views_count,
+              (select r2.author from forum_replies r2 where r2.thread_id = t.id order by r2.created_at desc limit 1) as last_author_name,
+              t.prefix_id, t.is_pinned, t.is_locked, t.resolved,
+              p.label as prefix_label, p.color_token as prefix_color,
+              u.avatar_url as author_avatar
+         from forum_threads t
+         left join forum_prefixes p on p.id = t.prefix_id
+         left join users u on u.id = t.author_id
+         where ${where.join(" and ")}
+         order by t.is_pinned desc, t.updated_at desc
+         limit $${params.length + 1} offset $${params.length + 2}`,
     dataParams,
   );
 
@@ -398,7 +400,7 @@ export async function getCategoryThreadsData(
       isPinned: Boolean(r.is_pinned),
       isLocked: Boolean(r.is_locked),
       resolved: Boolean(r.resolved),
-      lastAuthorName: null,
+      lastAuthorName: r.last_author_name ? String(r.last_author_name) : null,
       lastActivityAt: String(r.updated_at),
     }),
   );
@@ -544,6 +546,7 @@ type SearchSqlRow = {
   created_at: string;
   updated_at: string;
   views_count: number;
+  last_author_name: string | null;
   replies_count: number;
   prefix_id: string | null;
   is_pinned: boolean;
@@ -573,7 +576,7 @@ function mapSearchRow(row: SearchSqlRow): CategoryThreadRow {
     isPinned: Boolean(row.is_pinned),
     isLocked: Boolean(row.is_locked),
     resolved: Boolean(row.resolved),
-    lastAuthorName: null,
+    lastAuthorName: row.last_author_name ? String(row.last_author_name) : null,
     lastActivityAt: String(row.updated_at),
   };
 }
@@ -641,13 +644,14 @@ async function searchForumThreadsSql(
   const pageParams: SqlValue[] = [...params, pageSize, offset];
   const rows = await db.query(
     `select t.id, t.short_id, t.slug, t.title, t.author, t.author_id,
-            t.created_at, t.updated_at,
-            (select count(*)::int from forum_replies r where r.thread_id = t.id) as replies_count,
-            0::int as views_count,
-            t.prefix_id, t.is_pinned, t.is_locked, t.resolved,
-            p.label as prefix_label, p.color_token as prefix_color,
-            u.avatar_url as author_avatar,
-            ${SEARCH_RANK} as rank
+              t.created_at, t.updated_at,
+              (select count(*)::int from forum_replies r where r.thread_id = t.id) as replies_count,
+              t.views_count,
+              (select r2.author from forum_replies r2 where r2.thread_id = t.id order by r2.created_at desc limit 1) as last_author_name,
+              t.prefix_id, t.is_pinned, t.is_locked, t.resolved,
+              p.label as prefix_label, p.color_token as prefix_color,
+              u.avatar_url as author_avatar,
+              ${SEARCH_RANK} as rank
        from ${SEARCH_FROM}
       where ${whereClause}
       order by rank desc, t.updated_at desc

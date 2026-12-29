@@ -11,18 +11,18 @@ verificados e laboratórios práticos — sem conta, sem bloqueios, ao teu ritmo
 
 ## O que existe hoje
 
-| Módulo               | Rota                                                                                     | Estado                                          |
-| -------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| **Wiki**             | `/wiki`                                                                                  | Artigos publicados, com pesquisa                |
-| **Recursos**         | `/recursos`                                                                              | Recursos verificados, com pesquisa              |
-| **Laboratórios**     | `/laboratorios`                                                                          | Laboratórios práticos (git, linux, redes)       |
-| **Projetos**         | `/projetos`                                                                              | 1 publicado (a própria plataforma)              |
-| **Legal**            | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                    |
-| **Consentimento**    | banner global                                                                            | GA4 só após consentimento expresso              |
-| **O meu espaço**     | `/meu-espaco`                                                                            | Favoritos, histórico, preferências no browser   |
-| **Fórum**            | `/forum`                                                                                 | Tópicos, respostas, anúncios e anexos de imagem |
-| **Entrar / Perfil**  | `/entrar`, `/perfil`                                                                     | GitHub, Google, link por e-mail ou passkey — opcional   |
-| **Espaços fechados** | `/espacos`                                                                               | Anel 3: grupos por convite — opcional           |
+| Módulo               | Rota                                                                                     | Estado                                                |
+| -------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **Wiki**             | `/wiki`                                                                                  | Artigos publicados, com pesquisa                      |
+| **Recursos**         | `/recursos`                                                                              | Recursos verificados, com pesquisa                    |
+| **Laboratórios**     | `/laboratorios`                                                                          | Laboratórios práticos (git, linux, redes)             |
+| **Projetos**         | `/projetos`                                                                              | 1 publicado (a própria plataforma)                    |
+| **Legal**            | `/regulamento`, `/codigo-de-conduta`, `/politica-de-privacidade`, `/politica-de-cookies` | 4 documentos                                          |
+| **Consentimento**    | banner global                                                                            | GA4 só após consentimento expresso                    |
+| **O meu espaço**     | `/meu-espaco`                                                                            | Favoritos, histórico, preferências no browser         |
+| **Fórum**            | `/forum`                                                                                 | Tópicos, respostas, anúncios e anexos de imagem       |
+| **Entrar / Perfil**  | `/entrar`, `/perfil`                                                                     | GitHub, Google, link por e-mail ou passkey — opcional |
+| **Espaços fechados** | `/espacos`                                                                               | Anel 3: grupos por convite — opcional                 |
 
 Contagens exatas de artigos, recursos e laboratórios: `npm run manifest`.
 
@@ -88,8 +88,6 @@ Para ativar as funcionalidades opcionais (contas, espaços), ver
 | `npm run db:status`      | —       | Ver o estado do esquema                             |
 | `npm run espaco`         | —       | Criar espaços e gerar convites pela CLI             |
 
-````[cite: 5, 7]
-
 Antes de commit: `npm run check:fast`
 Antes de push: `npm run check`
 
@@ -140,7 +138,7 @@ public/                 Assets públicos
   assets/               imagens organizadas por domínio
 scripts/                Verificação e geração
 types/                  Tipos partilhados
-````
+```
 
 Documentos de referência:
 

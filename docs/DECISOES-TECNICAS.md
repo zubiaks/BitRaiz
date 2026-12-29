@@ -21,8 +21,8 @@
    `neon.ts` na raiz declara `auth: true` (Neon Auth para Anel 3) e `dataApi: true`
    (Data API declarada, não usada pelo site). Ligação via `COMMUNITY_DATABASE_URL`
    gerida com `neon env pull`.
-6. **OAuth** com **PKCE S256**, **opcional**, ativado pelas chaves OAuth no servidor. Provedores suportados: GitHub (predefinido) e Google. Sem chaves, `/entrar` responde "não disponível" e o resto da plataforma não muda.
-7. **RBAC (controlo de acesso baseado em funções):** coluna `role` na tabela `users` (`member` por defeito). Funções geríveis em `/admin/roles` com proteção contra auto-rebaixamento e auditoria. A função `forum:moderate` desbloqueia prefixo "Anúncio", moderação de tópicos/respostas e banimento de utilizadores. Resolução de papel case-insensitive sobre `user.login ?? user.username ?? user.handle`.
+7. **OAuth** com **PKCE S256**, **opcional**, ativado pelas chaves OAuth no servidor. Provedores suportados: GitHub (predefinido) e Google. Sem chaves, `/entrar` responde "não disponível" e o resto da plataforma não muda.
+8. **RBAC (controlo de acesso baseado em funções):** coluna `role` na tabela `users` (`member` por defeito). Funções geríveis em `/admin/roles` com proteção contra auto-rebaixamento e auditoria. A função `forum:moderate` desbloqueia prefixo "Anúncio", moderação de tópicos/respostas e banimento de utilizadores. Resolução de papel case-insensitive sobre `user.login ?? user.username ?? user.handle`.
 
 ## 2. Estrutura
 

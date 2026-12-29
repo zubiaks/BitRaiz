@@ -170,7 +170,8 @@ export class PostgresMessagesStore implements MessagesStore {
     userId: string,
     otherUserId: string,
   ): Promise<string> {
-    const [a, b] = userId < otherUserId ? [userId, otherUserId] : [otherUserId, userId];
+    const [a, b] =
+      userId < otherUserId ? [userId, otherUserId] : [otherUserId, userId];
     const id = randomUuid();
 
     await this.db.query(
@@ -270,7 +271,7 @@ export class PostgresMessagesStore implements MessagesStore {
     };
   }
 
-  async markAsRead(conversationId: string, userId: string): Promise<void> {
+  async markAsRead(conversationId: string): Promise<void> {
     // Marca todas as mensagens nao lidas da conversa. As proprias mensagens
     // do utilizador ja estao lidas por ele, mas atualizar read_at nelas e
     // inofensivo. Evita `<>` que o dialect em memoria nao suporta.
@@ -313,18 +314,15 @@ export class PostgresMessagesStore implements MessagesStore {
             and read_at is null`,
         [String(row.id)],
       );
-      total += unreadRows.filter(
-        (r) => String(r.sender_id) !== userId,
-      ).length;
+      total += unreadRows.filter((r) => String(r.sender_id) !== userId).length;
     }
     return total;
   }
 
   async getUserById(userId: string): Promise<AuthUser | null> {
-    const { rows } = await this.db.query(
-      `select * from users where id = $1`,
-      [userId],
-    );
+    const { rows } = await this.db.query(`select * from users where id = $1`, [
+      userId,
+    ]);
     if (rows.length === 0) return null;
     const row = rows[0];
     return {

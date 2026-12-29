@@ -138,7 +138,7 @@ vermelho esconde o próximo problema.
 Se o pre-commit falha: ler o erro. Se é do check:manifest, correr
 npm run manifest e voltar a tentar. Nunca usar --no-verify.
 
-git push (nunca mainm).
+git push (nunca em main).
 
 9. Atualizações de versões e docs/atualizacoes/
 Runtime e dev deps: ver VERSOES-TECNICAS.md §7.

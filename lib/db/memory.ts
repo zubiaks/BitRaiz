@@ -301,6 +301,16 @@ export class MemoryDialect implements Dialect {
     }
 
     if (/^create (unique )?index/i.test(text)) return { rows: [], rowCount: 0 };
+    // Comandos que só têm efeito no Postgres real (chaves estrangeiras,
+    // funções e triggers PL/pgSQL). O motor de memória aceita-os como no-op
+    // para que as migrações possam correr nos testes sem servidor.
+    if (/^create or replace function/i.test(text))
+      return { rows: [], rowCount: 0 };
+    if (/^create function/i.test(text)) return { rows: [], rowCount: 0 };
+    if (/^drop trigger if exists/i.test(text)) return { rows: [], rowCount: 0 };
+    if (/^create trigger/i.test(text)) return { rows: [], rowCount: 0 };
+    if (/alter table.*add constraint/i.test(text))
+      return { rows: [], rowCount: 0 };
     if (/^alter table /i.test(text)) return this.alter(text);
 
     if (/^insert into /i.test(text)) return this.insert(text, params);

@@ -1217,6 +1217,113 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0034_forum_thread_views",
+    async up(db) {
+      // Contador de visualizações de cada tópico do fórum, usado na listagem
+      // de categorias. Incrementado em cada visita à página do tópico.
+      await db.query(`
+        alter table forum_threads
+          add column if not exists views_count integer not null default 0
+      `);
+    },
+  },
+  {
+    name: "0035_forum_integrity",
+    async up(db) {
+      // ── Chaves estrangeiras que faltavam: proteger contra órfãos quando um
+      //    tópico, resposta ou categoria é apagado.
+      await db.query(`
+        alter table forum_threads
+          add constraint forum_threads_category_id_fkey
+          foreign key (category_id) references forum_categories(id) on delete restrict
+      `);
+      await db.query(`
+        alter table forum_notifications
+          add constraint forum_notifications_thread_slug_fkey
+          foreign key (thread_slug) references forum_threads(slug) on delete cascade
+      `);
+      await db.query(`
+        alter table forum_notifications
+          add constraint forum_notifications_reply_id_fkey
+          foreign key (reply_id) references forum_replies(id) on delete set null
+      `);
+      await db.query(`
+        alter table forum_reports
+          add constraint forum_reports_thread_slug_fkey
+          foreign key (thread_slug) references forum_threads(slug) on delete cascade
+      `);
+      await db.query(`
+        alter table forum_reports
+          add constraint forum_reports_reply_id_fkey
+          foreign key (reply_id) references forum_replies(id) on delete set null
+      `);
+      await db.query(`
+        alter table forum_thread_mutes
+          add constraint forum_thread_mutes_thread_slug_fkey
+          foreign key (thread_slug) references forum_threads(slug) on delete cascade
+      `);
+      await db.query(`
+        alter table forum_thread_bookmarks
+          add constraint forum_thread_bookmarks_thread_slug_fkey
+          foreign key (thread_slug) references forum_threads(slug) on delete cascade
+      `);
+      await db.query(`
+        alter table forum_thread_reads
+          add constraint forum_thread_reads_thread_slug_fkey
+          foreign key (thread_slug) references forum_threads(slug) on delete cascade
+      `);
+
+      // ── Trigger que mantém forum_threads.updated_at atualizado automaticamente,
+      //    para não depender apenas da camada da aplicação.
+      await db.query(`
+        create or replace function set_forum_threads_updated_at()
+        returns trigger as $$
+        begin
+          new.updated_at = now();
+          return new;
+        end;
+        $$ language plpgsql
+      `);
+      await db.query(`
+        drop trigger if exists forum_threads_updated_at_trg on forum_threads
+      `);
+      await db.query(`
+        create trigger forum_threads_updated_at_trg
+          before update on forum_threads
+          for each row
+          execute function set_forum_threads_updated_at()
+      `);
+
+      // ── Função para reconciliar contadores desnaturalizados de categorias.
+      await db.query(`
+        create or replace function reconcile_forum_counters()
+        returns void as $$
+        begin
+          update forum_categories c
+          set threads_count = (
+            select count(*) from forum_threads t where t.category_id = c.id
+          ),
+          replies_count = (
+            select count(*) from forum_replies r
+            join forum_threads t on t.id = r.thread_id
+            where t.category_id = c.id
+          ),
+          last_thread_id = (
+            select t.id from forum_threads t
+            where t.category_id = c.id
+            order by t.created_at desc
+            limit 1
+          ),
+          last_activity_at = (
+            select max(t.updated_at) from forum_threads t
+            where t.category_id = c.id
+          );
+        end;
+        $$ language plpgsql
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

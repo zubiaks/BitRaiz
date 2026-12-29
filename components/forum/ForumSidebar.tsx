@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
 import styles from "@/components/forum/Forum.module.css";
 
 type ForumSidebarProps = {

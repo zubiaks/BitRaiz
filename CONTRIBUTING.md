@@ -10,6 +10,8 @@ cd BitRaiz
 npm install
 cp .env.example .env.local
 npm run dev
+```
+
 Requisitos: Node >=24.15.0 <27, npm >=10.0.0 <12.
 
 Antes de começar
@@ -45,7 +47,7 @@ Conteúdo em content/ — frontmatter obrigatório (ver content/README.md).
 
 CSS — CSS Modules por componente. Sem estilos inline, exceto casos justificados.
 
-Acessibilidade — testar teclado, foco visível, prefers-reduced-motion. Ver docs/BOAS-PRATICAS.md §5.
+Acessibilidade — testar teclado, foco visível, prefers-reduced-motion. Ver docs/BOAS-PRATICAS-DE-CODIGO.md §5.
 
 Documentação — atualizar docs na mesma PR que altera estado.
 
@@ -60,4 +62,7 @@ Deps novas sem justificação na descrição.
 
 Dúvidas
 Issue pública para perguntas técnicas. Para assuntos sensíveis, ver SECURITY.md.
+
+```
+
 ```

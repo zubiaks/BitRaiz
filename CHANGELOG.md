@@ -9,6 +9,15 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.32.0] — 2026-12-29
+
+### Acrescentado
+
+- **Texto de login em /meu-espaco:** "Entrar com o GitHub" → "Entrar (GitHub, Google, e-mail ou passkey)", refletindo as várias opções de autenticação disponíveis.
+- **Validação de e-mail nas contribuições:** `POST /api/contribuicoes` rejeita e-mail sem `@`/domínio; `lib/contributions.ts` limpa e-mails inválidos antes de guardar.
+- **CI:** testes de browser (Playwright) saltam em ambiente CI (sem display gráfico no runner do GitHub Actions), eliminando falsos positivos.
+- **Deploy:** Vercel produção READY.
+
 ## [0.31.0] — 2026-12-21
 
 ### Acrescentado

@@ -136,7 +136,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
   if (!store) return noStore();
 
   try {
-    await store.markAsRead(conversaId, user.id);
+    await store.markAsRead(conversaId);
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch {
     return NextResponse.json(

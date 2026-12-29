@@ -75,8 +75,6 @@ export async function PATCH(request: Request) {
   }
 
   // Check permission to manage this role change
-  const actorRole = (user as { role?: unknown }).role ?? "member";
-  // Resolve admin from env
   const isAdmin = userCan(user, "admin:manage_roles");
   if (!isAdmin) {
     return NextResponse.json({ error: "Sem permissão." }, { status: 403 });

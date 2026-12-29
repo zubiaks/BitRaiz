@@ -3,11 +3,10 @@ import { notFound, redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { resolveRoleFromEnv } from "@/lib/auth/permissions";
 import { getThreadByShortId, listThreadReplies } from "@/lib/forum";
+import { getPostgresDialect } from "@/lib/db/postgres";
 import { getComposerTaxonomy } from "@/lib/forum/queries";
 import { FORUM_CATEGORY_INFOS } from "@/lib/forum/types";
 import { userCan } from "@/lib/forum/access";
-import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
-import MarkdownRenderer from "@/components/forum/MarkdownRenderer";
 import ForumReplyForm from "@/components/forum/ForumReplyForm";
 import NewRepliesButton from "@/components/forum/NewRepliesButton";
 import SolutionBanner from "@/components/forum/SolutionBanner";
@@ -45,6 +44,16 @@ export default async function ForumThreadShortIdPage({
   const thread = await getThreadByShortId(shortId);
   if (!thread) notFound();
 
+  // Conta uma visualização no tópico (não bloqueia o render).
+  void getPostgresDialect()
+    .then((db) =>
+      db.query(
+        `update forum_threads set views_count = views_count + 1 where id = $1`,
+        [thread.id],
+      ),
+    )
+    .catch(() => {});
+
   const urlSlug = rawShortId.slice(String(shortId).length);
   if (urlSlug && urlSlug !== `-${thread.slug}`) {
     redirect(`/forum/t/${shortId}-${thread.slug}`);
@@ -64,15 +73,6 @@ export default async function ForumThreadShortIdPage({
   });
 
   // Calcular posição da solução para deep link
-  let solutionPage: number | null = null;
-  if (thread.solutionReplyId) {
-    const allReplies = thread.replies;
-    const idx = allReplies.findIndex((r) => r.id === thread.solutionReplyId);
-    if (idx >= 0) {
-      solutionPage = Math.ceil((idx + 1) / pageSize);
-    }
-  }
-
   const threadEditedAgo = thread.editedAt
     ? minutesAgo(thread.createdAt, thread.editedAt)
     : null;
@@ -175,6 +175,7 @@ export default async function ForumThreadShortIdPage({
                 }
                 currentUserKarma={user?.karma ?? 0}
                 isMod={isMod}
+                isLoggedIn={Boolean(user)}
               />
               {(isAuthor || isMod) && (
                 <ThreadEditInline
@@ -261,6 +262,7 @@ export default async function ForumThreadShortIdPage({
                   }
                   currentUserKarma={user?.karma ?? 0}
                   isMod={isMod}
+                  isLoggedIn={Boolean(user)}
                 />
               );
             })}

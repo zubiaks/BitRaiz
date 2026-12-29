@@ -31,6 +31,7 @@ const exploreLinks = [
 ];
 
 const communityLinks = [
+  { href: "/forum", label: "Fórum" },
   { href: "/contribuir", label: "Contribuir" },
   { href: "/contribuir/mural", label: "Mural" },
   { href: "/meu-espaco", label: "O meu espaço" },

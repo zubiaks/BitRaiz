@@ -48,7 +48,8 @@ function req(
   return new NextRequest(url, {
     method: options?.method ?? (options?.body !== undefined ? "POST" : "GET"),
     headers,
-    body: options?.body !== undefined ? JSON.stringify(options.body) : undefined,
+    body:
+      options?.body !== undefined ? JSON.stringify(options.body) : undefined,
   });
 }
 
@@ -145,13 +146,13 @@ describe("POST /api/mensagens — criar conversa", () => {
 describe("GET /api/mensagens — listar conversas", () => {
   it("devolve 401 sem sessao", async () => {
     mockedCurrentUser.mockResolvedValue(null);
-    const res = await mensagensGET(req("http://localhost/api/mensagens"));
+    const res = await mensagensGET();
     expect(res.status).toBe(401);
   });
 
   it("devolve lista vazia sem conversas", async () => {
     mockedCurrentUser.mockResolvedValue({ id: USER_A } as never);
-    const res = await mensagensGET(req("http://localhost/api/mensagens"));
+    const res = await mensagensGET();
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.conversations).toEqual([]);
@@ -165,7 +166,7 @@ describe("GET /api/mensagens — listar conversas", () => {
         body: { otherUserId: USER_B },
       }),
     );
-    const res = await mensagensGET(req("http://localhost/api/mensagens"));
+    const res = await mensagensGET();
     expect(res.status).toBe(200);
     const json = await res.json();
     expect(json.conversations).toHaveLength(1);
