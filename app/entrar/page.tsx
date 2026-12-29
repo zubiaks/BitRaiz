@@ -8,6 +8,7 @@ import { safeReturnTo } from "@/lib/auth/tokens";
 import { emailAuthEnabled } from "@/lib/email";
 import { EmailLoginMethods } from "@/components/auth/EmailLoginMethods";
 import { ConfirmMagicLink } from "@/components/auth/ConfirmMagicLink";
+import LinkChallengeConfirm from "@/components/auth/LinkChallengeConfirm";
 
 export const metadata: Metadata = {
   title: "Entrar",
@@ -36,11 +37,17 @@ const ERROS: Record<string, string> = {
 };
 
 type Props = {
-  searchParams: Promise<{ erro?: string; voltar?: string; token?: string }>;
+  searchParams: Promise<{
+    erro?: string;
+    voltar?: string;
+    token?: string;
+    estado?: string;
+    desafio?: string;
+  }>;
 };
 
 export default async function Page({ searchParams }: Props) {
-  const { erro, voltar, token } = await searchParams;
+  const { erro, voltar, token, estado, desafio } = await searchParams;
 
   const user = await currentUser();
   const githubReady = authEnabled() && githubConfig() !== null;
@@ -50,13 +57,21 @@ export default async function Page({ searchParams }: Props) {
   const returnTo = safeReturnTo(voltar);
   const erroTexto = erro ? (ERROS[erro] ?? ERROS.invalido) : null;
 
+  // O utilizador já está autenticado e acaba de autorizar outro provedor
+  // (ex.: associar Google estando logado com GitHub). O callback de OAuth
+  // devolveu `challenge_required` e redirecionou para aqui com o desafio.
+  // Completar a ligação em vez de mostrar a página "já tens sessão".
+  const linking = estado === "ligacao" && Boolean(desafio);
+
   return (
     <main className="pageNarrow">
       <div className="stack">
         <p className="eyebrow">Conta</p>
         <h1>Entrar na {SITE.name}</h1>
 
-        {user ? (
+        {user && linking ? (
+          <LinkChallengeConfirm challengeId={desafio!} returnTo={returnTo} />
+        ) : user ? (
           <>
             <p className="lede">
               Já tens sessão aberta como <strong>{user.displayName}</strong>.

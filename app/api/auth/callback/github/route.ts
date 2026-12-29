@@ -49,12 +49,13 @@ function fail(origin: string, code: string) {
 function linkRedirect(
   origin: string,
   resolution: Extract<LinkResolution, { kind: "challenge_required" }>,
+  returnTo?: string | null,
 ) {
   const response = NextResponse.redirect(
     new URL(
       `/entrar?estado=ligacao&desafio=${encodeURIComponent(
         resolution.challengeId,
-      )}`,
+      )}${returnTo ? `&voltar=${encodeURIComponent(returnTo)}` : ""}`,
       origin,
     ),
   );
@@ -124,7 +125,7 @@ export async function GET(request: NextRequest) {
         return fail(origin, "conflito");
 
       case "challenge_required":
-        return linkRedirect(origin, resolution);
+        return linkRedirect(origin, resolution, draft.returnTo ?? null);
 
       case "signed_in": {
         const user = {
