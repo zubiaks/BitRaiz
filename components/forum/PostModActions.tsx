@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "@/components/forum/Forum.module.css";
 
 type Props = {
@@ -8,7 +9,6 @@ type Props = {
   replyId: string;
   isHidden: boolean;
   isAuthorPost: boolean;
-  onUpdate: () => void;
 };
 
 export default function PostModActions({
@@ -16,8 +16,8 @@ export default function PostModActions({
   replyId,
   isHidden,
   isAuthorPost,
-  onUpdate,
 }: Props) {
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
 
   async function toggleHidden() {
@@ -30,7 +30,7 @@ export default function PostModActions({
         body: JSON.stringify({ action, threadSlug: slug, replyId }),
       });
       if (res.ok) {
-        onUpdate();
+        router.refresh();
       }
     } finally {
       setBusy(false);
@@ -45,7 +45,7 @@ export default function PostModActions({
         method: "DELETE",
       });
       if (res.ok) {
-        onUpdate();
+        router.refresh();
       }
     } finally {
       setBusy(false);

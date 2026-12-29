@@ -238,7 +238,6 @@ export default function ForumPostCard({
               replyId={post.id}
               isHidden={post.hidden}
               isAuthorPost={isAuthor}
-              onUpdate={() => {}}
             />
           )}
         </div>
