@@ -12,6 +12,7 @@ import { ModerationSection } from "./moderacao-section";
 import { AuditoriaSection } from "./auditoria-section";
 import { BannedUsersSection } from "./banned-users-section";
 import { CategoriesPrefixesSection } from "./categories-prefixes-section";
+import { RolesSection } from "./roles-section";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +38,28 @@ export default async function AdminPage({
   const notificationsStore = await getForumNotifications();
   const openReports = await notificationsStore.listReports("open", 10, 0);
   const bannedUsers = await getBannedUsers();
+  const rolesRes = await fetch(
+    `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/api/admin/roles`,
+    {
+      headers: { cookie: "" },
+    },
+  ).catch(() => null);
+  // Instead, fetch directly from DB
+  const { getPostgresDialect } = await import("@/lib/db/postgres");
+  const db = await getPostgresDialect();
+  const rolesRows = await db.query(
+    `select id, handle, nick, display_name, email, avatar_url, role, created_at from users order by created_at desc limit 200`,
+  );
+  const rolesUsers = rolesRows.rows.map((r: Record<string, unknown>) => ({
+    id: String(r.id),
+    handle: String(r.handle),
+    nick: r.nick ? String(r.nick) : null,
+    displayName: String(r.display_name),
+    email: r.email ? String(r.email) : null,
+    avatarUrl: r.avatar_url ? String(r.avatar_url) : null,
+    role: String(r.role ?? "member"),
+    createdAt: String(r.created_at),
+  }));
 
   return (
     <main className={`container ${styles.page}`}>
@@ -158,6 +181,11 @@ export default async function AdminPage({
       <AuditoriaSection initialThreadSlug={auditoriaThread} />
 
       <BannedUsersSection initialUsers={bannedUsers} />
+
+      <RolesSection
+        initialUsers={rolesUsers}
+        roles={["guest", "member", "editor", "mod", "super_mod", "admin"]}
+      />
 
       <CategoriesPrefixesSection initialCategories={[]} initialPrefixes={[]} />
 

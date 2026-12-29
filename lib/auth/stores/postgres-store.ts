@@ -41,6 +41,7 @@ function toUser(row: Record<string, unknown>): StoredUser {
     team: row.team == null ? null : String(row.team),
     rank: row.rank == null ? null : String(row.rank),
     karma: typeof row.karma === "number" ? row.karma : Number(row.karma ?? 0),
+    role: row.role == null ? null : String(row.role),
     createdAt: toIso(row.created_at),
     provider: row.provider as AuthProvider,
     providerId: String(row.provider_id),
@@ -81,11 +82,11 @@ export class PostgresAuthStore implements AuthStore {
   private async userColumns(): Promise<string> {
     const withNick = await this.hasNickColumn();
     const base = withNick
-      ? "id, handle, nick, display_name, email, avatar_url, created_at, provider, provider_id"
-      : "id, handle, display_name, email, avatar_url, created_at, provider, provider_id";
+      ? "id, handle, nick, display_name, email, avatar_url, created_at, provider, provider_id, role"
+      : "id, handle, display_name, email, avatar_url, created_at, provider, provider_id, role";
     const ext = withNick
-      ? "id, handle, nick, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id"
-      : "id, handle, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id";
+      ? "id, handle, nick, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id, role"
+      : "id, handle, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id, role";
     return (await this.hasExtendedUserColumns()) ? ext : base;
   }
 

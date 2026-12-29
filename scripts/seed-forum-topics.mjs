@@ -1,4 +1,4 @@
-import process from "node:process";
+﻿import process from "node:process";
 import readline from "node:readline/promises";
 
 // Seed dos 5 tópicos iniciais do fórum BitRaiz (a correr como admin).
@@ -27,17 +27,76 @@ const TOPICS = [
     pinned: true,
     title: "Bem-vindos ao Fórum BitRaiz — Regras rápidas e como tirar o máximo proveito",
     body:
-      "Olá a todos!\n\n" +
-      "Este é o espaço de discussão da BitRaiz, criado para complementar a Wiki e os Laboratórios com ajuda técnica direta, partilha de projetos e debate sem ruído.\n\n" +
-      "Como funciona o fórum\n\n" +
-      "• Escolhe a área e o prefixo certos: Usa [Dúvida] quando precisares de ajuda, [Guia / Tutorial] para partilhar conhecimento ou [Projeto] para mostrar o que estás a construir.\n" +
-      "• Formata o teu código e logs: Usa três acentos graves (" + FENCE + "bash ou " + FENCE + "python) para blocos de código com destaque de sintaxe. Podes também colar capturas de ecrã diretamente no editor (Ctrl+V).\n" +
-      "• Marca a Solução: Quando alguém resolver a tua dúvida, clica em Marcar como solução na respetiva resposta para ajudar futuros leitores.\n\n" +
-      "Regras essenciais\n\n" +
-      "1. Dá contexto nas dúvidas: Indica o sistema operativo/versão, o comando ou configuração que tentaste e a mensagem de erro exata.\n" +
-      "2. Respeito e objetividade: Critica ideias ou configurações, nunca pessoas. Estamos aqui para aprender em conjunto.\n\n" +
-      "Se encontrares algum bug na plataforma ou tiveres sugestões de melhoria, responde aqui ou abre um tópico nesta área!",
-  },
+      "## Olá a todos! 👋\n\n" +
+      "Este é o espaço de discussão da **BitRaiz**, criado para complementar a [Wiki](https://camada-zero-one.vercel.app/wiki) e os [Laboratórios](https://camada-zero-one.vercel.app/labs) com **ajuda técnica direta**, partilha de projetos e debate sem ruído.\n\n" +
+      "Aqui podes tirar dúvidas, partilhar o que estás a construir, dar feedback aos conteúdos e conhecer outros membros da comunidade.\n\n" +
+      "---\n\n" +
+      "## Como funciona o fórum\n\n" +
+      "### 1. Escolhe a área e o prefixo certos\n\n" +
+      "Cada tópico pertence a uma **área** (categoria) e tem um **prefixo** que descreve o tipo de publicação:\n\n" +
+      "| Prefixo | Quando usar |\n" +
+      "|---|---|\n" +
+      "| `[Dúvida]` | Precisas de ajuda com um problema técnico |\n" +
+      "| `[Guia / Tutorial]` | Queres partilhar conhecimento ou um passo-a-passo |\n" +
+      "| `[Projeto]` | Estás a mostrar algo que estás a construir |\n" +
+      "| `[Discussão]` | Queres debater uma ideia ou ferramenta |\n" +
+      "| `[Anúncio]` | Comunicações oficiais da equipa *(staff only)* |\n\n" +
+      "> **Dica:** Usar o prefixo correto ajuda outros membros a filtrar rapidamente o que procuram.\n\n" +
+      "### 2. Formata o teu código e logs\n\n" +
+      "Usa três acentos graves para blocos de código com **destaque de sintaxe**:\n\n" +
+      FENCE + "bash\n" +
+      "# Exemplo: diagnóstico de rede\n" +
+      "ping -c 4 8.8.8.8\n" +
+      "traceroute -n 1.1.1.1\n" +
+      "dig +short example.com\n" +
+      FENCE + "\n\n" +
+      "Ou em Python:\n\n" +
+      FENCE + "python\n" +
+      "import socket\n" +
+      "print(socket.gethostbyname('example.com'))\n" +
+      FENCE + "\n\n" +
+      "Também podes colar **capturas de ecrã** diretamente no editor com `Ctrl+V` — o upload é automático.\n\n" +
+      "### 3. Marca a Solução\n\n" +
+      "Quando alguém resolver a tua dúvida, clica em **Marcar como solução** na respetiva resposta. Isto:\n\n" +
+      "- Ajuda futuros leitores a encontrar a resposta rapidamente\n" +
+      "- Dá **+karma** ao autor da resposta\n" +
+      "- Fecha visualmente o tópico como resolvido\n\n" +
+      "---\n\n" +
+      "## Regras essenciais\n\n" +
+      "1. **Dá contexto nas dúvidas:** Indica o sistema operativo/versão, o comando ou configuração que tentaste e a mensagem de erro **exata**.\n" +
+      "2. **Respeito e objetividade:** Critica ideias ou configurações, nunca pessoas. Estamos aqui para aprender em conjunto.\n" +
+      "3. **Um tópico por assunto:** Evita misturar várias questões no mesmo tópico — cria tópicos separados para facilitar a pesquisa.\n" +
+      "4. **Pesquisa antes de perguntar:** É provável que a tua dúvida já tenha sido respondida. Usa a barra de pesquisa no topo.\n\n" +
+      "<details>\n<summary>Ver regras detalhadas de conduta</summary>\n\n" +
+      "- **Não faças spam** nem autopromoção excessiva.\n" +
+      "- **Não partilhes dados sensíveis** (passwords, tokens, IPs privados) em público.\n" +
+      "- **Mantém o tom profissional** — esta é uma comunidade de aprendizagem.\n" +
+      "- **Reporta conteúdos inadequados** usando o botão de reportar no post.\n\n" +
+      "A equipa de moderação reserva-se o direito de editar, mover ou remover conteúdos que não cumpram estas regras.\n" +
+      "</details>\n\n" +
+      "---\n\n" +
+      "## Sistema de karma e ranks\n\n" +
+      "A comunidade BitRaiz usa um sistema de **karma** para reconhecer contribuições:\n\n" +
+      "| Ação | Karma |\n" +
+      "|---|---|\n" +
+      "| Criar um tópico | +1 |\n" +
+      "| Responder a um tópico | +1 |\n" +
+      "| Resposta marcada como solução | +5 |\n\n" +
+      "Os ranks evoluem com o karma:\n\n" +
+      "- 🟢 **Membro** — 0 a 9 karma\n" +
+      "- 🟡 **Colaborador** — 10 a 49 karma\n" +
+      "- 🟢 **Contribuidor** — 50 a 99 karma\n" +
+      "- 🟣 **Veterano** — 100+ karma\n\n" +
+      "> Os ranks são visíveis nas molduras de avatar em cada post. Contribui regularmente para subir de rank!\n\n" +
+      "---\n\n" +
+      "## Recursos úteis\n\n" +
+      "- 📖 [Wiki BitRaiz](https://camada-zero-one.vercel.app/wiki) — artigos técnicos e guias\n" +
+      "- 🧪 [Laboratórios (Lab Zero)](https://camada-zero-one.vercel.app/labs) — exercícios práticos\n" +
+      "- 💬 [Perfil](https://camada-zero-one.vercel.app/personal) — gere o teu nick, assinatura e preferências\n\n" +
+      "---\n\n" +
+      "Se encontrares algum **bug** na plataforma ou tiveres **sugestões de melhoria**, responde aqui ou abre um tópico nesta área!\n\n" +
+      "**Bem-vindo(a) à comunidade BitRaiz!** 🚀",
+    },
   {
     categoryId: "carreira-offtopic",
     prefixId: "discussao",

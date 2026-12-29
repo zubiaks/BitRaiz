@@ -53,6 +53,8 @@ export type AuthUser = {
   rank?: string | null;
   /** Pontos de reputação no fórum (default 0). */
   karma: number;
+  /** Papel RBAC do utilizador (default member). */
+  role?: string | null;
 };
 
 /** Uma conta tal como é guardada. Hoje igual a `AuthUser`. */
@@ -109,6 +111,7 @@ export function toAuthUser(user: StoredUser): AuthUser {
     team: user.team ?? null,
     rank: user.rank ?? null,
     karma: user.karma ?? 0,
+    role: user.role ?? null,
   };
 }
 
