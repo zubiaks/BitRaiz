@@ -194,13 +194,13 @@
   flex-wrap: wrap;
 }
 
-/──
+/* ──
   Barra
   de
   prefixos
   (categoria)
-  ───────────────────────────────────
-  .prefixBar {
+  ────────────────────────────────────── */
+.prefixBar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
