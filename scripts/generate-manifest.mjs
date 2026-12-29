@@ -27,6 +27,7 @@ const IGNORE = new Set([
   ".neon",
   ".vercel",
   "AGENTS.md",
+  ".kilo",
 ]);
 const OUT = "MANIFESTO-DE-FICHEIROS.txt";
 

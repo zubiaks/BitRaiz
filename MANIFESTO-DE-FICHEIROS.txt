@@ -48,10 +48,6 @@
 ./.husky/_/prepare-commit-msg
 ./.husky/pre-commit
 ./.husky/pre-push
-./.kilo/.gitignore
-./.kilo/plans/1797884694640-visual-identity-redesign.md
-./.kilo/plans/1798074000000-forum-revisao-ponto-por-ponto.md
-./.kilo/plans/1798075000000-forum-requisitos-avancados.md
 ./.nvmrc
 ./.prettierignore
 ./CHANGELOG.md
