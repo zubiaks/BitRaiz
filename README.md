@@ -21,7 +21,7 @@ verificados e laboratórios práticos — sem conta, sem bloqueios, ao teu ritmo
 | **Consentimento**    | banner global                                                                            | GA4 só após consentimento expresso              |
 | **O meu espaço**     | `/meu-espaco`                                                                            | Favoritos, histórico, preferências no browser   |
 | **Fórum**            | `/forum`                                                                                 | Tópicos, respostas, anúncios e anexos de imagem |
-| **Entrar / Perfil**  | `/entrar`, `/perfil`                                                                     | GitHub, link por e-mail ou passkey — opcional   |
+| **Entrar / Perfil**  | `/entrar`, `/perfil`                                                                     | GitHub, Google, link por e-mail ou passkey — opcional   |
 | **Espaços fechados** | `/espacos`                                                                               | Anel 3: grupos por convite — opcional           |
 
 Contagens exatas de artigos, recursos e laboratórios: `npm run manifest`.

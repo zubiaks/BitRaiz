@@ -25,7 +25,9 @@ Reduzir o risco de uma alteração numa área afetar outras partes da Plataforma
 - `labs`: missões práticas.
 - `projects`: portefólios e projetos.
 - `spaces`: grupos fechados por convite (Anel 3, v0.15.0).
-- `auth`: contas OAuth GitHub, sessões e funções (v0.11.0).
+- `auth`: contas OAuth GitHub/Google, sessões e funções (v0.11.0).
+- `forum`: tópicos, respostas, moderação, bans, RBAC, categorias e prefixos.
+- `admin`: painel de administração (roles, utilizadores, categorias, auditoria, moderação).
 - `privacy`: consentimento, exportação do estado pessoal, eliminação de conta (v0.14.0).
 - `analytics`: GA4, só após consentimento.
 
@@ -33,7 +35,6 @@ Reduzir o risco de uma alteração numa área afetar outras partes da Plataforma
 
 - `messaging`: PM e denúncias.
 - `rewards`: XP e distintivos.
-- Fórum e discussão — condição em `COMUNIDADE.md`.
 
 ## Estratégia de alterações
 

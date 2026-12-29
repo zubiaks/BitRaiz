@@ -1,7 +1,14 @@
 # Roadmap
 
-Versão atual: **0.31.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
-Última atualização: 2026-12-24.
+Versão atual: **0.32.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Última atualização: 2026-12-29.
+
+## 0.32.0 — publicado · Conta, login e estado do fórum
+
+- **Texto de login em /meu-espaco:** "Entrar com o GitHub" → "Entrar (GitHub, Google, e-mail ou passkey)", refletindo as várias opções de autenticação disponíveis.
+- **Validação de e-mail nas contribuições:** `POST /api/contribuicoes` rejeita e-mail sem `@`/domínio; `lib/contributions.ts` limpa e-mails inválidos antes de guardar.
+- **CI:** testes de browser (Playwright) salta em ambiente CI (sem display gráfico no runner do GitHub Actions), eliminando falsos positivos.
+- **Deploy:** Vercel produção READY.
 
 ## 0.31.1 — concluído (não publicado) · Limpeza de uploads e eliminação de mídia
 

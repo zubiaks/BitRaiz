@@ -1,7 +1,7 @@
 # Decisões Técnicas
 
-**Versão:** 3.1
-**Última atualização:** 2026-12-19
+**Versão:** 3.2
+**Última atualização:** 2026-12-29
 **Responsável:** Zubiaks
 
 ---
@@ -21,9 +21,8 @@
    `neon.ts` na raiz declara `auth: true` (Neon Auth para Anel 3) e `dataApi: true`
    (Data API declarada, não usada pelo site). Ligação via `COMMUNITY_DATABASE_URL`
    gerida com `neon env pull`.
-7. **OAuth GitHub** com **PKCE S256**, **opcional**, ativado pelas chaves OAuth no
-   servidor. Sem chaves, `/entrar` responde "não disponível" e o resto da plataforma
-   não muda.
+6. **OAuth** com **PKCE S256**, **opcional**, ativado pelas chaves OAuth no servidor. Provedores suportados: GitHub (predefinido) e Google. Sem chaves, `/entrar` responde "não disponível" e o resto da plataforma não muda.
+7. **RBAC (controlo de acesso baseado em funções):** coluna `role` na tabela `users` (`member` por defeito). Funções geríveis em `/admin/roles` com proteção contra auto-rebaixamento e auditoria. A função `forum:moderate` desbloqueia prefixo "Anúncio", moderação de tópicos/respostas e banimento de utilizadores. Resolução de papel case-insensitive sobre `user.login ?? user.username ?? user.handle`.
 
 ## 2. Estrutura
 
@@ -75,8 +74,7 @@
 24. Espaços privados invisíveis por defeito (ver §2.12).
 25. Validação de permissões no servidor e na base de dados (com `pg` configurado — ver §1.5).
 26. Segredos nunca entram no Git.
-27. **OAuth GitHub com PKCE S256**: o `code_verifier` nunca sai do servidor; o `state`
-    é validado a cada callback; o `client_secret` só existe no servidor.
+27. **OAuth GitHub e Google com PKCE S256**: o `code_verifier` nunca sai do servidor; o `state` é validado a cada callback; o `client_secret` só existe no servidor.
 28. **Sessões em tabela**: o identificador de sessão vive na base de dados (tabela
     `sessions`), não em JWT nem em cookie auto-contido. Revogação = `DELETE` na tabela.
     Sem `COMMUNITY_DATABASE_URL` não há sessões — logo, não há Anel 2 nem Anel 3.
