@@ -109,6 +109,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const email = typeof data.email === "string" ? data.email.trim() : "";
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return Response.json(
+      { ok: false, error: "E-mail inválido." },
+      { status: 400 },
+    );
+  }
   const honeypot = typeof data.website === "string" ? data.website : "";
   if (honeypot) {
     // Bot: responde 200 sem guardar nada, para não dar sinal.

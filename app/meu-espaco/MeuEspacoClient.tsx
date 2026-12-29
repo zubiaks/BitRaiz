@@ -285,8 +285,9 @@ export default function MeuEspacoClient() {
           <p className={styles.empty}>
             Sem conta, os favoritos ficam neste browser — e é assim que continua
             a ser para quem não quiser entrar.{" "}
-            <Link href="/entrar?voltar=/meu-espaco">Entrar com o GitHub</Link>{" "}
-            copia-os para a conta, sem apagar nada daqui.
+            <Link href="/entrar?voltar=/meu-espaco">Entrar</Link>{" "}
+            (GitHub, Google, e-mail ou passkey) copia-os para a conta, sem apagar
+            nada daqui.
           </p>
         ) : conta.signedIn ? (
           <div className={styles.accountBox}>

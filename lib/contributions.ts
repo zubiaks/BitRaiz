@@ -140,7 +140,11 @@ export function normalise(raw: unknown): StoredContribution | null {
     type,
     status,
     author: asString(entry.author, CONTRIBUTION_LIMITS.author) || "Anónimo",
-    email: asString(entry.email, CONTRIBUTION_LIMITS.email),
+    email: (() => {
+      const value = asString(entry.email, CONTRIBUTION_LIMITS.email);
+      if (!value) return "";
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? value : "";
+    })(),
     target: asString(entry.target, CONTRIBUTION_LIMITS.target),
     title,
     body,
