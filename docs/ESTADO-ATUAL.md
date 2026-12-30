@@ -26,7 +26,7 @@
 - **Laboratórios (`content/laboratorios`):** laboratórios práticos
 - **Recursos (`content/recursos`):** recursos verificados
 - **Projetos (`content/projetos`):** projetos publicados
-- **Migrações:** `0001` a `0034`
+- **Migrações:** `0001` a `0035`
 - **Manifesto:** 660 entradas
 
 <!-- REPO-SUMMARY:END -->
