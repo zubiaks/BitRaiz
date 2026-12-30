@@ -43,6 +43,16 @@ A migração `0005_forum` introduz as estruturas do fórum da turma:
 - **Respostas:** `forum_replies` — resposta a um tópico, autor opcional, carimbo de criação.
 - Índices por categoria, estado resolvido e tópico de resposta.
 
+## Pontos e Recompensas (`0036_user_points_rewards`)
+
+A migração `0036_user_points_rewards` separa o karma de reputação permanente de um saldo gastável `points` na tabela `users` (com `NOT NULL DEFAULT 0`), e cria três tabelas:
+
+- **`point_transactions`** — registo imutável de cada movimentação (`id`, `user_id`, `amount`, `type` = ação, `reference_id`, `reference_type`). O helper `awardPointsAndKarma` (`lib/auth/points.ts`) insere aqui e atualiza `users.points` / `users.karma` em transação; erros são silenciosos para não falhar a ação principal.
+- **`rewards`** — catálogo de recompensas resgatáveis (`id`, `name`, `description`, `cost_points`, `type` como `theme` ou `smiley_pack`, `active`).
+- **`user_reward_redemptions`** — resgates do utilizador (`user_id`, `reward_id`, `points_spent`, `created_at`), com unicidade para evitar duplo resgate.
+
+Ações premiadas: criar tópico (+5 pts / +1 karma), responder (+2 / +1), resposta marcada como solução (+10 / +5). O resgate debita pontos e grava a transação e o resgate; a página `/loja` só é exposta a partir do rank Colaborador (10+ karma).
+
 ## Comandos Úteis
 
 - `npm run db:status`

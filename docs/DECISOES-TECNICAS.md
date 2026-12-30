@@ -102,3 +102,40 @@ não LCP. `loading="lazy"` e `decoding="async"` **não** previnem CLS.
     height: auto;
   }
   ```
+
+## 7. Pontos, Recompensas e Loja
+
+**Decisão:** separar `karma` (reputação permanente, nunca se gasta) de `points`
+(saldo gastável para recompensas) na tabela `users`, com registo imutável em
+`point_transactions` (migration `0036_user_points_rewards`).
+
+**Contexto:** antes, o fórum incrementava apenas `karma`. Uma loja exigia um
+saldo gastável distinto da reputação; misturá-los permitiria "gastar" reputação.
+
+**Regras ativas:**
+
+- `awardPointsAndKarma` (`lib/auth/points.ts`) é o único caminho de escrita de
+  pontos/karma: insere `point_transactions` e atualiza `users`. Falhas são
+  silenciosas — nunca falham a ação principal (tópico/resposta/solução).
+- Ações: `forum_topic` (+5/+1), `forum_reply` (+2/+1), `forum_solution` (+10/+5).
+- Resgate (`POST /api/rewards/redeem`) valida saldo, debita `points`, insere
+  `point_transactions` (tipo `redeem`) e `user_reward_redemptions`; duplo resgate
+  da mesma recompensa é bloqueado.
+- Recompensas são extensíveis via catálogo `rewards` + `lib/smiles.ts` para packs
+  de smiles; temas resgatáveis aplicam-se em `localStorage`.
+- A loja (`/loja`) só é exposta a partir do rank Colaborador (10+ karma);
+  a verificação de acesso é no servidor.
+
+## 8. Temas e Fundos de Página
+
+**Decisão:** tema armazenado em `localStorage` (`bitraiz_theme`) com valores
+`light`/`dark`/`ambar` (`ambar` renomeado de "noite"); o tema `ambar` é visível
+apenas para administradores, com filtragem por `role` no `ThemeToggle`.
+
+**Contexto:** o tema "noite" existia mas não se distinguia visualmente do escuro.
+Renomeá-lo para `ambar` e refinar a paleta resolve a ambiguidade; esconder `ambar`
+de não-administradores evita que recebam uma aparência fora do seu papel.
+
+**Regra ativa:** o `ThemeToggle` aceita `userRole`; não-administradores só veem
+`light`/`dark`, administradores veem também `ambar`. O `PageBackgroundsSelector`
+em `/definicoes` persiste fundos distintos por tema em `localStorage`.

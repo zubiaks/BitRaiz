@@ -3,6 +3,14 @@
 Versão atual: **0.32.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
 Última atualização: 2026-12-30.
 
+## 0.32.2 — publicado · Loja de recompensas, pontos gastáveis e tema ambar
+
+- **Sistema de pontos:** karma (reputação permanente) separado de `points` (saldo gastável). Migration `0036_user_points_rewards` adiciona a coluna `points` e as tabelas `point_transactions`, `rewards` e `user_reward_redemptions`. Helper `awardPointsAndKarma` em `lib/auth/points.ts` premia criar tópico (+5/+1), responder (+2/+1) e resposta marcada como solução (+10/+5), sem falhar a ação principal.
+- **Loja (`/loja`):** visível a partir do rank Colaborador (10+ karma). API `GET /api/rewards` e `POST /api/rewards/redeem` validam saldo, debitam pontos e registem transação/resgate. `scripts/seed-rewards.mjs` insere as recompensas iniciais (incluindo `tema_ambar` 500 pts e pack `pack_camada_zero` 300 pts).
+- **Packs de smiles extensíveis:** `lib/smiles.ts` com `SMILEY_PACKS`, desbloqueio por `localStorage` e secção "Loja (desbloqueado)" no `EmojiPickerPopover`.
+- **Tema ambar:** renomeado de "noite"; visível apenas para administradores (filtragem por `role` no `ThemeToggle`). Seletor de fundos de página (`PageBackgroundsSelector`) em `/definicoes` guarda claro/escuro/ambar em `localStorage`.
+- **Navegação:** nova área `loja` em `lib/area.ts` / `areaIcons.tsx` e link no `SiteHeader`.
+
 ## 0.32.1 — publicado · Correção de alinhamento da lista de tópicos do fórum
 
 - **Fórum:** colunas `Respostas`, `Vistas` e `Última mensagem` da lista de tópicos (`ThreadRow`) alinhadas cada uma na sua célula do grid.

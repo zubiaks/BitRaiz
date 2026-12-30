@@ -13,8 +13,11 @@
 - **Espaços fechados (Anel 3):** grupos por convite, materiais em Markdown, visibilidade `noindex` + 404 genérico para não-membros. CLI `npm run espaco` para criar espaços e gerar convites.
 - **O meu espaço:** favoritos no browser e/ou na conta, tema, histórico, coleções, exportação/importação de progresso.
 - **Contribuições (`/contribuir`, `/contribuir/mural`):** formulário sem conta para erros, correções e sugestões; mural mostra apenas contribuições `Aceite`; e-mail nunca publicado.
-- **Base de dados:** migrações `0001_esquema_inicial` a `0034_user_ban` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
-- **Identidade visual por área:** `lib/area.ts` define temas de marca por área (wiki ciano, recursos verde, laboratórios âmbar, projetos roxo, fórum rosa, espaços teal, pessoal azul).
+- **Sistema de pontos (`/loja`):** karma é reputação permanente; `points` é o saldo gastável. Ações do fórum premiadas com pontos+karma (`awardPointsAndKarma` em `lib/auth/points.ts`): criar tópico (+5/+1), responder (+2/+1), resposta marcada como solução (+10/+5). Recompensas resgatáveis via `/api/rewards` e `/api/rewards/redeem` (migration `0036_user_points_rewards`).
+- **Loja (`/loja`):** visível a partir do rank Colaborador (10+ karma); lista recompensas (tema, packs de smiles, etc.), mostra saldo de pontos e executa resgate com validação de saldo. Packs de smiles extensíveis em `lib/smiles.ts` (pack `pack_camada_zero` com 🧬 e ⚡).
+- **Tema e fundos de página:** temas `light`/`dark`/`ambar` (ambar renomeado de "noite"); o tema `ambar` é visível apenas para administradores (filtragem por `role` no `ThemeToggle`). Seletor de fundos de página (`PageBackgroundsSelector`) em `/definicoes` guarda os fundos de claro/escuro/ambar em `localStorage`.
+- **Base de dados:** migrações `0001_esquema_inicial` a `0036_user_points_rewards` aplicadas no Neon e validadas sobre `Dialect` / `MemoryDialect`. Neon Auth e Data API declarados em `neon.ts`.
+- **Identidade visual por área:** `lib/area.ts` define temas de marca por área (wiki ciano, recursos verde, laboratórios âmbar, projetos roxo, fórum rosa, espaços teal, pessoal azul, loja laranja).
 
 ## Métricas do Repositório
 
@@ -26,8 +29,8 @@
 - **Laboratórios (`content/laboratorios`):** laboratórios práticos
 - **Recursos (`content/recursos`):** recursos verificados
 - **Projetos (`content/projetos`):** projetos publicados
-- **Migrações:** `0001` a `0035`
-- **Manifesto:** 660 entradas
+- **Migrações:** `0001` a `0036`
+- **Manifesto:** 683 entradas
 
 <!-- REPO-SUMMARY:END -->
 

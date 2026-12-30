@@ -435,6 +435,7 @@
 ./docs/atualizacoes/BRAINSTORM-0.8.0.md
 ./docs/atualizacoes/PROPOSTA-CET.md
 ./docs/atualizacoes/v0.18.0.md
+./docs/atualizacoes/v0.32.2.md
 ./docs/legal/CODIGO-DE-CONDUTA.md
 ./docs/legal/POLITICA-DE-COOKIES.md
 ./docs/legal/POLITICA-DE-PRIVACIDADE.md
