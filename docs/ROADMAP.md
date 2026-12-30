@@ -1,7 +1,11 @@
 # Roadmap
 
-Versão atual: **0.32.0** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
-Última atualização: 2026-12-29.
+Versão atual: **0.32.1** (ver [ESTADO-ATUAL.md](./ESTADO-ATUAL.md)).
+Última atualização: 2026-12-30.
+
+## 0.32.1 — publicado · Correção de alinhamento da lista de tópicos do fórum
+
+- **Fórum:** colunas `Respostas`, `Vistas` e `Última mensagem` da lista de tópicos (`ThreadRow`) alinhadas cada uma na sua célula do grid.
 
 ## 0.32.0 — publicado · Conta, login e estado do fórum
 

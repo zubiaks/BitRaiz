@@ -1,7 +1,7 @@
 # Estado Atual — BitRaiz
 
-- **Versão do pacote:** ver `package.json` (`0.32.0`)
-- **Data de referência:** 2026-12-29
+- **Versão do pacote:** ver `package.json` (`0.32.1`)
+- **Data de referência:** 2026-12-30
 - **Responsável:** Equipa BitRaiz
 
 ## Resumo Operacional
@@ -20,7 +20,7 @@
 
 <!-- REPO-SUMMARY:START -->
 
-- **Versão:** `0.32.0`
+- **Versão:** `0.32.1`
 - **Branch / Commit:** `main`
 - **Wiki (`content/wiki`):** artigos publicados
 - **Laboratórios (`content/laboratorios`):** laboratórios práticos

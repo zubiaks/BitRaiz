@@ -9,6 +9,12 @@ plataforma e para quem a mantém — não quantos ficheiros foram tocados. Núme
 de testes e de páginas vivem no `output` do `npm run check`, onde não ficam
 desatualizados.
 
+## [0.32.1] — 2026-12-30
+
+### Corrigido
+
+- **Fórum:** colunas `Respostas`, `Vistas` e `Última mensagem` da lista de tópicos (`ThreadRow`) alinhadas cada uma na sua célula do grid. Antes, ambas as métricas ficavam amontoadas na coluna de respostas e a última mensagem ocupava a coluna errada, deixando a coluna de 13 rem vazia.
+
 ## [0.32.0] — 2026-12-29
 
 ### Acrescentado
