@@ -154,6 +154,8 @@
 ./app/api/mensagens/route.ts
 ./app/api/progresso/sync/route.test.ts
 ./app/api/progresso/sync/route.ts
+./app/api/rewards/redeem/route.ts
+./app/api/rewards/route.ts
 ./app/blogs/BlogsPage.module.css
 ./app/blogs/[...slug]/BlogArticle.module.css
 ./app/blogs/[...slug]/page.tsx
@@ -192,6 +194,8 @@
 ./app/laboratorios/page.module.css
 ./app/laboratorios/page.tsx
 ./app/layout.tsx
+./app/loja/Loja.module.css
+./app/loja/page.tsx
 ./app/mensagens/[conversaId]/page.tsx
 ./app/mensagens/page.tsx
 ./app/meu-espaco/MeuEspaco.module.css
@@ -311,6 +315,8 @@
 ./components/personal/LabProgress.module.css
 ./components/personal/LabProgress.tsx
 ./components/personal/NickSettings.tsx
+./components/personal/PageBackgroundsSelector.module.css
+./components/personal/PageBackgroundsSelector.tsx
 ./components/personal/PersonalProvider.tsx
 ./components/personal/StudyChecklist.tsx
 ./components/personal/StudySettingsCard.tsx
@@ -470,6 +476,7 @@
 ./lib/auth/index.ts
 ./lib/auth/permissions.test.ts
 ./lib/auth/permissions.ts
+./lib/auth/points.ts
 ./lib/auth/prune.test.ts
 ./lib/auth/prune.ts
 ./lib/auth/rate-limit.ts
@@ -600,6 +607,7 @@
 ./lib/site-url.ts
 ./lib/site.test.ts
 ./lib/site.ts
+./lib/smiles.ts
 ./lib/spaces/index.ts
 ./lib/spaces/store.ts
 ./lib/spaces/stores/postgres-spaces.test.ts
@@ -659,6 +667,7 @@
 ./scripts/repo-summary.mjs
 ./scripts/revisao.mjs
 ./scripts/seed-forum-topics.mjs
+./scripts/seed-rewards.mjs
 ./scripts/ts-alias-loader.mjs
 ./skills-lock.json
 ./tests/content-fixtures.ts

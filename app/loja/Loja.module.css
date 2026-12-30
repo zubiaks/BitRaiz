@@ -49,7 +49,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .rewardCard:hover {
@@ -114,7 +116,9 @@
   background: transparent;
   color: inherit;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .redeemBtn:hover:not(:disabled) {
