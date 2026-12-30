@@ -77,48 +77,48 @@
   color-scheme: dark;
   scrollbar-color: var(--border) var(--bg-deep);
 
-  --bg: #1b140d;
-  --bg-deep: #140e09;
-  --surface-low: #241b12;
-  --surface: #2d2215;
-  --surface-raised: #372a1a;
-  --surface-overlay: #2c2216;
+  --bg: #2a1f10;
+  --bg-deep: #20170c;
+  --surface-low: #3d2f18;
+  --surface: #4a381d;
+  --surface-raised: #5c4424;
+  --surface-overlay: #3d2f18;
 
-  --text: #f5e8d0;
+  --text: #f7e8d0;
   --muted: #c9a878;
   --subtle: #a68555;
 
   /* Cores de marca: âmbar quente, sem azul. */
-  --brand: #d4a373;
-  --brand-secondary: #e8b95c;
-  --blue: #b48a3a;
+  --brand: #e8b95c;
+  --brand-secondary: #f0c87c;
+  --blue: #c9a878;
   --cyan: #a68555;
 
-  --wiki: #d4a373;
+  --wiki: #e8b95c;
   --resources: #a3854d;
   --labs: #c9a878;
-  --projects: #b48a3a;
-  --community: #d4a373;
+  --projects: #c9a878;
+  --community: #e8b95c;
   --spaces: #a68555;
 
   --editorial-accent: #e8b95c;
-  --editorial-ink: #f5e8d0;
+  --editorial-ink: #f7e8d0;
   --review-positive: #a68555;
   --review-negative: #c96b45;
 
-  --border: #5d4a2e;
-  --border-soft: #4a3a20;
-  --focus: #f5e8d0;
+  --border: #7c5e33;
+  --border-soft: #5d4a2e;
+  --focus: #f7e8d0;
   --danger: #c96b45;
   --success: #a68555;
 
-  --link: #e8b95c;
-  --link-hover: #f5d8a0;
+  --link: #f0c87c;
+  --link-hover: #f7e8d0;
 
   --on-brand: #1b140d;
 
-  --shadow-sm: 0 0.75rem 2rem rgb(0 0 0 / 35%);
-  --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 45%);
+  --shadow-sm: 0 0.75rem 2rem rgb(0 0 0 / 40%);
+  --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 50%);
 }
 
 /* ··· Preferência do sistema nunca escolhe night: night é uma escolha
@@ -136,7 +136,7 @@
   }
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
+  :root:not([data-theme="dark"]):not([data-theme="night"]) {
     color-scheme: light;
     scrollbar-color: var(--border) var(--bg-deep);
 

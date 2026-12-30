@@ -62,7 +62,7 @@ function readChoice(): ThemeChoice {
     const raw =
       window.localStorage.getItem(THEME_KEY) ??
       window.localStorage.getItem(LEGACY_STORAGE_KEYS.theme);
-    return raw === "light" || raw === "dark" || raw === "auto" ? raw : "auto";
+    return raw === "light" || raw === "dark" || raw === "auto" || raw === "night" ? raw : "auto";
   } catch {
     return "auto";
   }
