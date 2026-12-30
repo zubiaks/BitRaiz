@@ -1324,6 +1324,75 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0036_user_points_rewards",
+    async up(db) {
+      // Pontos gastáveis (separados do karma de reputação permanente).
+      await db.query(`
+        alter table users
+          add column if not exists points integer not null default 0
+      `);
+
+      // Histórico de transações de pontos (ganho e gasto).
+      await db.query(`
+        create table if not exists point_transactions (
+          id text primary key,
+          user_id uuid not null,
+          amount integer not null,
+          type text not null,
+          reference_id text,
+          reference_type text,
+          created_at timestamptz not null default now()
+        )
+      `);
+      await db.query(`
+        create index if not exists point_transactions_user_id_idx
+          on point_transactions(user_id)
+      `);
+      await db.query(`
+        create index if not exists point_transactions_created_at_idx
+          on point_transactions(created_at desc)
+      `);
+
+      // Catálogo de recompensas trocáveis por pontos.
+      await db.query(`
+        create table if not exists rewards (
+          id text primary key,
+          name text not null,
+          description text,
+          cost integer not null,
+          type text not null,
+          config jsonb,
+          active boolean not null default true,
+          created_at timestamptz not null default now()
+        )
+      `);
+      await db.query(`
+        create index if not exists rewards_active_idx on rewards(active)
+      `);
+
+      // Resgates de recompensas por utilizador.
+      await db.query(`
+        create table if not exists user_reward_redemptions (
+          id text primary key,
+          user_id uuid not null,
+          reward_id text not null,
+          points_spent integer not null,
+          redeemed_at timestamptz not null default now(),
+          fulfilled boolean not null default false,
+          fulfilled_at timestamptz
+        )
+      `);
+      await db.query(`
+        create index if not exists user_reward_redemptions_user_id_idx
+          on user_reward_redemptions(user_id)
+      `);
+      await db.query(`
+        create index if not exists user_reward_redemptions_reward_id_idx
+          on user_reward_redemptions(reward_id)
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

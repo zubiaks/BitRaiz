@@ -48,6 +48,7 @@ describe("MemoryDialect", () => {
       "0033_forum_category_colors",
       "0034_forum_thread_views",
       "0035_forum_integrity",
+      "0036_user_points_rewards",
     ]);
 
     const again = await migrate(db);
@@ -88,6 +89,7 @@ describe("MemoryDialect", () => {
       "0033_forum_category_colors",
       "0034_forum_thread_views",
       "0035_forum_integrity",
+      "0036_user_points_rewards",
     ]);
   });
 

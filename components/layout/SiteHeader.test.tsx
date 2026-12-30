@@ -36,6 +36,7 @@ const defaultUser: {
   id: string;
   displayName: string;
   avatarUrl: string | null;
+  role: string | null;
 } | null = null;
 
 describe("components/layout/SiteHeader", () => {
@@ -113,6 +114,7 @@ describe("components/layout/SiteHeader", () => {
       id: "user-1",
       displayName: "Ana",
       avatarUrl: null,
+      role: "member",
     };
 
     render(<SiteHeader user={user} />);
@@ -132,6 +134,7 @@ describe("components/layout/SiteHeader", () => {
       id: "user-1",
       displayName: "Ana",
       avatarUrl: null,
+      role: "member",
     };
 
     mockFetch.mockResolvedValue(Response.json({ ok: true }));
@@ -164,6 +167,7 @@ describe("components/layout/SiteHeader", () => {
       id: "user-1",
       displayName: "Ana",
       avatarUrl: null,
+      role: "member",
     };
 
     mockFetch.mockResolvedValue(

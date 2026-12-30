@@ -23,6 +23,7 @@ function user(overrides: Partial<StoredUser> = {}): StoredUser {
     bio: null,
     signature: null,
     karma: 0,
+    points: 0,
     createdAt: "2026-12-09T10:00:00.000Z",
     provider: "github",
     providerId: "4242",

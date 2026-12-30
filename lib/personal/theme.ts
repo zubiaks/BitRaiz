@@ -20,10 +20,10 @@ import { LEGACY_STORAGE_KEYS, STORAGE_KEYS } from "@/lib/site";
 
 export const THEME_KEY = STORAGE_KEYS.theme;
 
-export type ThemeChoice = "auto" | "dark" | "light" | "night";
+export type ThemeChoice = "auto" | "dark" | "light" | "ambar";
 
 /** Valor aplicado ao atributo `data-theme` do <html>. Nunca é "auto". */
-export type ResolvedTheme = "dark" | "light" | "night";
+export type ResolvedTheme = "dark" | "light" | "ambar";
 
 export function resolveTheme(
   choice: ThemeChoice,
@@ -31,7 +31,7 @@ export function resolveTheme(
 ): ResolvedTheme {
   if (choice === "light") return "light";
   if (choice === "dark") return "dark";
-  if (choice === "night") return "night";
+  if (choice === "ambar") return "ambar";
   return prefersLight ? "light" : "dark";
 }
 
@@ -45,7 +45,7 @@ export function resolveTheme(
  */
 export const THEME_SCRIPT = `(function(){try{
 var raw=localStorage.getItem('${THEME_KEY}')||localStorage.getItem('${LEGACY_STORAGE_KEYS.theme}');
-var choice=raw==='light'||raw==='dark'||raw==='auto'||raw==='night'?raw:'auto';
+var choice=raw==='light'||raw==='dark'||raw==='auto'||raw==='ambar'?raw:'auto';
 var light=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;
 var theme=choice==='auto'?(light?'light':'dark'):choice;
 document.documentElement.setAttribute('data-theme',theme);

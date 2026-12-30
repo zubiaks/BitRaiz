@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
+import { awardPointsAndKarma } from "@/lib/auth/points";
 import { getForumThread } from "@/lib/forum";
 import { setForumThreadSolution } from "@/lib/forum";
 import { getForumNotifications } from "@/lib/forum";
@@ -73,7 +74,7 @@ export async function POST(request: Request, context: RouteContext) {
     );
   }
 
-  // Notifica o autor da resposta marcada como solução.
+  // Notifica o autor da resposta marcada como solução e recompensa-o.
   if (postId) {
     const solutionReply = updated.replies.find((r) => r.id === postId);
     if (solutionReply?.authorId && solutionReply.authorId !== user.id) {
@@ -89,6 +90,16 @@ export async function POST(request: Request, context: RouteContext) {
         .catch(() => {
           // Notificações são oportunistas.
         });
+
+      // Recompensa o autor da resposta marcada como solução (+10 pts, +5 karma).
+      await awardPointsAndKarma({
+        userId: solutionReply.authorId,
+        action: "forum_solution",
+        referenceId: postId,
+        referenceType: "reply",
+      }).catch(() => {
+        // Silencioso: não falha a definição da solução.
+      });
     }
   }
 

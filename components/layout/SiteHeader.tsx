@@ -31,12 +31,13 @@ const NAV_ITEMS = [
   { href: "/forum", label: "Fórum" },
   { href: "/blogs", label: "Blogs" },
   { href: "/reviews", label: "Reviews" },
+  { href: "/loja", label: "Loja" },
 ] as const;
 
 export default function SiteHeader({
   user,
 }: {
-  user: { id: string; displayName: string; avatarUrl: string | null } | null;
+  user: { id: string; displayName: string; avatarUrl: string | null; role?: string | null | undefined } | null;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -149,7 +150,7 @@ export default function SiteHeader({
         </nav>
 
         <div className={styles.trailing}>
-          <ThemeToggle compact />
+          <ThemeToggle compact userRole={user?.role ?? "member"} />
           {user ? <NotificationBell initialUnread={0} /> : null}
           <button
             ref={toggleRef}

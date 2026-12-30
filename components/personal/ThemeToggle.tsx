@@ -27,10 +27,9 @@ import styles from "./ThemeToggle.module.css";
 const THEME_CHANGE_EVENT = "bitraiz:theme-change";
 
 const OPTIONS: Array<{ value: ThemeChoice; label: string; hint: string }> = [
-  { value: "auto", label: "Sistema", hint: "Segue a definição do sistema" },
   { value: "dark", label: "Escuro", hint: "Fundo escuro, texto claro" },
   { value: "light", label: "Claro", hint: "Fundo claro, texto escuro" },
-  { value: "night", label: "Noite", hint: "Tons âmbar, menos azul para a vista" },
+  { value: "ambar", label: "Ambar", hint: "Tons âmbar profundos, noite quente" },
 ];
 
 function applyTheme(choice: ThemeChoice) {
@@ -62,7 +61,7 @@ function readChoice(): ThemeChoice {
     const raw =
       window.localStorage.getItem(THEME_KEY) ??
       window.localStorage.getItem(LEGACY_STORAGE_KEYS.theme);
-    return raw === "light" || raw === "dark" || raw === "auto" || raw === "night" ? raw : "auto";
+    return raw === "light" || raw === "dark" || raw === "auto" || raw === "ambar" ? raw : "auto";
   } catch {
     return "auto";
   }
@@ -75,16 +74,32 @@ function readChoice(): ThemeChoice {
  */
 export default function ThemeToggle({
   compact = false,
+  userRole = "member",
 }: {
   compact?: boolean;
+  /** Papel do utilizador. Não-admins veem apenas claro/escuro; admins veem também ambar. */
+  userRole?: string;
 }) {
   const groupId = useId();
   const [choice, setChoice] = useState<ThemeChoice>("auto");
   const [ready, setReady] = useState(false);
 
+  const isAdmin = userRole === "admin";
+
+  const options = isAdmin
+    ? OPTIONS
+    : OPTIONS.filter((o) => o.value !== "ambar");
+
   useEffect(() => {
     const sync = () => {
       const current = readChoice();
+      // Não-admin nunca deve ficar com ambar selecionado.
+      if (!isAdmin && current === "ambar") {
+        persistAndApplyTheme("dark");
+        setChoice("dark");
+        setReady(true);
+        return;
+      }
       setChoice(current);
       applyTheme(current);
       setReady(true);
@@ -109,9 +124,10 @@ export default function ThemeToggle({
       window.removeEventListener(THEME_CHANGE_EVENT, sync);
       media.removeEventListener("change", handleSystemChange);
     };
-  }, []);
+  }, [isAdmin]);
 
   function select(next: ThemeChoice) {
+    if (!isAdmin && next === "ambar") return;
     setChoice(next);
     persistAndApplyTheme(next);
   }
@@ -124,7 +140,7 @@ export default function ThemeToggle({
       <legend className={compact ? styles.srOnly : styles.legend}>Tema</legend>
 
       <div className={styles.options}>
-        {OPTIONS.map((option) => (
+        {options.map((option) => (
           <label
             key={option.value}
             className={styles.option}
@@ -137,15 +153,19 @@ export default function ThemeToggle({
               value={option.value}
               checked={choice === option.value}
               onChange={() => select(option.value)}
+              disabled={!isAdmin && option.value === "ambar"}
             />
             <span>{option.label}</span>
+            {!isAdmin && option.value === "ambar" && (
+              <span className={styles.locked}>bloqueado</span>
+            )}
           </label>
         ))}
       </div>
 
       <p className="sr-only" role="status" aria-live="polite">
         {ready
-          ? `Tema: ${choice === "auto" ? "sistema" : choice === "dark" ? "escuro" : choice === "light" ? "claro" : "noite"}.`
+          ? `Tema: ${choice === "dark" ? "escuro" : choice === "light" ? "claro" : "ambar"}.`
           : ""}
       </p>
     </fieldset>

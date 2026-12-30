@@ -129,6 +129,7 @@ export async function GET(request: NextRequest) {
           bio: null,
           signature: null,
           karma: 0,
+          points: 0,
           provider: GOOGLE_PROVIDER,
           providerId: profile.providerId,
         };
@@ -166,6 +167,7 @@ export async function GET(request: NextRequest) {
           bio: null,
           signature: null,
           karma: 0,
+          points: 0,
           provider: GOOGLE_PROVIDER,
           providerId: profile.providerId,
         };

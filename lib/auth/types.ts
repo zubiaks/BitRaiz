@@ -53,6 +53,8 @@ export type AuthUser = {
   rank?: string | null;
   /** Pontos de reputação no fórum (default 0). */
   karma: number;
+  /** Pontos gastáveis para trocar por recompensas (default 0). */
+  points: number;
   /** Papel RBAC do utilizador (default member). */
   role?: string | null;
 };
@@ -111,6 +113,7 @@ export function toAuthUser(user: StoredUser): AuthUser {
     team: user.team ?? null,
     rank: user.rank ?? null,
     karma: user.karma ?? 0,
+    points: user.points ?? 0,
     role: user.role ?? null,
   };
 }

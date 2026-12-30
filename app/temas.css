@@ -66,29 +66,30 @@
 }
 
 /* ============================================================
-   TEMA NOITE (visão noturna — menos azul, tons âmbar)
+   TEMA AMBAR (visão noturna quente — menos azul, tons âmbar profundos)
 
    Para quem lê à noite e quer reduzir a luz azul que cansa a vista.
-   Fundo âmbar profundo, texto creme, marca dourada. Sem ciano elétrico
-   nem azul real: só tons quentes e desaturados.
+   Fundo âmbar escuro em camadas, texto creme, marca dourada quente.
+   Sem ciano elétrico nem azul real: só tons quentes e desaturados,
+   com profundidade nas superfícies e sombras mais marcadas.
    ============================================================ */
 
-:root[data-theme="night"] {
+:root[data-theme="ambar"] {
   color-scheme: dark;
   scrollbar-color: var(--border) var(--bg-deep);
 
-  --bg: #2a1f10;
-  --bg-deep: #20170c;
-  --surface-low: #3d2f18;
-  --surface: #4a381d;
-  --surface-raised: #5c4424;
+  --bg: #1e160b;
+  --bg-deep: #171008;
+  --surface-low: #2c2113;
+  --surface: #3a2c1c;
+  --surface-raised: #4a3a24;
   --surface-overlay: #3d2f18;
 
-  --text: #f7e8d0;
+  --text: #f5e8d0;
   --muted: #c9a878;
   --subtle: #a68555;
 
-  /* Cores de marca: âmbar quente, sem azul. */
+  /* Cores de marca: âmbar quente e dourado, sem azul. */
   --brand: #e8b95c;
   --brand-secondary: #f0c87c;
   --blue: #c9a878;
@@ -117,16 +118,17 @@
 
   --on-brand: #1b140d;
 
-  --shadow-sm: 0 0.75rem 2rem rgb(0 0 0 / 40%);
-  --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 50%);
+  --shadow-sm: 0 0.75rem 2rem rgb(0 0 0 / 45%);
+  --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 55%);
+  --shadow-lg: 0 2rem 5rem rgb(0 0 0 / 65%);
 }
 
-/* ··· Preferência do sistema nunca escolhe night: night é uma escolha
+/* ··· Preferência do sistema nunca escolhe ambar: ambar é uma escolha
    explícita do utilizador. O sistema só resolve entre light e dark. */
 
-/* ··· Contraste reforçado também se aplica ao night. */
+/* ··· Contraste reforçado também se aplica ao ambar. */
 @media (prefers-contrast: more) {
-  :root[data-theme="night"] {
+  :root[data-theme="ambar"] {
     --muted: #f5e8d0;
     --subtle: #e8d8c0;
     --border: #f5e8d0;
@@ -136,7 +138,7 @@
   }
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]):not([data-theme="night"]) {
+  :root:not([data-theme="dark"]):not([data-theme="ambar"]) {
     color-scheme: light;
     scrollbar-color: var(--border) var(--bg-deep);
 

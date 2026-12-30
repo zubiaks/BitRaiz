@@ -88,8 +88,8 @@ export function isArticleRead(progress: ArticleProgress | undefined): boolean {
 
 /** Preferências que mudam a experiência. */
 export type PersonalPreferences = {
-  /** «auto» segue o sistema operativo. */
-  theme: "auto" | "dark" | "light";
+  /** «auto» segue o sistema operativo. «ambar» é o tema de visão noturna quente. */
+  theme: "auto" | "dark" | "light" | "ambar";
   /** Mostrar só conteúdo de Iniciação / Intermédio / Avançado. */
   level: "todos" | "Iniciação" | "Intermédio" | "Avançado";
   /** Ocultar da lista de recursos as plataformas que não usa. */
@@ -256,7 +256,7 @@ export function normaliseState(raw: unknown): PersonalState {
     : [];
 
   const prefs = (data.preferences ?? {}) as Record<string, unknown>;
-  const theme = ["auto", "dark", "light"].includes(String(prefs.theme))
+  const theme = ["auto", "dark", "light", "ambar"].includes(String(prefs.theme))
     ? (prefs.theme as PersonalPreferences["theme"])
     : "auto";
   const level = ["todos", "Iniciação", "Intermédio", "Avançado"].includes(

@@ -57,8 +57,11 @@ const CATEGORIES = [
 
 export default function EmojiPickerPopover({
   onInsert,
+  unlockedSmiles = [],
 }: {
   onInsert: (emoji: string) => void;
+  /** Smiles adicionais desbloqueados pelo utilizador (via loja). */
+  unlockedSmiles?: string[];
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -117,6 +120,27 @@ export default function EmojiPickerPopover({
               </div>
             </section>
           ))}
+          {unlockedSmiles.length > 0 && (
+            <section key="loja">
+              <h2 className={styles.title}>Loja (desbloqueado)</h2>
+              <div className={styles.grid}>
+                {unlockedSmiles.map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    className={styles.emoji}
+                    aria-label={`Inserir ${emoji}`}
+                    onClick={() => {
+                      onInsert(emoji);
+                      setOpen(false);
+                    }}
+                  >
+                    {emoji}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       ) : null}
     </div>

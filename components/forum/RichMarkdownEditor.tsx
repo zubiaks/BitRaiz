@@ -16,6 +16,7 @@ import {
 } from "@/lib/forum/editor";
 import ClientMarkdownPreview from "./ClientMarkdownPreview";
 import EmojiPickerPopover from "./EmojiPickerPopover";
+import { getUnlockedSmileySmiles } from "@/lib/smiles";
 import styles from "./RichMarkdownEditor.module.css";
 
 type UploadResult = { url: string; key: string };
@@ -102,6 +103,9 @@ export default function RichMarkdownEditor({
   const [imageUrl, setImageUrl] = useState("");
   const [showVideoUrl, setShowVideoUrl] = useState(false);
   const [videoUrl, setVideoUrl] = useState("");
+  const [unlockedSmiles, _setUnlockedSmiles] = useState<string[]>(() =>
+    getUnlockedSmileySmiles(),
+  );
 
   useEffect(() => {
     valueRef.current = value;
@@ -721,7 +725,7 @@ export default function RichMarkdownEditor({
           </button>
         </div>
 
-        <EmojiPickerPopover onInsert={insertText} />
+        <EmojiPickerPopover onInsert={insertText} unlockedSmiles={unlockedSmiles} />
 
         <div className={styles.actions}>
           <div

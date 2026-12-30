@@ -255,6 +255,12 @@
   color: var(--muted);
 }
 
+.topicsHead > span:nth-child(2),
+.topicsHead > span:nth-child(3),
+.topicsHead > span:nth-child(4) {
+  text-align: center;
+}
+
 .topicRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 5rem 5rem 13rem;
@@ -405,7 +411,7 @@
 
 .threadLast {
   font-size: 0.8rem;
-  text-align: right;
+  text-align: center;
   opacity: 0.85;
 }
 

@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
+import { awardPointsAndKarma } from "@/lib/auth/points";
 import { appendAuditEntry } from "@/lib/admin/audit";
 import { getPostgresDialect } from "@/lib/db/postgres";
 import { createForumThread, getForumThreads } from "@/lib/forum";
@@ -193,14 +194,15 @@ export async function POST(request: Request) {
     // Não falha a criação do tópico se a marcação de anexos falhar.
   });
 
-  // Recompensa de karma por criar tópico (+1).
-  await (
-    await getPostgresDialect()
-  )
-    .query("update users set karma = karma + 1 where id = $1", [user.id])
-    .catch(() => {
-      // Silencioso: não falha a criação do tópico.
-    });
+  // Recompensa de pontos e karma por criar tópico.
+  await awardPointsAndKarma({
+    userId: user.id,
+    action: "forum_topic",
+    referenceId: result.thread.id,
+    referenceType: "topic",
+  }).catch(() => {
+    // Silencioso: não falha a criação do tópico.
+  });
 
   if (data.announceInStaff) {
     await appendAuditEntry({

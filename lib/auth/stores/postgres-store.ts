@@ -41,6 +41,7 @@ function toUser(row: Record<string, unknown>): StoredUser {
     team: row.team == null ? null : String(row.team),
     rank: row.rank == null ? null : String(row.rank),
     karma: typeof row.karma === "number" ? row.karma : Number(row.karma ?? 0),
+    points: typeof row.points === "number" ? row.points : Number(row.points ?? 0),
     role: row.role == null ? null : String(row.role),
     createdAt: toIso(row.created_at),
     provider: row.provider as AuthProvider,
@@ -85,8 +86,8 @@ export class PostgresAuthStore implements AuthStore {
       ? "id, handle, nick, display_name, email, avatar_url, created_at, provider, provider_id, role"
       : "id, handle, display_name, email, avatar_url, created_at, provider, provider_id, role";
     const ext = withNick
-      ? "id, handle, nick, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id, role"
-      : "id, handle, display_name, email, avatar_url, bio, signature, team, rank, karma, created_at, provider, provider_id, role";
+      ? "id, handle, nick, display_name, email, avatar_url, bio, signature, team, rank, karma, points, created_at, provider, provider_id, role"
+      : "id, handle, display_name, email, avatar_url, bio, signature, team, rank, karma, points, created_at, provider, provider_id, role";
     return (await this.hasExtendedUserColumns()) ? ext : base;
   }
 
@@ -155,13 +156,14 @@ export class PostgresAuthStore implements AuthStore {
       if (withNick) {
         await this.db.query(
           `update users
-              set display_name = $1, email = $2, avatar_url = $3, karma = $4, nick = $5, updated_at = now()
-            where id = $6`,
+              set display_name = $1, email = $2, avatar_url = $3, karma = $4, points = $5, nick = $6, updated_at = now()
+            where id = $7`,
           [
             user.displayName,
             nextEmail,
             user.avatarUrl,
             user.karma ?? 0,
+            user.points ?? 0,
             nextNick,
             existing.id,
           ],
@@ -169,13 +171,14 @@ export class PostgresAuthStore implements AuthStore {
       } else {
         await this.db.query(
           `update users
-              set display_name = $1, email = $2, avatar_url = $3, karma = $4, updated_at = now()
-            where id = $5`,
+              set display_name = $1, email = $2, avatar_url = $3, karma = $4, points = $5, updated_at = now()
+            where id = $6`,
           [
             user.displayName,
             nextEmail,
             user.avatarUrl,
             user.karma ?? 0,
+            user.points ?? 0,
             existing.id,
           ],
         );
@@ -197,8 +200,8 @@ export class PostgresAuthStore implements AuthStore {
     if (withNick) {
       await this.db.query(
         `insert into users
-           (id, handle, nick, display_name, email, avatar_url, karma, provider, provider_id)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+           (id, handle, nick, display_name, email, avatar_url, karma, points, provider, provider_id)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
         [
           user.id,
           handle,
@@ -207,6 +210,7 @@ export class PostgresAuthStore implements AuthStore {
           user.email,
           user.avatarUrl,
           user.karma ?? 0,
+          user.points ?? 0,
           user.provider,
           user.providerId,
         ],
@@ -214,8 +218,8 @@ export class PostgresAuthStore implements AuthStore {
     } else {
       await this.db.query(
         `insert into users
-           (id, handle, display_name, email, avatar_url, karma, provider, provider_id)
-         values ($1, $2, $3, $4, $5, $6, $7, $8)`,
+           (id, handle, display_name, email, avatar_url, karma, points, provider, provider_id)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
         [
           user.id,
           handle,
@@ -223,13 +227,14 @@ export class PostgresAuthStore implements AuthStore {
           user.email,
           user.avatarUrl,
           user.karma ?? 0,
+          user.points ?? 0,
           user.provider,
           user.providerId,
         ],
       );
     }
 
-    return { ...user, handle, nick, karma: user.karma ?? 0 };
+    return { ...user, handle, nick, karma: user.karma ?? 0, points: user.points ?? 0 };
   }
 
   /** Define ou altera o nick publico do utilizador. Devolve o nick gravado. */

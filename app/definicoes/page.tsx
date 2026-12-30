@@ -8,6 +8,7 @@ import { googleConfig } from "@/lib/auth/google";
 import StudySettingsCard from "@/components/personal/StudySettingsCard";
 import ThemeToggle from "@/components/personal/ThemeToggle";
 import NotificationPreferences from "@/components/forum/NotificationPreferences";
+import PageBackgroundsSelector from "@/components/personal/PageBackgroundsSelector";
 import { authEnabled, currentUser } from "@/lib/auth";
 import { SITE } from "@/lib/site";
 
@@ -36,9 +37,19 @@ export default async function DefinicoesPage() {
       <div className="stack">
         <section aria-labelledby="definicoes-tema">
           <h2 id="definicoes-tema">Tema</h2>
-          <p>Escolhe entre seguir o sistema, modo escuro ou modo claro.</p>
+          <p>Escolhe entre modo escuro, modo claro ou visão noturna quente.</p>
           <ThemeToggle />
         </section>
+
+        {authEnabled() && user ? (
+          <section aria-labelledby="definicoes-fundos">
+            <h2 id="definicoes-fundos">Fundos da página</h2>
+            <p>
+              Escolhe quais fundos queres ver disponíveis no topo da página.
+            </p>
+            <PageBackgroundsSelector />
+          </section>
+        ) : null}
 
         <StudySettingsCard />
 

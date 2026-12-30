@@ -242,6 +242,7 @@ export async function signInWithMagicLink(
       bio: null,
       signature: null,
       karma: 0,
+      points: 0,
       provider: "magic_link",
       providerId: normalized,
     });

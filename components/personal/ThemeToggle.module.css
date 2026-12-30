@@ -88,3 +88,11 @@
   cursor: progress;
   opacity: 0.6;
 }
+
+.locked {
+  margin-left: 0.35rem;
+  font-size: 0.62rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

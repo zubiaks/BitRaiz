@@ -5,6 +5,8 @@ describe("lib/personal/theme", () => {
   it("uma escolha explícita ganha à preferência do sistema", () => {
     expect(resolveTheme("light", false)).toBe("light");
     expect(resolveTheme("dark", true)).toBe("dark");
+    expect(resolveTheme("ambar", true)).toBe("ambar");
+    expect(resolveTheme("ambar", false)).toBe("ambar");
   });
 
   it("«auto» segue o sistema", () => {
@@ -34,5 +36,6 @@ describe("lib/personal/theme", () => {
     expect(THEME_SCRIPT).toContain("'light'");
     expect(THEME_SCRIPT).toContain("'dark'");
     expect(THEME_SCRIPT).toContain("'auto'");
+    expect(THEME_SCRIPT).toContain("'ambar'");
   });
 });

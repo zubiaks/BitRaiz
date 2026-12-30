@@ -336,6 +336,7 @@ export class PostgresMessagesStore implements MessagesStore {
       bio: null,
       signature: null,
       karma: 0,
+      points: 0,
     };
   }
 }
