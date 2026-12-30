@@ -472,6 +472,7 @@
 ./lib/auth/permissions.ts
 ./lib/auth/prune.test.ts
 ./lib/auth/prune.ts
+./lib/auth/rate-limit.ts
 ./lib/auth/resolve.test.ts
 ./lib/auth/resolve.ts
 ./lib/auth/session-subject.ts
@@ -605,6 +606,7 @@
 ./lib/spaces/stores/postgres-spaces.ts
 ./lib/spaces/types.ts
 ./lib/wiki.ts
+./middleware.ts
 ./neon.ts
 ./next-env.d.ts
 ./next.config.ts
