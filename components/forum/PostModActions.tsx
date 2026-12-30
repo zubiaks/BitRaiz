@@ -19,9 +19,11 @@ export default function PostModActions({
 }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function toggleHidden() {
     setBusy(true);
+    setError(null);
     try {
       const action = isHidden ? "restore_reply" : "hide_reply";
       const res = await fetch(`/api/admin/moderacao`, {
@@ -31,7 +33,13 @@ export default function PostModActions({
       });
       if (res.ok) {
         router.refresh();
+      } else if (res.status === 403) {
+        setError("Sem permissão para ocultar esta resposta.");
+      } else {
+        setError(`Erro ${res.status} ao ocultar a resposta.`);
       }
+    } catch {
+      setError("Falha de ligação ao ocultar a resposta.");
     } finally {
       setBusy(false);
     }
@@ -40,13 +48,20 @@ export default function PostModActions({
   async function removeReply() {
     if (!confirm("Remover esta resposta permanentemente?")) return;
     setBusy(true);
+    setError(null);
     try {
       const res = await fetch(`/api/forum/${slug}/replies/${replyId}`, {
         method: "DELETE",
       });
       if (res.ok) {
         router.refresh();
+      } else if (res.status === 403) {
+        setError("Sem permissão para remover esta resposta.");
+      } else {
+        setError(`Erro ${res.status} ao remover a resposta.`);
       }
+    } catch {
+      setError("Falha de ligação ao remover a resposta.");
     } finally {
       setBusy(false);
     }
@@ -59,6 +74,7 @@ export default function PostModActions({
         gap: "0.5rem",
         flexWrap: "wrap",
         marginTop: "0.5rem",
+        alignItems: "center",
       }}
     >
       <button
@@ -79,6 +95,18 @@ export default function PostModActions({
           Apagar
         </button>
       )}
+      {error ? (
+        <p
+          style={{
+            marginLeft: "0.5rem",
+            color: "#dc2626",
+            fontSize: "0.78rem",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

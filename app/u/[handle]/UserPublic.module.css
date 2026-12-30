@@ -1,0 +1,143 @@
+/* Perfil público — /u/[handle] */
+
+.page {
+  width: min(64rem, calc(100dvw - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.card {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.avatarGroup {
+  display: flex;
+  justify-content: center;
+}
+
+.avatarFallback {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-overlay);
+  color: var(--muted);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.name {
+  margin: 0.5rem 0 0.25rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.handle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.handle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.handle a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.bio {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  text-align: center;
+}
+
+.signatureBlock {
+  text-align: center;
+}
+
+.signature {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+}
+
+.details {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.details div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.details dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.details dd {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ownerNote {
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.ownerNote a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ownerNote a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.back {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.back a {
+  color: var(--muted);
+}
+
+.back a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 32rem) {
+  .details dd {
+    text-align: left;
+  }
+}

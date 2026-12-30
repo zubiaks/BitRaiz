@@ -28,7 +28,7 @@ export default async function ConversaPage(
 
   if (!user) {
     return (
-      <div className="pageNarrow">
+      <div className="page">
         <AreaHeader
           area="personal"
           title="Mensagem privada"
@@ -80,7 +80,7 @@ export default async function ConversaPage(
 
   if (error || !conversation || !otherParticipant) {
     return (
-      <div className="pageNarrow">
+      <div className="page">
         <AreaHeader
           area="personal"
           title="Mensagem privada"
@@ -104,7 +104,7 @@ export default async function ConversaPage(
     otherParticipant.nick ?? otherParticipant.displayName ?? otherParticipant.handle;
 
   return (
-    <div className="pageNarrow">
+    <div className="page">
       <AreaHeader
         area="personal"
         title="Mensagem privada"

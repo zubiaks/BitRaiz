@@ -14,20 +14,21 @@ export const dynamic = "force-dynamic";
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { slug: string; code: string } },
+  { params }: { params: Promise<{ slug: string; code: string }> },
 ) {
+  const { slug, code } = await params;
   const user = await currentUser();
   if (!user) {
     return NextResponse.json({ error: "sem-sessao" }, { status: 401 });
   }
 
   const store = await getSpaceStore();
-  const spaceId = await store.spaceIdBySlug(params.slug);
+  const spaceId = await store.spaceIdBySlug(slug);
   if (!spaceId) {
     return NextResponse.json({ error: "nao-encontrado" }, { status: 404 });
   }
 
-  const ok = await store.revokeInvite(user.id, spaceId, params.code);
+  const ok = await store.revokeInvite(user.id, spaceId, code);
 
   if (!ok) {
     return NextResponse.json({ error: "sem-permissao" }, { status: 403 });

@@ -65,9 +65,76 @@
   --shadow: 0 1.25rem 3.5rem rgb(15 23 42 / 12%);
 }
 
-/* ··· Preferência do sistema: quem nunca escolheu nada fica com o tema que
-   o sistema pede. O atributo `data-theme` ganha sempre, por isso uma
-   escolha explícita do utilizador não é sobreposta. */
+/* ============================================================
+   TEMA NOITE (visão noturna — menos azul, tons âmbar)
+
+   Para quem lê à noite e quer reduzir a luz azul que cansa a vista.
+   Fundo âmbar profundo, texto creme, marca dourada. Sem ciano elétrico
+   nem azul real: só tons quentes e desaturados.
+   ============================================================ */
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  scrollbar-color: var(--border) var(--bg-deep);
+
+  --bg: #1b140d;
+  --bg-deep: #140e09;
+  --surface-low: #241b12;
+  --surface: #2d2215;
+  --surface-raised: #372a1a;
+  --surface-overlay: #2c2216;
+
+  --text: #f5e8d0;
+  --muted: #c9a878;
+  --subtle: #a68555;
+
+  /* Cores de marca: âmbar quente, sem azul. */
+  --brand: #d4a373;
+  --brand-secondary: #e8b95c;
+  --blue: #b48a3a;
+  --cyan: #a68555;
+
+  --wiki: #d4a373;
+  --resources: #a3854d;
+  --labs: #c9a878;
+  --projects: #b48a3a;
+  --community: #d4a373;
+  --spaces: #a68555;
+
+  --editorial-accent: #e8b95c;
+  --editorial-ink: #f5e8d0;
+  --review-positive: #a68555;
+  --review-negative: #c96b45;
+
+  --border: #5d4a2e;
+  --border-soft: #4a3a20;
+  --focus: #f5e8d0;
+  --danger: #c96b45;
+  --success: #a68555;
+
+  --link: #e8b95c;
+  --link-hover: #f5d8a0;
+
+  --on-brand: #1b140d;
+
+  --shadow-sm: 0 0.75rem 2rem rgb(0 0 0 / 35%);
+  --shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 45%);
+}
+
+/* ··· Preferência do sistema nunca escolhe night: night é uma escolha
+   explícita do utilizador. O sistema só resolve entre light e dark. */
+
+/* ··· Contraste reforçado também se aplica ao night. */
+@media (prefers-contrast: more) {
+  :root[data-theme="night"] {
+    --muted: #f5e8d0;
+    --subtle: #e8d8c0;
+    --border: #f5e8d0;
+    --border-soft: #c9a878;
+    --brand: #f5e8d0;
+    --wiki: #f5e8d0;
+  }
+}
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;

@@ -15,15 +15,16 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
 ) {
+  const { slug } = await params;
   const user = await currentUser();
   if (!user) {
     return NextResponse.json({ error: "sem-sessao" }, { status: 401 });
   }
 
   const store = await getSpaceStore();
-  const spaceId = await store.spaceIdBySlug(params.slug);
+  const spaceId = await store.spaceIdBySlug(slug);
   if (!spaceId) {
     return NextResponse.json({ error: "nao-encontrado" }, { status: 404 });
   }
@@ -39,8 +40,9 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
 ) {
+  const { slug } = await params;
   const user = await currentUser();
   if (!user) {
     return NextResponse.json({ error: "sem-sessao" }, { status: 401 });
@@ -54,7 +56,7 @@ export async function POST(
   }
 
   const store = await getSpaceStore();
-  const spaceId = await store.spaceIdBySlug(params.slug);
+  const spaceId = await store.spaceIdBySlug(slug);
   if (!spaceId) {
     return NextResponse.json({ error: "nao-encontrado" }, { status: 404 });
   }

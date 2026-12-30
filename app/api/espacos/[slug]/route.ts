@@ -15,8 +15,9 @@ export const dynamic = "force-dynamic";
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
 ) {
+  const { slug } = await params;
   const user = await currentUser();
   if (!user) {
     return NextResponse.json({ error: "sem-sessao" }, { status: 401 });
@@ -35,7 +36,7 @@ export async function PATCH(
     patch.description = String(body.description).trim() || undefined;
 
   const store = await getSpaceStore();
-  const space = await store.updateSpace(user.id, params.slug, patch);
+  const space = await store.updateSpace(user.id, slug, patch);
 
   if (!space) {
     return NextResponse.json({ error: "sem-permissao" }, { status: 403 });
@@ -46,15 +47,16 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { slug: string } },
+  { params }: { params: Promise<{ slug: string }> },
 ) {
+  const { slug } = await params;
   const user = await currentUser();
   if (!user) {
     return NextResponse.json({ error: "sem-sessao" }, { status: 401 });
   }
 
   const store = await getSpaceStore();
-  const ok = await store.deleteSpace(user.id, params.slug);
+  const ok = await store.deleteSpace(user.id, slug);
 
   if (!ok) {
     return NextResponse.json({ error: "sem-permissao" }, { status: 403 });

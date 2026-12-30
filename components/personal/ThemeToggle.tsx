@@ -30,6 +30,7 @@ const OPTIONS: Array<{ value: ThemeChoice; label: string; hint: string }> = [
   { value: "auto", label: "Sistema", hint: "Segue a definição do sistema" },
   { value: "dark", label: "Escuro", hint: "Fundo escuro, texto claro" },
   { value: "light", label: "Claro", hint: "Fundo claro, texto escuro" },
+  { value: "night", label: "Noite", hint: "Tons âmbar, menos azul para a vista" },
 ];
 
 function applyTheme(choice: ThemeChoice) {
@@ -144,7 +145,7 @@ export default function ThemeToggle({
 
       <p className="sr-only" role="status" aria-live="polite">
         {ready
-          ? `Tema: ${choice === "auto" ? "sistema" : choice === "dark" ? "escuro" : "claro"}.`
+          ? `Tema: ${choice === "auto" ? "sistema" : choice === "dark" ? "escuro" : choice === "light" ? "claro" : "noite"}.`
           : ""}
       </p>
     </fieldset>

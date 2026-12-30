@@ -16,7 +16,7 @@ export default async function MensagensPage() {
 
   if (!user) {
     return (
-      <div className="pageNarrow">
+      <div className="page">
         <AreaHeader
           area="personal"
           title="Mensagens privadas"
@@ -60,7 +60,7 @@ export default async function MensagensPage() {
     c.otherParticipantNick ?? c.otherParticipantDisplayName ?? c.otherParticipantHandle;
 
   return (
-    <div className="pageNarrow">
+    <div className="page">
       <AreaHeader
         area="personal"
         title="Mensagens privadas"

@@ -83,6 +83,7 @@
 ./app/api/admin/roles/route.ts
 ./app/api/admin/users/route.ts
 ./app/api/auth/apagar/route.ts
+./app/api/auth/bio/route.ts
 ./app/api/auth/callback/github/route.ts
 ./app/api/auth/callback/google/route.ts
 ./app/api/auth/exportar/route.test.ts
@@ -114,9 +115,13 @@
 ./app/api/auth/sair/route.ts
 ./app/api/auth/sessions/route.ts
 ./app/api/contribuicoes/route.ts
+./app/api/espacos/[slug]/convites/[code]/route.ts
+./app/api/espacos/[slug]/convites/route.ts
+./app/api/espacos/[slug]/route.ts
 ./app/api/espacos/entrar/route.ts
 ./app/api/espacos/materiais/[id]/route.ts
 ./app/api/espacos/materiais/route.ts
+./app/api/espacos/route.ts
 ./app/api/favoritos/route.ts
 ./app/api/forum/[slug]/[replyId]/route.ts
 ./app/api/forum/[slug]/moderate/route.ts
@@ -166,8 +171,11 @@
 ./app/espacos/Espacos.module.css
 ./app/espacos/[slug]/MaterialForm.tsx
 ./app/espacos/[slug]/SpaceMaterialsClient.tsx
+./app/espacos/[slug]/convites/page.tsx
 ./app/espacos/[slug]/page.tsx
 ./app/espacos/entrar/page.tsx
+./app/espacos/gerir/page.tsx
+./app/espacos/novo/page.tsx
 ./app/espacos/page.tsx
 ./app/forum/[slug]/page.tsx
 ./app/forum/c/[category]/page.tsx
@@ -214,6 +222,8 @@
 ./app/robots.ts
 ./app/sitemap.ts
 ./app/temas.css
+./app/u/[handle]/UserPublic.module.css
+./app/u/[handle]/page.tsx
 ./app/wiki/WikiPage.module.css
 ./app/wiki/[...slug]/WikiArticle.module.css
 ./app/wiki/[...slug]/page.tsx
@@ -227,6 +237,7 @@
 ./components/auth/ConfirmMagicLink.tsx
 ./components/auth/EmailLoginForm.tsx
 ./components/auth/EmailLoginMethods.tsx
+./components/auth/LinkChallengeConfirm.tsx
 ./components/auth/OtpLoginForm.tsx
 ./components/community/ContributionForm.module.css
 ./components/community/ContributionForm.tsx
@@ -294,6 +305,7 @@
 ./components/personal/ArticleReadStatus.module.css
 ./components/personal/ArticleReadStatus.tsx
 ./components/personal/ArticleReadWatcher.tsx
+./components/personal/BioSettings.tsx
 ./components/personal/FavouriteButton.module.css
 ./components/personal/FavouriteButton.tsx
 ./components/personal/LabProgress.module.css

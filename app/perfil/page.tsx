@@ -161,6 +161,9 @@ export default async function Page({ searchParams }: Props) {
         </p>
 
         <div className="cluster">
+          <Link className="actionSecondary" href={`/u/${user.handle}`}>
+            Ver o teu perfil público
+          </Link>
           <Link className="actionSecondary" href="/meu-espaco">
             O meu espaço
           </Link>

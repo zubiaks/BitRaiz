@@ -275,6 +275,34 @@ export class PostgresAuthStore implements AuthStore {
     return trimmed ?? null;
   }
 
+  /** Define ou altera a bio pública do utilizador. Devolve a bio gravada. */
+  async updateBio(
+    userId: string,
+    bio: string | null,
+  ): Promise<string | null> {
+    const trimmed = bio?.trim();
+    if (trimmed && trimmed.length > 280) {
+      throw new Error("A bio pode ter no máximo 280 carateres.");
+    }
+
+    const existing = await this.findUserById(userId);
+    if (!existing) throw new Error("Utilizador não encontrado.");
+
+    const extended = await this.hasExtendedUserColumns();
+    if (!extended) {
+      throw new Error(
+        "A coluna de bio ainda não está disponível na base de dados.",
+      );
+    }
+
+    await this.db.query(
+      `update users set bio = $1, updated_at = now() where id = $2`,
+      [trimmed ?? null, userId],
+    );
+
+    return trimmed ?? null;
+  }
+
   /** `ana`, `ana-2`, `ana-3`… Um handle nunca rouba o lugar a outro. */
   private async freeHandle(wanted: string): Promise<string> {
     const base =

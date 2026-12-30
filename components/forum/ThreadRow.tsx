@@ -67,8 +67,10 @@ export default function ThreadRow({ thread }: { thread: CategoryThreadRow }) {
           </div>
         </div>
       </div>
-      <div className={styles.threadMetrics}>
+      <div className={styles.threadMetric}>
         <span className={styles.tabular}>{thread.repliesCount}</span>
+      </div>
+      <div className={styles.threadMetric}>
         <span className={styles.tabular}>{thread.viewsCount}</span>
       </div>
       <div className={styles.threadLast}>

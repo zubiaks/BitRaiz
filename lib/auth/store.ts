@@ -49,6 +49,9 @@ export interface AuthStore {
   /** Define ou altera o nick publico do utilizador. */
   updateNick(userId: string, nick: string | null): Promise<string | null>;
 
+  /** Define ou altera a bio pública do utilizador (máx. 280 carateres). */
+  updateBio(userId: string, bio: string | null): Promise<string | null>;
+
   createSession(session: Session): Promise<Session>;
 
   /** Devolve a sessão **só** se não estiver expirada. */

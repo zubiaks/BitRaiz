@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AreaHeader from "@/components/layout/AreaHeader";
 import AccountSecurity from "@/components/personal/AccountSecurity";
+import BioSettings from "@/components/personal/BioSettings";
 import NickSettings from "@/components/personal/NickSettings";
 import { googleConfig } from "@/lib/auth/google";
 import StudySettingsCard from "@/components/personal/StudySettingsCard";
@@ -48,6 +49,16 @@ export default async function DefinicoesPage() {
               currentNick={user.nick ?? null}
               handle={user.handle}
             />
+          </section>
+        ) : null}
+
+        {authEnabled() && user ? (
+          <section aria-labelledby="definicoes-bio">
+            <h2 id="definicoes-bio">Bio pública</h2>
+            <p>
+              Escreve uma breve descrição que aparece no teu perfil público.
+            </p>
+            <BioSettings currentBio={user.bio ?? null} />
           </section>
         ) : null}
 

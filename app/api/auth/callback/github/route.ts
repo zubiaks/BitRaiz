@@ -32,11 +32,26 @@ import { pruneExpiredData } from "@/lib/auth/prune";
 import { recordAuditSafely } from "@/lib/admin/audit";
 import type { LinkResolution } from "@/lib/auth/identities";
 import type { AuthProvider } from "@/lib/auth/types";
+import { clientIp, getRateLimitStore, hashSecret } from "@/lib/auth/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const GITHUB_PROVIDER: AuthProvider = "github";
+const OAUTH_RATE_LIMIT = { windowSeconds: 15 * 60, limit: 10 };
+
+async function checkOAuthRateLimit(ip: string): Promise<{
+  allowed: boolean;
+  retryAfterSeconds?: number;
+}> {
+  const store = await getRateLimitStore();
+  const key = hashSecret(`oauth:github:callback:${ip}`);
+  const count = await store.hit(key, OAUTH_RATE_LIMIT.windowSeconds);
+  if (count > OAUTH_RATE_LIMIT.limit) {
+    return { allowed: false, retryAfterSeconds: OAUTH_RATE_LIMIT.windowSeconds };
+  }
+  return { allowed: true };
+}
 
 function fail(origin: string, code: string) {
   const response = NextResponse.redirect(
@@ -78,6 +93,15 @@ export async function GET(request: NextRequest) {
 
   const config = githubConfig();
   if (!config || !authEnabled()) return fail(origin, "indisponivel");
+
+  const rateLimit = await checkOAuthRateLimit(clientIp(request));
+  if (!rateLimit.allowed) {
+    const response = NextResponse.redirect(
+      new URL(`/entrar?erro=muitos_pedidos`, origin),
+    );
+    response.cookies.delete(OAUTH_COOKIE);
+    return response;
+  }
 
   // O utilizador recusou a autorização no GitHub.
   if (params.get("error")) return fail(origin, "recusado");
