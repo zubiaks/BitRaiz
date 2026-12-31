@@ -907,36 +907,60 @@ export default function AccountSecurity({
               paddingLeft: "1.25rem",
             }}
           >
-            {load.sessions.map((session) => (
-              <li
-                key={session.id}
-                style={{
-                  display: "flex",
-                  gap: "0.5rem",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                }}
-              >
-                <span>
-                  {methodLabel(session.authMethod)}
-                  {session.isCurrent ? " · sessão atual" : ""}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void revoke(session.id)}
-                  disabled={busy !== null}
-                  aria-label={`Terminar ${
-                    session.isCurrent ? "esta" : "essa"
-                  } sessão`}
+            {load.sessions.map((session) => {
+              const created = new Date(session.createdAt);
+              const lastSeen = new Date(session.lastSeenAt);
+              const fmt = (d: Date) =>
+                d.toLocaleString("pt-PT", {
+                  day: "2-digit",
+                  month: "2-digit",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                });
+              return (
+                <li
+                  key={session.id}
+                  style={{
+                    display: "flex",
+                    gap: "0.5rem",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                  }}
                 >
-                  {busy === `revoke:${session.id}` ? "A terminar…" : "Terminar"}
-                  <span className="sr-only">
-                    {" "}
-                    {session.isCurrent ? "esta sessão" : "essa sessão"}
+                  <span>
+                    {methodLabel(session.authMethod)}
+                    {session.isCurrent ? " · sessão atual" : ""}
                   </span>
-                </button>
-              </li>
-            ))}
+                  <span
+                    style={{
+                      fontSize: "0.78rem",
+                      opacity: 0.65,
+                      marginRight: "0.5rem",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    Criado {fmt(created)} · Último uso {fmt(lastSeen)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void revoke(session.id)}
+                    disabled={busy !== null}
+                    aria-label={`Terminar ${
+                      session.isCurrent ? "esta" : "essa"
+                    } sessão`}
+                  >
+                    {busy === `revoke:${session.id}`
+                      ? "A terminar…"
+                      : "Terminar"}
+                    <span className="sr-only">
+                      {" "}
+                      {session.isCurrent ? "esta sessão" : "essa sessão"}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
 

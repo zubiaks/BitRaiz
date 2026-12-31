@@ -144,7 +144,7 @@ export function AuthorAvatar({
               letterSpacing: "0.05em",
             }}
           >
-            {rank}
+            {resolvedRank}
           </span>
         ) : (
           <span
@@ -170,6 +170,19 @@ export function AuthorAvatar({
             }}
           >
             {team}
+          </span>
+        ) : null}
+        {karma !== undefined && karma !== null ? (
+          <span
+            style={{
+              display: "inline-block",
+              marginTop: "0.15rem",
+              fontSize: "0.62rem",
+              color: "var(--muted-foreground)",
+              fontWeight: 600,
+            }}
+          >
+            Karma {karma}
           </span>
         ) : null}
       </div>

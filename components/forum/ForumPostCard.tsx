@@ -157,6 +157,10 @@ export default function ForumPostCard({
             <span>Desde</span>
             <strong>{formatSince(authorMeta?.createdAt ?? null)}</strong>
           </div>
+          <div className={styles.postAuthorStat}>
+            <span>Karma</span>
+            <strong>{authorMeta?.karma ?? 0}</strong>
+          </div>
         </div>
       </div>
 

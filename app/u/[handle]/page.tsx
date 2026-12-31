@@ -12,7 +12,9 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
-}: { params: { handle: string } }): Promise<Metadata> {
+}: {
+  params: { handle: string };
+}): Promise<Metadata> {
   const { handle } = params;
   const store = await getAuthStore();
   const user = await store.findUserByHandle(handle);
@@ -84,9 +86,7 @@ export default async function UserPublicPage({ params }: Props) {
           </a>
         </p>
 
-        {user.bio ? (
-          <p className={styles.bio}>{user.bio}</p>
-        ) : null}
+        {user.bio ? <p className={styles.bio}>{user.bio}</p> : null}
 
         {user.signature ? (
           <div className={styles.signatureBlock}>
@@ -120,12 +120,10 @@ export default async function UserPublicPage({ params }: Props) {
               <dd>{user.rank}</dd>
             </div>
           ) : null}
-          {user.karma ? (
-            <div>
-              <dt>Karma</dt>
-              <dd>{user.karma}</dd>
-            </div>
-          ) : null}
+          <div>
+            <dt>Karma</dt>
+            <dd>{user.karma ?? 0}</dd>
+          </div>
         </dl>
 
         {isOwner ? (

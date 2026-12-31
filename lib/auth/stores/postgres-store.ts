@@ -41,7 +41,8 @@ function toUser(row: Record<string, unknown>): StoredUser {
     team: row.team == null ? null : String(row.team),
     rank: row.rank == null ? null : String(row.rank),
     karma: typeof row.karma === "number" ? row.karma : Number(row.karma ?? 0),
-    points: typeof row.points === "number" ? row.points : Number(row.points ?? 0),
+    points:
+      typeof row.points === "number" ? row.points : Number(row.points ?? 0),
     role: row.role == null ? null : String(row.role),
     createdAt: toIso(row.created_at),
     provider: row.provider as AuthProvider,
@@ -61,7 +62,11 @@ export class PostgresAuthStore implements AuthStore {
     if (this.supportsExtendedUserCols !== null)
       return this.supportsExtendedUserCols;
     try {
-      await this.db.query(`select bio, signature from users limit 0`);
+      // `points` é a coluna mais recente (migração 0036). Se existe, o
+      // esquema alargado (bio, signature, team, rank, karma, points) está
+      // completo; caso contrário, cai para as colunas base para evitar 500
+      // em bases onde a migração ainda não foi aplicada.
+      await this.db.query(`select karma, points from users limit 0`);
       this.supportsExtendedUserCols = true;
     } catch {
       this.supportsExtendedUserCols = false;
@@ -234,7 +239,13 @@ export class PostgresAuthStore implements AuthStore {
       );
     }
 
-    return { ...user, handle, nick, karma: user.karma ?? 0, points: user.points ?? 0 };
+    return {
+      ...user,
+      handle,
+      nick,
+      karma: user.karma ?? 0,
+      points: user.points ?? 0,
+    };
   }
 
   /** Define ou altera o nick publico do utilizador. Devolve o nick gravado. */
@@ -281,10 +292,7 @@ export class PostgresAuthStore implements AuthStore {
   }
 
   /** Define ou altera a bio pública do utilizador. Devolve a bio gravada. */
-  async updateBio(
-    userId: string,
-    bio: string | null,
-  ): Promise<string | null> {
+  async updateBio(userId: string, bio: string | null): Promise<string | null> {
     const trimmed = bio?.trim();
     if (trimmed && trimmed.length > 280) {
       throw new Error("A bio pode ter no máximo 280 carateres.");
