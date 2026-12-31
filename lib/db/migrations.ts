@@ -1401,12 +1401,27 @@ export const MIGRATIONS: Migration[] = [
       // re-mapeia threads legados para a categoria correspondente.
       await db.query(`
         insert into forum_categories (id, section_id, slug, name, description, icon, display_order, is_staff_only)
-        values
-          ('ajuda', 'sec-academia', 'ajuda', 'Ajuda & Dúvidas', 'Dúvidas gerais de Linux, redes, programação e resolução de problemas.', 'question', 1, false),
-          ('laboratorios', 'sec-academia', 'laboratorios', 'Laboratórios Práticos', 'Exercícios do Lab Zero, sugestões para a Wiki e dúvidas sobre as bancadas.', 'flask', 2, false),
-          ('projetos', 'sec-comunidade', 'projetos', 'Projetos', 'Partilha o que estás a construir, pede feedback ou procura colaboradores.', 'rocket', 3, false),
-          ('carreira', 'sec-comunidade', 'carreira', 'Carreira', 'Mercado de TI em Portugal, recomendações de software open-source e hardware.', 'briefcase', 4, false),
-          ('meta', 'sec-comunidade', 'meta', 'Meta', 'Sugestões para a plataforma, reporte de bugs e anúncios oficiais da BitRaiz.', 'megaphone', 5, false)
+        values ('ajuda', 'sec-academia', 'ajuda', 'Ajuda & Dúvidas', 'Dúvidas gerais de Linux, redes, programação e resolução de problemas.', 'question', 1, false)
+        on conflict (slug) do nothing
+      `);
+      await db.query(`
+        insert into forum_categories (id, section_id, slug, name, description, icon, display_order, is_staff_only)
+        values ('laboratorios', 'sec-academia', 'laboratorios', 'Laboratórios Práticos', 'Exercícios do Lab Zero, sugestões para a Wiki e dúvidas sobre as bancadas.', 'flask', 2, false)
+        on conflict (slug) do nothing
+      `);
+      await db.query(`
+        insert into forum_categories (id, section_id, slug, name, description, icon, display_order, is_staff_only)
+        values ('projetos', 'sec-comunidade', 'projetos', 'Projetos', 'Partilha o que estás a construir, pede feedback ou procura colaboradores.', 'rocket', 3, false)
+        on conflict (slug) do nothing
+      `);
+      await db.query(`
+        insert into forum_categories (id, section_id, slug, name, description, icon, display_order, is_staff_only)
+        values ('carreira', 'sec-comunidade', 'carreira', 'Carreira', 'Mercado de TI em Portugal, recomendações de software open-source e hardware.', 'briefcase', 4, false)
+        on conflict (slug) do nothing
+      `);
+      await db.query(`
+        insert into forum_categories (id, section_id, slug, name, description, icon, display_order, is_staff_only)
+        values ('meta', 'sec-comunidade', 'meta', 'Meta', 'Sugestões para a plataforma, reporte de bugs e anúncios oficiais da BitRaiz.', 'megaphone', 5, false)
         on conflict (slug) do nothing
       `);
       await db.query(`
@@ -1445,6 +1460,32 @@ export const MIGRATIONS: Migration[] = [
         last_activity_at = (
           select max(t.updated_at) from forum_threads t where t.category_id = c.id
         )
+      `);
+    },
+  },
+  {
+    name: "0038_forum_reputation_penalties",
+    async up(db) {
+      // Castigos de reputação: ajustes negativos auditáveis de karma e
+      // pontos, com motivo e ator. O karma nunca fica negativo (piso 0).
+      await db.query(`
+        create table if not exists reputation_penalties (
+          id text primary key,
+          user_id uuid not null references users(id) on delete cascade,
+          karma_delta integer not null,
+          points_delta integer not null,
+          reason text not null,
+          actor_id uuid not null,
+          created_at timestamptz not null default now()
+        )
+      `);
+      await db.query(`
+        create index if not exists reputation_penalties_user_id_idx
+          on reputation_penalties(user_id)
+      `);
+      await db.query(`
+        create index if not exists reputation_penalties_created_at_idx
+          on reputation_penalties(created_at desc)
       `);
     },
   },

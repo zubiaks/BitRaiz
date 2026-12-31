@@ -10,9 +10,12 @@
  * O que isto compra: as migrações e os adaptadores são testados na CI como
  * tudo o resto. Sem isto, a primeira vez que o SQL corria seria em produção.
  *
- * O que isto não faz: `join`, subconsultas, funções. Se um adaptador precisar
- * de algo fora da lista, o teste falha com «SQL não suportado em memória» em
- * vez de passar por engano — que é o comportamento que queremos.
+ * O que isto não faz: `join` em que não haja igualdade simples, subconsultas
+ * em `where`/`select` (só as escalares de `update ... set col = (select ...)`,
+ * correlacionadas ao alias da tabela), funções e agregados além de `count(*)`,
+ * `max`/`min`. Se um adaptador precisar de algo fora da lista, o teste falha
+ * com «SQL não suportado em memória» em vez de passar por engano — que é o
+ * comportamento que queremos.
  *
  * Dependências:
  * - lib/db/dialect (contrato)
@@ -63,7 +66,28 @@ function splitTopLevel(source: string): string[] {
   const parts: string[] = [];
   let depth = 0;
   let current = "";
-  for (const char of source) {
+  let inQuotes = false;
+
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+
+    if (inQuotes) {
+      current += char;
+      // '' escapa uma aspiga dentro de um literal.
+      if (char === "'" && source[index + 1] === "'") {
+        current += source[index + 1];
+        index += 1;
+      } else if (char === "'") {
+        inQuotes = false;
+      }
+      continue;
+    }
+
+    if (char === "'") {
+      inQuotes = true;
+      current += char;
+      continue;
+    }
     if (char === "(") depth += 1;
     if (char === ")") depth -= 1;
     if (char === "," && depth === 0) {
@@ -148,9 +172,20 @@ function parseCreateTable(sql: string): {
 
 type Condition = (row: Row) => boolean;
 
+function columnValue(row: Row, column: string): unknown {
+  if (column in row) return row[column];
+  const dot = column.indexOf(".");
+  if (dot !== -1) {
+    const name = column.slice(dot + 1);
+    if (name in row) return row[name];
+  }
+  return undefined;
+}
+
 /**
  * `where` simples: `col = $1`, `col = 'x'`, `lower(col) = $1`, `col is null`,
- * e combinações com `and`. Tudo o resto é recusado.
+ * e combinações com `and`. Colunas qualificadas por alias (`t.id`) são
+ * aceites para as consultas com `join`; caso contrário recusa-se.
  */
 function parseWhere(where: string, params: SqlValue[]): Condition {
   const clauses = where.split(/\s+and\s+/i);
@@ -158,41 +193,42 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
   const tests = clauses.map((clause): Condition => {
     const text = clause.trim();
 
-    const isNull = text.match(/^(\w+)\s+is\s+(not\s+)?null$/i);
+    const isNull = text.match(/^(\w+(?:\.\w+)?)\s+is\s+(not\s+)?null$/i);
     if (isNull) {
       const [, column, negated] = isNull;
-      return (row) => (negated ? row[column] != null : row[column] == null);
+      return (row) =>
+        negated ? columnValue(row, column) != null : columnValue(row, column) == null;
     }
 
     const loweredParameter = text.match(
-      /^lower\((\w+)\)\s*=\s*lower\((\$\d+)\)$/i,
+      /^lower\((\w+(?:\.\w+)?)\)\s*=\s*lower\((\$\d+)\)$/i,
     );
     if (loweredParameter) {
       const [, column, placeholder] = loweredParameter;
       const value = params[Number(placeholder.slice(1)) - 1];
       return (row) =>
-        String(row[column] ?? "").toLowerCase() ===
+        String(columnValue(row, column) ?? "").toLowerCase() ===
         String(value ?? "").toLowerCase();
     }
 
-    const lowered = text.match(/^lower\((\w+)\)\s*=\s*(\$\d+)$/i);
+    const lowered = text.match(/^lower\((\w+(?:\.\w+)?)\)\s*=\s*(\$\d+)$/i);
     if (lowered) {
       const [, column, placeholder] = lowered;
       const value = params[Number(placeholder.slice(1)) - 1];
       return (row) =>
-        String(row[column] ?? "").toLowerCase() ===
+        String(columnValue(row, column) ?? "").toLowerCase() ===
         String(value ?? "").toLowerCase();
     }
 
     const jsonExtract = text.match(
-      /^(\w+)->>'(\w+)'\s*=\s*(?:\$(\d+)|'([^']*)')$/i,
+      /^(\w+(?:\.\w+)?)->>'(\w+)'\s*=\s*(?:\$(\d+)|'([^']*)')$/i,
     );
     if (jsonExtract) {
       const [, column, key, placeholder, literal] = jsonExtract;
       const value =
         placeholder !== undefined ? params[Number(placeholder) - 1] : literal;
       return (row) => {
-        const raw = row[column];
+        const raw = columnValue(row, column);
         let extracted: unknown = null;
         if (raw !== null && raw !== undefined) {
           try {
@@ -207,7 +243,7 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
     }
 
     const comparison = text.match(
-      /^(\w+)\s*(>=|<=|>|<|=)\s*(?:\$(\d+)|'([^']*)')$/i,
+      /^(\w+(?:\.\w+)?)\s*(>=|<=|>|<|=)\s*(?:\$(\d+)|'([^']*)')$/i,
     );
     if (comparison) {
       const [, column, operator, placeholder, literal] = comparison;
@@ -215,7 +251,7 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
         placeholder !== undefined ? params[Number(placeholder) - 1] : literal;
 
       return (row) => {
-        const left = toComparable(row[column]);
+        const left = toComparable(columnValue(row, column));
         const right = toComparable(value);
 
         if (typeof left === "number" && typeof right === "number") {
@@ -250,12 +286,13 @@ function parseWhere(where: string, params: SqlValue[]): Condition {
       };
     }
 
-    const equals = text.match(/^(\w+)\s*=\s*(?:\$(\d+)|'([^']*)')$/i);
+    const equals = text.match(/^(\w+(?:\.\w+)?)\s*=\s*(?:\$(\d+)|'([^']*)')$/i);
     if (equals) {
       const [, column, placeholder, literal] = equals;
       const value =
         placeholder !== undefined ? params[Number(placeholder) - 1] : literal;
-      return (row) => String(row[column] ?? "") === String(value ?? "");
+      return (row) =>
+        String(columnValue(row, column) ?? "") === String(value ?? "");
     }
 
     throw new UnsupportedSqlError(`where: ${text}`);
@@ -268,13 +305,27 @@ function parseOrderBy(
   orderBy: string,
 ): Array<{ column: string; desc: boolean }> {
   return splitTopLevel(orderBy).map((part) => {
-    const match = part.match(/^(\w+)(?:\s+(asc|desc))?$/i);
+    const match = part.match(/^(\w+(?:\.\w+)?)(?:\s+(asc|desc))?$/i);
     if (!match) throw new UnsupportedSqlError(`order by: ${part}`);
     return {
       column: match[1],
       desc: (match[2] ?? "asc").toLowerCase() === "desc",
     };
   });
+}
+
+function joinValue(row: Row, column: string, alias: string): unknown {
+  const dot = column.indexOf(".");
+  if (dot === -1) return columnValue(row, column) ?? row[`${alias}.${column}`];
+  const name = column.slice(dot + 1);
+  return row[`${alias}.${name}`] ?? row[name];
+}
+
+function sameValue(left: unknown, right: unknown): boolean {
+  if (left instanceof Date && right instanceof Date)
+    return left.getTime() === right.getTime();
+  if (typeof left === "number" && typeof right === "number") return left === right;
+  return String(left ?? "") === String(right ?? "");
 }
 
 export class MemoryDialect implements Dialect {
@@ -289,6 +340,10 @@ export class MemoryDialect implements Dialect {
   }
 
   async query(sql: string, params: SqlValue[] = []): Promise<QueryResult> {
+    return this.runQuery(sql, params);
+  }
+
+  private runQuery(sql: string, params: SqlValue[]): QueryResult {
     if (this.closed) throw new Error("Ligação fechada.");
     const text = sql.replace(/\s+/g, " ").trim();
 
@@ -425,20 +480,46 @@ export class MemoryDialect implements Dialect {
   }
 
   private select(sql: string, params: SqlValue[]): QueryResult {
-    const match = sql.match(/^select (.+?) from (\w+)(.*)$/i);
-    if (!match) throw new UnsupportedSqlError(sql);
+    const joinMatch = sql.match(
+      /^select (.+?) from (\w+)(?:\s+(\w+))?\s+join (\w+)\s+(\w+)\s+on\s+([\s\S]+?)(?=\bwhere\b|\border by\b|\blimit\b|$)([\s\S]*)$/i,
+    );
 
-    const [, projection, name, tail] = match;
+    let rows: Row[];
+    let projection: string;
+    let tail: string;
 
-    // Um `join` seria ignorado pela leitura ingénua do `from` e devolveria
-    // linhas a mais sem ninguém notar. Recusar é o único comportamento seguro.
-    if (/\b(join|union|group by|having)\b/i.test(tail)) {
-      throw new UnsupportedSqlError(sql);
+    if (joinMatch) {
+      const [
+        ,
+        joinProjection,
+        leftName,
+        leftAlias,
+        rightName,
+        rightAlias,
+        condition,
+        joinTail,
+      ] = joinMatch;
+      projection = joinProjection;
+      tail = joinTail;
+      rows = this.joinRows(
+        leftName,
+        leftAlias ?? leftName,
+        rightName,
+        rightAlias,
+        condition,
+      );
+    } else {
+      const match = sql.match(/^select (.+?) from (\w+)(.*)$/i);
+      if (!match) throw new UnsupportedSqlError(sql);
+
+      const [, proj, name, rest] = match;
+      if (/\b(join|union|group by|having)\b/i.test(rest)) {
+        throw new UnsupportedSqlError(sql);
+      }
+      projection = proj;
+      rows = [...this.requireTable(name).rows];
+      tail = rest;
     }
-    const table = this.requireTable(name);
-
-    let rows = [...table.rows];
-    let limit: number | null = null;
 
     const where = tail.match(/\bwhere ([\s\S]+?)(?:\border by |\blimit |$)/i);
     if (where) rows = rows.filter(parseWhere(where[1], params));
@@ -448,19 +529,15 @@ export class MemoryDialect implements Dialect {
       const keys = parseOrderBy(orderBy[1]);
       rows.sort((a, b) => {
         for (const { column, desc } of keys) {
-          const left = a[column];
-          const right = b[column];
+          const left = toComparable(columnValue(a, column));
+          const right = toComparable(columnValue(b, column));
           if (left === right) continue;
-          // ··· Números e datas comparam-se numericamente; datas ISO como
-          // string são comparáveis lexicograficamente; o resto como string.
-          const leftVal = left instanceof Date ? left.getTime() : left;
-          const rightVal = right instanceof Date ? right.getTime() : right;
           let comparison: number;
-          if (typeof leftVal === "number" && typeof rightVal === "number") {
-            comparison = leftVal < rightVal ? -1 : 1;
+          if (typeof left === "number" && typeof right === "number") {
+            comparison = left < right ? -1 : 1;
           } else {
             comparison =
-              String(leftVal ?? "") < String(rightVal ?? "") ? -1 : 1;
+              String(left ?? "") < String(right ?? "") ? -1 : 1;
           }
           return desc ? -comparison : comparison;
         }
@@ -469,13 +546,13 @@ export class MemoryDialect implements Dialect {
     }
 
     const limitMatch = tail.match(/\blimit (?:\$(\d+)|(\d+))/i);
-    if (limitMatch) {
-      limit = Number(
-        limitMatch[1] !== undefined
-          ? params[Number(limitMatch[1]) - 1]
-          : limitMatch[2],
-      );
-    }
+    const limit = limitMatch
+      ? Number(
+          limitMatch[1] !== undefined
+            ? params[Number(limitMatch[1]) - 1]
+            : limitMatch[2],
+        )
+      : null;
     const offsetMatch = tail.match(/\boffset (?:\$(\d+)|(\d+))/i);
     const offset = offsetMatch
       ? Number(
@@ -485,53 +562,135 @@ export class MemoryDialect implements Dialect {
         )
       : 0;
 
+    const selected = rows.slice(offset, limit ? offset + limit : undefined);
+
+    const aggregate = projection.match(
+      /^(max|min)\((\w+(?:\.\w+)?)\)(?: as (\w+))?$/i,
+    );
+    if (aggregate) {
+      const [, fn, column, alias] = aggregate;
+      const values = selected
+        .map((row) => columnValue(row, column))
+        .filter((value) => value !== null && value !== undefined);
+      const numeric = values.map((value) => Number(value));
+      const result =
+        numeric.length === 0
+          ? null
+          : fn.toLowerCase() === "max"
+            ? Math.max(...numeric)
+            : Math.min(...numeric);
+      return { rows: [{ [alias ?? fn.toLowerCase()]: result }], rowCount: 1 };
+    }
+
     const counted = projection.match(/^count\(\*\)(?: as (\w+))?$/i);
     if (counted) {
       const alias = counted[1] ?? "count";
-      const value = limit ? Math.min(limit, rows.length) : rows.length;
-      return { rows: [{ [alias]: value }], rowCount: 1 };
+      return { rows: [{ [alias]: selected.length }], rowCount: 1 };
     }
 
     if (projection.trim() === "*") {
-      const selected = rows.slice(offset, limit ? offset + limit : undefined);
-      return {
-        rows: selected.map((row) => ({ ...row })),
-        rowCount: selected.length,
-      };
+      const copied = selected.map((row) => ({ ...row }));
+      return { rows: copied, rowCount: copied.length };
     }
 
     const fields = projection.split(",").map((field) => field.trim());
     for (const field of fields) {
-      if (field !== "*" && !/^\w+$/.test(field)) {
+      if (field !== "*" && !/^\w+(?:\.\w+)?$/.test(field)) {
         throw new UnsupportedSqlError(`select ${field}`);
       }
     }
 
-    const selected = rows.slice(offset, limit ? offset + limit : undefined);
     return {
       rows: selected.map((row) => {
         const out: Row = {};
-        for (const field of fields) out[field] = row[field];
+        for (const field of fields) out[field] = columnValue(row, field);
         return out;
       }),
       rowCount: selected.length,
     };
   }
 
+  private joinRows(
+    leftName: string,
+    leftAlias: string,
+    rightName: string,
+    rightAlias: string,
+    condition: string,
+  ): Row[] {
+    const [leftColumn, rightColumn] = condition
+      .split(/\s*=\s*/)
+      .map((part) => part.trim());
+    const leftRows = this.requireTable(leftName).rows;
+    const rightRows = this.requireTable(rightName).rows;
+    const rows: Row[] = [];
+
+    for (const left of leftRows) {
+      for (const right of rightRows) {
+        if (
+          !sameValue(
+            joinValue(left, leftColumn, leftAlias),
+            joinValue(right, rightColumn, rightAlias),
+          )
+        )
+          continue;
+        const merged: Row = { ...left };
+        for (const [key, value] of Object.entries(right))
+          merged[`${rightAlias}.${key}`] = value;
+        for (const [key, value] of Object.entries(left))
+          merged[`${leftAlias}.${key}`] = value;
+        rows.push(merged);
+      }
+    }
+
+    return rows;
+  }
+
   private update(sql: string, params: SqlValue[]): QueryResult {
-    const match = sql.match(
-      /^update (\w+) set ([\s\S]+?)(?: where ([\s\S]+))?$/i,
-    );
+    const match = sql.match(/^update\s+(\w+)(?:\s+(\w+))?\s+set\s+([\s\S]+)$/i);
     if (!match) throw new UnsupportedSqlError(sql);
 
-    const [, name, assignments, where] = match;
+    const [, name, alias, tail] = match;
     const table = this.requireTable(name);
+
+    // O `where` de fora tem de estar no topo: os `where` das subconsultas
+    // ficam dentro de parênteses e não podem ser confundidos com ele.
+    let depth = 0;
+    let quote = false;
+    let whereIndex = -1;
+    for (let index = 0; index < tail.length; index += 1) {
+      const character = tail[index];
+      if (character === "'") {
+        quote = !quote;
+        continue;
+      }
+      if (quote) continue;
+      if (character === "(") depth += 1;
+      else if (character === ")") depth -= 1;
+      else if (depth === 0 && tail.startsWith(" where ", index)) {
+        whereIndex = index;
+        break;
+      }
+    }
+
+    const assignments = whereIndex === -1 ? tail : tail.slice(0, whereIndex);
+    const where = whereIndex === -1 ? undefined : tail.slice(whereIndex + 7);
+    const condition = where ? parseWhere(where, params) : () => true;
+
     const changes = splitTopLevel(assignments).map((assignment) => {
       // `set uses = uses + 1` — incrementar sem ler primeiro. É o que faz um
       // contador de convites ser atómico, e por isso tem de estar no motor.
       const increment = assignment.match(/^(\w+)\s*=\s*(\w+)\s*\+\s*(\d+)$/i);
       if (increment && increment[1] === increment[2]) {
         return { column: increment[1], increment: Number(increment[3]) };
+      }
+
+      // `set x = (select ...)`: subconsulta escalar, correlacionada à linha
+      // que está a ser atualizada (o alias externo é substituído por parâmetro).
+      const subquery = assignment.match(
+        /^(\w+)\s*=\s*\(\s*(select\s[\s\S]*?)\s*\)$/i,
+      );
+      if (subquery) {
+        return { column: subquery[1], subquery: subquery[2] };
       }
 
       const parsed = assignment.match(
@@ -553,7 +712,6 @@ export class MemoryDialect implements Dialect {
       return { column, value };
     });
 
-    const condition = where ? parseWhere(where, params) : () => true;
     let rowCount = 0;
 
     for (const row of table.rows) {
@@ -562,6 +720,12 @@ export class MemoryDialect implements Dialect {
         if (change.increment !== undefined) {
           row[change.column] =
             Number(row[change.column] ?? 0) + change.increment;
+        } else if (change.subquery !== undefined) {
+          row[change.column] = this.evaluateSubquery(
+            change.subquery,
+            row,
+            alias ?? name,
+          );
         } else {
           row[change.column] = change.value;
         }
@@ -570,6 +734,26 @@ export class MemoryDialect implements Dialect {
     }
 
     return { rows: [], rowCount };
+  }
+
+  private evaluateSubquery(
+    inner: string,
+    row: Row,
+    outerAlias: string,
+  ): unknown {
+    const params: SqlValue[] = [];
+    const sql = inner.replace(
+      /\b(\w+)\.(\w+)\b/g,
+      (match, alias: string, column: string) => {
+        if (alias !== outerAlias) return match;
+        params.push((columnValue(row, column) ?? null) as SqlValue);
+        return `$${params.length}`;
+      },
+    );
+    const result = this.runQuery(sql, params);
+    const first = result.rows[0];
+    if (!first) return null;
+    return first[Object.keys(first)[0]];
   }
 
   private delete(sql: string, params: SqlValue[]): QueryResult {

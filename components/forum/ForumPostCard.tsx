@@ -145,6 +145,10 @@ export default function ForumPostCard({
           </span>
         )}
         <div className={styles.postAuthorStats}>
+          <div className={`${styles.postAuthorStat} ${styles.postAuthorStatKarma}`}>
+            <span>Karma</span>
+            <strong>★ {authorMeta?.karma ?? 0}</strong>
+          </div>
           <div className={styles.postAuthorStat}>
             <span>Mensagens</span>
             <strong>{authorMeta?.postsCount ?? "—"}</strong>
@@ -156,10 +160,6 @@ export default function ForumPostCard({
           <div className={styles.postAuthorStat}>
             <span>Desde</span>
             <strong>{formatSince(authorMeta?.createdAt ?? null)}</strong>
-          </div>
-          <div className={styles.postAuthorStat}>
-            <span>Karma</span>
-            <strong>{authorMeta?.karma ?? 0}</strong>
           </div>
         </div>
       </div>

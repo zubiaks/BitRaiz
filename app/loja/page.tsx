@@ -3,7 +3,7 @@ import Link from "next/link";
 import AreaHeader from "@/components/layout/AreaHeader";
 import { currentUser } from "@/lib/auth";
 import {
-  resolveRankFromKarma,
+  resolveDisplayRank,
   resolveRoleFromEnv,
 } from "@/lib/auth/permissions";
 import { getPostgresDialect } from "@/lib/db/postgres";
@@ -94,7 +94,7 @@ export default async function LojaPage() {
 
   const karma = userRow?.karma ?? user.karma ?? 0;
   const points = userRow?.points ?? user.points ?? 0;
-  const rank = resolveRankFromKarma(karma);
+  const rank = resolveDisplayRank(user.role, null, karma);
   const MIN_RANK_KARMA = 10; // colaborador
   const isAdmin =
     user.role === "admin" ||

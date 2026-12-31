@@ -40,6 +40,7 @@ export type AuditAction =
   | "email.challenge_rejected"
   | "user.banned"
   | "user.unbanned"
+  | "user.reputation_penalized"
   | "forum.category_created"
   | "forum.category_updated"
   | "forum.category_deleted"

@@ -42,6 +42,66 @@ export const USER_ROLE_COLORS: Record<UserRole, string> = {
   admin: "#dc2626",
 };
 
+/** Rótulo de cargo usado no fórum (curto, para caber no avatar e no perfil). */
+export const ROLE_RANK_LABELS: Record<UserRole, string> = {
+  guest: "Observador",
+  member: "Membro",
+  editor: "Editor",
+  mod: "Moderação",
+  super_mod: "Super Mod",
+  admin: "Admin",
+};
+
+const MEMBER_RANK_LABELS = new Set(["membro", "member"]);
+
+const RANK_DISPLAY_LABELS: Record<string, string> = {
+  membro: "Membro",
+  colaborador: "Colaborador",
+  contribuidor: "Contribuidor",
+  veterano: "Veterano",
+};
+
+/** Rótulo legível para o rank de karma (sem alterar o valor canónico). */
+export function resolveDisplayRankLabel(
+  role: string | null | undefined,
+  storedRank: string | null | undefined,
+  karma?: number,
+): string | null {
+  const rank = resolveDisplayRank(role, storedRank, karma);
+  if (!rank) return null;
+  return RANK_DISPLAY_LABELS[rank.trim().toLowerCase()] ?? rank;
+}
+
+/**
+ * Resolve o cargo a mostrar no fórum. Papéis privilegiados mostram o seu
+ * papel, mesmo com karma baixo; restantes utilizadores mostram o rank de
+ * karma (salvo se tiverem um cargo guardado que não seja o genérico).
+ */
+export function resolveDisplayRank(
+  role: string | null | undefined,
+  storedRank: string | null | undefined,
+  karma?: number,
+): string | null {
+  if (role === "admin") return ROLE_RANK_LABELS.admin;
+  if (role === "super_mod") return ROLE_RANK_LABELS.super_mod;
+  if (role === "mod" || role === "moderator") return ROLE_RANK_LABELS.mod;
+  if (role === "editor") return ROLE_RANK_LABELS.editor;
+
+  const hasKarma = typeof karma === "number";
+  if (hasKarma) {
+    if (
+      storedRank &&
+      !MEMBER_RANK_LABELS.has(storedRank.trim().toLowerCase())
+    ) {
+      return storedRank;
+    }
+    return resolveRankFromKarma(karma);
+  }
+  if (role === "member") return storedRank ?? "Membro";
+  if (role === "guest") return storedRank ?? "Observador";
+  return storedRank ?? null;
+}
+
 export type Permission =
   | "forum:read_public"
   | "forum:post"

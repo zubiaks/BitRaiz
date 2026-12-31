@@ -4,6 +4,8 @@ import {
   canManageTargetRole,
   hasPermission,
   isUserRole,
+  resolveDisplayRank,
+  resolveDisplayRankLabel,
   resolveRoleFromEnv,
   type PermissionSubject,
 } from "./permissions";
@@ -116,6 +118,38 @@ describe("lib/auth/permissions", () => {
     expect(canManageTargetRole("super_mod", "member", "mod")).toBe(false);
     expect(canManageTargetRole("admin", "member", "mod")).toBe(true);
     expect(canManageTargetRole("admin", "mod", "super_mod")).toBe(true);
+  });
+
+  it("resolveDisplayRank mostra o papel dos staff mesmo com karma baixo", () => {
+    expect(resolveDisplayRank("admin", null, 0)).toBe("Admin");
+    expect(resolveDisplayRank("super_mod", null, 3)).toBe("Super Mod");
+    expect(resolveDisplayRank("mod", "membro", 0)).toBe("Moderação");
+    expect(resolveDisplayRank("editor", null, 0)).toBe("Editor");
+  });
+
+  it("resolveDisplayRank mantém cargos guardados não genéricos", () => {
+    expect(resolveDisplayRank("member", "Colaborador", 2)).toBe("Colaborador");
+    expect(resolveDisplayRank("member", "membro", 2)).toBe("membro");
+    expect(resolveDisplayRank("member", "member", 2)).toBe("membro");
+  });
+
+  it("resolveDisplayRank usa o rank de karma para membros comuns", () => {
+    expect(resolveDisplayRank("member", null, 0)).toBe("membro");
+    expect(resolveDisplayRank("member", null, 25)).toBe("colaborador");
+    expect(resolveDisplayRank("member", null, 100)).toBe("veterano");
+    expect(resolveDisplayRank("member", undefined, undefined)).toBe("Membro");
+    expect(resolveDisplayRank(null, null, undefined)).toBeNull();
+  });
+
+  it("resolveDisplayRankLabel usa os rótulos legíveis do rank de karma", () => {
+    expect(resolveDisplayRankLabel("member", null, 0)).toBe("Membro");
+    expect(resolveDisplayRankLabel("member", null, 25)).toBe("Colaborador");
+    expect(resolveDisplayRankLabel("member", null, 100)).toBe("Veterano");
+    expect(resolveDisplayRankLabel("member", "Colaborador", 2)).toBe(
+      "Colaborador",
+    );
+    expect(resolveDisplayRankLabel("admin", null, 0)).toBe("Admin");
+    expect(resolveDisplayRankLabel(null, null, undefined)).toBeNull();
   });
 
   it("resolve admin a partir de ADMIN_GITHUB_LOGINS sem sensibilidade a maiúsculas", () => {

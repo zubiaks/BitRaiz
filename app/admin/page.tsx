@@ -11,6 +11,7 @@ import DirectoryTreePreview from "@/components/admin/DirectoryTreePreview";
 import { ModerationSection } from "./moderacao-section";
 import { AuditoriaSection } from "./auditoria-section";
 import { BannedUsersSection } from "./banned-users-section";
+import { ReputationSection } from "./reputation-section";
 import { CategoriesPrefixesSection } from "./categories-prefixes-section";
 import { RolesSection } from "./roles-section";
 import styles from "@/components/forum/Forum.module.css";
@@ -40,6 +41,36 @@ export default async function AdminPage({
   const bannedUsers = await getBannedUsers();
   const { getPostgresDialect } = await import("@/lib/db/postgres");
   const db = await getPostgresDialect();
+  type PenaltyRow = {
+    id: string;
+    user_id: string;
+    karma_delta: number;
+    points_delta: number;
+    reason: string;
+    actor_id: string;
+    created_at: Date;
+    handle: string;
+    display_name: string;
+  };
+  const penaltyRows = await db.query(
+    `select p.id, p.user_id, p.karma_delta, p.points_delta, p.reason,
+            p.actor_id, p.created_at, u.handle, u.display_name
+       from reputation_penalties p
+       join users u on u.id = p.user_id
+      order by p.created_at desc
+      limit 50`,
+  );
+  const initialPenalties = (penaltyRows.rows as PenaltyRow[]).map((row) => ({
+    id: row.id,
+    userId: row.user_id,
+    handle: row.handle,
+    displayName: row.display_name,
+    karmaDelta: row.karma_delta,
+    pointsDelta: row.points_delta,
+    reason: row.reason,
+    actorId: row.actor_id,
+    createdAt: new Date(row.created_at).toISOString(),
+  }));
   const rolesRows = await db.query(
     `select id, handle, nick, display_name, email, avatar_url, role, created_at from users order by created_at desc limit 200`,
   );
@@ -174,6 +205,8 @@ export default async function AdminPage({
       <AuditoriaSection initialThreadSlug={auditoriaThread} />
 
       <BannedUsersSection initialUsers={bannedUsers} />
+
+      <ReputationSection initialPenalties={initialPenalties} />
 
       <RolesSection
         initialUsers={rolesUsers}

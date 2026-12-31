@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { currentUser, getAuthStore } from "@/lib/auth";
 import {
+  resolveDisplayRank,
   resolveRoleFromEnv,
-  resolveRankFromKarma,
 } from "@/lib/auth/permissions";
 import { getThreadByShortId, listThreadReplies } from "@/lib/forum";
 import { getPostgresDialect } from "@/lib/db/postgres";
@@ -117,7 +117,7 @@ export default async function ForumThreadShortIdPage({
         postsCount: postCounts.get(id) ?? 0,
         solutionsCount: solutionCounts.get(id) ?? 0,
         karma,
-        rank: stored.rank ?? resolveRankFromKarma(karma),
+        rank: resolveDisplayRank(stored.role, stored.rank, karma),
       });
     }
   }

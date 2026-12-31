@@ -1,7 +1,10 @@
 "use client";
 
-import { USER_ROLE_COLORS, USER_ROLE_LABELS } from "@/lib/auth/permissions";
-import { resolveRankFromKarma } from "@/lib/auth/permissions";
+import {
+  resolveDisplayRank,
+  USER_ROLE_COLORS,
+  USER_ROLE_LABELS,
+} from "@/lib/auth/permissions";
 
 interface AuthorAvatarProps {
   displayName: string;
@@ -32,8 +35,7 @@ export function AuthorAvatar({
       ? USER_ROLE_LABELS[role as keyof typeof USER_ROLE_LABELS]
       : "Membro";
 
-  const resolvedRank =
-    rank || (karma !== undefined ? resolveRankFromKarma(karma) : null);
+  const resolvedRank = resolveDisplayRank(role, rank, karma);
 
   // Moldura por role/rank
   const frameStyle: React.CSSProperties = (() => {
@@ -170,19 +172,6 @@ export function AuthorAvatar({
             }}
           >
             {team}
-          </span>
-        ) : null}
-        {karma !== undefined && karma !== null ? (
-          <span
-            style={{
-              display: "inline-block",
-              marginTop: "0.15rem",
-              fontSize: "0.62rem",
-              color: "var(--muted-foreground)",
-              fontWeight: 600,
-            }}
-          >
-            Karma {karma}
           </span>
         ) : null}
       </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAuthStore, currentUser } from "@/lib/auth";
+import { resolveDisplayRankLabel } from "@/lib/auth/permissions";
 import { formatDateLong } from "@/lib/date";
 import { SITE } from "@/lib/site";
 import AreaHeader from "@/components/layout/AreaHeader";
@@ -51,6 +52,7 @@ export default async function UserPublicPage({ params }: Props) {
 
   const isOwner = Boolean(viewer && viewer.id === user.id);
   const displayName = user.nick ?? user.displayName;
+  const displayRank = resolveDisplayRankLabel(user.role, user.rank, user.karma);
   const githubProfileUrl = [
     "https://github.com",
     encodeURIComponent(user.handle),
@@ -91,6 +93,13 @@ export default async function UserPublicPage({ params }: Props) {
           </a>
         </p>
 
+        <div className={styles.profileBadges}>
+          {displayRank ? (
+            <span className={styles.rankBadge}>{displayRank}</span>
+          ) : null}
+          <span className={styles.karmaBadge}>★ {user.karma ?? 0}</span>
+        </div>
+
         {user.bio ? <p className={styles.bio}>{user.bio}</p> : null}
 
         {user.signature ? (
@@ -119,16 +128,6 @@ export default async function UserPublicPage({ params }: Props) {
               <dd>{user.team}</dd>
             </div>
           ) : null}
-          {user.rank ? (
-            <div>
-              <dt>Cargo</dt>
-              <dd>{user.rank}</dd>
-            </div>
-          ) : null}
-          <div>
-            <dt>Karma</dt>
-            <dd>{user.karma ?? 0}</dd>
-          </div>
         </dl>
 
         {isOwner ? (

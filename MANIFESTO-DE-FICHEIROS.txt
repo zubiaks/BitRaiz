@@ -63,6 +63,7 @@
 ./app/admin/categories-prefixes-section.tsx
 ./app/admin/moderacao-section.tsx
 ./app/admin/page.tsx
+./app/admin/reputation-section.tsx
 ./app/admin/roles-section.tsx
 ./app/api/activity/mentions/[id]/dismiss/route.test.ts
 ./app/api/activity/mentions/[id]/dismiss/route.ts
@@ -80,6 +81,7 @@
 ./app/api/admin/modules/route.ts
 ./app/api/admin/nodes/route.ts
 ./app/api/admin/prefixes/route.ts
+./app/api/admin/reputation/route.ts
 ./app/api/admin/roles/route.ts
 ./app/api/admin/users/route.ts
 ./app/api/auth/apagar/route.ts
@@ -481,6 +483,8 @@
 ./lib/auth/prune.test.ts
 ./lib/auth/prune.ts
 ./lib/auth/rate-limit.ts
+./lib/auth/reputation.test.ts
+./lib/auth/reputation.ts
 ./lib/auth/resolve.test.ts
 ./lib/auth/resolve.ts
 ./lib/auth/session-subject.ts
