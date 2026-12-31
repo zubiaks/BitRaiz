@@ -184,13 +184,17 @@ export default function ForumPostCard({
                 ✓ Solução
               </span>
             )}
-            <a
-              href={`#post-${post.id}`}
+            <button
+              type="button"
               className={styles.postNumber}
               title="Copiar link para este post"
+              onClick={() => {
+                const url = `${window.location.origin}${window.location.pathname}#post-${post.id}`;
+                navigator.clipboard.writeText(url).catch(() => {});
+              }}
             >
               #{sequentialNumber}
-            </a>
+            </button>
           </div>
         </div>
 

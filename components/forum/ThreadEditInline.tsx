@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import RichMarkdownEditor from "./RichMarkdownEditor";
+import { useForumImageUpload } from "./useForumImageUpload";
+import { FORUM_LIMITS } from "@/lib/forum/types";
 
 export default function ThreadEditInline({
   slug,
@@ -18,6 +21,12 @@ export default function ThreadEditInline({
   const [body, setBody] = useState(initialBody);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const {
+    uploadFile,
+    uploading,
+    error: uploadError,
+    clearError,
+  } = useForumImageUpload();
 
   async function save() {
     setBusy(true);
@@ -80,25 +89,36 @@ export default function ThreadEditInline({
           fontSize: "0.9rem",
         }}
       />
-      <textarea
+      <RichMarkdownEditor
+        id="thread-edit-editor"
         value={body}
-        onChange={(e) => setBody(e.target.value)}
+        onChange={setBody}
         rows={6}
-        style={{
-          width: "100%",
-          padding: "0.5rem",
-          border: "1px solid var(--border)",
-          borderRadius: "0.35rem",
-          background: "var(--background)",
-          color: "inherit",
-          font: "inherit",
-          fontSize: "0.9rem",
-          resize: "vertical",
-        }}
+        maxLength={FORUM_LIMITS.bodyMax}
+        minLength={FORUM_LIMITS.bodyMin}
+        required
+        placeholder="Escreve a tua mensagem aqui…"
+        uploadFile={uploadFile}
+        uploading={uploading}
+        uploadError={uploadError}
+        onUploadError={setError}
+        onClearUploadError={clearError}
       />
       {error && (
         <p style={{ color: "#dc2626", fontSize: "0.8rem", margin: 0 }}>
           {error}
+        </p>
+      )}
+      {uploadError && (
+        <p style={{ color: "#dc2626", fontSize: "0.8rem", margin: 0 }}>
+          {uploadError}
+          <button
+            type="button"
+            onClick={clearError}
+            style={{ marginLeft: "0.5rem", fontSize: "0.78rem" }}
+          >
+            Fechar
+          </button>
         </p>
       )}
       <div style={{ display: "flex", gap: "0.5rem" }}>

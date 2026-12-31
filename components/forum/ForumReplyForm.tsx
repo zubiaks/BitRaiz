@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FORUM_LIMITS } from "@/lib/forum/types";
 import RichMarkdownEditor from "./RichMarkdownEditor";
@@ -20,6 +20,14 @@ export default function ForumReplyForm({ slug }: { slug: string }) {
     error: uploadError,
     clearError,
   } = useForumImageUpload();
+
+  useEffect(() => {
+    function onQuote(event: CustomEvent<{ text: string }>) {
+      setBody((prev) => (prev ? `${prev}\n\n${event.detail.text}` : event.detail.text));
+    }
+    window.addEventListener("forum:quote", onQuote as EventListener);
+    return () => window.removeEventListener("forum:quote", onQuote as EventListener);
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
