@@ -1393,6 +1393,61 @@ export const MIGRATIONS: Migration[] = [
       `);
     },
   },
+  {
+    name: "0037_forum_categories_main",
+    async up(db) {
+      // Garante as categorias principais que o fórum expõe em /forum/c/<slug>
+      // (ajuda, laboratorios, projetos, carreira, meta), idempotentes, e
+      // re-mapeia threads legados para a categoria correspondente.
+      await db.query(`
+        insert into forum_categories (id, section_id, slug, name, description, icon, display_order, is_staff_only)
+        values
+          ('ajuda', 'sec-academia', 'ajuda', 'Ajuda & Dúvidas', 'Dúvidas gerais de Linux, redes, programação e resolução de problemas.', 'question', 1, false),
+          ('laboratorios', 'sec-academia', 'laboratorios', 'Laboratórios Práticos', 'Exercícios do Lab Zero, sugestões para a Wiki e dúvidas sobre as bancadas.', 'flask', 2, false),
+          ('projetos', 'sec-comunidade', 'projetos', 'Projetos', 'Partilha o que estás a construir, pede feedback ou procura colaboradores.', 'rocket', 3, false),
+          ('carreira', 'sec-comunidade', 'carreira', 'Carreira', 'Mercado de TI em Portugal, recomendações de software open-source e hardware.', 'briefcase', 4, false),
+          ('meta', 'sec-comunidade', 'meta', 'Meta', 'Sugestões para a plataforma, reporte de bugs e anúncios oficiais da BitRaiz.', 'megaphone', 5, false)
+        on conflict (slug) do nothing
+      `);
+      await db.query(`
+        update forum_threads set category_id = 'ajuda'
+         where category = 'ajuda' and category_id is null
+      `);
+      await db.query(`
+        update forum_threads set category_id = 'laboratorios'
+         where category = 'laboratorios' and category_id is null
+      `);
+      await db.query(`
+        update forum_threads set category_id = 'projetos'
+         where category = 'projetos' and category_id is null
+      `);
+      await db.query(`
+        update forum_threads set category_id = 'carreira'
+         where category = 'carreira' and category_id is null
+      `);
+      await db.query(`
+        update forum_threads set category_id = 'meta'
+         where category = 'meta' and category_id is null
+      `);
+      await db.query(`
+        update forum_categories c
+        set threads_count = (
+          select count(*) from forum_threads t where t.category_id = c.id
+        ),
+        replies_count = (
+          select count(*) from forum_replies r
+          join forum_threads t on t.id = r.thread_id where t.category_id = c.id
+        ),
+        last_thread_id = (
+          select t.id from forum_threads t
+          where t.category_id = c.id order by t.created_at desc limit 1
+        ),
+        last_activity_at = (
+          select max(t.updated_at) from forum_threads t where t.category_id = c.id
+        )
+      `);
+    },
+  },
 ];
 
 /** Nome do registo de migrações aplicadas. */

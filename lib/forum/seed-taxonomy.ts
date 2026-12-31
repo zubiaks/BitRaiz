@@ -48,8 +48,58 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
     );
   }
 
-  // [id, sectionId, slug, name, description, icon, order, staff]
+  // Categorias principais (slugs que o fórum expõe em /forum/c/<slug>).
   const categories = [
+    [
+      "ajuda",
+      "sec-academia",
+      "ajuda",
+      "Ajuda & Dúvidas",
+      "Dúvidas gerais de Linux, redes, programação e resolução de problemas.",
+      "question",
+      1,
+      false,
+    ],
+    [
+      "laboratorios",
+      "sec-academia",
+      "laboratorios",
+      "Laboratórios Práticos",
+      "Exercícios do Lab Zero, sugestões para a Wiki e dúvidas sobre as bancadas.",
+      "flask",
+      2,
+      false,
+    ],
+    [
+      "projetos",
+      "sec-comunidade",
+      "projetos",
+      "Projetos",
+      "Partilha o que estás a construir, pede feedback ou procura colaboradores.",
+      "rocket",
+      3,
+      false,
+    ],
+    [
+      "carreira",
+      "sec-comunidade",
+      "carreira",
+      "Carreira",
+      "Mercado de TI em Portugal, recomendações de software open-source e hardware.",
+      "briefcase",
+      4,
+      false,
+    ],
+    [
+      "meta",
+      "sec-comunidade",
+      "meta",
+      "Meta",
+      "Sugestões para a plataforma, reporte de bugs e anúncios oficiais da BitRaiz.",
+      "megaphone",
+      5,
+      false,
+    ],
     [
       "redes-seguranca",
       "sec-infra",
@@ -57,7 +107,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Redes, Routing & Segurança",
       "TCP/IP, subnetting, VLANs, firewalls, VPNs e administração de rede.",
       "network",
-      1,
+      6,
       false,
     ],
     [
@@ -67,7 +117,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Linux, Servidores & Cloud",
       "Administração de sistemas, Bash, Docker, virtualização e self-hosting.",
       "server",
-      2,
+      7,
       false,
     ],
     [
@@ -77,7 +127,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Hardware & Equipamento",
       "Diagnóstico de avarias, montagem de servidores/PCs, switches e routers.",
       "cpu",
-      3,
+      8,
       false,
     ],
     [
@@ -87,7 +137,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Desenvolvimento & Scripting",
       "Python, JavaScript/TypeScript, C/C++, SQL e automação.",
       "code",
-      1,
+      9,
       false,
     ],
     [
@@ -97,7 +147,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Git, DevOps & Fluxo de Trabalho",
       "Controlo de versões, CI/CD, terminais e ferramentas open-source.",
       "git-branch",
-      2,
+      10,
       false,
     ],
     [
@@ -107,7 +157,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Laboratórios & Wiki (Suporte)",
       "Dúvidas nos exercícios do Lab Zero e sugestões para artigos da Wiki.",
       "flask",
-      1,
+      11,
       false,
     ],
     [
@@ -117,7 +167,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Dúvidas de Aula & Formação",
       "Apoio ao estudo, preparação para exames, projetos de curso e apontamentos.",
       "graduation-cap",
-      2,
+      12,
       false,
     ],
     [
@@ -127,7 +177,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Projetos & Showcase",
       "Partilha de homelabs, scripts, sites ou ferramentas criadas pelos membros.",
       "rocket",
-      1,
+      13,
       false,
     ],
     [
@@ -137,7 +187,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Carreira em TI & Off-Topic",
       "Mercado de trabalho em Portugal, estágios, certificações e conversa geral.",
       "briefcase",
-      2,
+      14,
       false,
     ],
     [
@@ -147,7 +197,7 @@ export async function seedForumTaxonomy(db: Dialect): Promise<void> {
       "Meta, Sugestões & Bugs",
       "Reporte de erros na BitRaiz, sugestões de funcionalidades e anúncios.",
       "megaphone",
-      3,
+      15,
       false,
     ],
   ];
