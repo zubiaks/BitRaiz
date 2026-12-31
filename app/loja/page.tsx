@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AreaHeader from "@/components/layout/AreaHeader";
 import { currentUser } from "@/lib/auth";
-import { resolveRankFromKarma } from "@/lib/auth/permissions";
+import {
+  resolveRankFromKarma,
+  resolveRoleFromEnv,
+} from "@/lib/auth/permissions";
 import { getPostgresDialect } from "@/lib/db/postgres";
 import styles from "./Loja.module.css";
 
@@ -58,7 +61,9 @@ export default async function LojaPage() {
         />
         <div className={styles.stack}>
           <p>Precisas de iniciar sessão para aceder à loja.</p>
-          <p><Link href="/entrar">Entrar</Link></p>
+          <p>
+            <Link href="/entrar">Entrar</Link>
+          </p>
         </div>
       </div>
     );
@@ -77,10 +82,7 @@ export default async function LojaPage() {
          where active = true
          order by cost asc, name asc`,
       ),
-      db.query(
-        `select id, points, karma from users where id = $1`,
-        [user.id],
-      ),
+      db.query(`select id, points, karma from users where id = $1`, [user.id]),
     ]);
     rewards = rewardsResult.rows as Reward[];
     userRow = (userResult.rows[0] ?? null) as UserRow | null;
@@ -94,7 +96,10 @@ export default async function LojaPage() {
   const points = userRow?.points ?? user.points ?? 0;
   const rank = resolveRankFromKarma(karma);
   const MIN_RANK_KARMA = 10; // colaborador
-  const podeAceder = karma >= MIN_RANK_KARMA;
+  const isAdmin =
+    user.role === "admin" ||
+    resolveRoleFromEnv(user.handle, "member") === "admin";
+  const podeAceder = isAdmin || karma >= MIN_RANK_KARMA;
 
   return (
     <div className={`${styles.page} page`} style={{ minHeight: "100vh" }}>
@@ -116,14 +121,18 @@ export default async function LojaPage() {
           <section className={styles.card}>
             <h2>Loja bloqueada</h2>
             <p>
-              A loja só está acessível a partir do rank <strong>Colaborador</strong>,
-              que requer <strong>10 ou mais karma</strong>. Ganha karma criando
-              tópicos, respondendo e tendo respostas marcadas como solução.
+              A loja só está acessível a partir do rank{" "}
+              <strong>Colaborador</strong>, que requer{" "}
+              <strong>10 ou mais karma</strong>. Ganha karma criando tópicos,
+              respondendo e tendo respostas marcadas como solução.
             </p>
             <p>
-              Teu karma atual: <strong>{karma}</strong> · Rank: <strong>{rank}</strong>.
+              Teu karma atual: <strong>{karma}</strong> · Rank:{" "}
+              <strong>{rank}</strong>.
             </p>
-            <p><Link href="/forum">Ir para o Fórum</Link></p>
+            <p>
+              <Link href="/forum">Ir para o Fórum</Link>
+            </p>
           </section>
         ) : (
           <>
@@ -154,19 +163,17 @@ export default async function LojaPage() {
                     <article
                       key={reward.id}
                       className={`${styles.rewardCard}${
-                        points < reward.cost ? ` ${styles["rewardCard--insuficiente"]}` : ""
+                        points < reward.cost
+                          ? ` ${styles["rewardCard--insuficiente"]}`
+                          : ""
                       }`}
                     >
                       <div className={styles.rewardCardHead}>
                         <span className={styles.cost}>{reward.cost} pts</span>
                         <span className={styles.type}>{reward.type}</span>
                       </div>
-                      <h3 className={styles.rewardTitle}>
-                        {reward.name}
-                      </h3>
-                      <p className={styles.rewardDesc}>
-                        {reward.description}
-                      </p>
+                      <h3 className={styles.rewardTitle}>{reward.name}</h3>
+                      <p className={styles.rewardDesc}>{reward.description}</p>
                       <button
                         className={styles.redeemBtn}
                         disabled={points < reward.cost}
