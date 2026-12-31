@@ -17,6 +17,8 @@ export default function ThreadModerationBar({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [localPinned, setLocalPinned] = useState(isPinned);
+  const [localLocked, setLocalLocked] = useState(isLocked);
 
   async function toggle(field: "isPinned" | "isLocked") {
     setBusy(true);
@@ -27,12 +29,14 @@ export default function ThreadModerationBar({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           [field === "isPinned" ? "isPinned" : "isLocked"]: !(field ===
-            "isPinned"
-            ? isPinned
-            : isLocked),
+          "isPinned"
+            ? localPinned
+            : localLocked),
         }),
       });
       if (res.ok) {
+        if (field === "isPinned") setLocalPinned((p) => !p);
+        else setLocalLocked((l) => !l);
         router.refresh();
       } else if (res.status === 403) {
         setError("Sem permissão para moderar este tópico.");
@@ -76,10 +80,10 @@ export default function ThreadModerationBar({
       }}
     >
       <button type="button" disabled={busy} onClick={() => toggle("isPinned")}>
-        {isPinned ? "Desfixar" : "Fixar"}
+        {localPinned ? "Desfixar" : "Fixar"}
       </button>
       <button type="button" disabled={busy} onClick={() => toggle("isLocked")}>
-        {isLocked ? "Desbloquear" : "Bloquear"}
+        {localLocked ? "Desbloquear" : "Bloquear"}
       </button>
       <button type="button" disabled={busy} onClick={remove}>
         Remover
