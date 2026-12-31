@@ -71,7 +71,12 @@ export default async function UserPublicPage({ params }: Props) {
       <div className={styles.card}>
         <div className={styles.avatarGroup}>
           {user.avatarUrl ? (
-            <Avatar src={user.avatarUrl} displayName={displayName} size={120} />
+            <Avatar
+              src={user.avatarUrl}
+              displayName={displayName}
+              size={160}
+              circle
+            />
           ) : (
             <span className={styles.avatarFallback} aria-hidden="true">
               {displayName.slice(0, 1).toUpperCase()}

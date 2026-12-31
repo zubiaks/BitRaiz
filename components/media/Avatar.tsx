@@ -8,6 +8,7 @@ interface AvatarProps {
   size?: number;
   width?: number;
   height?: number;
+  circle?: boolean;
 }
 
 export function Avatar({
@@ -16,6 +17,7 @@ export function Avatar({
   size = 40,
   width,
   height,
+  circle = false,
 }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const initials =
@@ -39,7 +41,7 @@ export function Avatar({
         height: boxHeight,
         minWidth: boxWidth,
         minHeight: boxHeight,
-        borderRadius: "0.5rem",
+        borderRadius: circle ? "50%" : "0.5rem",
         overflow: "hidden",
         background: "color-mix(in srgb, var(--muted) 70%, transparent)",
         fontSize: Math.round(Math.min(boxWidth, boxHeight) / 3.2) + "px",
