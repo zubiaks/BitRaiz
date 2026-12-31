@@ -34,7 +34,7 @@ type ReplyRecord = {
   created_at: string;
 };
 
-function createMemoryDialect(): Dialect {
+function createMemoryDialect(queries?: string[]): Dialect {
   const threads: ThreadRecord[] = [];
   const replies: ReplyRecord[] = [];
 
@@ -42,6 +42,7 @@ function createMemoryDialect(): Dialect {
     sql: string,
     params: SqlValue[] = [],
   ): Promise<QueryResult> {
+    queries?.push(sql);
     const normalized = sql.replace(/\s+/g, " ").trim().toLowerCase();
 
     if (normalized.startsWith("insert into forum_threads")) {
@@ -304,6 +305,45 @@ describe("PostgresForumStore", () => {
     expect(created.ok).toBe(true);
     if (!created.ok) return;
     expect(created.thread.authorId).toBe("user-123");
+  });
+
+  it("inclui author_id ao carregar tópicos e respostas", async () => {
+    const queries: string[] = [];
+    const recordingStore = new PostgresForumStore(createMemoryDialect(queries));
+
+    const created = await recordingStore.createThread({
+      title: "Tópico com respostas identificadas",
+      body: "Corpo válido com mais de dez caracteres aqui.",
+      category: "ajuda",
+      author: "Ana",
+      authorId: "user-123",
+    });
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+
+    const replied = await recordingStore.addReply(created.thread.slug, {
+      author: "Zubiaks",
+      authorId: "user-456",
+      body: "Resposta com autor identificado.",
+    });
+    expect(replied.ok).toBe(true);
+    if (!replied.ok) return;
+
+    const thread = await recordingStore.getThreadBySlug(created.thread.slug);
+    expect(thread?.replies[0]?.authorId).toBe("user-456");
+
+    const page = await recordingStore.listReplies(thread!.id, { pageSize: 10 });
+    expect(page.replies[0]?.authorId).toBe("user-456");
+
+    const replySelects = queries.filter(
+      (q) =>
+        q.toLowerCase().includes("from forum_replies") &&
+        !q.toLowerCase().includes("count(*)"),
+    );
+    expect(replySelects.length).toBeGreaterThan(0);
+    for (const sql of replySelects) {
+      expect(sql.toLowerCase()).toContain("author_id");
+    }
   });
 
   it("cria tópico sem authorId e devolve null", async () => {

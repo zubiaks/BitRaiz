@@ -228,7 +228,7 @@ export class PostgresForumStore implements ForumStore {
 
     const threadId = asString(row.id);
     const replyRes: QueryResult = await db.query(
-      `select id, thread_id, author, body, created_at
+      `select id, thread_id, author_id, author, body, created_at
          from forum_replies
          where thread_id = $1
          order by created_at asc`,
@@ -279,7 +279,7 @@ export class PostgresForumStore implements ForumStore {
     const replyRes: QueryResult =
       ids.length > 0
         ? await this.db.query(
-            `select id, thread_id, author, body, created_at
+            `select id, thread_id, author_id, author, body, created_at
                from forum_replies
                where thread_id in (${ids.map((_, i) => `$${i + 1}`).join(", ")})
                order by created_at asc`,
@@ -601,7 +601,7 @@ export class PostgresForumStore implements ForumStore {
 
     const threadId = asString(row.id);
     const replyRes: QueryResult = await this.db.query(
-      `select id, thread_id, author, body, created_at
+      `select id, thread_id, author_id, author, body, created_at
          from forum_replies
          where thread_id = $1
          order by created_at asc`,
@@ -636,7 +636,7 @@ export class PostgresForumStore implements ForumStore {
     const total = Number(countRows[0]?.count ?? 0);
 
     const { rows }: QueryResult = await this.db.query(
-      `select id, thread_id, author, body, created_at
+      `select id, thread_id, author_id, author, body, created_at
          from forum_replies
          where thread_id = $1
          order by created_at asc

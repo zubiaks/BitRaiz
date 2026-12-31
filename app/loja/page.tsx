@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AreaHeader from "@/components/layout/AreaHeader";
+import RedeemRewardButton from "@/components/loja/RedeemRewardButton";
 import { currentUser } from "@/lib/auth";
 import {
   resolveDisplayRank,
@@ -26,17 +27,6 @@ type Reward = {
   active: boolean;
   created_at: string;
 };
-
-declare global {
-  interface Window {
-    redeemReward: (
-      id: string,
-      cost: number,
-      type: string,
-      packId?: string,
-    ) => void;
-  }
-}
 
 type UserRow = {
   id: string;
@@ -174,24 +164,23 @@ export default async function LojaPage() {
                       </div>
                       <h3 className={styles.rewardTitle}>{reward.name}</h3>
                       <p className={styles.rewardDesc}>{reward.description}</p>
-                      <button
+                      <RedeemRewardButton
                         className={styles.redeemBtn}
                         disabled={points < reward.cost}
-                        onClick={() =>
-                          window.redeemReward(
-                            reward.id,
-                            reward.cost,
-                            reward.type,
-                            reward.type === "smiley_pack"
-                              ? (reward.config as { packId?: string })?.packId
-                              : undefined,
-                          )
+                        label={
+                          points < reward.cost
+                            ? "Pontos insuficientes"
+                            : "Resgatar"
                         }
-                      >
-                        {points < reward.cost
-                          ? "Pontos insuficientes"
-                          : "Resgatar"}
-                      </button>
+                        rewardId={reward.id}
+                        cost={reward.cost}
+                        type={reward.type}
+                        packId={
+                          reward.type === "smiley_pack"
+                            ? (reward.config as { packId?: string })?.packId
+                            : undefined
+                        }
+                      />
                     </article>
                   ))}
                 </div>

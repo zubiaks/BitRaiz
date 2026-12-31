@@ -302,6 +302,7 @@
 ./components/legal/EditorialStatus.tsx
 ./components/legal/LegalPage.module.css
 ./components/legal/LegalPage.tsx
+./components/loja/RedeemRewardButton.tsx
 ./components/media/Avatar.tsx
 ./components/media/Signature.tsx
 ./components/messages/MessageForm.tsx
