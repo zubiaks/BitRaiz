@@ -122,14 +122,13 @@ export default function ForumPostCard({
   return (
     <article
       id={`post-${post.id}`}
-      className={`${styles.replyCard} ${isSolution ? styles.isSolution : ""}`}
-      style={{ display: "grid", gridTemplateColumns: "190px 1fr" }}
+      className={`${styles.replyCard} ${styles.postCard} ${isSolution ? styles.isSolution : ""}`}
     >
       {/* Coluna Esquerda: Perfil do Autor */}
       <div className={styles.postAuthorCol}>
         <AuthorAvatar
           displayName={displayName}
-          size={80}
+          size={176}
           role={role ?? undefined}
           rank={authorMeta?.rank ?? undefined}
           karma={authorMeta?.karma}

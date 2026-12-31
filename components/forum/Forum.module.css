@@ -647,6 +647,12 @@
   gap: 0;
 }
 
+.postCard {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 0;
+}
+
 .replyCard:nth-child(even) {
   background: color-mix(in srgb, currentColor 3%, transparent);
 }
@@ -1326,6 +1332,17 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.3rem 0.6rem;
   font-size: 0.72rem;
+}
+
+@media (max-width: 720px) {
+  .postCard {
+    grid-template-columns: 1fr;
+  }
+
+  .postAuthorCol {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
 }
 
 .postAuthorStat {

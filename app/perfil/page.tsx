@@ -82,8 +82,8 @@ export default async function Page({ searchParams }: Props) {
               className={styles.avatar}
               src={user.avatarUrl}
               alt=""
-              width={72}
-              height={72}
+              width={160}
+              height={160}
               loading="lazy"
             />
           ) : (

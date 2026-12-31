@@ -23,10 +23,11 @@
 .avatar,
 .avatarFallback {
   flex: 0 0 auto;
-  width: 120px;
-  height: 120px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--border) 18%, transparent);
 }
 
 .avatarFallback {

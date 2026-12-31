@@ -37,46 +37,48 @@ export function AuthorAvatar({
 
   const resolvedRank = resolveDisplayRank(role, rank, karma);
 
-  // Moldura por role/rank
+  // Moldura por role/rank — anel externo + brilho, para se perceber à distância
+  const ring = Math.max(2, Math.round(size * 0.05));
   const frameStyle: React.CSSProperties = (() => {
     if (role === "admin") {
       return {
-        border: "2px solid #dc2626",
-        boxShadow: "0 0 8px 2px rgba(220, 38, 38, 0.4)",
-        borderRadius: "0.7rem",
+        border: "3px solid #dc2626",
+        boxShadow: `0 0 0 ${ring}px rgba(220, 38, 38, 0.18), 0 0 16px 4px rgba(220, 38, 38, 0.35)`,
+        borderRadius: "50%",
       };
     }
     if (role === "moderator" || role === "mod") {
       return {
-        border: "2px solid #2563eb",
-        boxShadow: "0 0 6px 1px rgba(37, 99, 235, 0.3)",
-        borderRadius: "0.7rem",
+        border: "3px solid #2563eb",
+        boxShadow: `0 0 0 ${ring}px rgba(37, 99, 235, 0.18), 0 0 14px 3px rgba(37, 99, 235, 0.3)`,
+        borderRadius: "50%",
       };
     }
     if (resolvedRank === "veterano") {
       return {
-        border: "2px solid #7c3aed",
-        boxShadow: "0 0 6px 1px rgba(124, 58, 237, 0.3)",
-        borderRadius: "0.7rem",
+        border: "3px solid #7c3aed",
+        boxShadow: `0 0 0 ${ring}px rgba(124, 58, 237, 0.18), 0 0 14px 3px rgba(124, 58, 237, 0.3)`,
+        borderRadius: "50%",
       };
     }
     if (resolvedRank === "contribuidor") {
       return {
-        border: "2px solid #10b981",
-        boxShadow: "0 0 5px 1px rgba(16, 185, 129, 0.25)",
-        borderRadius: "0.7rem",
+        border: "3px solid #10b981",
+        boxShadow: `0 0 0 ${ring}px rgba(16, 185, 129, 0.16), 0 0 12px 3px rgba(16, 185, 129, 0.25)`,
+        borderRadius: "50%",
       };
     }
     if (resolvedRank === "colaborador") {
       return {
-        border: "2px solid #f59e0b",
-        boxShadow: "0 0 5px 1px rgba(245, 158, 11, 0.25)",
-        borderRadius: "0.7rem",
+        border: "3px solid #f59e0b",
+        boxShadow: `0 0 0 ${ring}px rgba(245, 158, 11, 0.16), 0 0 12px 3px rgba(245, 158, 11, 0.25)`,
+        borderRadius: "50%",
       };
     }
     return {
-      border: "1px solid currentColor",
-      borderRadius: "0.6rem",
+      border: "2px solid currentColor",
+      boxShadow: `0 0 0 ${ring}px color-mix(in srgb, currentColor 16%, transparent), 0 2px 10px rgba(0, 0, 0, 0.12)`,
+      borderRadius: "50%",
     };
   })();
 
@@ -104,9 +106,9 @@ export function AuthorAvatar({
           alignItems: "center",
           justifyContent: "center",
           width: size,
-          height: Math.round(size * 0.75),
+          height: size,
           minWidth: size,
-          minHeight: Math.round(size * 0.75),
+          minHeight: size,
           overflow: "hidden",
           background: isMuted
             ? "color-mix(in srgb, currentColor 12%, transparent)"
