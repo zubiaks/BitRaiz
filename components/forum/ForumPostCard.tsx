@@ -13,6 +13,8 @@ export type AuthorMeta = {
   signature: string | null;
   postsCount: number;
   solutionsCount: number;
+  karma?: number;
+  rank?: string | null;
 };
 
 type ForumPostCardProps = {
@@ -39,7 +41,6 @@ type ForumPostCardProps = {
   canToggleSolution: boolean;
   isOriginal: boolean;
   currentUserRole?: string | null;
-  currentUserKarma?: number;
   isMod?: boolean;
   isLoggedIn: boolean;
 };
@@ -85,7 +86,10 @@ function formatSince(iso: string | null): string {
     "Nov",
     "Dez",
   ];
-  return `${months[d.getMonth()]} ${d.getFullYear()}`;
+  const day = d.getDate();
+  const month = months[d.getMonth()];
+  const year = d.getFullYear();
+  return `${day} ${month} ${year}`;
 }
 
 function roleLabel(role: string | null): string | null {
@@ -105,7 +109,6 @@ export default function ForumPostCard({
   canToggleSolution,
   isOriginal,
   currentUserRole,
-  currentUserKarma,
   isMod,
   isLoggedIn,
 }: ForumPostCardProps) {
@@ -113,7 +116,6 @@ export default function ForumPostCard({
   const avatarUrl = authorMeta?.avatarUrl ?? null;
   const isOwnPost = post.authorId !== null && post.authorId === authorMeta?.id;
   const role = (isOwnPost ? currentUserRole : authorMeta?.role) ?? null;
-  const karma = isOwnPost ? currentUserKarma : undefined;
   const roleBadge = roleLabel(role);
   const isAuthor = post.authorId === thread.authorId;
 
@@ -127,9 +129,10 @@ export default function ForumPostCard({
       <div className={styles.postAuthorCol}>
         <AuthorAvatar
           displayName={displayName}
-          size={56}
+          size={80}
           role={role ?? undefined}
-          karma={karma}
+          rank={authorMeta?.rank ?? undefined}
+          karma={authorMeta?.karma}
           src={avatarUrl}
         />
         <div className={styles.postAuthorName}>{displayName}</div>

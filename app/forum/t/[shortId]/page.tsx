@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { currentUser, getAuthStore } from "@/lib/auth";
-import { resolveRoleFromEnv } from "@/lib/auth/permissions";
+import {
+  resolveRoleFromEnv,
+  resolveRankFromKarma,
+} from "@/lib/auth/permissions";
 import { getThreadByShortId, listThreadReplies } from "@/lib/forum";
 import { getPostgresDialect } from "@/lib/db/postgres";
 import { getComposerTaxonomy } from "@/lib/forum/queries";
@@ -74,17 +77,36 @@ export default async function ForumThreadShortIdPage({
     pageSize,
   });
 
-  // Metadados dos autores (avatar, papel, contagem, data de entrada).
+  // Metadados dos autores (avatar, papel, contagem, data de entrada, rank).
   const authorMetaById = new Map<string, AuthorMeta>();
   const authorIds = new Set<string>();
   if (thread.authorId) authorIds.add(thread.authorId);
   for (const reply of replies)
     if (reply.authorId) authorIds.add(reply.authorId);
 
+  // Contar mensagens e soluções por autor a partir dos dados completos do tópico.
+  const postCounts = new Map<string, number>();
+  const solutionCounts = new Map<string, number>();
+  if (thread.authorId) {
+    postCounts.set(thread.authorId, (postCounts.get(thread.authorId) ?? 0) + 1);
+  }
+  for (const reply of thread.replies ?? []) {
+    if (reply.authorId) {
+      postCounts.set(reply.authorId, (postCounts.get(reply.authorId) ?? 0) + 1);
+      if (thread.solutionReplyId === reply.id && reply.authorId) {
+        solutionCounts.set(
+          reply.authorId,
+          (solutionCounts.get(reply.authorId) ?? 0) + 1,
+        );
+      }
+    }
+  }
+
   const authStore = await getAuthStore();
   for (const id of authorIds) {
     const stored = await authStore.findUserById(id).catch(() => null);
     if (stored) {
+      const karma = stored.karma ?? 0;
       authorMetaById.set(id, {
         id: stored.id,
         displayName: stored.displayName ?? stored.handle ?? "Membro",
@@ -92,8 +114,10 @@ export default async function ForumThreadShortIdPage({
         role: stored.role ?? null,
         createdAt: stored.createdAt ?? null,
         signature: stored.signature ?? null,
-        postsCount: 0, // não tracked pelo fórum ainda
-        solutionsCount: 0, // não tracked pelo fórum ainda
+        postsCount: postCounts.get(id) ?? 0,
+        solutionsCount: solutionCounts.get(id) ?? 0,
+        karma,
+        rank: stored.rank ?? resolveRankFromKarma(karma),
       });
     }
   }
@@ -203,7 +227,6 @@ export default async function ForumThreadShortIdPage({
                 currentUserRole={
                   user ? resolveRoleFromEnv(user.handle, "member") : null
                 }
-                currentUserKarma={user?.karma ?? 0}
                 isMod={isMod}
                 isLoggedIn={Boolean(user)}
               />
@@ -294,7 +317,6 @@ export default async function ForumThreadShortIdPage({
                   currentUserRole={
                     user ? resolveRoleFromEnv(user.handle, "member") : null
                   }
-                  currentUserKarma={user?.karma ?? 0}
                   isMod={isMod}
                   isLoggedIn={Boolean(user)}
                 />
