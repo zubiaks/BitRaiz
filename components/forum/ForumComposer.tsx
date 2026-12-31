@@ -249,7 +249,10 @@ export default function ForumComposer({
         }),
       });
 
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        thread?: { id: string; slug: string; shortId: number | null };
+      };
       if (!res.ok) {
         setError(data.error ?? `Erro ao publicar (${res.status}).`);
         return;
@@ -257,8 +260,12 @@ export default function ForumComposer({
 
       clearDraft();
       setUploadedImageKeys([]);
-      setStatusMsg("Publicado.");
-      router.refresh();
+      if (data.thread?.slug && data.thread.shortId != null) {
+        router.push(`/forum/t/${data.thread.shortId}-${data.thread.slug}`);
+      } else {
+        setStatusMsg("Publicado.");
+        router.refresh();
+      }
     } catch {
       setError("Falha de rede ao publicar.");
     } finally {

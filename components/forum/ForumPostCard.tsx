@@ -4,7 +4,7 @@ import QuoteButton from "@/components/forum/QuoteButton";
 import PostModActions from "@/components/forum/PostModActions";
 import styles from "@/components/forum/Forum.module.css";
 
-type AuthorMeta = {
+export type AuthorMeta = {
   id: string;
   displayName: string;
   avatarUrl: string | null;

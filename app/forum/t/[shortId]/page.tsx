@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { currentUser } from "@/lib/auth";
+import { currentUser, getAuthStore } from "@/lib/auth";
 import { resolveRoleFromEnv } from "@/lib/auth/permissions";
 import { getThreadByShortId, listThreadReplies } from "@/lib/forum";
 import { getPostgresDialect } from "@/lib/db/postgres";
@@ -12,7 +12,9 @@ import NewRepliesButton from "@/components/forum/NewRepliesButton";
 import SolutionBanner from "@/components/forum/SolutionBanner";
 import ThreadModerationBar from "@/components/forum/ThreadModerationBar";
 import ThreadEditInline from "@/components/forum/ThreadEditInline";
-import ForumPostCard from "@/components/forum/ForumPostCard";
+import ForumPostCard, {
+  type AuthorMeta,
+} from "@/components/forum/ForumPostCard";
 import styles from "@/components/forum/Forum.module.css";
 
 export const dynamic = "force-dynamic";
@@ -71,6 +73,30 @@ export default async function ForumThreadShortIdPage({
     page,
     pageSize,
   });
+
+  // Metadados dos autores (avatar, papel, contagem, data de entrada).
+  const authorMetaById = new Map<string, AuthorMeta>();
+  const authorIds = new Set<string>();
+  if (thread.authorId) authorIds.add(thread.authorId);
+  for (const reply of replies)
+    if (reply.authorId) authorIds.add(reply.authorId);
+
+  const authStore = await getAuthStore();
+  for (const id of authorIds) {
+    const stored = await authStore.findUserById(id).catch(() => null);
+    if (stored) {
+      authorMetaById.set(id, {
+        id: stored.id,
+        displayName: stored.displayName ?? stored.handle ?? "Membro",
+        avatarUrl: stored.avatarUrl ?? null,
+        role: stored.role ?? null,
+        createdAt: stored.createdAt ?? null,
+        signature: stored.signature ?? null,
+        postsCount: 0, // não tracked pelo fórum ainda
+        solutionsCount: 0, // não tracked pelo fórum ainda
+      });
+    }
+  }
 
   // Calcular posição da solução para deep link
   const threadEditedAgo = thread.editedAt
@@ -158,7 +184,11 @@ export default async function ForumThreadShortIdPage({
                   deletedByAuthorAt: thread.deletedByAuthorAt ?? null,
                   hidden: false,
                 }}
-                authorMeta={null}
+                authorMeta={
+                  thread.authorId
+                    ? (authorMetaById.get(thread.authorId) ?? null)
+                    : null
+                }
                 sequentialNumber={1}
                 isSolution={false}
                 thread={{
@@ -245,7 +275,11 @@ export default async function ForumThreadShortIdPage({
                     deletedByAuthorAt: reply.deletedByAuthorAt ?? null,
                     hidden: reply.hidden ?? false,
                   }}
-                  authorMeta={null}
+                  authorMeta={
+                    reply.authorId
+                      ? (authorMetaById.get(reply.authorId) ?? null)
+                      : null
+                  }
                   sequentialNumber={sequentialNumber}
                   isSolution={isSolution}
                   thread={{
