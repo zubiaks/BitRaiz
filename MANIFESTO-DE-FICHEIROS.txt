@@ -253,6 +253,7 @@
 ./components/forum/CategoryActionBar.tsx
 ./components/forum/CategoryRow.tsx
 ./components/forum/ClientMarkdownPreview.tsx
+./components/forum/CopyPostLinkButton.tsx
 ./components/forum/EmojiPickerPopover.module.css
 ./components/forum/EmojiPickerPopover.tsx
 ./components/forum/Forum.module.css

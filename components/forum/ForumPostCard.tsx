@@ -1,10 +1,9 @@
-"use client";
-
 import Link from "next/link";
 import MarkdownRenderer from "@/components/forum/MarkdownRenderer";
 import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
 import QuoteButton from "@/components/forum/QuoteButton";
 import PostModActions from "@/components/forum/PostModActions";
+import CopyPostLinkButton from "@/components/forum/CopyPostLinkButton";
 import styles from "@/components/forum/Forum.module.css";
 
 export type AuthorMeta = {
@@ -154,7 +153,9 @@ export default function ForumPostCard({
           </span>
         )}
         <div className={styles.postAuthorStats}>
-          <div className={`${styles.postAuthorStat} ${styles.postAuthorStatKarma}`}>
+          <div
+            className={`${styles.postAuthorStat} ${styles.postAuthorStatKarma}`}
+          >
             <span>Karma</span>
             <strong>★ {authorMeta?.karma ?? 0}</strong>
           </div>
@@ -194,17 +195,10 @@ export default function ForumPostCard({
                 ✓ Solução
               </span>
             )}
-            <button
-              type="button"
-              className={styles.postNumber}
-              title="Copiar link para este post"
-              onClick={() => {
-                const url = `${window.location.origin}${window.location.pathname}#post-${post.id}`;
-                navigator.clipboard.writeText(url).catch(() => {});
-              }}
-            >
-              #{sequentialNumber}
-            </button>
+            <CopyPostLinkButton
+              postId={post.id}
+              sequentialNumber={sequentialNumber}
+            />
           </div>
         </div>
 
