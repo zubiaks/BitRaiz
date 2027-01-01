@@ -109,6 +109,7 @@ export default async function ForumThreadShortIdPage({
       const karma = stored.karma ?? 0;
       authorMetaById.set(id, {
         id: stored.id,
+        handle: stored.handle ?? null,
         displayName: stored.displayName ?? stored.handle ?? "Membro",
         avatarUrl: stored.avatarUrl ?? null,
         role: stored.role ?? null,

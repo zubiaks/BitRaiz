@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import MarkdownRenderer from "@/components/forum/MarkdownRenderer";
 import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
 import QuoteButton from "@/components/forum/QuoteButton";
@@ -8,6 +9,7 @@ import styles from "@/components/forum/Forum.module.css";
 
 export type AuthorMeta = {
   id: string;
+  handle?: string | null;
   displayName: string;
   avatarUrl: string | null;
   role: string | null;
@@ -136,7 +138,13 @@ export default function ForumPostCard({
           karma={authorMeta?.karma}
           src={avatarUrl}
         />
-        <div className={styles.postAuthorName}>{displayName}</div>
+        <div className={styles.postAuthorName}>
+          {authorMeta?.handle ? (
+            <Link href={`/u/${authorMeta.handle}`}>{displayName}</Link>
+          ) : (
+            displayName
+          )}
+        </div>
         {roleBadge && (
           <span
             className={styles.postRoleBadge}
