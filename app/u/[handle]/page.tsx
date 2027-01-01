@@ -14,9 +14,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
 }: {
-  params: { handle: string };
+  params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
-  const { handle } = params;
+  const { handle } = await params;
   const store = await getAuthStore();
   const user = await store.findUserByHandle(handle);
   if (!user) {

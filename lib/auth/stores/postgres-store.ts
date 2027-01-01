@@ -135,7 +135,7 @@ export class PostgresAuthStore implements AuthStore {
   }
 
   async findUserByHandle(handle: string): Promise<StoredUser | null> {
-    if (!handle.trim()) return null;
+    if (!handle || !handle.trim()) return null;
 
     const cols = await this.userColumns();
     const { rows } = await this.db.query(

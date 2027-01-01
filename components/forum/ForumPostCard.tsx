@@ -1,3 +1,5 @@
+"use client";
+
 import MarkdownRenderer from "@/components/forum/MarkdownRenderer";
 import { AuthorAvatar } from "@/components/forum/AuthorAvatar";
 import QuoteButton from "@/components/forum/QuoteButton";
